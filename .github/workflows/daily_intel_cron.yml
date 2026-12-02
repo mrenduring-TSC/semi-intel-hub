@@ -39,14 +39,23 @@ jobs:
       - name: 1. 检出仓库代码 (Checkout Repository)
         uses: actions/checkout@v4
 
-      - name: 2. 配置 Python 3.11 运行环境
+      - name: 2. 自动归整根目录散落文件至标准工程文件夹 (config/ data/ scripts/)
+        run: |
+          mkdir -p config data scripts
+          for f in engine_state.json system_constitution.md plan_b_scheduled_prompt.md daily_intel_cron.yml.backup; do
+            if [ -f "$f" ]; then git mv -f "$f" "config/$f"; fi
+          done
+          for f in dashboard_data.json watchlist_baselines.json latest_15fields_briefing.md; do
+            if [ -f "$f" ]; then git mv -f "$f" "data/$f"; fi
+          done
+          if [ -f "run_daily_intel.py" ]; then git mv -f "run_daily_intel.py" "scripts/run_daily_intel.py"; fi
+
+      - name: 3. 配置 Python 3.11 运行环境并安装依赖
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
           cache: 'pip'
-
-      - name: 3. 安装轻量级依赖包
-        run: |
+      - run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
@@ -72,16 +81,16 @@ jobs:
           echo "🕒 当前北京时间: $CURRENT_DATE_UTC8 | 执行批次: $BATCH_SLOT"
           python scripts/run_daily_intel.py --date "$CURRENT_DATE_UTC8" --batch "$BATCH_SLOT" $OVERRIDE_ARG
 
-      - name: 5. 自动将最新情报 JSON 与 15 字段简报写回仓库触发 GitHub Pages 热更新
+      - name: 5. 自动将整理好的目录与最新情报写回仓库触发 GitHub Pages 热更新
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add data/dashboard_data.json data/latest_15fields_briefing.md config/engine_state.json
+          git add -A
           if git diff --staged --quiet; then
-            echo "⚪ 本次巡检无数据变更 (或处于方案A熔断/Dry-Run无增量状态)，跳过 Git Commit。"
+            echo "⚪ 本次巡检无数据变更，跳过 Git Commit。"
           else
             COMMIT_TIME=$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M UTC+8')
-            git commit -m "chore(intel): auto-update semiconductor intel dashboard [$COMMIT_TIME]"
+            git commit -m "chore(intel): auto-organize folders and update dashboard [$COMMIT_TIME]"
             git push
-            echo "✅ 最新情报已写回仓库，GitHub Pages 将在 15 秒内完成热更新！"
+            echo "✅ 目录归整与最新情报已写回仓库，GitHub Pages 将在 15 秒内完成热更新！"
           fi
