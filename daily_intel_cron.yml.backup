@@ -1,0 +1,87 @@
+name: Semi-Intel-Hub Daily 08:00 & 17:00 (UTC+8) Auto-Patrol
+
+on:
+  schedule:
+    # 每日北京时间 08:00 (UTC 00:00) 早盘批自动巡检
+    - cron: '0 0 * * *'
+    # 每日北京时间 17:00 (UTC 09:00) 晚盘批自动巡检
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+    inputs:
+      batch_slot:
+        description: '手动指定巡检批次 (08:00 或 17:00)'
+        required: true
+        default: '08:00'
+        type: choice
+        options:
+          - '08:00'
+          - '17:00'
+          - 'ALL'
+      override_plan_a:
+        description: '是否临时覆盖方案A总开关 (留空则按 config/engine_state.json 执行)'
+        required: false
+        default: ''
+        type: choice
+        options:
+          - ''
+          - 'true'
+          - 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  patrol_and_update_dashboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 1. 检出仓库代码 (Checkout Repository)
+        uses: actions/checkout@v4
+
+      - name: 2. 配置 Python 3.11 运行环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 3. 安装轻量级依赖包
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 4. 计算当前北京时间日期与批次并执行巡检引擎 (含 0.1s 方案A早退锁)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          CURRENT_DATE_UTC8=$(TZ='Asia/Shanghai' date +'%Y-%m-%d')
+          CURRENT_HOUR_UTC8=$(TZ='Asia/Shanghai' date +'%H')
+          if [ -n "${{ github.event.inputs.batch_slot }}" ]; then
+            BATCH_SLOT="${{ github.event.inputs.batch_slot }}"
+          elif [ "$CURRENT_HOUR_UTC8" -lt 13 ]; then
+            BATCH_SLOT="08:00"
+          else
+            BATCH_SLOT="17:00"
+          fi
+
+          OVERRIDE_ARG=""
+          if [ -n "${{ github.event.inputs.override_plan_a }}" ]; then
+            OVERRIDE_ARG="--override-plan-a ${{ github.event.inputs.override_plan_a }}"
+          fi
+
+          echo "🕒 当前北京时间: $CURRENT_DATE_UTC8 | 执行批次: $BATCH_SLOT"
+          python scripts/run_daily_intel.py --date "$CURRENT_DATE_UTC8" --batch "$BATCH_SLOT" $OVERRIDE_ARG
+
+      - name: 5. 自动将最新情报 JSON 与 15 字段简报写回仓库触发 GitHub Pages 热更新
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/dashboard_data.json data/latest_15fields_briefing.md config/engine_state.json
+          if git diff --staged --quiet; then
+            echo "⚪ 本次巡检无数据变更 (或处于方案A熔断/Dry-Run无增量状态)，跳过 Git Commit。"
+          else
+            COMMIT_TIME=$(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M UTC+8')
+            git commit -m "chore(intel): auto-update semiconductor intel dashboard [$COMMIT_TIME]"
+            git push
+            echo "✅ 最新情报已写回仓库，GitHub Pages 将在 15 秒内完成热更新！"
+          fi

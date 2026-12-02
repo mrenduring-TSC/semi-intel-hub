@@ -1,0 +1,692 @@
+[
+  {
+    "baseline_id": "BL-JEDEC-OCP-001",
+    "title": "JEDEC 固定必查 & OCP HBF 标准分层基线",
+    "dimension": "POLICY",
+    "always_active": true,
+    "active_from": "2026-01-01",
+    "active_to": "2027-12-31",
+    "entities": [
+      "JEDEC",
+      "OCP",
+      "SanDisk",
+      "SK海力士",
+      "三星电子",
+      "美光"
+    ],
+    "keywords": [
+      "JEDEC",
+      "JESD270-4A",
+      "JESD271-4",
+      "MO-362B",
+      "JESD330-4-1",
+      "SPHBM4",
+      "JC-42.6",
+      "ONFI",
+      "High Bandwidth Flash",
+      "HBF"
+    ],
+    "check_urls": [
+      "https://www.jedec.org/feeds/rss.xml",
+      "https://www.opencompute.org/projects/semi-private-workstreams/high-bandwidth-flash/"
+    ],
+    "verified_baseline": "HBM4 正文 JESD270-4A、标准 HBM4 Bump Matrix JESD271-4、外形 MO-362B 与 SPHBM4 的 JESD330-4-1 分别独立发布；JC-42.6 LPDDR 持久内存工作组目前仅为探索基线；HBF 在 OCP 下属工作组推进。",
+    "guardrails": [
+      "核对正文和配套文件分别发布的情况，只有新闻稿或预览时不把草案说成正式标准。",
+      "NAND 标准只核实到版次元数据时不推断条文，ONFI 不归作 JEDEC，OCP 贡献草案不是 JEDEC 定稿。",
+      "标准定稿不等于产品量产。"
+    ]
+  },
+  {
+    "baseline_id": "BL-HUAWEI-HBM-002",
+    "title": "华为定制 HBM (HiBL 1.0 / HiZQ 2.0) 与 ISSCC 2027 22.6 参数核验基线",
+    "dimension": "BASEDIE",
+    "always_active": true,
+    "active_from": "2026-11-01",
+    "active_to": "2027-06-30",
+    "entities": [
+      "华为",
+      "海思",
+      "昇腾",
+      "SemiAnalysis",
+      "ISSCC"
+    ],
+    "keywords": [
+      "HiBL",
+      "HiZQ",
+      "950PR",
+      "950DT",
+      "4096-DQ",
+      "ISSCC",
+      "22.6",
+      "昇腾950"
+    ],
+    "check_urls": [
+      "https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%84%E6%9E%B6%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf#page=12",
+      "https://submissions.mirasmart.com/ISSCC2027/PDF/ISSCC2027AdvanceProgram.pdf#page=55",
+      "https://newsletter.semianalysis.com/p/huawei-deepseek#mem-bw"
+    ],
+    "verified_baseline": "1. 华为《昇腾950 NPU架构白皮书》p.12-14确认：950PR搭载8个HiBL 1.0合封模块（整芯片128/112GB，1.6/1.4 TB/s）；950DT搭载4个HiZQ 2.0合封模块（整芯片144/96GB，总带宽4 TB/s）。2. ISSCC 2027 Paper 22.6 披露 64通道/4096-DQ W2W键合定制HBM。3. SemiAnalysis (2026-10-21) 以 256 data bit/stack、6.4 Gb/s/pin、8 stacks 估算 HiBL 1.0 理论峰值 1.6384 TB/s（未公开 pin map）。",
+    "guardrails": [
+      "严禁将白皮书整芯片总容量/总带宽做简单除法当作单颗模块物理实测规格。",
+      "在 ISSCC 2027年2月全文揭晓 DQ 端点（单栈对主机 vs 内部阵列TSV vs 整卡合计）及明确归属前，严禁将 4096-DQ 直接赋给 HiBL 1.0 或 HiZQ 2.0。",
+      "不得用无比例尺照片估算裸 die/中介层面积，SemiAnalysis 微基准不外推至 112GB Atlas 350 或 HiZQ。"
+    ]
+  },
+  {
+    "baseline_id": "BL-HUAWEI-CLOUD-960-003",
+    "title": "华为昇腾 950 海外云节点与昇腾 960 / Atlas 960E 路线图核验",
+    "dimension": "DEMAND",
+    "always_active": false,
+    "active_from": "2026-11-28",
+    "active_to": "2027-09-30",
+    "entities": [
+      "华为",
+      "华为云",
+      "昇腾"
+    ],
+    "keywords": [
+      "Ascend 950",
+      "Ascend 960",
+      "960DT",
+      "960PR",
+      "Atlas 960E",
+      "海外云"
+    ],
+    "check_urls": [
+      "https://www.huawei.com/en/news/2026/9/hc-wang-keynote",
+      "https://www.huaweicloud.com/intl/zh-cn/declaration/aics.html"
+    ],
+    "verified_baseline": "华为 950 海外云 11-30 为 9 月公布的计划节点，国际站声明 §2.5.6 仍限中国境内；昇腾 960 路线图（2026-09-17 基线）：960DT 目标 CY2027 Q1 可用、960PR 目标 CY2027 Q3 就绪；Atlas 960E 系统上限为 4096 NPU / 最高 1 PB HBM。",
+    "guardrails": [
+      "无原厂已开通区域或配置实质证据前，不确认海外 A5 已普遍可购。",
+      "Atlas 960E 的 4096 NPU 和 1 PB HBM 是系统上限，严禁折算单 NPU、单颗内存或 HiZQ 参数。"
+    ]
+  },
+  {
+    "baseline_id": "BL-SWAYSURE-UNILC-004",
+    "title": "昇维旭 (SwaySure) 与西安紫光国芯 (874451) 隔离核查基线",
+    "dimension": "SUPPLY",
+    "always_active": true,
+    "active_from": "2026-11-01",
+    "active_to": "2027-12-31",
+    "entities": [
+      "昇维旭",
+      "章阁仪器",
+      "西安紫光国芯",
+      "华为"
+    ],
+    "keywords": [
+      "昇维旭",
+      "深圳市昇维旭技术有限公司",
+      "深圳市章阁仪器有限公司",
+      "US12666589B2",
+      "西安紫光国芯",
+      "874451",
+      "2T0C"
+    ],
+    "check_urls": [
+      "https://swj.sz.gov.cn/gkmlpt/content/12/12809/post_12809582.html"
+    ],
+    "verified_baseline": "昇维旭拥有深圳水务/环评记录及 US12666589B2 已授权垂直堆叠 2T0C 单元结构专利（与信号布线案分开）；西安紫光国芯（874451）2026-06-30 北交所原招股书称 2+4 技术、小批量验证出货。",
+    "guardrails": [
+      "历史生产用水与 2T0C 专利均不能证明定制 HBM 商业供应、产品工艺、WSPM、良率，或与华为 ISSCC 22.6 有关联。",
+      "西安紫光国芯的小批量验证不得当作同一 ATLAS 样片或商业量产。"
+    ]
+  },
+  {
+    "baseline_id": "BL-KIOXIA-SCADA-005",
+    "title": "铠侠 NVIDIA SCADA 机柜 PoC 与 XL-FLASH Gen3 / GP2 口径隔离基线",
+    "dimension": "TECH",
+    "always_active": true,
+    "active_from": "2026-11-25",
+    "active_to": "2027-12-31",
+    "entities": [
+      "铠侠",
+      "Kioxia",
+      "NVIDIA"
+    ],
+    "keywords": [
+      "SCADA",
+      "XD8",
+      "GP2",
+      "XL-FLASH",
+      "NVL72"
+    ],
+    "check_urls": [
+      "https://www.kioxia.com/en-jp/business/news/2026/20261125-1.html",
+      "https://www.kioxia.com/en-jp/business/news/2026/20261126-2.html"
+    ],
+    "verified_baseline": "铠侠 11-26 披露 NVIDIA SCADA 概念验证（GB200 NVL72 单机柜、18节点、144块 XD8 7.68TB E1.S BiCS Gen5 TLC，原始容量合计约 1.106 PB，2万亿个 512B 向量为潜在负载）。XL-FLASH Gen3 原型 3μs 读延迟属芯片层（计划 2027-03 发功能评估芯片）；GP2 单盘内测 >1800万随机读 IOPS、28 GB/s 顺序读（计划 2027 年底送 SSD 样品）。",
+    "guardrails": [
+      "SCADA PoC 使用现有 XD8，不是 GP2；严禁把 GP2 单盘随机读指标或 XL-FLASH Gen3 芯片层参数套到 XD8 机柜或归作 HBF。",
+      "不得据此推算 HBM 替代比例或商用渗透率；到 2027-03 / 2027年底仅在有实质兑现时更新。"
+    ]
+  },
+  {
+    "baseline_id": "BL-SANDISK-HBF-006",
+    "title": "闪迪 (SanDisk) UBS 全球科技大会 HBF 样片进展定点核验",
+    "dimension": "TECH",
+    "always_active": false,
+    "active_from": "2026-12-03",
+    "active_to": "2026-12-07",
+    "entities": [
+      "SanDisk",
+      "闪迪",
+      "Western Digital"
+    ],
+    "keywords": [
+      "SanDisk",
+      "UBS",
+      "HBF",
+      "High Bandwidth Flash"
+    ],
+    "check_urls": [
+      "https://investor.sandisk.com/events/event-details/ubs-30th-annual-global-technology-and-ai-conference"
+    ],
+    "verified_baseline": "旧的 HBF tape-out 和 CY2027 产品样品规划已知。12-03 至 12-07 核查闪迪 UBS 官网回放是否披露可核验的 HBF 样片新进展。",
+    "guardrails": [
+      "必须将单颗 HBF memory die、HBF-based 产品样品、客户送样/验证严格分开。",
+      "旧的 tape-out 和 CY2027 规划不因转述而重复收录。"
+    ]
+  },
+  {
+    "baseline_id": "BL-MICRON-WSTS-007",
+    "title": "WSTS 秋季预测与美光 UBS 会议 / FY2027 Q1 财报电话会定点复核",
+    "dimension": "SUPPLY",
+    "always_active": false,
+    "active_from": "2026-12-01",
+    "active_to": "2026-12-20",
+    "entities": [
+      "WSTS",
+      "美光",
+      "Micron"
+    ],
+    "keywords": [
+      "WSTS",
+      "Micron",
+      "UBS",
+      "SCA",
+      "HBM4E",
+      "SOCAMM2",
+      "ID2",
+      "Hiroshima",
+      "FY2027 Q1"
+    ],
+    "check_urls": [
+      "https://www.wsts.org/135/263/Global-WSTS-Meeting---Kobe---November-2026",
+      "https://investors.micron.com/events-and-presentations/"
+    ],
+    "verified_baseline": "1. WSTS 秋季预测：2026年存储销售额 8039.41亿美元 (+249.5%)、2027年 10620.85亿美元 (+32.1%)；8月 +302% 是以 Q2 实绩替换的更新。2. 美光 9-30 Q&A 的 >75% 是 CY2027 公司总体出货量覆盖（非 HBM 专属）。3. 美光 12-01 UBS 披露 26 份后新增 SCA（有至 2031+），部分 custom HBM4E Base Die 含客户逻辑；CFO 口头 mid-2028 与 9月书面 Japan/ID2 late-2028 首批晶圆口径不同。",
+    "guardrails": [
+      "WSTS 销售额增长不得转作 DRAM ASP/bit 涨幅。",
+      "美光部分 custom HBM4E Base Die 联合认证不等于已通过；CFO 口头 mid-2028 与书面 late-2028 分歧留待 12-18 08:00 (FY27Q1 电话会) 复核，暂不改产能底表。"
+    ]
+  },
+  {
+    "baseline_id": "BL-MICRON-FAB-008",
+    "title": "美光新加坡 HBM 封装厂 & Manassas 1α DDR4 合格生产核验",
+    "dimension": "SUPPLY",
+    "always_active": false,
+    "active_from": "2026-12-18",
+    "active_to": "2027-01-10",
+    "entities": [
+      "美光",
+      "Micron",
+      "JTC"
+    ],
+    "keywords": [
+      "Singapore HBM",
+      "Manassas",
+      "1-alpha",
+      "1α DDR4"
+    ],
+    "check_urls": [
+      "https://www.jtc.gov.sg/about-jtc/news-and-stories/industry-news/micron-marks-first-tool-move-in-at-singapore-hbm-advanced-packaging-facility"
+    ],
+    "verified_baseline": "美光新加坡 HBM 封装厂首台设备进场发生于 2026-11-19（2027年初为首批产出目标）；Manassas 1α DDR4 10-K 已披露首批投片，核查年底合格生产目标是否兑现。",
+    "guardrails": [
+      "新加坡厂不把 2027 年初首批产出当规模化量产（HVM），不得与同园区 NAND 晶圆厂混用。",
+      "Manassas 厂 4× 仅为美光该厂 DDR4 晶圆供应，不是全球/全美现货或实增投片。"
+    ]
+  },
+  {
+    "baseline_id": "BL-SKHYNIX-GLOBAL-FAB-009",
+    "title": "SK海力士俄亥俄/印州厂澄清、Solidigm美国厂、重庆封测与日本基地定点复核",
+    "dimension": "SUPPLY",
+    "always_active": false,
+    "active_from": "2026-11-28",
+    "active_to": "2027-03-02",
+    "entities": [
+      "SK海力士",
+      "Solidigm"
+    ],
+    "keywords": [
+      "Ohio DRAM",
+      "Indiana",
+      "Solidigm",
+      "6-K",
+      "重庆封测",
+      "日本生产基地"
+    ],
+    "check_urls": [
+      "https://www.sec.gov/Archives/edgar/data/2120882/000119312526482781/d150693d6k.htm",
+      "https://www.sec.gov/Archives/edgar/data/2120882/000119312526479067/d139543d6k.htm"
+    ],
+    "verified_baseline": "1. 海力士 12-01 6-K 正式否认推进或决定 2026 年底开建俄亥俄 DRAM 厂，印州封装维持 2028-10 洁净室、2029H2 量产计划。2. 11-27 6-K 更新 Solidigm 美国 NAND 厂扩产方案仍未决定（60万亿韩元仅为媒体金额），续披露延至 3 个月后（2027-02-22 至 03-02 复核）。3. 12-08 至 12-11 查重庆封测股权，12-17 至 12-21 查日本基地传闻。",
+    "guardrails": [
+      "俄亥俄 DRAM 厂与 Solidigm 美国 NAND 厂传闻均严禁计入已承诺产能，勿与印第安纳 HBM 封装厂合并。",
+      "只报实质变化，不把回应期限到期当作项目获批。"
+    ]
+  },
+  {
+    "baseline_id": "BL-SKHYNIX-KIOXIA-SPC2-010",
+    "title": "SK海力士—铠侠 SPC2 债转股与股权交割专项核验",
+    "dimension": "SUPPLY",
+    "always_active": false,
+    "active_from": "2026-12-04",
+    "active_to": "2026-12-10",
+    "entities": [
+      "SK海力士",
+      "铠侠",
+      "Kioxia",
+      "SPC2"
+    ],
+    "keywords": [
+      "SPC2",
+      "129,000",
+      "1,001",
+      "债转股",
+      "Kioxia Holdings"
+    ],
+    "check_urls": [
+      "https://www.sec.gov/Archives/edgar/data/2120882/000119312526469266/d79768d6k.htm"
+    ],
+    "verified_baseline": "12-04 至 12-10 分别核实 SPC2 129,000 股债转股和另购 1,001 股完成或改期；若都完成则 SPC2 全资、约 14.1% 间接股权。",
+    "guardrails": [
+      "勿把直接持有人、投票权、股本总数和不同披露日期混同，严禁合并两家公司 NAND 产量；重复 11 月公告不刊。"
+    ]
+  },
+  {
+    "baseline_id": "BL-KR-CUSTOM-HBM-ORG-011",
+    "title": "三星 & SK海力士定制 HBM 组织人事与 TSMC 3nm Base Die 招聘去重基线",
+    "dimension": "HR",
+    "always_active": true,
+    "active_from": "2026-11-20",
+    "active_to": "2027-06-30",
+    "entities": [
+      "三星电子",
+      "SK海力士",
+      "台积电"
+    ],
+    "keywords": [
+      "Sang Joon Hwang",
+      "박진표",
+      "Park Jin-pyo",
+      "R262558",
+      "Logic Development Team",
+      "Base Die"
+    ],
+    "check_urls": [
+      "https://www.skcareers.com/Recruit/Detail/R262558"
+    ],
+    "verified_baseline": "三星 11-20 任命 Sang Joon Hwang 主管存储业务；11-24 晋升 박진표 主导下一代 Custom HBM，另列 HBM4 设计及良率负责人；11-26 韩联社报 Solutions 下新设逻辑开发团队。SK海力士 11-24 招聘 R262558 确认 TSMC 3nm 经验列在 HBM 数字前端岗优待项，后端实现 PCIe/UCIe/CXL IP。",
+    "guardrails": [
+      "三星新设逻辑开发团队负责人及汇报线只按可核实口径，不推定由 박진표 领导。",
+      "海力士招聘启事不证明节点最终选定、产品集成、流片、客户认证或量产。"
+    ]
+  },
+  {
+    "baseline_id": "BL-SAMSUNG-P4P2-012",
+    "title": "三星平泽 P4 Phase 2 (下栋) 设备验收与投片定点复核",
+    "dimension": "SUPPLY",
+    "always_active": false,
+    "active_from": "2027-03-22",
+    "active_to": "2027-04-07",
+    "entities": [
+      "三星电子"
+    ],
+    "keywords": [
+      "Pyeongtaek P4",
+      "Phase 2",
+      "平泽 P4",
+      "临时使用批准"
+    ],
+    "check_urls": [
+      "https://kr.investing.com/news/stock-market-news/article-2178412",
+      "https://stock.mk.co.kr/news/disclosure/template/1129398"
+    ],
+    "verified_baseline": "2026-11-11 获平泽市临时使用批准。2027-03-22 至 04-07 定向复核实际设备验收、首批晶圆、持续投片或产品资格验证。",
+    "guardrails": [
+      "不重发临时使用许可，不把券商（Hana）爬坡窗口预测当实绩，勿将 P4 全厂预测写成 Phase 2 或 HBM 增量。"
+    ]
+  },
+  {
+    "baseline_id": "BL-CXL-POOL-REUSE-013",
+    "title": "三星 CXL MD310、美光 Abaco 与 Marvell/Penguin DDR4 复用专项核验",
+    "dimension": "TECH",
+    "always_active": false,
+    "active_from": "2026-12-18",
+    "active_to": "2027-03-07",
+    "entities": [
+      "三星电子",
+      "美光",
+      "Marvell",
+      "Penguin Solutions",
+      "AMD"
+    ],
+    "keywords": [
+      "MD310",
+      "MD220",
+      "CMM-D",
+      "Abaco",
+      "Structera X",
+      "CXL-8F2W-D4"
+    ],
+    "check_urls": [
+      "https://semiconductor.samsung.com/cxl-memory/cmm-d/",
+      "https://www.micron.com/about/blog/applications/ai/abaco-breaking-the-memory-wall-for-hpc-and-ai",
+      "https://www.marvell.com/company/newsroom/marvell-penguin-solutions-data-center-ai-memory-inference.html"
+    ],
+    "verified_baseline": "1. 三星 MD310 (256GB DDR5, CXL 3.2, PCIe 6.0, 72GB/s)，2027年初样品/2H27有条件量产为高管规划。2. 美光 Abaco (2027-02-22至03-07复核)：99% 为池化对本地吞吐对照，7× 为 89% KV复用对无共享对照。3. Penguin CXL-8F2W-D4 / Marvell Structera X (12-18至01-10复核)：最多 8 条旧 DDR4 RDIMM 复用。",
+    "guardrails": [
+      "不把三星 MD220 CXL 2.0 缓存实验结果冠给 MD310；AMD 制造测试合作非已部署。",
+      "美光 Abaco 的 7× 增益不得推为 CXL 固有增益或 HBM/DDR 替代比例。",
+      "Penguin/Marvell 可装旧 DDR4 容量不得等同于新 DRAM 需求替代。"
+    ]
+  },
+  {
+    "baseline_id": "BL-FOUNDRY-OSAT-014",
+    "title": "GUC/台积电 HBM4E IP、海力士 HBM5-CoWoS、深科技沛顿、矽品华亚与力成 XCIP/P11 核验",
+    "dimension": "BASEDIE",
+    "always_active": false,
+    "active_from": "2026-12-27",
+    "active_to": "2027-01-10",
+    "entities": [
+      "GUC",
+      "创意电子",
+      "台积电",
+      "SK海力士",
+      "深科技",
+      "沛顿科技",
+      "矽品",
+      "力成",
+      "Broadcom"
+    ],
+    "keywords": [
+      "HBM4E PHY",
+      "N2P",
+      "SoIC-X",
+      "HBM5",
+      "沛顿新桥",
+      "華亞",
+      "XCIP",
+      "P11"
+    ],
+    "check_urls": [
+      "https://www.guc-asic.com/public/en/news/all/PR_20260922",
+      "https://news.skhynix.com/en/tsmc-oip-conference-2026/",
+      "https://static.cninfo.com.cn/finalpage/2026-09-10/1225555678.PDF",
+      "https://www.pti.com.tw/Handlers/ConferenceDownload.ashx?col=briefing&id=4759fd98-e514-490c-89fe-53c007e745e3&lang=zh#page=24"
+    ],
+    "verified_baseline": "1. GUC N2P 16Gb/s PHY CoWoS-L 流片 (16Gb/s 为签核口径；普通版硅验证 2027Q1，SoIC-X face-up 流片 2026Q4 / 硅验证 2027Q4)。2. 海力士 HBM5-CoWoS 为早期集成验证。3. 深科技沛顿新桥 18.5亿元（2.5D 1万片/月，2028-12建成）。4. 矽品华亚 197亿新台币购地。5. 力成/Broadcom 新加坡 XCIP 核准出资 4亿美元，新竹 P11 初期 3,000 panels/月。",
+    "guardrails": [
+      "GUC SoIC 底层测试 die 不等同存储原厂量产 Base Die；海力士 HBM5-CoWoS 早期验证不等于 JEDEC 定型或送样。",
+      "深科技沛顿、矽品购地、力成 P11 面板产能（panels/月）保留原单位，严禁直接折算或相加为 HBM 芯片产能。"
+    ]
+  },
+  {
+    "baseline_id": "BL-EQP-BONDER-015",
+    "title": "韩美半导体 (Hanmi) 第7工厂 KRX 披露与 Besi 混合键合订单交叉核验",
+    "dimension": "EQUIP",
+    "always_active": false,
+    "active_from": "2026-12-01",
+    "active_to": "2026-12-05",
+    "entities": [
+      "韩美半导体",
+      "Hanmi Semiconductor",
+      "Besi",
+      "SK海力士"
+    ],
+    "keywords": [
+      "Hanmi",
+      "第7工厂",
+      "TC Bonder",
+      "Besi",
+      "Hybrid Bonder"
+    ],
+    "check_urls": [
+      "https://kind.krx.co.kr/external/2025/06/20/000077/20250619001242/99111.htm"
+    ],
+    "verified_baseline": "12-01 至 12-05 复核韩美第7工厂最新 KRX/DART 公告（原 11-30 为投资期终点，11-13 报道引述 2027H1 完工；旧交易所披露 578.24亿韩元 vs 媒体 1,000亿韩元，口径待核不相加）。Besi 10-22 表述为未具名原厂同时采购研发用混合键合与热压键合设备。",
+    "guardrails": [
+      "不把设备工厂完工日期当新增 HBM 晶圆或堆栈产能。",
+      "Besi 10-22 研发级未具名订单不能核实 11-20 媒体报道的海力士具名批量跟单、台数或 HBM SKU。"
+    ]
+  },
+  {
+    "baseline_id": "BL-CN-TW-FAB-016",
+    "title": "长江存储三期 (YMTC Fab 3) 与华邦高雄 Module B 动工/设备核验",
+    "dimension": "SUPPLY",
+    "always_active": false,
+    "active_from": "2026-12-20",
+    "active_to": "2027-01-15",
+    "entities": [
+      "长江存储",
+      "YMTC",
+      "华邦",
+      "Winbond"
+    ],
+    "keywords": [
+      "长江存储三期",
+      "FAB3-2",
+      "华邦",
+      "高雄厂",
+      "Module B"
+    ],
+    "check_urls": [
+      "https://www.winbond.com/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf"
+    ],
+    "verified_baseline": "1. 12-20 至 01-15 查长存三期是否有原厂/监管可核验的设备验收、投片或出货（CEC 2026070104 的 FAB3-2 明指一期3号厂房）。2. 12-27 至 01-08 查华邦高雄 Module B 实际动土或改期（12月29日为CEO媒体口径，月产5-6万片为规划无尘室容量）。",
+    "guardrails": [
+      "长存严禁用 FAB3-2 简称把三期提前；供应商 2027年 5万片/月目标与新增规划 10万片/月不相加、不作实绩，必须核对 array/CMOS 口径。",
+      "华邦 5-6万片无尘室容量严禁写成实际投片或量产。"
+    ]
+  },
+  {
+    "baseline_id": "BL-IEDM-2026-017",
+    "title": "IEDM 2026 顶会原文专项核验 (3D NAND / 新型存储 / 车规 eNVM / 向量检索)",
+    "dimension": "TECH",
+    "always_active": false,
+    "active_from": "2026-12-15",
+    "active_to": "2026-12-24",
+    "entities": [
+      "IEDM",
+      "Solidigm",
+      "SK海力士",
+      "台积电",
+      "Avalanche",
+      "imec",
+      "AMD",
+      "英飞凌",
+      "旺宏"
+    ],
+    "keywords": [
+      "IEDM",
+      "11-8",
+      "11-5",
+      "2-1",
+      "20-4",
+      "20-6",
+      "37-3",
+      "20-2",
+      "33-8",
+      "38-2",
+      "24-7",
+      "MRAM Global Innovation Forum"
+    ],
+    "check_urls": [
+      "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=45",
+      "https://www.snia.org/news-events/calendar"
+    ],
+    "verified_baseline": "12-15 至 12-24 核查 IEDM 正式论文：11-8 Solidigm 240层浮栅 PLC (30.9 Gb/mm², 数字定时 SSPC)；11-5 30nm Z-pitch SiN；2-1 海力士 176层 Poly-Si FeNAND (每bit能耗降32%为推算)；20-4 台积电 16nm eMRAM (0.0187µm²) 与 5nm优化 <10ns 128Mb 测试芯片；20-6 Avalanche MRAM；37-3 imec/AMD 300mm IGZO 2T0C 与 N7 BEOL 32KiB 宏；20-2 英飞凌 28nm eRRAM (175°C/1000h)；33-8 Si FinFET >30V 与 38-2 垂直 IGZO GAA；24-7 旺宏/台大 192层 3D NAND 向量检索 (SIFT-1B >98% recall, 20×延迟改善, 22.5× DRAM缩减)。同期关注 12-17 MRAM 论坛。",
+    "guardrails": [
+      "不重发旧议程；台积电 16nm bitcell 面积与 5nm 优化测试芯片指标不得合并为同一量产规格。",
+      "imec/AMD IGZO 2T0C 查清实测还是 DTCO 仿真，严禁关联昇维旭；英飞凌 175°C/1000h 不等于 20 年现场寿命；旺宏 192层研究与 96层量产/312层研发严格分开。"
+    ]
+  },
+  {
+    "baseline_id": "BL-ISSCC-2027-018",
+    "title": "ISSCC 2027 正式 Digest 论文核验 (Session 30 NAND & Session 15 PIM/CIM)",
+    "dimension": "TECH",
+    "always_active": false,
+    "active_from": "2027-02-14",
+    "active_to": "2027-03-01",
+    "entities": [
+      "ISSCC",
+      "SK海力士",
+      "铠侠",
+      "三星电子",
+      "Solidigm"
+    ],
+    "keywords": [
+      "ISSCC",
+      "Session 30",
+      "30.1",
+      "30.2",
+      "30.3",
+      "30.4",
+      "30.5",
+      "Session 15",
+      "15.2",
+      "15.4",
+      "15.5",
+      "LPDDR5X-PIM"
+    ],
+    "check_urls": [
+      "https://submissions.mirasmart.com/ISSCC2027/PDF/ISSCC2027AdvanceProgram.pdf#page=70",
+      "https://submissions.mirasmart.com/ISSCC2027/PDF/ISSCC2027AdvanceProgram.pdf#page=45"
+    ],
+    "verified_baseline": "2027-02-14 至 03-01 核查 ISSCC 正式全文：30.1 海力士 375层 TLC 能效条件；30.2 铠侠 128Gb SLC die 级指标（非 GP2 SSD）；30.3 三星 5XX TLC 有效字线/HARC deck/键合接口与面积；30.4 Solidigm 240层 PLC (与 IEDM 30.9 Gb/mm² 同平台核对，不把 31 Gb/mm² 舍入当突破)；30.5 1Gb RRAM MountTai；15.2 三星 LPDDR5X-PIM (区分 614 GB/s bank 内部与主机口)；15.4/15.5 RRAM/NAND CIM。",
+    "guardrails": [
+      "议程不是当期新事件，仅以新披露原文或可核验增量入选；严禁由论文题目推断良率、商业供货或产能。",
+      "LPDDR6-PIM 只以 JEDEC 正式文档确认。"
+    ]
+  },
+  {
+    "baseline_id": "BL-EMERGING-AUTO-019",
+    "title": "SK海力士 AIN-P、ST/GF 车规存储、Weebit ReRAM 与 TetraMem 年末样片定点核验",
+    "dimension": "TECH",
+    "always_active": false,
+    "active_from": "2026-12-14",
+    "active_to": "2027-01-15",
+    "entities": [
+      "SK海力士",
+      "STMicroelectronics",
+      "GlobalFoundries",
+      "Weebit Nano",
+      "TetraMem",
+      "Mottronix"
+    ],
+    "keywords": [
+      "AIN-P",
+      "AIN-B",
+      "Stellar P3E",
+      "SR6P3EC4",
+      "AutoPro150",
+      "Weebit",
+      "MLX200",
+      "Mottronix"
+    ],
+    "check_urls": [
+      "https://news.skhynix.com/en/sk-hynix-presents-next-generation-nand-storage-product-strategy-at-ocp-2025/",
+      "https://www.st.com/en/microcontrollers-microprocessors/sr6p3ec4.html",
+      "https://investors.gf.com/news-releases/news-release-details/globalfoundries-announces-availability-autopro150-emram",
+      "https://announcements.asx.com.au/asxpdf/20261123/pdf/076y5kxdx0x325.pdf",
+      "https://tetramem.com/tetramem-completes-mlx200-silicon-validation/"
+    ],
+    "verified_baseline": "1. 海力士 AIN-P 为高 IOPS NAND+控制器（非 AIN-B 堆叠 HBF），核查年末工程样品。2. ST 19.5MB ePCM Stellar P3E 与 GF Dresden AutoPro150 eMRAM 量产确认。3. Weebit Nano 第三款客户 ReRAM 首批样片。4. TetraMem 22nm MLX200 实际评估套件发放。5. Mottronix 仅跟进首次阵列实测或具名制造合作。",
+    "guardrails": [
+      "严格区分代工节点 PDK 认证、客户芯片硅验证、系统演示、量产投片与商业出货版税，严禁混同。"
+    ]
+  },
+  {
+    "baseline_id": "BL-COMPUTE-CONF-020",
+    "title": "AWS Trainium4/3SR、Google TPU、FugakuNEXT 及 TechInsights/TrendForce/UCIe 峰会巡检",
+    "dimension": "DEMAND",
+    "always_active": false,
+    "active_from": "2026-12-01",
+    "active_to": "2027-01-08",
+    "entities": [
+      "AWS",
+      "Google",
+      "NVIDIA",
+      "RIKEN",
+      "Fujitsu",
+      "TechInsights",
+      "TrendForce",
+      "UCIe"
+    ],
+    "keywords": [
+      "Trainium4",
+      "Trainium3SR",
+      "P7 Capacity Blocks",
+      "TPU 8i",
+      "Quillfish",
+      "Icefish",
+      "FugakuNEXT",
+      "UCIe.mem",
+      "Roadshow"
+    ],
+    "check_urls": [
+      "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+      "https://aws.amazon.com/events/reinvent/sessions/keynotes/",
+      "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max",
+      "https://www.techinsights.com/webinar/2027-outlook-packaging-manufacturing",
+      "https://seminar.trendforce.com/roadshow/japan2026/JP/Index/",
+      "https://www.uciexpress.org/webinars",
+      "https://www.r-ccs.riken.jp/fugaku-next/fugakunext_basicdesign-technicalreport_en.pdf#page=21"
+    ],
+    "verified_baseline": "1. AWS (12-01基线)：Trainium4 带宽目标 5×、容量 2×、H2 2027；Trainium3SR 为 SRAM 辅助 decode；P7 弗吉尼亚 72 GPU 与俄勒冈 8 GPU 配置不同。12-04至12-06查 re:Invent 实质新增。2. Google 官方 8i 为 288GB/8601GB/s，8i Max 总带宽翻倍；不把 512GB HBM5/EMIB-T 作 Quillfish 确认规格。3. 12-04至12-08查 TechInsights 封装讲义；12-09至12-12查 TrendForce 东京场；12-09至12-13查 UCIe.mem 硅片互操作；12-27至01-08查 FugakuNEXT 存储首选确认。",
+    "guardrails": [
+      "AWS P7 严禁把 288GB/GPU 套入 2,016GB 的 8 GPU 项；不推内存供应商或绝对单颗参数。",
+      "UCIe.mem 的 SoC→控制器逻辑芯粒链路与下游原生 HBM/LPDDR 接口分别记，仿真 VIP 不是硅片。",
+      "遇到会议登录墙只查公开摘要，不注册、不付费。"
+    ]
+  },
+  {
+    "baseline_id": "BL-POLICY-PRICE-021",
+    "title": "TrendForce 价格/营收调查、韩国 11月出口额与美国 USTR 韩国 §301 关税听证核验",
+    "dimension": "SUPPLY",
+    "always_active": false,
+    "active_from": "2026-12-01",
+    "active_to": "2027-01-28",
+    "entities": [
+      "TrendForce",
+      "力积电",
+      "PSMC",
+      "MOTIE",
+      "USTR"
+    ],
+    "keywords": [
+      "TrendForce",
+      "3Q26 DRAM",
+      "力积电",
+      "8542.32.00",
+      "8523.51.00",
+      "USTR",
+      "MOTIE"
+    ],
+    "check_urls": [
+      "https://www.trendforce.com/presscenter/news/20261201-13333.html",
+      "https://www.trendforce.com/presscenter/news/20261127-13327.html",
+      "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+      "https://ustr.gov/sites/default/files/files/Press/Releases/2026/Korea%20FRN.pdf"
+    ],
+    "verified_baseline": "1. TrendForce (12-01)：3Q26 全球 DRAM 收入 >1926亿美元 (+24.5% QoQ)；力积电 2亿美元 (+74.2%) 为自有消费 DRAM（计入代工后 +47%，分母不可共用）。11-30 晶圆合约调查与 11-19 Q4 NAND 整体 +8-13% 区分。2. 韩国 11月出口按 MOTIE 原件核内存/SSD 金额，勿作 bit 出货。3. 韩国 USTR §301 拟排除韩国原产 8542.32.00 存储 IC 及 8523.51.00 SSD（OECD 236万 WSPM 为 8英寸等效规划及在建）；2027-01-05 评议截止与 01-25 听证前后核查实质变化。",
+    "guardrails": [
+      "力积电自有 DRAM 与含代工增速严禁混用分母；韩国出口金额严禁当作 bit 出货量。",
+      "USTR §301 关税排除逐件核对 8 位税号与原产地，不推广至所有系统或 §232；OECD 236万 WSPM 不是已装机或 HBM 产能。"
+    ]
+  }
+]

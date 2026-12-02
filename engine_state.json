@@ -1,0 +1,40 @@
+{
+  "system_name": "算存一体 · 全球半导体与存储高价值情报联动监控中枢",
+  "version": "3.0.0-Production",
+  "github_owner": "mrenduring-TSC",
+  "github_repo": "semi-intel-hub",
+  "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
+  "schedule_batches_utc8": [
+    "08:00",
+    "17:00"
+  ],
+  "default_layout": "LAYOUT_SPLIT",
+  "plan_a_enabled": true,
+  "plan_b_paste_enabled": true,
+  "api_key_config": {
+    "env_var_name": "GEMINI_API_KEY",
+    "local_key_placeholder": "",
+    "tier1_filter_model": "gemini-2.5-flash",
+    "tier2_verify_model": "gemini-2.5-pro",
+    "dry_run_when_key_missing": true
+  },
+  "document_vault_policy": {
+    "local_download": false,
+    "render_web_download_button": true,
+    "allowed_mime_types": [
+      "application/pdf",
+      "application/vnd.openxmlformats-officedocument",
+      "text/html(SEC_EDGAR_ONLY)"
+    ],
+    "min_pdf_size_kb": 120,
+    "blocked_title_keywords": [
+      "Advance Program",
+      "AdvanceProgram",
+      "Schedule",
+      "Agenda",
+      "Table of Contents",
+      "Abstract Only"
+    ]
+  },
+  "last_updated_utc8": "2026-12-02 08:00"
+}
