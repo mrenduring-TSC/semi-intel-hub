@@ -8,7 +8,7 @@
     "current_batch": "ALL",
     "last_updated_utc8": "2026-12-02 ALL (UTC+8)",
     "plan_a_enabled": true,
-    "api_key_status": "DRY_RUN_PLACEHOLDER",
+    "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
       "today_am_tokens": 51400,
       "today_pm_tokens_est": 46200,
