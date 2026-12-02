@@ -312,13 +312,6 @@ class SmartDocumentVaultFilter:
 # 模块四：高低阶模型分流调用器 (Flash 初筛 + Pro 终审) & Dry-Run 安全预演支持
 # ==============================================================================
 def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, batch_slot: str) -> dict:
-    """
-    当 GEMINI_API_KEY 已配置时：
-      1. 使用 gemini-2.5-flash 执行第一层全网检索摘要去重与时间窗过滤；
-      2. 使用 gemini-2.5-pro 结合当期唤醒的 active_baselines 执行第二层多源口径对齐并输出 JSON。
-    当 GEMINI_API_KEY 未配置时：
-      自动执行 Dry-Run 预演，保持现有高置信度核验数据并更新巡检元数据与完备性校验日志。
-    """
     with open(DASHBOARD_DATA_PATH, "r", encoding="utf-8") as f:
         current_dashboard = json.load(f)
 
@@ -328,20 +321,25 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, b
         current_dashboard["meta"]["api_key_status"] = "DRY_RUN_PLACEHOLDER"
         return current_dashboard
 
-    # 若已填入正式 GEMINI_API_KEY，调用 google-genai SDK 执行 Flash + Pro 双层流水线
     try:
         from google import genai
         from google.genai import types
 
         client = genai.Client(api_key=api_key)
-        tier1_model = state["api_key_config"].get("tier1_filter_model", "gemini-2.5-flash")
-        tier2_model = state["api_key_config"].get("tier2_verify_model", "gemini-2.5-pro")
+        api_cfg = state.get("api_key_config", {})
+        tier1_model = api_cfg.get("tier1_filter_model", "gemini-4-neon")
+        tier1_level = api_cfg.get("tier1_thinking_level", "medium")
+        tier2_model = api_cfg.get("tier2_verify_model", "gemini-4-neon")
+        tier2_level = api_cfg.get("tier2_thinking_level", "high")
 
-        print(f"🟢 [API Key 已激活] 正在启动高低阶分流引擎: Tier-1 ({tier1_model}) -> Tier-2 ({tier2_model})...")
+        print(
+            f"🟢 [API Key 已激活] 正在启动高低阶分流引擎: "
+            f"Tier-1 ({tier1_model} | 强度:{tier1_level}) -> Tier-2 ({tier2_model} | 强度:{tier2_level})..."
+        )
         constitution_text = CONSTITUTION_PATH.read_text(encoding="utf-8")
         baselines_prompt = json.dumps(active_baselines, ensure_ascii=False, indent=2)
 
-        # Tier-1 Flash Google Search Grounding 检索当期增量摘要
+        # Tier-1 联网初筛（按 tier1_thinking_level 指定强度运行）
         search_prompt = (
             f"当前批次时间: {current_dashboard['meta']['current_date']} {batch_slot} (UTC+8)。\n"
             f"请检索过去12小时内全球半导体存储(DRAM/HBM4/NAND/新型存储)、Base Die与先进封装(CoWoS/SoIC/混合键合)、"
@@ -353,11 +351,12 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, b
             contents=search_prompt,
             config=types.GenerateContentConfig(
                 tools=[types.Tool(google_search=types.GoogleSearch())],
+                thinking_config=types.ThinkingConfig(thinking_level=tier1_level),
                 temperature=0.1
             )
         )
 
-        # Tier-2 Pro 严格按照采编宪法与历史基线做 Delta Check，输出结构化新情报簇
+        # Tier-2 基线增量终审（按 tier2_thinking_level 指定强度运行）
         verify_prompt = (
             f"{constitution_text}\n\n"
             f"【当期唤醒的核查基线与防错红线】:\n{baselines_prompt}\n\n"
@@ -369,6 +368,7 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, b
             contents=verify_prompt,
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
+                thinking_config=types.ThinkingConfig(thinking_level=tier2_level),
                 temperature=0.1
             )
         )
