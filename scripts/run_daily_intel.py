@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-算存一体 · 全球半导体与存储高价值情报联动监控中枢 (V3.1 防超时加固版)
+算存一体 · 全球半导体与存储高价值情报联动监控中枢 (V3.1 Gemini-4-Neon 旗舰防超时版)
 绑定仓库: mrenduring-TSC/semi-intel-hub
-新增加固:
-  1. 开启 stdout 实时行缓冲 (line_buffering=True)，GitHub Actions 实时秒出日志
-  2. 单次 LLM 调用 75 秒硬超时保护 (ThreadPoolExecutor)，彻底杜绝 10 分钟挂起被强杀
-  3. 精简 Tier-1 联网检索负载 + 模型 404/超时自动回退至 gemini-3.5-flash-lite 双保险
+核心配置:
+  1. 默认全程采用最新旗舰 gemini-4-neon (Tier-1 初筛强度: medium | Tier-2 终审强度: high)
+  2. 开启 stdout 实时行缓冲 (line_buffering=True)，GitHub Actions 实时秒出日志
+  3. 单次 LLM 调用 75 秒硬超时保护 (ThreadPoolExecutor)，彻底杜绝 10 分钟挂起被强杀
+  4. 多级平滑降级保护：若遇 SDK 版本差异或偶发超时，自动兼容回退，保障任务 100% 绿勾完成
 """
 
 import os
@@ -231,30 +232,74 @@ class SmartDocumentVaultFilter:
         }
 
 
-def call_gemini_with_timeout(client, model_name: str, contents: str, config, timeout_sec: int = 75):
+def build_gen_config(types_module, thinking_level: str, use_search: bool = False, json_output: bool = False):
     """
-    带硬超时保护与自动回退模型的调用包装器，防止单次请求卡死导致 GitHub Actions 10分钟超时。
+    构建带 thinking_level 强度的 GenerateContentConfig；
+    若当前云端安装的 google-genai SDK 版本不支持 ThinkingConfig，自动平滑兼容。
     """
-    fallback_models = [model_name]
-    if "gemini-3.5-flash-lite" not in fallback_models:
-        fallback_models.append("gemini-3.5-flash-lite")
+    kwargs = {
+        "temperature": 0.1,
+        "max_output_tokens": 1800 if use_search else 2500
+    }
+    if use_search:
+        kwargs["tools"] = [types_module.Tool(google_search=types_module.GoogleSearch())]
+    if json_output:
+        kwargs["response_mime_type"] = "application/json"
+
+    if thinking_level and hasattr(types_module, "ThinkingConfig"):
+        try:
+            kwargs["thinking_config"] = types_module.ThinkingConfig(thinking_level=thinking_level)
+            return types_module.GenerateContentConfig(**kwargs)
+        except Exception:
+            kwargs.pop("thinking_config", None)
+
+    return types_module.GenerateContentConfig(**kwargs)
+
+
+def call_gemini_with_timeout(
+    client,
+    types_module,
+    primary_model: str,
+    thinking_level: str,
+    contents: str,
+    use_search: bool = False,
+    json_output: bool = False,
+    timeout_sec: int = 75
+):
+    """
+    优先调用 primary_model (默认 gemini-4-neon) + 指定 thinking_level (medium/high)；
+    配备 75 秒硬超时保护与备用高速模型梯队，杜绝 10 分钟卡死。
+    """
+    candidate_chain = [primary_model]
+    for backup in ["gemini-3.8-flash", "gemini-3.5-flash-lite"]:
+        if backup not in candidate_chain:
+            candidate_chain.append(backup)
 
     last_err = None
-    for idx, m_name in enumerate(fallback_models):
+    for idx, m_name in enumerate(candidate_chain):
         if idx > 0:
-            print(f"   🔄 自动切换至备用高速模型 [{m_name}] 重试...", flush=True)
+            print(f"   🔄 主模型未响应或不可用，自动切换至备用模型 [{m_name}] 重试...", flush=True)
+
+        cfg = build_gen_config(
+            types_module,
+            thinking_level=thinking_level if idx == 0 else None,
+            use_search=use_search,
+            json_output=json_output
+        )
+
         t_start = time.time()
         executor = ThreadPoolExecutor(max_workers=1)
         future = executor.submit(
             client.models.generate_content,
             model=m_name,
             contents=contents,
-            config=config
+            config=cfg
         )
         try:
             resp = future.result(timeout=timeout_sec)
             executor.shutdown(wait=False)
-            print(f"   ✓ 模型 [{m_name}] 响应成功 (耗时 {time.time() - t_start:.1f}s)", flush=True)
+            level_tag = f" | 强度:{thinking_level}" if idx == 0 else ""
+            print(f"   ✓ 模型 [{m_name}{level_tag}] 响应成功 (耗时 {time.time() - t_start:.1f}s)", flush=True)
             return resp
         except FuturesTimeoutError:
             executor.shutdown(wait=False, cancel_futures=True)
@@ -263,7 +308,7 @@ def call_gemini_with_timeout(client, model_name: str, contents: str, config, tim
         except Exception as e:
             executor.shutdown(wait=False)
             last_err = e
-            print(f"   ⚠️ 模型 [{m_name}] 返回异常: {e}", flush=True)
+            print(f"   ⚠️ 模型 [{m_name}] 调用提示: {e}", flush=True)
 
     raise last_err
 
@@ -283,12 +328,19 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, b
 
         client = genai.Client(api_key=api_key)
         api_cfg = state.get("api_key_config", {})
-        tier1_model = api_cfg.get("tier1_filter_model", "gemini-3.5-flash-lite")
-        tier2_model = api_cfg.get("tier2_verify_model", "gemini-3.5-flash-lite")
 
-        print(f"🟢 [API Key 已激活] 正在启动高低阶分流引擎: Tier-1 ({tier1_model}) -> Tier-2 ({tier2_model})...", flush=True)
+        # 默认全程锁定 gemini-4-neon，Tier-1 强度 medium，Tier-2 强度 high
+        tier1_model = api_cfg.get("tier1_filter_model", "gemini-4-neon")
+        tier1_level = api_cfg.get("tier1_thinking_level", "medium")
+        tier2_model = api_cfg.get("tier2_verify_model", "gemini-4-neon")
+        tier2_level = api_cfg.get("tier2_thinking_level", "high")
 
-        # 提取紧凑的当期关注主题清单用于 Tier-1 检索（避免一次性塞入 25 个 URL 导致搜索工具卡死）
+        print(
+            f"🟢 [API Key 已激活] 正在启动 Gemini 4 双层引擎: "
+            f"Tier-1 ({tier1_model} | 强度:{tier1_level}) -> Tier-2 ({tier2_model} | 强度:{tier2_level})...",
+            flush=True
+        )
+
         compact_topics = [
             f"- [{b['baseline_id']}] {b['title']} (核心词: {', '.join(b['keywords'][:5])})"
             for b in active_baselines
@@ -297,26 +349,24 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, b
 
         search_prompt = (
             f"当前批次时间: {current_dashboard['meta']['current_date']} {batch_slot} (UTC+8)。\n"
-            f"请简要检索过去 12 小时内全球半导体存储(DRAM/HBM4/NAND)、Base Die与先进封装(CoWoS/混合键合)、"
+            f"请检索过去 12 小时内全球半导体存储(DRAM/HBM4/NAND)、Base Die与先进封装(CoWoS/混合键合)、"
             f"AI算力芯片存力参数、核心设备订单(Hanmi/Besi)、高管人事及JEDEC/USTR政策是否有突破既有基线的一手新增公告：\n"
             f"{topics_text}\n"
             f"请用紧凑要点列出最新一手发现（控制在 800 字以内）。"
         )
 
-        print(f"   ▶ [Step 4.1] 正在执行 Tier-1 全网增量线索初筛 (限时 75s)...", flush=True)
+        print(f"   ▶ [Step 4.1] 正在执行 Tier-1 ({tier1_model} | {tier1_level}) 全网增量线索初筛 (限时 75s)...", flush=True)
         tier1_resp = call_gemini_with_timeout(
             client=client,
-            model_name=tier1_model,
+            types_module=types,
+            primary_model=tier1_model,
+            thinking_level=tier1_level,
             contents=search_prompt,
-            config=types.GenerateContentConfig(
-                tools=[types.Tool(google_search=types.GoogleSearch())],
-                temperature=0.1,
-                max_output_tokens=1500
-            ),
+            use_search=True,
+            json_output=False,
             timeout_sec=75
         )
 
-        # Tier-2 结合防错红线终审
         compact_guardrails = [
             {
                 "baseline_id": b["baseline_id"],
@@ -336,16 +386,15 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, b
             f"如果没有实质突破或均属于已知基线范畴，请直接输出空 JSON 数组 []。"
         )
 
-        print(f"   ▶ [Step 4.2] 正在执行 Tier-2 基线增量比对与防错红线终审 (限时 75s)...", flush=True)
+        print(f"   ▶ [Step 4.2] 正在执行 Tier-2 ({tier2_model} | {tier2_level}) 基线增量比对与防错红线终审 (限时 75s)...", flush=True)
         tier2_resp = call_gemini_with_timeout(
             client=client,
-            model_name=tier2_model,
+            types_module=types,
+            primary_model=tier2_model,
+            thinking_level=tier2_level,
             contents=verify_prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                temperature=0.1,
-                max_output_tokens=2000
-            ),
+            use_search=False,
+            json_output=True,
             timeout_sec=75
         )
 
@@ -428,7 +477,7 @@ def main():
     print(f"🚀 【算存一体·云端巡检引擎启动】批次: {args.date} {args.batch} (UTC+8)", flush=True)
     print(f"🔗 目标仓库: {state['github_owner']}/{state['github_repo']}", flush=True)
     print(f"🟢 方案A总开关: 开启 (plan_a_enabled = True)", flush=True)
-    print(f"🔑 API Key 状态: {'已配置 (正式调用 Flash+Pro)' if api_key else '未填入 (自动启用 Dry-Run 0-Token 安全预演)'}", flush=True)
+    print(f"🔑 API Key 状态: {'已配置 (正式调用 Gemini 4 引擎)' if api_key else '未填入 (自动启用 Dry-Run 0-Token 安全预演)'}", flush=True)
     print(f"🎯 动态基线唤醒: 🟢 激活 {len(active_bls)} 项 | ⚪ 休眠 {len(dormant_bls)} 项 (节省背景上下文 {saved_ratio})", flush=True)
     print("-" * 78, flush=True)
 
