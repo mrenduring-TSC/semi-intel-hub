@@ -14,8 +14,8 @@
   "api_key_config": {
     "env_var_name": "GEMINI_API_KEY",
     "local_key_placeholder": "",
-    "tier1_filter_model": "gemini-2.5-flash",
-    "tier2_verify_model": "gemini-2.5-pro",
+    "tier1_filter_model": "gemini-3.5-flash-lite",
+    "tier2_verify_model": "gemini-3.5-flash-lite",
     "dry_run_when_key_missing": true
   },
   "document_vault_policy": {
