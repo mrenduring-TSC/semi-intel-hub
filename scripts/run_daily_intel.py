@@ -23,6 +23,7 @@ import argparse
 import urllib.request
 import urllib.error
 import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from urllib.parse import urlparse, urlunparse
 from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FuturesTimeoutError
 from datetime import datetime, timezone, timedelta
@@ -40,6 +41,202 @@ DASHBOARD_DATA_PATH = PROJECT_ROOT / "data" / "dashboard_data.json"
 BRIEFING_MD_PATH = PROJECT_ROOT / "data" / "latest_15fields_briefing.md"
 
 UTC8 = timezone(timedelta(hours=8))
+
+# 标准时区偏移表 (小时数, 规范短标签)
+TZ_SPEC_MAP = {
+    "UTC": (0.0, "UTC"),
+    "GMT": (0.0, "GMT"),
+    "Z": (0.0, "UTC"),
+    "UTC+8": (8.0, "UTC+8"),
+    "GMT+8": (8.0, "UTC+8"),
+    "BJT": (8.0, "UTC+8"),
+    "HKT": (8.0, "UTC+8"),
+    "SGT": (8.0, "SGT"),
+    "TWT": (8.0, "UTC+8"),
+    "CST_CN": (8.0, "UTC+8"),
+    "北京时间": (8.0, "UTC+8"),
+    "台北时间": (8.0, "UTC+8"),
+    "KST": (9.0, "KST"),
+    "JST": (9.0, "JST"),
+    "UTC+9": (9.0, "UTC+9"),
+    "EST": (-5.0, "EST"),
+    "ET": (-5.0, "EST"),
+    "美东": (-5.0, "EST"),
+    "EDT": (-4.0, "EDT"),
+    "CST_US": (-6.0, "CST(US)"),
+    "CDT": (-5.0, "CDT"),
+    "MST": (-7.0, "MST"),
+    "美山": (-7.0, "MST"),
+    "MDT": (-6.0, "MDT"),
+    "PST": (-8.0, "PST"),
+    "PT": (-8.0, "PST"),
+    "美西": (-8.0, "PST"),
+    "PDT": (-7.0, "PDT"),
+    "CET": (1.0, "CET"),
+    "CEST": (2.0, "CEST"),
+    "BST": (1.0, "BST"),
+    "IST": (5.5, "IST"),
+}
+
+
+def _parse_tz_offset(tz_text: str):
+    """解析时区字符串，返回 (offset_hours, canonical_label) 或 (None, '')。"""
+    if not tz_text:
+        return None, ""
+    raw = tz_text.strip()
+    up = raw.upper()
+
+    # 1. 先检查精确匹配，再按关键词长度降序匹配，避免 "UTC" 误匹配 "UTC+8"
+    for key, val in TZ_SPEC_MAP.items():
+        if up == key.upper():
+            return val
+    for key, val in sorted(TZ_SPEC_MAP.items(), key=lambda kv: len(kv[0]), reverse=True):
+        if re.search(rf"(?<![A-Z0-9]){re.escape(key.upper())}(?![A-Z0-9+-])", up):
+            return val
+
+    if "北京" in raw or "中国" in raw or "台北" in raw:
+        return 8.0, "UTC+8"
+    if "韩国" in raw or "首尔" in raw:
+        return 9.0, "KST"
+    if "日本" in raw or "东京" in raw:
+        return 9.0, "JST"
+    if "美东" in raw or "纽约" in raw or "华盛顿" in raw:
+        return -5.0, "EST"
+    if "美西" in raw or "旧金山" in raw or "硅谷" in raw or "拉斯维加斯" in raw:
+        return -8.0, "PST"
+    if "亚利桑那" in raw or "美山" in raw:
+        return -7.0, "MST"
+    if "欧洲" in raw or "荷兰" in raw or "阿姆斯特丹" in raw:
+        return 1.0, "CET"
+
+    m = re.search(r"(?:UTC|GMT)?\s*([+-])\s*(\d{1,2})(?::?(\d{2}))?", up)
+    if m:
+        sign = 1.0 if m.group(1) == "+" else -1.0
+        hrs = int(m.group(2))
+        mins = int(m.group(3) or 0)
+        off = sign * (hrs + mins / 60.0)
+        lbl = f"UTC{m.group(1)}{hrs}" + (f":{mins:02d}" if mins else "")
+        return off, lbl
+
+    return None, ""
+
+
+def resolve_and_convert_publish_time(
+    local_time_str: str = "",
+    source_tz_str: str = "",
+    fallback_utc8_date: str = ""
+) -> dict:
+    """
+    两步跨时区发布时间标准化器:
+      Step 1: 识别原文发布时间与所属时区 (支持 RFC-2822 / ISO-8601 / YYYY-MM-DD HH:MM TZ / 仅日期+时区)
+      Step 2: 若非北京时间 (UTC+8)，精确换算为北京时间，并生成副标题文本 `北京时间（当地时间）`
+    """
+    raw_t = (local_time_str or "").strip()
+    raw_tz = (source_tz_str or "").strip()
+    fallback_d = (fallback_utc8_date or datetime.now(UTC8).strftime("%Y-%m-%d")).strip()
+
+    # 尝试 1: RFC-2822 (RSS pubDate，如 "Thu, 03 Dec 2026 01:00:00 GMT")
+    if raw_t and ("," in raw_t or any(mon in raw_t for mon in ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"))):
+        try:
+            dt = parsedate_to_datetime(raw_t)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            off_hrs = dt.utcoffset().total_seconds() / 3600.0
+            _, tz_lbl = _parse_tz_offset(raw_tz or raw_t)
+            if not tz_lbl:
+                tz_lbl = "UTC" if off_hrs == 0 else f"UTC{'+' if off_hrs >= 0 else ''}{int(off_hrs)}"
+            dt_bj = dt.astimezone(UTC8)
+            bj_str = dt_bj.strftime("%Y-%m-%d %H:%M")
+            loc_str = f"{dt.strftime('%Y-%m-%d %H:%M')} {tz_lbl}"
+            is_bj = abs(off_hrs - 8.0) < 1e-6
+            return {
+                "utc8_date": dt_bj.strftime("%Y-%m-%d"),
+                "utc8_str": bj_str,
+                "local_str": loc_str,
+                "source_timezone": tz_lbl,
+                "is_beijing_native": is_bj,
+                "subtitle_display": f"{bj_str} 北京时间" if is_bj else f"{bj_str} 北京时间（当地时间 {loc_str}）"
+            }
+        except Exception:
+            pass
+
+    # 尝试 2: ISO-8601 带时区 (如 "2026-12-02T21:53:00Z" 或 "2026-12-02T05:33:00+09:00")
+    iso_m = re.match(r"^(\d{4}-\d{2}-\d{2})[T\s](\d{2}:\d{2})(?::\d{2})?\s*(Z|[+-]\d{2}:?\d{2})$", raw_t, re.IGNORECASE)
+    if iso_m:
+        try:
+            iso_norm = raw_t.replace(" ", "T")
+            if iso_norm.upper().endswith("Z"):
+                iso_norm = iso_norm[:-1] + "+00:00"
+            elif re.search(r"[+-]\d{4}$", iso_norm):
+                iso_norm = iso_norm[:-2] + ":" + iso_norm[-2:]
+            dt = datetime.fromisoformat(iso_norm)
+            off_hrs = dt.utcoffset().total_seconds() / 3600.0
+            _, tz_lbl = _parse_tz_offset(raw_tz)
+            if not tz_lbl:
+                tz_lbl = "UTC" if off_hrs == 0 else ("UTC+8" if off_hrs == 8 else f"UTC{'+' if off_hrs >= 0 else ''}{int(off_hrs)}")
+            dt_bj = dt.astimezone(UTC8)
+            bj_str = dt_bj.strftime("%Y-%m-%d %H:%M")
+            loc_str = f"{dt.strftime('%Y-%m-%d %H:%M')} {tz_lbl}"
+            is_bj = abs(off_hrs - 8.0) < 1e-6
+            return {
+                "utc8_date": dt_bj.strftime("%Y-%m-%d"),
+                "utc8_str": bj_str,
+                "local_str": loc_str,
+                "source_timezone": tz_lbl,
+                "is_beijing_native": is_bj,
+                "subtitle_display": f"{bj_str} 北京时间" if is_bj else f"{bj_str} 北京时间（当地时间 {loc_str}）"
+            }
+        except Exception:
+            pass
+
+    # 尝试 3: YYYY-MM-DD HH:MM + 命名时区 (如 "2026-12-02 05:33 KST" 或分开传 raw_t + raw_tz)
+    dt_m = re.search(r"(\d{4}-\d{2}-\d{2})[T\s]+(\d{1,2}:\d{2})", raw_t)
+    off_hrs, tz_lbl = _parse_tz_offset(raw_tz or raw_t)
+    if dt_m:
+        d_part, hm_part = dt_m.group(1), dt_m.group(2)
+        if len(hm_part) == 4:
+            hm_part = "0" + hm_part
+        if off_hrs is None:
+            off_hrs, tz_lbl = 8.0, "UTC+8"
+        src_tz = timezone(timedelta(hours=off_hrs))
+        dt_local = datetime.strptime(f"{d_part} {hm_part}", "%Y-%m-%d %H:%M").replace(tzinfo=src_tz)
+        dt_bj = dt_local.astimezone(UTC8)
+        bj_str = dt_bj.strftime("%Y-%m-%d %H:%M")
+        loc_str = f"{dt_local.strftime('%Y-%m-%d %H:%M')} {tz_lbl}"
+        is_bj = abs(off_hrs - 8.0) < 1e-6
+        return {
+            "utc8_date": dt_bj.strftime("%Y-%m-%d"),
+            "utc8_str": bj_str,
+            "local_str": loc_str,
+            "source_timezone": tz_lbl,
+            "is_beijing_native": is_bj,
+            "subtitle_display": f"{bj_str} 北京时间" if is_bj else f"{bj_str} 北京时间（当地时间 {loc_str}）"
+        }
+
+    # 尝试 4: 仅有日期 (YYYY-MM-DD) + 已知原时区（不伪造具体时分）
+    d_only_m = re.search(r"(\d{4}-\d{2}-\d{2})", raw_t)
+    local_d = d_only_m.group(1) if d_only_m else fallback_d
+    if off_hrs is None:
+        off_hrs, tz_lbl = 8.0, "UTC+8"
+    is_bj = abs(off_hrs - 8.0) < 1e-6
+    bj_d = fallback_d if re.match(r"^\d{4}-\d{2}-\d{2}$", fallback_d) else local_d
+    if is_bj:
+        return {
+            "utc8_date": bj_d,
+            "utc8_str": bj_d,
+            "local_str": f"{bj_d} UTC+8",
+            "source_timezone": "UTC+8",
+            "is_beijing_native": True,
+            "subtitle_display": f"{bj_d} 北京时间"
+        }
+    return {
+        "utc8_date": bj_d,
+        "utc8_str": bj_d,
+        "local_str": f"{local_d} {tz_lbl}",
+        "source_timezone": tz_lbl,
+        "is_beijing_native": False,
+        "subtitle_display": f"{bj_d} 北京时间（当地时间 {local_d} {tz_lbl}）"
+    }
 
 CURATED_RSS_FEEDS = [
     ("JEDEC Official RSS", "https://www.jedec.org/feeds/rss.xml"),
@@ -313,7 +510,11 @@ def probe_direct_sources(active_baselines: list, timeout_sec: int = 8) -> tuple:
                         fetched_items += len(entries)
                         digest_lines.append(f"【直连RSS · {label}】")
                         for e in entries:
-                            pub_str = f" ({e['pub'][:25]})" if e["pub"] else ""
+                            if e["pub"]:
+                                conv = resolve_and_convert_publish_time(e["pub"], "", "")
+                                pub_str = f" [{conv['subtitle_display']}]"
+                            else:
+                                pub_str = ""
                             digest_lines.append(f"  - {e['title']}{pub_str} | {e['link']}")
                 elif res[0] == "PAGE":
                     _, bl_id, url, p_title, last_mod = res
@@ -492,7 +693,7 @@ def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, id
     if dim not in dim_map:
         dim = "SUPPLY"
 
-    norm_batch = batch_slot if batch_slot in ("08:00", "17:00") else "08:00"
+    norm_batch = batch_slot if batch_slot in ("08:00", "20:00", "17:00") else "08:00"
     date_compact = target_date.replace("-", "")
     batch_tag = "AM" if norm_batch == "08:00" else "PM"
     item_id = raw_item.get("item_id") or f"INTEL-{date_compact}-{batch_tag}-{idx:03d}"
@@ -507,7 +708,18 @@ def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, id
         related_parties = [related_parties]
 
     url = f15.get("url") or raw_item.get("url") or "https://www.jedec.org/feeds/rss.xml"
-    disclosure_date = str(f15.get("disclosure_date") or target_date).strip()
+    raw_disc_date = str(f15.get("disclosure_date") or target_date).strip()
+
+    # 两步时区识别与北京时间确定性换算
+    raw_pt = raw_item.get("published_time") if isinstance(raw_item.get("published_time"), dict) else {}
+    src_local_t = raw_pt.get("local_str") or raw_item.get("source_local_time") or raw_disc_date
+    src_tz = raw_pt.get("source_timezone") or raw_item.get("source_timezone") or ""
+    pub_time = resolve_and_convert_publish_time(
+        local_time_str=str(src_local_t),
+        source_tz_str=str(src_tz),
+        fallback_utc8_date=raw_disc_date if re.match(r"^\d{4}-\d{2}-\d{2}$", raw_disc_date) else target_date
+    )
+    disclosure_date = pub_time["utc8_date"]
 
     legacy_15 = {
         "subcategory": f15.get("subcategory", "DRAM / NAND / 算存一体"),
@@ -578,6 +790,13 @@ def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, id
         "storyline_cluster_id": raw_item.get("storyline_cluster_id") or f"CLUSTER-{date_compact}-{idx:02d}",
         "captured_date": target_date,
         "captured_at_utc8": f"{target_date} {norm_batch}",
+        "published_time": {
+            "utc8_str": pub_time["utc8_str"],
+            "local_str": pub_time["local_str"],
+            "source_timezone": pub_time["source_timezone"],
+            "is_beijing_native": pub_time["is_beijing_native"],
+            "subtitle_display": pub_time["subtitle_display"]
+        },
         "batch": norm_batch,
         "dimension": dim,
         "dimension_label": dim_map[dim],
@@ -909,6 +1128,8 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
                 "confidence_grade": "S | A | B",
                 "need_deep_research": True,
                 "title": "核心主体 + 核心事实与关键数字（36字以内，无需加批次前缀）",
+                "source_local_time": "原文发布当地时间（精确到分如 2026-12-02 05:33 或 2026-12-02）",
+                "source_timezone": "原文发布时区（如 KST / JST / EST / PST / MST / CET / UTC / UTC+8）",
                 "chief_insight": "一句话首席投研洞察判断：相比既有基线变了什么、影响谁的成本/份额/技术路线",
                 "verified_facts": ["已证实事实1（外文结论末附原文锚点与时间）", "已证实事实2"],
                 "planned_guidance": ["原厂规划、高管口头指引或战略推演（与已装机实绩严格物理隔离）"],
@@ -964,7 +1185,7 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
             f"=== 终审入库铁律（弹性配额 0~10 条，全面覆盖、独立拆条、宁缺毋滥） ===\n"
             f"1. **全面性与独立拆条**：请通盘审视全部四轨线索，凡属过去 24~36 小时内新披露或相比既有基线有实质增量进展的高价值情报（覆盖供给报价、BaseDie封测、前沿器件、算力存力传导、设备订单招标、关键人事、标准关税及激活窗口专题），必须**全部独立成卡收录（弹性产出 0~10 条，严禁把多件独立大事压缩丢弃，也严禁将不同公司/不同突破混塞进同一张卡片）**。\n"
             f"2. **拒绝凑数**：若所有线索均为已收录历史旧闻的二手重复转述且无任何新数字/新状态，允许输出空数组 `[]`。\n"
-            f"3. **事实隔离与存力传导**：算力芯片动态必须注明存力参数（未披露须在事实末句写明原件未披露对应存储明细）；规划指引与已装机实绩严格分离。\n"
+            f"3. **两步时区核验与事实隔离**：每条卡片必须准确填写 `source_local_time` 与 `source_timezone`（如美东 EST、美西 PST、韩国 KST、日本 JST、欧洲 CET、或北京时间 UTC+8），由程序精确换算为北京时间并在副标题展示 `北京时间（当地时间）`；算力芯片动态必须注明存力参数；规划指引与已装机实绩严格分离。\n"
             f"4. **严格输出纯 JSON 数组**（格式如下，勿输出多余解释文本）：\n"
             f"{json.dumps(schema_example, ensure_ascii=False, indent=2)}"
         )
@@ -1046,6 +1267,9 @@ def export_15_fields_markdown(dashboard_data: dict, target_date: str, batch_slot
     for c in clusters:
         f15 = c["legacy_15_fields"]
         lines.append(f"## 标题：{c['title']}")
+        pt = c.get("published_time") or {}
+        if pt.get("subtitle_display"):
+            lines.append(f"- 发布时间：{pt['subtitle_display']}")
         lines.append(f"- 抓取入库日：{c.get('captured_date', f15['disclosure_date'])}")
         lines.append(f"- 小类：{f15['subcategory']}")
         lines.append(f"- 信息形态：{f15['info_form']}")
@@ -1079,7 +1303,7 @@ def main():
     default_date_utc8 = datetime.now(UTC8).strftime("%Y-%m-%d")
     parser = argparse.ArgumentParser(description="算存一体·半导体情报监控中枢 每日四轨全景巡检引擎")
     parser.add_argument("--date", type=str, default=default_date_utc8, help="巡检基准日期 YYYY-MM-DD (默认当前北京时间)")
-    parser.add_argument("--batch", type=str, default="08:00", choices=["08:00", "17:00", "ALL"], help="巡检批次")
+    parser.add_argument("--batch", type=str, default="08:00", choices=["08:00", "20:00", "17:00", "ALL"], help="巡检批次 (08:00 早盘 / 20:00 晚盘)")
     parser.add_argument("--override-plan-a", type=str, default=None, help="临时覆盖 plan_a_enabled (true/false)")
     args = parser.parse_args()
 

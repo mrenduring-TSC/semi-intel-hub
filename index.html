@@ -934,7 +934,32 @@
       line-height: 1.34;
       letter-spacing: -0.015em;
       color: var(--ink);
-      margin-bottom: 18px;
+      margin-bottom: 10px;
+    }
+
+    .article-subtitle-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-2);
+      padding: 6px 0 14px;
+      margin-bottom: 4px;
+    }
+
+    .article-subtitle-time {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .index-item-pub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-bottom: 5px;
     }
 
     .insight-lede-block {
@@ -1683,7 +1708,7 @@
         <div class="seg-group" id="batchSegGroup">
           <button class="seg-btn active" data-batch="ALL" onclick="setBatchFilter('ALL')">全部批次</button>
           <button class="seg-btn" data-batch="08:00" onclick="setBatchFilter('08:00')">08:00 早盘</button>
-          <button class="seg-btn" data-batch="17:00" onclick="setBatchFilter('17:00')">17:00 晚盘</button>
+          <button class="seg-btn" data-batch="20:00" onclick="setBatchFilter('20:00')">20:00 晚盘</button>
         </div>
 
         <div class="search-box-wrap">
@@ -1757,7 +1782,7 @@
         <div class="section-kicker"><span>DUAL-ENGINE · 方案 A 熔断锁与 API 接口</span></div>
         <div style="margin-top:8px;display:flex;flex-direction:column;gap:10px;">
           <button id="btnPlanAToggle" class="ed-btn" onclick="togglePlanA()">
-            方案A 自动巡检 (08:00/17:00): 开启
+            方案A 自动巡检 (08:00/20:00): 开启
           </button>
 
           <div style="border:1px solid var(--rule);padding:12px;background:var(--paper);">
@@ -1809,7 +1834,7 @@
       </p>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <button class="ed-btn ed-btn--accent" onclick="loadMockScheduledJson()">载入模拟今日 17:00 新增情报 JSON</button>
+        <button class="ed-btn ed-btn--accent" onclick="loadMockScheduledJson()">载入模拟今日 20:00 新增情报 JSON</button>
         <button class="ed-btn ed-btn--solid" onclick="mergeAndRefreshPlanB()">立即合并去重并热刷新 →</button>
         <button class="ed-btn ed-btn--signal" onclick="resetToDefaultData()">恢复默认核验基线数据</button>
       </div>
@@ -1984,6 +2009,13 @@
         "saved_filename": "",
         "download_url": "https://www.scmp.com/tech/tech-war/article/3376671/chinas-memory-giant-cxmt-bets-domestic-ai-chip-design-us-tightens-curbs",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-12-03",
+        "local_str": "2026-12-03 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-03 北京时间"
       }
     },
     {
@@ -2080,6 +2112,13 @@
         "saved_filename": "",
         "download_url": "https://en.edaily.co.kr/news/eda202612035027/",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-12-03",
+        "local_str": "2026-12-02 MST",
+        "source_timezone": "MST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-03 北京时间（当地时间 2026-12-02 MST）"
       }
     },
     {
@@ -2169,6 +2208,13 @@
         "saved_filename": "",
         "download_url": "https://chipdispatch.com/articles/asml-customers-book-lithography-slots-into-as-supply-falls-short",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-12-02",
+        "local_str": "2026-12-02 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-02 EST）"
       }
     },
     {
@@ -2269,6 +2315,13 @@
         "saved_filename": "",
         "download_url": "https://eastasiabrief.com/semiconductors/sk-hynix-tests-512gb-high-bandwidth-flash-modules-ai-1967",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-12-02",
+        "local_str": "2026-12-02 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-02 KST）"
       }
     },
     {
@@ -2380,6 +2433,13 @@
         "saved_filename": "",
         "download_url": "https://www.trendforce.com/presscenter/news/20261202-13336.html",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-12-02",
+        "local_str": "2026-12-02 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-02 北京时间"
       }
     },
     {
@@ -2465,7 +2525,7 @@
           "MOTIE",
           "JEDEC"
         ],
-        "disclosure_date": "2026-12-01",
+        "disclosure_date": "2026-12-02",
         "occurrence_time": "2026Q3",
         "source": "WSTS / TrendForce / USTR",
         "source_attribute": "一手官方",
@@ -2476,7 +2536,14 @@
         "confidence_basis": "WSTS官方统计公报、TrendForce一手研报与USTR官方PDF原件（评级：S级）"
       },
       "captured_date": "2026-12-02",
-      "captured_at_utc8": "2026-12-02 17:00"
+      "captured_at_utc8": "2026-12-02 17:00",
+      "published_time": {
+        "utc8_str": "2026-12-02",
+        "local_str": "2026-12-01 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-01 EST）"
+      }
     },
     {
       "item_id": "INTEL-20261202-PM-002",
@@ -2551,7 +2618,7 @@
           "RIKEN",
           "Fujitsu"
         ],
-        "disclosure_date": "2026-12-01",
+        "disclosure_date": "2026-12-02",
         "occurrence_time": "2026-12",
         "source": "AWS官网 / Google Cloud Blog",
         "source_attribute": "一手官方",
@@ -2562,7 +2629,14 @@
         "confidence_basis": "AWS与Google官方新闻稿及技术博客一手数据（评级：A级）"
       },
       "captured_date": "2026-12-02",
-      "captured_at_utc8": "2026-12-02 17:00"
+      "captured_at_utc8": "2026-12-02 17:00",
+      "published_time": {
+        "utc8_str": "2026-12-02",
+        "local_str": "2026-12-01 PST",
+        "source_timezone": "PST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-01 PST）"
+      }
     },
     {
       "item_id": "INTEL-20261202-PM-001",
@@ -2668,7 +2742,14 @@
         "confidence_basis": "交易所历史法定公告与媒体近期完工报道存在口径差异，正处定点核验期（评级：B级）"
       },
       "captured_date": "2026-12-02",
-      "captured_at_utc8": "2026-12-02 17:00"
+      "captured_at_utc8": "2026-12-02 17:00",
+      "published_time": {
+        "utc8_str": "2026-12-02",
+        "local_str": "2026-12-02 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-02 KST）"
+      }
     },
     {
       "item_id": "INTEL-20261202-AM-005",
@@ -2755,6 +2836,13 @@
         "saved_filename": "",
         "download_url": "https://www.mt.co.kr/en/industry/2026/12/02/2026120113161977649",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-12-02 04:33",
+        "local_str": "2026-12-02 05:33 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-02 04:33 北京时间（当地时间 2026-12-02 05:33 KST）"
       }
     },
     {
@@ -2833,7 +2921,7 @@
         "related_parties": [
           "台积电"
         ],
-        "disclosure_date": "2026-11-26",
+        "disclosure_date": "2026-12-02",
         "occurrence_time": "2026-11",
         "source": "三星电子公告 / SK Careers / 韩联社",
         "source_attribute": "一手官方",
@@ -2844,7 +2932,14 @@
         "confidence_basis": "原厂官方人事通告与官方招聘系统R262558原件核实（评级：A级）"
       },
       "captured_date": "2026-12-02",
-      "captured_at_utc8": "2026-12-02 08:00"
+      "captured_at_utc8": "2026-12-02 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-02",
+        "local_str": "2026-11-26 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-02 北京时间（当地时间 2026-11-26 KST）"
+      }
     },
     {
       "item_id": "INTEL-20261202-AM-003",
@@ -2941,7 +3036,7 @@
           "OCP",
           "SK海力士"
         ],
-        "disclosure_date": "2026-11-26",
+        "disclosure_date": "2026-12-02",
         "occurrence_time": "2026-11",
         "source": "铠侠官网 / 闪迪投资者关系官网",
         "source_attribute": "一手官方",
@@ -2952,7 +3047,14 @@
         "confidence_basis": "铠侠官方两份独立新闻公报交叉比对（评级：S级）"
       },
       "captured_date": "2026-12-02",
-      "captured_at_utc8": "2026-12-02 08:00"
+      "captured_at_utc8": "2026-12-02 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-02",
+        "local_str": "2026-11-26 JST",
+        "source_timezone": "JST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-02 北京时间（当地时间 2026-11-26 JST）"
+      }
     },
     {
       "item_id": "INTEL-20261202-AM-002",
@@ -3066,7 +3168,7 @@
           "Solidigm",
           "UBS"
         ],
-        "disclosure_date": "2026-12-01",
+        "disclosure_date": "2026-12-02",
         "occurrence_time": "2026-12-01",
         "source": "SEC EDGAR / 美光投资者关系官网",
         "source_attribute": "一手官方",
@@ -3077,7 +3179,14 @@
         "confidence_basis": "SEC Form 6-K法定公告与美光官方投资者会议一手实录（评级：S级）"
       },
       "captured_date": "2026-12-02",
-      "captured_at_utc8": "2026-12-02 08:00"
+      "captured_at_utc8": "2026-12-02 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-02",
+        "local_str": "2026-12-01 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-01 EST）"
+      }
     },
     {
       "item_id": "INTEL-20261202-AM-001",
@@ -3205,7 +3314,14 @@
         "confidence_basis": "华为官方架构白皮书原件与ISSCC 2027官方议程交叉核实（评级：A级）"
       },
       "captured_date": "2026-12-02",
-      "captured_at_utc8": "2026-12-02 08:00"
+      "captured_at_utc8": "2026-12-02 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-02",
+        "local_str": "2026-12-02 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-02 北京时间"
+      }
     },
     {
       "item_id": "INTEL-20261201-PM-001",
@@ -3297,7 +3413,7 @@
           "台积电",
           "Nebius"
         ],
-        "disclosure_date": "2026-12-01",
+        "disclosure_date": "2026-12-02",
         "occurrence_time": "2026-12-01",
         "source": "Data Center Dynamics / Nebius",
         "source_attribute": "一手云商发布报道与 NVIDIA 11 月官方规格表交叉核验",
@@ -3315,6 +3431,13 @@
         "saved_filename": "",
         "download_url": "https://www.datacenterdynamics.com/en/news/aws-launches-nvidia-vera-rubin-ultraservers-and-instances-powered-by-rubin-gpus/",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-12-02",
+        "local_str": "2026-12-01 PST",
+        "source_timezone": "PST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-01 PST）"
       }
     },
     {
@@ -3415,6 +3538,13 @@
         "saved_filename": "",
         "download_url": "https://eastasiabrief.com/semiconductors/hanmi-semiconductor-hikes-incheon-hbm-bonder-spend-44-6b-1906",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-30",
+        "local_str": "2026-11-30 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-11-30 北京时间（当地时间 2026-11-30 KST）"
       }
     },
     {
@@ -3497,6 +3627,13 @@
         "saved_filename": "",
         "download_url": "https://koreajoongangdaily.com/business/samsung-sk-hynix-bet-on-longterm-contracts-to-weather-expected-chip-demand-slowdown/12995887",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-30",
+        "local_str": "2026-11-30 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-11-30 北京时间（当地时间 2026-11-30 KST）"
       }
     },
     {
@@ -3587,6 +3724,13 @@
         "saved_filename": "",
         "download_url": "https://www.vlsi.kr/en/samsung-vs-dram-en/",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-27",
+        "local_str": "2026-11-27 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-11-27 北京时间（当地时间 2026-11-27 KST）"
       }
     },
     {
@@ -3672,6 +3816,13 @@
         "saved_filename": "",
         "download_url": "https://newsletter.semianalysis.com/p/trainium3-inferencex",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-27",
+        "local_str": "2026-11-27 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-11-27 北京时间（当地时间 2026-11-27 EST）"
       }
     },
     {
@@ -3778,6 +3929,13 @@
         "saved_filename": "",
         "download_url": "https://www.heygotrade.com/en/news/memory-chip-stocks-match-act-ymtc/",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-27",
+        "local_str": "2026-11-26 CET",
+        "source_timezone": "CET",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-11-27 北京时间（当地时间 2026-11-26 CET）"
       }
     },
     {
@@ -3867,6 +4025,13 @@
         "saved_filename": "",
         "download_url": "https://en.sedaily.com/world/2026/11/26/ustr-singles-out-honam-chip-cluster-warns-of-25-percent",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-26",
+        "local_str": "2026-11-25 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-11-26 北京时间（当地时间 2026-11-25 EST）"
       }
     },
     {
@@ -3969,6 +4134,13 @@
         "saved_filename": "",
         "download_url": "https://eastasiabrief.com/semiconductors/ase-amkor-book-466-000-wafers-2-5d-packaging-1776",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-26",
+        "local_str": "2026-11-26 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-11-26 北京时间"
       }
     },
     {
@@ -4064,6 +4236,13 @@
         "saved_filename": "",
         "download_url": "https://en.sedaily.com/business/2026/11/26/samsung-develops-worlds-first-500-layer-nand-flash",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-25",
+        "local_str": "2026-11-26 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-11-25 北京时间（当地时间 2026-11-26 KST）"
       }
     },
     {
@@ -4166,6 +4345,13 @@
         "saved_filename": "",
         "download_url": "https://chipdispatch.com/articles/cxmt-banks-19-6b-in-nine-months-as-china-s-memory-ramp-hits-hbm-wall",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-25",
+        "local_str": "2026-11-25 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-11-25 北京时间"
       }
     },
     {
@@ -4247,6 +4433,13 @@
         "saved_filename": "",
         "download_url": "https://www.trendforce.com/news/2026/11/24/news-samsung-reportedly-to-complete-xian-fab-upgrade-for-v9-nand-by-late-2027-amid-rising-ai-ssd-demand",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-24",
+        "local_str": "2026-11-24 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-11-24 北京时间"
       }
     },
     {
@@ -4332,6 +4525,13 @@
         "saved_filename": "",
         "download_url": "https://www.techpowerup.com/355089/phison-previews-an-ssd-that-runs-ai-frameworks-on-its-own-npu",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-22",
+        "local_str": "2026-11-21 CST(US)",
+        "source_timezone": "CST(US)",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-11-22 北京时间（当地时间 2026-11-21 CST(US)）"
       }
     },
     {
@@ -4419,6 +4619,13 @@
         "saved_filename": "",
         "download_url": "https://dailysynapse.com/news/tsmc-custom-c-hbm4e-n3p-double-efficiency",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-21",
+        "local_str": "2026-11-21 CET",
+        "source_timezone": "CET",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-11-21 北京时间（当地时间 2026-11-21 CET）"
       }
     },
     {
@@ -4531,6 +4738,13 @@
         "saved_filename": "",
         "download_url": "https://www.vlsi.kr/en/nvidia-spil-packaging-second-source-en/",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-20",
+        "local_str": "2026-11-20 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-11-20 北京时间（当地时间 2026-11-20 KST）"
       }
     },
     {
@@ -4616,6 +4830,13 @@
         "saved_filename": "",
         "download_url": "https://www.hpcwire.com/off-the-wire/sk-hynix-highlights-mars-and-hbm4e-memory-at-sc26/",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-20",
+        "local_str": "2026-11-20 CST(US)",
+        "source_timezone": "CST(US)",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-11-20 北京时间（当地时间 2026-11-20 CST(US)）"
       }
     },
     {
@@ -4719,6 +4940,13 @@
         "saved_filename": "",
         "download_url": "https://en.sedaily.com/business/2026/11/20/sk-hynix-plans-to-order-hybrid-bonders-for-next-hbm-from",
         "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "published_time": {
+        "utc8_str": "2026-11-20 17:02",
+        "local_str": "2026-11-20 09:02 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-11-20 17:02 北京时间（当地时间 2026-11-20 09:02 UTC）"
       }
     }
   ],
@@ -5591,6 +5819,14 @@
       return resolveCapturedDate(cluster);
     }
 
+    function getPublishedSubtitle(cluster) {
+      if (cluster.published_time && cluster.published_time.subtitle_display) {
+        return cluster.published_time.subtitle_display;
+      }
+      const d = resolveDisclosureDate(cluster);
+      return `${d} 北京时间`;
+    }
+
     function getClusterEffectiveDate(cluster) {
       return currentDateBasis === 'DISCLOSURE'
         ? resolveDisclosureDate(cluster)
@@ -5906,7 +6142,12 @@
       return appData.clusters.filter(c => {
         if (!matchesDateWindow(c, stats)) return false;
         const matchDim = (currentDimFilter === 'ALL') || (c.dimension === currentDimFilter);
-        const matchBatch = (currentBatchFilter === 'ALL') || (c.batch === currentBatchFilter);
+        let matchBatch = true;
+        if (currentBatchFilter === '08:00') {
+          matchBatch = (c.batch === '08:00');
+        } else if (currentBatchFilter === '20:00') {
+          matchBatch = (c.batch === '20:00' || c.batch === '17:00');
+        }
         const matchKw = matchesSearch(c, currentSearchQuery);
         return matchDim && matchBatch && matchKw;
       });
@@ -6103,8 +6344,8 @@
       const bandShort = document.getElementById('bandPlanAShort');
 
       if (isPlanA) {
-        if (btnA) btnA.innerText = '● 方案A 四轨自动巡检 (08:00/17:00): 开启';
-        if (statusA) statusA.innerText = '方案A 四轨全景巡检开启';
+        if (btnA) btnA.innerText = '● 方案A 四轨自动巡检 (08:00/20:00): 开启';
+        if (statusA) statusA.innerText = '方案A 四轨巡检开启 (08:00 / 20:00)';
         if (bandDot) bandDot.classList.remove('paused');
         if (bandShort) bandShort.innerText = 'PLAN-A ON';
       } else {
@@ -6226,6 +6467,7 @@
               <span class="index-item-date">抓取 ${escapeHtml(capDate)} · ${escapeHtml(c.batch)}</span>
             </div>
             <h3 class="index-item-title">${escapeHtml(c.title)}</h3>
+            <div class="index-item-pub">发布: ${escapeHtml(getPublishedSubtitle(c))}</div>
             <p class="index-item-excerpt">${escapeHtml(c.chief_insight)}</p>
           </article>
         `;
@@ -6362,6 +6604,10 @@
               </div>
 
               <h2 class="article-title">${escapeHtml(currentItem.title)}</h2>
+              <div class="article-subtitle-bar">
+                <span class="article-subtitle-time">发布时间：${escapeHtml(getPublishedSubtitle(currentItem))}</span>
+                <span>来源：${escapeHtml(f15.source || '')} · 抓取入库：${escapeHtml(curCapDate)} (${escapeHtml(currentItem.batch)})</span>
+              </div>
 
               <section class="insight-lede-block">
                 <div class="section-kicker">
@@ -6557,7 +6803,8 @@
                 <span class="mono" style="font-size:11px;color:var(--ink-3);">抓取 ${escapeHtml(capDate)} · 复核窗: ${escapeHtml(tk.next_review_window)}</span>
               </div>
 
-              <h3 style="font-size:17.5px;font-weight:600;line-height:1.38;margin-bottom:10px;">${escapeHtml(c.title)}</h3>
+              <h3 style="font-size:17.5px;font-weight:600;line-height:1.38;margin-bottom:6px;">${escapeHtml(c.title)}</h3>
+              <div class="mono" style="font-size:11.5px;color:var(--accent);margin-bottom:10px;">发布：${escapeHtml(getPublishedSubtitle(c))}</div>
               <p style="font-size:14px;color:var(--ink-2);padding-bottom:12px;border-bottom:1px solid var(--rule);margin-bottom:12px;">
                 ${escapeHtml(c.chief_insight)}
               </p>
@@ -6799,7 +7046,7 @@
       safeSetItem('semi_plan_a_enabled', String(appData.meta.plan_a_enabled));
       updateEngineHeaderUI();
       if (appData.meta.plan_a_enabled) {
-        showToast('已开启方案 A 四轨自动巡检 (08:00 / 17:00)');
+        showToast('已开启方案 A 四轨自动巡检 (08:00 / 20:00)');
       } else {
         showToast('已手动关闭方案 A 自动巡检 (云端 0.1s 早退 / 0-Token 物理熔断)');
       }
@@ -6841,7 +7088,7 @@
         github_owner: 'mrenduring-TSC',
         github_repo: 'semi-intel-hub',
         github_pages_url: 'https://mrenduring-tsc.github.io/semi-intel-hub/',
-        schedule_batches_utc8: ['08:00', '17:00'],
+        schedule_batches_utc8: ['08:00', '20:00'],
         default_layout: 'LAYOUT_SPLIT',
         plan_a_enabled: appData.meta.plan_a_enabled,
         plan_b_paste_enabled: true,
@@ -6871,8 +7118,15 @@
           "item_id": `INTEL-${compactToday}-PM-NEW01`,
           "storyline_cluster_id": "CLUSTER-2026-POLICY-JEDEC",
           "captured_date": todayStr,
-          "captured_at_utc8": `${todayStr} 17:00`,
-          "batch": "17:00",
+          "captured_at_utc8": `${todayStr} 20:00`,
+          "published_time": {
+            "utc8_str": `${todayStr} 19:30`,
+            "local_str": `${todayStr} 06:30 EST`,
+            "source_timezone": "EST",
+            "is_beijing_native": false,
+            "subtitle_display": `${todayStr} 19:30 北京时间（当地时间 ${todayStr} 06:30 EST）`
+          },
+          "batch": "20:00",
           "dimension": "POLICY",
           "dimension_label": "标准演进与贸易价格合规",
           "lifecycle_stage": "VERIFIED",
@@ -6951,7 +7205,7 @@
         items.forEach(item => {
           if (!item.item_id || !item.title) return;
           if (!item.captured_date) item.captured_date = todayStr;
-          if (!item.captured_at_utc8) item.captured_at_utc8 = `${item.captured_date} ${item.batch || '17:00'}`;
+          if (!item.captured_at_utc8) item.captured_at_utc8 = `${item.captured_date} ${item.batch || '20:00'}`;
           const exists = appData.clusters.some(c => c.item_id === item.item_id || c.title === item.title);
           if (!exists) {
             appData.clusters.unshift(item);
@@ -6993,6 +7247,7 @@
       clusters.forEach((c, idx) => {
         const f = c.legacy_15_fields || {};
         md += `### ${idx + 1}. ${c.title}\n`;
+        md += `- 发布时间：${getPublishedSubtitle(c)}\n`;
         md += `- 抓取入库日：${resolveCapturedDate(c)} (${c.batch})\n`;
         md += `- 子类别：${f.subcategory || ''}\n`;
         md += `- 信息形式：${f.info_form || ''}\n`;

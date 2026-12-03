@@ -1,5 +1,5 @@
 # 方案 B：Gemini 网页端 Scheduled 定时任务专用「双格式输出」提示词
-> **使用方法**：如果您在未开启方案 A（或想用 Gemini 网页端自带的 Scheduled 定时任务作为双保险）时，可将下方分割线内的完整提示词直接复制到 Gemini 的 Scheduled 任务中（设定每日 08:00 或 17:00 运行）。
+> **使用方法**：如果您在未开启方案 A（或想用 Gemini 网页端自带的 Scheduled 定时任务作为双保险）时，可将下方分割线内的完整提示词直接复制到 Gemini 的 Scheduled 任务中（设定每日 08:00 或 20:00 运行）。
 > 每次运行完毕后，直接复制其输出的 **第二部分 JSON 代码块**，点击您网页看板（`https://mrenduring-tsc.github.io/semi-intel-hub/`）右上角的 **[⚡ 粘贴/导入 Scheduled JSON (方案B)]** 即可 1 秒去重合并并热刷新全盘 4 种视图！
 
 ---
@@ -18,7 +18,7 @@
 7. **JEDEC/OCP 标准与贸易合规 (POLICY)**：JEDEC RSS (`https://www.jedec.org/feeds/rss.xml`) 正文与配套文件（JESD270-4A、JESD271-4、MO-362B、SPHBM4）分别核对；OCP HBF 草案不归作 JEDEC；关税精确到 8 位 HTS 税号（如 `8542.32.00` vs `8523.51.00`）。
 
 ### 二、 采编防错红线（必须严格执行）
-- **时区与财年铁律**：`披露日期` 与 `发生时间` 统一换算为北京时间 `YYYY-MM-DD`（或 `YYYY-MM` / `YYYYQn`，严禁在日期值后加括号文字）；非自然年财报（如美光 FY27Q1）必须在正文写明对应自然年月。
+- **两步时区换算与财年铁律**：必须先识别原文发布时间与所属时区（`source_local_time`、`source_timezone`）；若非北京时间（UTC+8），须精确换算为北京时间并生成 `published_time.subtitle_display`（格式：`YYYY-MM-DD HH:MM 北京时间（当地时间 YYYY-MM-DD HH:MM 原时区）`）；`披露日期` 统一为换算后的北京时间 `YYYY-MM-DD`；非自然年财报（如美光 FY27Q1）必须在正文写明对应自然年月。
 - **按独立重磅主题拆条**：长财报或顶会议程含多项独立突破时，必须拆分为多条独立条目。
 - **拒绝二手括号污染 & 原文锚点**：`- 来源：` 只写干净标准机构名，转述关系写在 `- 信源属性：`；外文关键结论末尾必须附 `（原文锚点："..."；原文时间：...）`。
 - **原件下载完备性判定**：仅当链接为完整技术白皮书 PDF（>=120KB）或 SEC EDGAR / KRX 法定完整公告原件时，`should_download` 设为 `true`；凡遇普通 HTML 新闻网页、音频回放流、或含 `Advance Program / Schedule / Agenda / Abstract Only` 的会议议程目录，`should_download` 一律设为 `false`。

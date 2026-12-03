@@ -1,21 +1,21 @@
-name: Semi-Intel-Hub Daily 08:00 & 17:00 (UTC+8) Auto-Patrol
+name: Semi-Intel-Hub Daily 08:00 & 20:00 (UTC+8) Auto-Patrol
 
 on:
   schedule:
     # 每日北京时间 08:00 (UTC 00:00) 早盘批自动巡检
     - cron: '0 0 * * *'
-    # 每日北京时间 17:00 (UTC 09:00) 晚盘批自动巡检
-    - cron: '0 9 * * *'
+    # 每日北京时间 20:00 (UTC 12:00) 晚盘批自动巡检
+    - cron: '0 12 * * *'
   workflow_dispatch:
     inputs:
       batch_slot:
-        description: '手动指定巡检批次 (08:00 或 17:00)'
+        description: '手动指定巡检批次 (08:00 或 20:00)'
         required: true
         default: '08:00'
         type: choice
         options:
           - '08:00'
-          - '17:00'
+          - '20:00'
           - 'ALL'
       override_plan_a:
         description: '是否临时覆盖方案A总开关 (留空则按 config/engine_state.json 执行)'
@@ -67,10 +67,10 @@ jobs:
           CURRENT_HOUR_UTC8=$(TZ='Asia/Shanghai' date +'%H')
           if [ -n "${{ github.event.inputs.batch_slot }}" ]; then
             BATCH_SLOT="${{ github.event.inputs.batch_slot }}"
-          elif [ "$CURRENT_HOUR_UTC8" -lt 13 ]; then
+          elif [ "$CURRENT_HOUR_UTC8" -lt 14 ]; then
             BATCH_SLOT="08:00"
           else
-            BATCH_SLOT="17:00"
+            BATCH_SLOT="20:00"
           fi
 
           OVERRIDE_ARG=""
