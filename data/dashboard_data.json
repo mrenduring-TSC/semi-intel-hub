@@ -1,7 +1,7 @@
 {
   "meta": {
     "system_name": "算存一体 · 全球半导体与存储高价值情报联动监控中枢",
-    "version": "5.0.0-Gemini4-SpeedReader",
+    "version": "6.0.0-Gemini4-EntityDossier",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-03",
@@ -52,7 +52,7 @@
   "clusters": [
     {
       "item_id": "INTEL-20261203-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-DEMAND-CXMT-ASR",
+      "storyline_cluster_id": "STORY-2026-CXMT-ECOSYSTEM",
       "captured_date": "2026-12-03",
       "captured_at_utc8": "2026-12-03 15:00",
       "batch": "17:00",
@@ -110,7 +110,6 @@
         "info_type": "战略投资与需求传导",
         "core_entities": [
           "长鑫存储",
-          "CXMT",
           "翱捷科技"
         ],
         "related_parties": [
@@ -141,11 +140,12 @@
         "source_timezone": "UTC+8",
         "is_beijing_native": true,
         "subtitle_display": "2026-12-03 北京时间"
-      }
+      },
+      "storyline_title": "长鑫存储盈利爆发、HBM3E 攻坚与端侧 AI 生态绑定"
     },
     {
       "item_id": "INTEL-20261203-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-SUPPLY-SANDISK-LTA",
+      "storyline_cluster_id": "STORY-2026-LTA-REGIME",
       "captured_date": "2026-12-03",
       "captured_at_utc8": "2026-12-03 08:00",
       "batch": "08:00",
@@ -211,7 +211,6 @@
         "info_form": "高管会议披露",
         "info_type": "客户订单与长约",
         "core_entities": [
-          "SanDisk",
           "闪迪"
         ],
         "related_parties": [
@@ -244,11 +243,12 @@
         "source_timezone": "MST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-03 北京时间（当地时间 2026-12-02 MST）"
-      }
+      },
+      "storyline_title": "存储原厂多年期底价长约 (LTA) 与履约担保范式"
     },
     {
       "item_id": "INTEL-20261202-PM-006",
-      "storyline_cluster_id": "CLUSTER-2026-EQUIP-ASML-EUV",
+      "storyline_cluster_id": "STORY-2026-ASML-EUV",
       "captured_date": "2026-12-02",
       "captured_at_utc8": "2026-12-02 17:00",
       "batch": "17:00",
@@ -340,11 +340,12 @@
         "source_timezone": "EST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-02 EST）"
-      }
+      },
+      "storyline_title": "ASML EUV 光刻机 2027–2030 产能缺口与锁单提价"
     },
     {
       "item_id": "INTEL-20261202-PM-005",
-      "storyline_cluster_id": "CLUSTER-2026-TECH-SKH-HBF",
+      "storyline_cluster_id": "STORY-2026-HBF-FLASH",
       "captured_date": "2026-12-02",
       "captured_at_utc8": "2026-12-02 17:00",
       "batch": "17:00",
@@ -447,11 +448,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-02 KST）"
-      }
+      },
+      "storyline_title": "高带宽闪存 (HBF) 标准推进与 AI 机柜闪存验证"
     },
     {
       "item_id": "INTEL-20261202-PM-004",
-      "storyline_cluster_id": "CLUSTER-2026-SUPPLY-NAND-3Q26",
+      "storyline_cluster_id": "STORY-2026-USTR-MARKET",
       "captured_date": "2026-12-02",
       "captured_at_utc8": "2026-12-02 17:00",
       "batch": "17:00",
@@ -565,11 +567,12 @@
         "source_timezone": "UTC+8",
         "is_beijing_native": true,
         "subtitle_display": "2026-12-02 北京时间"
-      }
+      },
+      "storyline_title": "3Q26 全球存储量价核验与美国 USTR §301 关税博弈"
     },
     {
       "item_id": "INTEL-20261202-PM-003",
-      "storyline_cluster_id": "CLUSTER-2026-POLICY-021",
+      "storyline_cluster_id": "STORY-2026-USTR-MARKET",
       "batch": "17:00",
       "dimension": "POLICY",
       "dimension_label": "标准演进与贸易价格合规",
@@ -668,11 +671,12 @@
         "source_timezone": "EST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-01 EST）"
-      }
+      },
+      "storyline_title": "3Q26 全球存储量价核验与美国 USTR §301 关税博弈"
     },
     {
       "item_id": "INTEL-20261202-PM-002",
-      "storyline_cluster_id": "CLUSTER-2026-DEMAND-020",
+      "storyline_cluster_id": "STORY-2026-AWS-AI-MEMORY",
       "batch": "17:00",
       "dimension": "DEMAND",
       "dimension_label": "算力与终端需求传导",
@@ -761,11 +765,12 @@
         "source_timezone": "PST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-01 PST）"
-      }
+      },
+      "storyline_title": "AWS 自研 Trainium3/4 与 Rubin 机柜存力架构演进"
     },
     {
       "item_id": "INTEL-20261202-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-EQP-015",
+      "storyline_cluster_id": "STORY-2026-HB-BONDER",
       "batch": "17:00",
       "dimension": "EQUIP",
       "dimension_label": "核心设备与材料交付验证",
@@ -874,11 +879,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-02 KST）"
-      }
+      },
+      "storyline_title": "16Hi+ HBM 混合键合设备战局：Besi vs 韩美第7工厂"
     },
     {
       "item_id": "INTEL-20261202-AM-005",
-      "storyline_cluster_id": "CLUSTER-2026-BASEDIE-COWOS-24HBM",
+      "storyline_cluster_id": "STORY-2026-COWOS-ECOSYSTEM",
       "captured_date": "2026-12-02",
       "captured_at_utc8": "2026-12-02 08:00",
       "batch": "08:00",
@@ -968,11 +974,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 04:33 北京时间（当地时间 2026-12-02 05:33 KST）"
-      }
+      },
+      "storyline_title": "台积电 CoWoS 演进上限与 OSAT 2.5D 外溢扩产"
     },
     {
       "item_id": "INTEL-20261202-AM-004",
-      "storyline_cluster_id": "CLUSTER-2026-HR-011",
+      "storyline_cluster_id": "STORY-2026-CUSTOM-BASEDIE",
       "batch": "08:00",
       "dimension": "HR",
       "dimension_label": "关键人事与组织治理",
@@ -1064,11 +1071,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-11-26 KST）"
-      }
+      },
+      "storyline_title": "HBM4 / C-HBM4E 3nm 定制逻辑底座与韩厂组织重塑"
     },
     {
       "item_id": "INTEL-20261202-AM-003",
-      "storyline_cluster_id": "CLUSTER-2026-FLASH-005",
+      "storyline_cluster_id": "STORY-2026-HBF-FLASH",
       "batch": "08:00",
       "dimension": "TECH",
       "dimension_label": "前沿存储器件与系统架构",
@@ -1179,11 +1187,12 @@
         "source_timezone": "JST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-11-26 JST）"
-      }
+      },
+      "storyline_title": "高带宽闪存 (HBF) 标准推进与 AI 机柜闪存验证"
     },
     {
       "item_id": "INTEL-20261202-AM-002",
-      "storyline_cluster_id": "CLUSTER-2026-CAP-008",
+      "storyline_cluster_id": "STORY-2026-LTA-REGIME",
       "batch": "08:00",
       "dimension": "SUPPLY",
       "dimension_label": "存储原厂供给与商业基本面",
@@ -1311,11 +1320,12 @@
         "source_timezone": "EST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-01 EST）"
-      }
+      },
+      "storyline_title": "存储原厂多年期底价长约 (LTA) 与履约担保范式"
     },
     {
       "item_id": "INTEL-20261202-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-HBM-001",
+      "storyline_cluster_id": "STORY-2026-ASCEND-HBM",
       "batch": "08:00",
       "dimension": "BASEDIE",
       "dimension_label": "逻辑底座与先进封测",
@@ -1446,11 +1456,12 @@
         "source_timezone": "UTC+8",
         "is_beijing_native": true,
         "subtitle_display": "2026-12-02 北京时间"
-      }
+      },
+      "storyline_title": "华为昇腾 950 定制 HBM 与 ISSCC 4096-DQ 多源核验"
     },
     {
       "item_id": "INTEL-20261201-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-DEMAND-AWS-RUBIN",
+      "storyline_cluster_id": "STORY-2026-AWS-AI-MEMORY",
       "captured_date": "2026-12-01",
       "captured_at_utc8": "2026-12-01 17:00",
       "batch": "17:00",
@@ -1563,11 +1574,12 @@
         "source_timezone": "PST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-01 PST）"
-      }
+      },
+      "storyline_title": "AWS 自研 Trainium3/4 与 Rubin 机柜存力架构演进"
     },
     {
       "item_id": "INTEL-20261130-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-EQP-HANMI-F7-FSS",
+      "storyline_cluster_id": "STORY-2026-HB-BONDER",
       "captured_date": "2026-11-30",
       "captured_at_utc8": "2026-11-30 17:00",
       "batch": "17:00",
@@ -1637,8 +1649,7 @@
         "info_form": "监管公告披露",
         "info_type": "产能扩产与资本开支",
         "core_entities": [
-          "韩美半导体",
-          "Hanmi Semiconductor"
+          "韩美半导体"
         ],
         "related_parties": [
           "SK海力士",
@@ -1670,11 +1681,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-30 北京时间（当地时间 2026-11-30 KST）"
-      }
+      },
+      "storyline_title": "16Hi+ HBM 混合键合设备战局：Besi vs 韩美第7工厂"
     },
     {
       "item_id": "INTEL-20261130-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-SUPPLY-KR-LTA-COOL",
+      "storyline_cluster_id": "STORY-2026-LTA-REGIME",
       "captured_date": "2026-11-30",
       "captured_at_utc8": "2026-11-30 08:00",
       "batch": "08:00",
@@ -1759,11 +1771,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-30 北京时间（当地时间 2026-11-30 KST）"
-      }
+      },
+      "storyline_title": "存储原厂多年期底价长约 (LTA) 与履约担保范式"
     },
     {
       "item_id": "INTEL-20261127-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-TECH-SAMSUNG-VSDRAM",
+      "storyline_cluster_id": "STORY-2026-SAMSUNG-VSDRAM",
       "captured_date": "2026-11-27",
       "captured_at_utc8": "2026-11-27 17:00",
       "batch": "17:00",
@@ -1856,11 +1869,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-27 北京时间（当地时间 2026-11-27 KST）"
-      }
+      },
+      "storyline_title": "三星 IEDM 16 层垂直堆叠 3D DRAM (VS-DRAM) 原型"
     },
     {
       "item_id": "INTEL-20261127-AM-002",
-      "storyline_cluster_id": "CLUSTER-2026-DEMAND-TRN3-MBU",
+      "storyline_cluster_id": "STORY-2026-AWS-AI-MEMORY",
       "captured_date": "2026-11-27",
       "captured_at_utc8": "2026-11-27 08:00",
       "batch": "08:00",
@@ -1948,11 +1962,12 @@
         "source_timezone": "EST",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-27 北京时间（当地时间 2026-11-27 EST）"
-      }
+      },
+      "storyline_title": "AWS 自研 Trainium3/4 与 Rubin 机柜存力架构演进"
     },
     {
       "item_id": "INTEL-20261127-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-POLICY-MATCH-XTACKING",
+      "storyline_cluster_id": "STORY-2026-MATCH-XTACKING",
       "captured_date": "2026-11-27",
       "captured_at_utc8": "2026-11-27 08:00",
       "batch": "08:00",
@@ -2061,11 +2076,12 @@
         "source_timezone": "CET",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-27 北京时间（当地时间 2026-11-26 CET）"
-      }
+      },
+      "storyline_title": "美国 MATCH 法案对华设备限制与长存 Xtacking 专利授权"
     },
     {
       "item_id": "INTEL-20261126-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-POLICY-USTR-KR-25PCT",
+      "storyline_cluster_id": "STORY-2026-USTR-MARKET",
       "captured_date": "2026-11-26",
       "captured_at_utc8": "2026-11-26 17:00",
       "batch": "17:00",
@@ -2129,8 +2145,8 @@
         "related_parties": [
           "韩国政府",
           "台湾地区行政院",
-          "CXMT",
-          "YMTC"
+          "长鑫存储",
+          "长江存储"
         ],
         "disclosure_date": "2026-11-26",
         "occurrence_time": "2026-11-25",
@@ -2157,11 +2173,12 @@
         "source_timezone": "EST",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-26 北京时间（当地时间 2026-11-25 EST）"
-      }
+      },
+      "storyline_title": "3Q26 全球存储量价核验与美国 USTR §301 关税博弈"
     },
     {
       "item_id": "INTEL-20261126-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-BASEDIE-OSAT-SPILLOVER",
+      "storyline_cluster_id": "STORY-2026-COWOS-ECOSYSTEM",
       "captured_date": "2026-11-26",
       "captured_at_utc8": "2026-11-26 08:00",
       "batch": "08:00",
@@ -2232,7 +2249,6 @@
         "info_type": "产能扩产与客户订单",
         "core_entities": [
           "日月光投控",
-          "ASE",
           "Amkor"
         ],
         "related_parties": [
@@ -2266,11 +2282,12 @@
         "source_timezone": "UTC+8",
         "is_beijing_native": true,
         "subtitle_display": "2026-11-26 北京时间"
-      }
+      },
+      "storyline_title": "台积电 CoWoS 演进上限与 OSAT 2.5D 外溢扩产"
     },
     {
       "item_id": "INTEL-20261125-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-TECH-SAMSUNG-500LNAND",
+      "storyline_cluster_id": "STORY-2026-SAMSUNG-500LNAND",
       "captured_date": "2026-11-25",
       "captured_at_utc8": "2026-11-25 17:00",
       "batch": "17:00",
@@ -2368,11 +2385,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-25 北京时间（当地时间 2026-11-26 KST）"
-      }
+      },
+      "storyline_title": "三星 500+ 层超高层 3D NAND 架构与成本突破"
     },
     {
       "item_id": "INTEL-20261125-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-SUPPLY-CXMT-9M-HBM",
+      "storyline_cluster_id": "STORY-2026-CXMT-ECOSYSTEM",
       "captured_date": "2026-11-25",
       "captured_at_utc8": "2026-11-25 08:00",
       "batch": "08:00",
@@ -2443,8 +2461,7 @@
         "info_form": "财报复盘与行业分析",
         "info_type": "财务业绩与良率爬坡",
         "core_entities": [
-          "长鑫存储",
-          "CXMT"
+          "长鑫存储"
         ],
         "related_parties": [
           "长江存储",
@@ -2477,11 +2494,12 @@
         "source_timezone": "UTC+8",
         "is_beijing_native": true,
         "subtitle_display": "2026-11-25 北京时间"
-      }
+      },
+      "storyline_title": "长鑫存储盈利爆发、HBM3E 攻坚与端侧 AI 生态绑定"
     },
     {
       "item_id": "INTEL-20261124-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-SUPPLY-SAMSUNG-XIAN-V9",
+      "storyline_cluster_id": "STORY-2026-CHINA-FAB-NAND",
       "captured_date": "2026-11-24",
       "captured_at_utc8": "2026-11-24 08:00",
       "batch": "08:00",
@@ -2565,11 +2583,12 @@
         "source_timezone": "UTC+8",
         "is_beijing_native": true,
         "subtitle_display": "2026-11-24 北京时间"
-      }
+      },
+      "storyline_title": "三星西安二厂 V9 与海力士大连厂在华 NAND 升级"
     },
     {
       "item_id": "INTEL-20261122-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-TECH-PHISON-NPU-SSD",
+      "storyline_cluster_id": "STORY-2026-PHISON-NPU-SSD",
       "captured_date": "2026-11-22",
       "captured_at_utc8": "2026-11-22 08:00",
       "batch": "08:00",
@@ -2626,8 +2645,7 @@
         "info_form": "展会原型发布",
         "info_type": "技术产品",
         "core_entities": [
-          "群联电子",
-          "Phison"
+          "群联电子"
         ],
         "related_parties": [
           "SC26"
@@ -2657,11 +2675,12 @@
         "source_timezone": "CST(US)",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-22 北京时间（当地时间 2026-11-21 CST(US)）"
-      }
+      },
+      "storyline_title": "群联内置 NPU 计算存储 SSD 与端侧推理卸载"
     },
     {
       "item_id": "INTEL-20261121-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-BASEDIE-TSMC-CHBM4E",
+      "storyline_cluster_id": "STORY-2026-CUSTOM-BASEDIE",
       "captured_date": "2026-11-21",
       "captured_at_utc8": "2026-11-21 08:00",
       "batch": "08:00",
@@ -2717,8 +2736,7 @@
         "info_form": "官方生态论坛披露",
         "info_type": "技术产品与制程路线",
         "core_entities": [
-          "台积电",
-          "TSMC"
+          "台积电"
         ],
         "related_parties": [
           "SK海力士",
@@ -2751,11 +2769,12 @@
         "source_timezone": "CET",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-21 北京时间（当地时间 2026-11-21 CET）"
-      }
+      },
+      "storyline_title": "HBM4 / C-HBM4E 3nm 定制逻辑底座与韩厂组织重塑"
     },
     {
       "item_id": "INTEL-20261120-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-BASEDIE-NVIDIA-SPIL",
+      "storyline_cluster_id": "STORY-2026-COWOS-ECOSYSTEM",
       "captured_date": "2026-11-20",
       "captured_at_utc8": "2026-11-20 17:00",
       "batch": "17:00",
@@ -2835,7 +2854,6 @@
         "core_entities": [
           "NVIDIA",
           "矽品",
-          "SPIL",
           "景硕"
         ],
         "related_parties": [
@@ -2870,11 +2888,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-20 北京时间（当地时间 2026-11-20 KST）"
-      }
+      },
+      "storyline_title": "台积电 CoWoS 演进上限与 OSAT 2.5D 外溢扩产"
     },
     {
       "item_id": "INTEL-20261120-AM-002",
-      "storyline_cluster_id": "CLUSTER-2026-TECH-SKH-SC26-MARS",
+      "storyline_cluster_id": "STORY-2026-SKH-CXL-MARS",
       "captured_date": "2026-11-20",
       "captured_at_utc8": "2026-11-20 08:00",
       "batch": "08:00",
@@ -2962,11 +2981,12 @@
         "source_timezone": "CST(US)",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-20 北京时间（当地时间 2026-11-20 CST(US)）"
-      }
+      },
+      "storyline_title": "SK海力士 CXL 混合内存池与 SOCAMM2 系统级演进"
     },
     {
       "item_id": "INTEL-20261120-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-EQP-SKH-BESI-HB",
+      "storyline_cluster_id": "STORY-2026-HB-BONDER",
       "captured_date": "2026-11-20",
       "captured_at_utc8": "2026-11-20 08:00",
       "batch": "08:00",
@@ -3072,7 +3092,8 @@
         "source_timezone": "UTC",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-20 17:02 北京时间（当地时间 2026-11-20 09:02 UTC）"
-      }
+      },
+      "storyline_title": "16Hi+ HBM 混合键合设备战局：Besi vs 韩美第7工厂"
     }
   ],
   "fab_state_machine": [

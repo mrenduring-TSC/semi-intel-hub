@@ -1561,6 +1561,262 @@
     .swim-node.is-linked { border: 2px solid var(--signal); background: var(--paper-raised); }
     .swim-node.is-dim { opacity: 0.36; }
 
+    /* ==========================================================================
+       8. V6.0 STORYLINE EVOLUTION THREAD & ENTITY/TECH DOSSIER (VIEW 06)
+       ========================================================================== */
+    .storyline-count-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 18px;
+      padding: 0 5px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      white-space: nowrap;
+    }
+
+    .index-storyline-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.8px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .entity-jump-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 0 12px;
+    }
+
+    .entity-jump-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
+      margin-right: 2px;
+    }
+
+    .entity-jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 22px;
+      padding: 0 8px;
+      font-family: var(--font-sans);
+      font-size: 11.8px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .entity-jump-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .entity-jump-pill.is-related {
+      color: var(--ink-2);
+      border-style: dashed;
+    }
+
+    /* Right-Pane Storyline Evolution Thread Switcher */
+    .storyline-thread-box {
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      padding: 11px 14px;
+      margin-bottom: 18px;
+    }
+
+    .storyline-node-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 7px;
+    }
+
+    .storyline-node-btn {
+      display: grid;
+      grid-template-columns: 62px 84px 28px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      padding: 6px 10px;
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      color: var(--ink-2);
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .storyline-node-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .storyline-node-btn.is-current {
+      border-color: var(--ink);
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-weight: 600;
+    }
+    @media (max-width: 680px) {
+      .storyline-node-btn {
+        grid-template-columns: 56px 76px 26px 1fr;
+      }
+      .storyline-node-status { display: none; }
+    }
+
+    /* View 06: Entity & Tech Panorama Dossier */
+    .dossier-spread {
+      display: grid;
+      grid-template-columns: 29% 71%;
+      border-bottom: 1px solid var(--ink);
+      min-height: calc(100vh - var(--reader-offset));
+    }
+    @media (max-width: 1040px) {
+      .dossier-spread {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+    }
+
+    .dossier-nav-pane {
+      border-right: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - var(--reader-offset));
+      overflow-y: auto;
+      background: var(--paper);
+    }
+    @media (max-width: 1040px) {
+      .dossier-nav-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--ink);
+        max-height: 340px;
+      }
+    }
+
+    .dossier-track-bar {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--ink);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 6;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .dossier-track-btn {
+      height: 28px;
+      font-family: var(--font-sans);
+      font-size: 12.2px;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .dossier-track-btn + .dossier-track-btn {
+      margin-left: -1px;
+    }
+    .dossier-track-btn.active {
+      background: var(--ink);
+      color: var(--paper-raised);
+    }
+
+    .dossier-group-head {
+      padding: 6px 12px 4px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      background: var(--paper-sunken);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .dossier-nav-item {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--rule);
+      border-left: 3px solid transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+    .dossier-nav-item:hover { background: var(--paper-raised); }
+    .dossier-nav-item.active {
+      background: var(--paper-raised);
+      border-left-color: var(--ink);
+    }
+
+    .dossier-main-pane {
+      background: var(--paper-raised);
+      padding: 22px clamp(18px, 2.6vw, 38px) 48px;
+      max-height: calc(100vh - var(--reader-offset));
+      overflow-y: auto;
+    }
+    @media (max-width: 1040px) {
+      .dossier-main-pane { max-height: none; }
+    }
+
+    .dossier-kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      background: var(--paper);
+      margin: 14px 0 22px;
+    }
+    @media (max-width: 680px) {
+      .dossier-kpi-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .dossier-kpi-cell {
+      padding: 9px 12px;
+      border-right: 1px solid var(--rule);
+    }
+    .dossier-kpi-cell:last-child { border-right: none; }
+
+    .dossier-dual-cols {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) {
+      .dossier-dual-cols { grid-template-columns: 1fr; }
+    }
+
+    .dossier-timeline-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      gap: 10px;
+      align-items: baseline;
+    }
+    @media (max-width: 680px) {
+      .dossier-timeline-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+
     /* Slide-over Control Drawer */
     .drawer-backdrop {
       display: none;
@@ -1714,6 +1970,9 @@
       </button>
       <button class="pager-btn" id="tab-LAYOUT_BASELINES" onclick="switchLayout('LAYOUT_BASELINES')">
         <span class="pager-num">05</span><span class="pager-text">动态基线</span>
+      </button>
+      <button class="pager-btn" id="tab-LAYOUT_DOSSIER" onclick="switchLayout('LAYOUT_DOSSIER')">
+        <span class="pager-num">06</span><span class="pager-text">全景档案</span>
       </button>
     </nav>
 
@@ -1999,7 +2258,7 @@
     const FALLBACK_DASHBOARD_DATA = {
   "meta": {
     "system_name": "算存一体 · 全球半导体与存储高价值情报联动监控中枢",
-    "version": "5.0.0-Gemini4-SpeedReader",
+    "version": "6.0.0-Gemini4-EntityDossier",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-03",
@@ -2050,7 +2309,7 @@
   "clusters": [
     {
       "item_id": "INTEL-20261203-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-DEMAND-CXMT-ASR",
+      "storyline_cluster_id": "STORY-2026-CXMT-ECOSYSTEM",
       "captured_date": "2026-12-03",
       "captured_at_utc8": "2026-12-03 15:00",
       "batch": "17:00",
@@ -2108,7 +2367,6 @@
         "info_type": "战略投资与需求传导",
         "core_entities": [
           "长鑫存储",
-          "CXMT",
           "翱捷科技"
         ],
         "related_parties": [
@@ -2139,11 +2397,12 @@
         "source_timezone": "UTC+8",
         "is_beijing_native": true,
         "subtitle_display": "2026-12-03 北京时间"
-      }
+      },
+      "storyline_title": "长鑫存储盈利爆发、HBM3E 攻坚与端侧 AI 生态绑定"
     },
     {
       "item_id": "INTEL-20261203-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-SUPPLY-SANDISK-LTA",
+      "storyline_cluster_id": "STORY-2026-LTA-REGIME",
       "captured_date": "2026-12-03",
       "captured_at_utc8": "2026-12-03 08:00",
       "batch": "08:00",
@@ -2209,7 +2468,6 @@
         "info_form": "高管会议披露",
         "info_type": "客户订单与长约",
         "core_entities": [
-          "SanDisk",
           "闪迪"
         ],
         "related_parties": [
@@ -2242,11 +2500,12 @@
         "source_timezone": "MST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-03 北京时间（当地时间 2026-12-02 MST）"
-      }
+      },
+      "storyline_title": "存储原厂多年期底价长约 (LTA) 与履约担保范式"
     },
     {
       "item_id": "INTEL-20261202-PM-006",
-      "storyline_cluster_id": "CLUSTER-2026-EQUIP-ASML-EUV",
+      "storyline_cluster_id": "STORY-2026-ASML-EUV",
       "captured_date": "2026-12-02",
       "captured_at_utc8": "2026-12-02 17:00",
       "batch": "17:00",
@@ -2338,11 +2597,12 @@
         "source_timezone": "EST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-02 EST）"
-      }
+      },
+      "storyline_title": "ASML EUV 光刻机 2027–2030 产能缺口与锁单提价"
     },
     {
       "item_id": "INTEL-20261202-PM-005",
-      "storyline_cluster_id": "CLUSTER-2026-TECH-SKH-HBF",
+      "storyline_cluster_id": "STORY-2026-HBF-FLASH",
       "captured_date": "2026-12-02",
       "captured_at_utc8": "2026-12-02 17:00",
       "batch": "17:00",
@@ -2445,11 +2705,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-02 KST）"
-      }
+      },
+      "storyline_title": "高带宽闪存 (HBF) 标准推进与 AI 机柜闪存验证"
     },
     {
       "item_id": "INTEL-20261202-PM-004",
-      "storyline_cluster_id": "CLUSTER-2026-SUPPLY-NAND-3Q26",
+      "storyline_cluster_id": "STORY-2026-USTR-MARKET",
       "captured_date": "2026-12-02",
       "captured_at_utc8": "2026-12-02 17:00",
       "batch": "17:00",
@@ -2563,11 +2824,12 @@
         "source_timezone": "UTC+8",
         "is_beijing_native": true,
         "subtitle_display": "2026-12-02 北京时间"
-      }
+      },
+      "storyline_title": "3Q26 全球存储量价核验与美国 USTR §301 关税博弈"
     },
     {
       "item_id": "INTEL-20261202-PM-003",
-      "storyline_cluster_id": "CLUSTER-2026-POLICY-021",
+      "storyline_cluster_id": "STORY-2026-USTR-MARKET",
       "batch": "17:00",
       "dimension": "POLICY",
       "dimension_label": "标准演进与贸易价格合规",
@@ -2666,11 +2928,12 @@
         "source_timezone": "EST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-01 EST）"
-      }
+      },
+      "storyline_title": "3Q26 全球存储量价核验与美国 USTR §301 关税博弈"
     },
     {
       "item_id": "INTEL-20261202-PM-002",
-      "storyline_cluster_id": "CLUSTER-2026-DEMAND-020",
+      "storyline_cluster_id": "STORY-2026-AWS-AI-MEMORY",
       "batch": "17:00",
       "dimension": "DEMAND",
       "dimension_label": "算力与终端需求传导",
@@ -2759,11 +3022,12 @@
         "source_timezone": "PST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-01 PST）"
-      }
+      },
+      "storyline_title": "AWS 自研 Trainium3/4 与 Rubin 机柜存力架构演进"
     },
     {
       "item_id": "INTEL-20261202-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-EQP-015",
+      "storyline_cluster_id": "STORY-2026-HB-BONDER",
       "batch": "17:00",
       "dimension": "EQUIP",
       "dimension_label": "核心设备与材料交付验证",
@@ -2872,11 +3136,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-02 KST）"
-      }
+      },
+      "storyline_title": "16Hi+ HBM 混合键合设备战局：Besi vs 韩美第7工厂"
     },
     {
       "item_id": "INTEL-20261202-AM-005",
-      "storyline_cluster_id": "CLUSTER-2026-BASEDIE-COWOS-24HBM",
+      "storyline_cluster_id": "STORY-2026-COWOS-ECOSYSTEM",
       "captured_date": "2026-12-02",
       "captured_at_utc8": "2026-12-02 08:00",
       "batch": "08:00",
@@ -2966,11 +3231,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 04:33 北京时间（当地时间 2026-12-02 05:33 KST）"
-      }
+      },
+      "storyline_title": "台积电 CoWoS 演进上限与 OSAT 2.5D 外溢扩产"
     },
     {
       "item_id": "INTEL-20261202-AM-004",
-      "storyline_cluster_id": "CLUSTER-2026-HR-011",
+      "storyline_cluster_id": "STORY-2026-CUSTOM-BASEDIE",
       "batch": "08:00",
       "dimension": "HR",
       "dimension_label": "关键人事与组织治理",
@@ -3062,11 +3328,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-11-26 KST）"
-      }
+      },
+      "storyline_title": "HBM4 / C-HBM4E 3nm 定制逻辑底座与韩厂组织重塑"
     },
     {
       "item_id": "INTEL-20261202-AM-003",
-      "storyline_cluster_id": "CLUSTER-2026-FLASH-005",
+      "storyline_cluster_id": "STORY-2026-HBF-FLASH",
       "batch": "08:00",
       "dimension": "TECH",
       "dimension_label": "前沿存储器件与系统架构",
@@ -3177,11 +3444,12 @@
         "source_timezone": "JST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-11-26 JST）"
-      }
+      },
+      "storyline_title": "高带宽闪存 (HBF) 标准推进与 AI 机柜闪存验证"
     },
     {
       "item_id": "INTEL-20261202-AM-002",
-      "storyline_cluster_id": "CLUSTER-2026-CAP-008",
+      "storyline_cluster_id": "STORY-2026-LTA-REGIME",
       "batch": "08:00",
       "dimension": "SUPPLY",
       "dimension_label": "存储原厂供给与商业基本面",
@@ -3309,11 +3577,12 @@
         "source_timezone": "EST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-01 EST）"
-      }
+      },
+      "storyline_title": "存储原厂多年期底价长约 (LTA) 与履约担保范式"
     },
     {
       "item_id": "INTEL-20261202-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-HBM-001",
+      "storyline_cluster_id": "STORY-2026-ASCEND-HBM",
       "batch": "08:00",
       "dimension": "BASEDIE",
       "dimension_label": "逻辑底座与先进封测",
@@ -3444,11 +3713,12 @@
         "source_timezone": "UTC+8",
         "is_beijing_native": true,
         "subtitle_display": "2026-12-02 北京时间"
-      }
+      },
+      "storyline_title": "华为昇腾 950 定制 HBM 与 ISSCC 4096-DQ 多源核验"
     },
     {
       "item_id": "INTEL-20261201-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-DEMAND-AWS-RUBIN",
+      "storyline_cluster_id": "STORY-2026-AWS-AI-MEMORY",
       "captured_date": "2026-12-01",
       "captured_at_utc8": "2026-12-01 17:00",
       "batch": "17:00",
@@ -3561,11 +3831,12 @@
         "source_timezone": "PST",
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-01 PST）"
-      }
+      },
+      "storyline_title": "AWS 自研 Trainium3/4 与 Rubin 机柜存力架构演进"
     },
     {
       "item_id": "INTEL-20261130-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-EQP-HANMI-F7-FSS",
+      "storyline_cluster_id": "STORY-2026-HB-BONDER",
       "captured_date": "2026-11-30",
       "captured_at_utc8": "2026-11-30 17:00",
       "batch": "17:00",
@@ -3635,8 +3906,7 @@
         "info_form": "监管公告披露",
         "info_type": "产能扩产与资本开支",
         "core_entities": [
-          "韩美半导体",
-          "Hanmi Semiconductor"
+          "韩美半导体"
         ],
         "related_parties": [
           "SK海力士",
@@ -3668,11 +3938,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-30 北京时间（当地时间 2026-11-30 KST）"
-      }
+      },
+      "storyline_title": "16Hi+ HBM 混合键合设备战局：Besi vs 韩美第7工厂"
     },
     {
       "item_id": "INTEL-20261130-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-SUPPLY-KR-LTA-COOL",
+      "storyline_cluster_id": "STORY-2026-LTA-REGIME",
       "captured_date": "2026-11-30",
       "captured_at_utc8": "2026-11-30 08:00",
       "batch": "08:00",
@@ -3757,11 +4028,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-30 北京时间（当地时间 2026-11-30 KST）"
-      }
+      },
+      "storyline_title": "存储原厂多年期底价长约 (LTA) 与履约担保范式"
     },
     {
       "item_id": "INTEL-20261127-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-TECH-SAMSUNG-VSDRAM",
+      "storyline_cluster_id": "STORY-2026-SAMSUNG-VSDRAM",
       "captured_date": "2026-11-27",
       "captured_at_utc8": "2026-11-27 17:00",
       "batch": "17:00",
@@ -3854,11 +4126,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-27 北京时间（当地时间 2026-11-27 KST）"
-      }
+      },
+      "storyline_title": "三星 IEDM 16 层垂直堆叠 3D DRAM (VS-DRAM) 原型"
     },
     {
       "item_id": "INTEL-20261127-AM-002",
-      "storyline_cluster_id": "CLUSTER-2026-DEMAND-TRN3-MBU",
+      "storyline_cluster_id": "STORY-2026-AWS-AI-MEMORY",
       "captured_date": "2026-11-27",
       "captured_at_utc8": "2026-11-27 08:00",
       "batch": "08:00",
@@ -3946,11 +4219,12 @@
         "source_timezone": "EST",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-27 北京时间（当地时间 2026-11-27 EST）"
-      }
+      },
+      "storyline_title": "AWS 自研 Trainium3/4 与 Rubin 机柜存力架构演进"
     },
     {
       "item_id": "INTEL-20261127-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-POLICY-MATCH-XTACKING",
+      "storyline_cluster_id": "STORY-2026-MATCH-XTACKING",
       "captured_date": "2026-11-27",
       "captured_at_utc8": "2026-11-27 08:00",
       "batch": "08:00",
@@ -4059,11 +4333,12 @@
         "source_timezone": "CET",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-27 北京时间（当地时间 2026-11-26 CET）"
-      }
+      },
+      "storyline_title": "美国 MATCH 法案对华设备限制与长存 Xtacking 专利授权"
     },
     {
       "item_id": "INTEL-20261126-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-POLICY-USTR-KR-25PCT",
+      "storyline_cluster_id": "STORY-2026-USTR-MARKET",
       "captured_date": "2026-11-26",
       "captured_at_utc8": "2026-11-26 17:00",
       "batch": "17:00",
@@ -4127,8 +4402,8 @@
         "related_parties": [
           "韩国政府",
           "台湾地区行政院",
-          "CXMT",
-          "YMTC"
+          "长鑫存储",
+          "长江存储"
         ],
         "disclosure_date": "2026-11-26",
         "occurrence_time": "2026-11-25",
@@ -4155,11 +4430,12 @@
         "source_timezone": "EST",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-26 北京时间（当地时间 2026-11-25 EST）"
-      }
+      },
+      "storyline_title": "3Q26 全球存储量价核验与美国 USTR §301 关税博弈"
     },
     {
       "item_id": "INTEL-20261126-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-BASEDIE-OSAT-SPILLOVER",
+      "storyline_cluster_id": "STORY-2026-COWOS-ECOSYSTEM",
       "captured_date": "2026-11-26",
       "captured_at_utc8": "2026-11-26 08:00",
       "batch": "08:00",
@@ -4230,7 +4506,6 @@
         "info_type": "产能扩产与客户订单",
         "core_entities": [
           "日月光投控",
-          "ASE",
           "Amkor"
         ],
         "related_parties": [
@@ -4264,11 +4539,12 @@
         "source_timezone": "UTC+8",
         "is_beijing_native": true,
         "subtitle_display": "2026-11-26 北京时间"
-      }
+      },
+      "storyline_title": "台积电 CoWoS 演进上限与 OSAT 2.5D 外溢扩产"
     },
     {
       "item_id": "INTEL-20261125-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-TECH-SAMSUNG-500LNAND",
+      "storyline_cluster_id": "STORY-2026-SAMSUNG-500LNAND",
       "captured_date": "2026-11-25",
       "captured_at_utc8": "2026-11-25 17:00",
       "batch": "17:00",
@@ -4366,11 +4642,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-25 北京时间（当地时间 2026-11-26 KST）"
-      }
+      },
+      "storyline_title": "三星 500+ 层超高层 3D NAND 架构与成本突破"
     },
     {
       "item_id": "INTEL-20261125-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-SUPPLY-CXMT-9M-HBM",
+      "storyline_cluster_id": "STORY-2026-CXMT-ECOSYSTEM",
       "captured_date": "2026-11-25",
       "captured_at_utc8": "2026-11-25 08:00",
       "batch": "08:00",
@@ -4441,8 +4718,7 @@
         "info_form": "财报复盘与行业分析",
         "info_type": "财务业绩与良率爬坡",
         "core_entities": [
-          "长鑫存储",
-          "CXMT"
+          "长鑫存储"
         ],
         "related_parties": [
           "长江存储",
@@ -4475,11 +4751,12 @@
         "source_timezone": "UTC+8",
         "is_beijing_native": true,
         "subtitle_display": "2026-11-25 北京时间"
-      }
+      },
+      "storyline_title": "长鑫存储盈利爆发、HBM3E 攻坚与端侧 AI 生态绑定"
     },
     {
       "item_id": "INTEL-20261124-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-SUPPLY-SAMSUNG-XIAN-V9",
+      "storyline_cluster_id": "STORY-2026-CHINA-FAB-NAND",
       "captured_date": "2026-11-24",
       "captured_at_utc8": "2026-11-24 08:00",
       "batch": "08:00",
@@ -4563,11 +4840,12 @@
         "source_timezone": "UTC+8",
         "is_beijing_native": true,
         "subtitle_display": "2026-11-24 北京时间"
-      }
+      },
+      "storyline_title": "三星西安二厂 V9 与海力士大连厂在华 NAND 升级"
     },
     {
       "item_id": "INTEL-20261122-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-TECH-PHISON-NPU-SSD",
+      "storyline_cluster_id": "STORY-2026-PHISON-NPU-SSD",
       "captured_date": "2026-11-22",
       "captured_at_utc8": "2026-11-22 08:00",
       "batch": "08:00",
@@ -4624,8 +4902,7 @@
         "info_form": "展会原型发布",
         "info_type": "技术产品",
         "core_entities": [
-          "群联电子",
-          "Phison"
+          "群联电子"
         ],
         "related_parties": [
           "SC26"
@@ -4655,11 +4932,12 @@
         "source_timezone": "CST(US)",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-22 北京时间（当地时间 2026-11-21 CST(US)）"
-      }
+      },
+      "storyline_title": "群联内置 NPU 计算存储 SSD 与端侧推理卸载"
     },
     {
       "item_id": "INTEL-20261121-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-BASEDIE-TSMC-CHBM4E",
+      "storyline_cluster_id": "STORY-2026-CUSTOM-BASEDIE",
       "captured_date": "2026-11-21",
       "captured_at_utc8": "2026-11-21 08:00",
       "batch": "08:00",
@@ -4715,8 +4993,7 @@
         "info_form": "官方生态论坛披露",
         "info_type": "技术产品与制程路线",
         "core_entities": [
-          "台积电",
-          "TSMC"
+          "台积电"
         ],
         "related_parties": [
           "SK海力士",
@@ -4749,11 +5026,12 @@
         "source_timezone": "CET",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-21 北京时间（当地时间 2026-11-21 CET）"
-      }
+      },
+      "storyline_title": "HBM4 / C-HBM4E 3nm 定制逻辑底座与韩厂组织重塑"
     },
     {
       "item_id": "INTEL-20261120-PM-001",
-      "storyline_cluster_id": "CLUSTER-2026-BASEDIE-NVIDIA-SPIL",
+      "storyline_cluster_id": "STORY-2026-COWOS-ECOSYSTEM",
       "captured_date": "2026-11-20",
       "captured_at_utc8": "2026-11-20 17:00",
       "batch": "17:00",
@@ -4833,7 +5111,6 @@
         "core_entities": [
           "NVIDIA",
           "矽品",
-          "SPIL",
           "景硕"
         ],
         "related_parties": [
@@ -4868,11 +5145,12 @@
         "source_timezone": "KST",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-20 北京时间（当地时间 2026-11-20 KST）"
-      }
+      },
+      "storyline_title": "台积电 CoWoS 演进上限与 OSAT 2.5D 外溢扩产"
     },
     {
       "item_id": "INTEL-20261120-AM-002",
-      "storyline_cluster_id": "CLUSTER-2026-TECH-SKH-SC26-MARS",
+      "storyline_cluster_id": "STORY-2026-SKH-CXL-MARS",
       "captured_date": "2026-11-20",
       "captured_at_utc8": "2026-11-20 08:00",
       "batch": "08:00",
@@ -4960,11 +5238,12 @@
         "source_timezone": "CST(US)",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-20 北京时间（当地时间 2026-11-20 CST(US)）"
-      }
+      },
+      "storyline_title": "SK海力士 CXL 混合内存池与 SOCAMM2 系统级演进"
     },
     {
       "item_id": "INTEL-20261120-AM-001",
-      "storyline_cluster_id": "CLUSTER-2026-EQP-SKH-BESI-HB",
+      "storyline_cluster_id": "STORY-2026-HB-BONDER",
       "captured_date": "2026-11-20",
       "captured_at_utc8": "2026-11-20 08:00",
       "batch": "08:00",
@@ -5070,7 +5349,8 @@
         "source_timezone": "UTC",
         "is_beijing_native": false,
         "subtitle_display": "2026-11-20 17:02 北京时间（当地时间 2026-11-20 09:02 UTC）"
-      }
+      },
+      "storyline_title": "16Hi+ HBM 混合键合设备战局：Besi vs 韩美第7工厂"
     }
   ],
   "fab_state_machine": [
@@ -5888,7 +6168,8 @@
       LAYOUT_VISUAL: '02 / FAB 8-STAGE MATRIX',
       LAYOUT_DEEPDIVE: '03 / DEEP RESEARCH WAR ROOM',
       LAYOUT_SWIMLANE: '04 / CAUSAL SUPPLY LINKAGE',
-      LAYOUT_BASELINES: '05 / STATEFUL WATCHLIST DB'
+      LAYOUT_BASELINES: '05 / STATEFUL WATCHLIST DB',
+      LAYOUT_DOSSIER: '06 / ENTITY & TECH DOSSIER'
     };
 
     const DIM_SHORT_LABELS = [
@@ -5914,13 +6195,20 @@
     let customDateStart = '';
     let customDateEnd = '';
 
-    // V5.0 速读与个人阅读状态
+    // V5.0/V6.0 速读、主线归并与全景档案状态
     let indexDensity = safeGetItem('semi_index_density') || 'COMFORT'; // 'COMFORT' | 'COMPACT'
+    let indexGroupMode = safeGetItem('semi_index_group_mode') || 'STORYLINE'; // 'FLAT' | 'STORYLINE'
     let indexSortMode = safeGetItem('semi_index_sort') || 'TIME'; // 'TIME' | 'GRADE'
     let indexReadFilter = 'ALL'; // 'ALL' | 'UNREAD' | 'STARRED'
     let isBriefCollapsed = (safeGetItem('semi_brief_collapsed') === 'true');
     let showAllAnchors = (safeGetItem('semi_show_all_anchors') === 'true');
     let isZenMode = false;
+
+    let currentDossierTrack = 'COMPANY'; // 'COMPANY' | 'TECH'
+    let selectedDossierId = 'ENT-SKH';
+    let dossierScopeMode = 'ALL_DB'; // 'ALL_DB' | 'WINDOW'
+    let dossierReturnClusterId = '';
+    const dynamicDossierMap = {};
 
     let readClusterIds = new Set(JSON.parse(safeGetItem('semi_read_ids') || '[]'));
     let starredClusterIds = new Set(JSON.parse(safeGetItem('semi_starred_ids') || '[]'));
@@ -6089,6 +6377,186 @@
           </div>
         </div>
       `;
+    }
+
+    // ========================================================================
+    // V6.0 双轨全景档案字典 (核心公司 + 关键技术专题) & 主线归并控制
+    // ========================================================================
+    const DOSSIER_CATALOG = [
+      // Track 1: 核心公司档案
+      { id: 'ENT-SKH', track: 'COMPANY', group: '国际存储原厂 (IDM)', title: 'SK海力士', subtitle: 'SK hynix · 000660.KS · HBM/DRAM/NAND', aliases: ['SK海力士', 'SK hynix', 'Solidigm'], keywords: ['SK海力士', 'SK hynix', 'Solidigm', 'M15X', '龙仁'] },
+      { id: 'ENT-SAMSUNG', track: 'COMPANY', group: '国际存储原厂 (IDM)', title: '三星电子', subtitle: 'Samsung · 005930.KS · 存储与代工', aliases: ['三星电子', 'Samsung', '三星'], keywords: ['三星电子', '三星', 'Samsung', 'VS-DRAM', '黄相准', '朴镇彪'] },
+      { id: 'ENT-MICRON', track: 'COMPANY', group: '国际存储原厂 (IDM)', title: '美光', subtitle: 'Micron · MU · DRAM/HBM/eSSD', aliases: ['美光', 'Micron', '美光 (Micron)'], keywords: ['美光', 'Micron', 'Mehrotra'] },
+      { id: 'ENT-SANDISK', track: 'COMPANY', group: '国际存储原厂 (IDM)', title: '闪迪', subtitle: 'SanDisk · SNDK · NAND/LTA/HBF', aliases: ['闪迪', 'SanDisk', 'Western Digital', '西数'], keywords: ['闪迪', 'SanDisk', 'Goekeler', 'Bisoso'] },
+      { id: 'ENT-KIOXIA', track: 'COMPANY', group: '国际存储原厂 (IDM)', title: '铠侠', subtitle: 'Kioxia · 285A.T · BiCS/XL-FLASH', aliases: ['铠侠', 'Kioxia'], keywords: ['铠侠', 'Kioxia', 'XL-FLASH', 'XD8'] },
+      { id: 'ENT-CXMT', track: 'COMPANY', group: '本土存储与生态', title: '长鑫存储', subtitle: 'CXMT · 国产 DRAM / HBM3E', aliases: ['长鑫存储', 'CXMT', '翱捷科技'], keywords: ['长鑫存储', 'CXMT', '翱捷'] },
+      { id: 'ENT-YMTC', track: 'COMPANY', group: '本土存储与生态', title: '长江存储', subtitle: 'YMTC · Xtacking 3D NAND', aliases: ['长江存储', 'YMTC'], keywords: ['长江存储', 'YMTC', 'Xtacking'] },
+      { id: 'ENT-TSMC', track: 'COMPANY', group: '晶圆代工与先进封测', title: '台积电', subtitle: 'TSMC · 2330.TW · N3P Base Die / CoWoS', aliases: ['台积电', 'TSMC'], keywords: ['台积电', 'TSMC', 'CoWoS', 'N3P'] },
+      { id: 'ENT-OSAT', track: 'COMPANY', group: '晶圆代工与先进封测', title: '日月光 / 矽品 / 力成', subtitle: 'ASE · SPIL · PTI · 2.5D/FOPLP 封测群', aliases: ['日月光投控', '矽品', '力成', 'Amkor', '沛顿', '沛顿 / 力成', '景硕'], keywords: ['日月光', '矽品', 'SPIL', 'FOCoS', '力成', '沛顿', 'Amkor', '景硕'] },
+      { id: 'ENT-HB-EQP', track: 'COMPANY', group: '核心半导体设备', title: 'Besi / 韩美半导体', subtitle: 'Besi · Hanmi · HBM 键合机双雄', aliases: ['Besi', '韩美半导体', 'Hanmi', '韩华精密', 'ASMPT'], keywords: ['Besi', '韩美半导体', 'Hanmi', '第7工厂', '第 7 工厂', '韩华精密'] },
+      { id: 'ENT-WFE', track: 'COMPANY', group: '核心半导体设备', title: 'ASML / 应用材料 / 泛林', subtitle: 'ASML · AMAT · Lam · 前道光刻与刻蚀沉积', aliases: ['ASML', 'Applied Materials', 'Lam Research'], keywords: ['ASML', 'EUV', 'Applied Materials', 'Lam Research'] },
+      { id: 'ENT-AI-SYSTEM', track: 'COMPANY', group: 'AI 算力与定制终端', title: 'NVIDIA / AWS / 华为昇腾', subtitle: 'Rubin · Trainium3/4 · Ascend 950', aliases: ['NVIDIA', 'AWS', 'Google', '华为', '昇腾'], keywords: ['NVIDIA', 'Rubin', 'AWS', 'Trainium', '昇腾', 'Ascend 950', 'TPU 8i'] },
+      { id: 'ENT-PHISON', track: 'COMPANY', group: '主控与内存互连芯片', title: '群联电子', subtitle: 'Phison · 8299.TWO · AI 计算存储主控', aliases: ['群联电子', 'Phison'], keywords: ['群联', 'Phison', 'aiDAPTIV'] },
+
+      // Track 2: 关键技术与产业专题档案
+      { id: 'TECH-HBM4', track: 'TECH', group: '核心存储与封装技术专题', title: 'HBM4 与定制 Base Die', subtitle: 'N3P/N12 底座 · 2048/4096-DQ · Custom HBM', aliases: ['HBM4', 'C-HBM4E', 'Custom HBM'], keywords: ['HBM4', 'C-HBM4E', 'Base Die', '4096-DQ', 'HiBL', 'HiZQ', 'Custom HBM', 'HBM3E'] },
+      { id: 'TECH-HBF', track: 'TECH', group: '核心存储与封装技术专题', title: 'HBF 高带宽闪存与计算 eSSD', subtitle: '512GB HBF · XL-FLASH · NPU-SSD · SLC', aliases: ['HBF', '高带宽闪存'], keywords: ['HBF', '高带宽闪存', 'XL-FLASH', 'SCADA', '计算存储', 'SLC NAND'] },
+      { id: 'TECH-COWOS', track: 'TECH', group: '核心存储与封装技术专题', title: 'CoWoS 与 2.5D 外溢生态', subtitle: '24-HBM 上限 · FOCoS · Turnkey 中介层', aliases: ['CoWoS', 'FOCoS'], keywords: ['CoWoS', 'FOCoS', '2.5D', '中介层', 'ABF 载板'] },
+      { id: 'TECH-HYBRID-BOND', track: 'TECH', group: '核心存储与封装技术专题', title: 'W2W 混合键合与 TC Bonder', subtitle: '16Hi+ 无凸点键合 · 100nm 对准精度', aliases: ['混合键合', 'Hybrid Bonding'], keywords: ['混合键合', 'Hybrid Bonding', 'W2W', '键合机', 'Besi', '第7工厂', '第 7 工厂'] },
+      { id: 'TECH-3D-CELL', track: 'TECH', group: '核心存储与封装技术专题', title: '3D DRAM 与 500+层 NAND', subtitle: '16层 VS-DRAM · 500+层 NAND · Xtacking', aliases: ['3D DRAM', 'VS-DRAM'], keywords: ['3D DRAM', 'VS-DRAM', '500+ 层', '500+层', 'Xtacking', 'V9 NAND', '240+ 层'] },
+      { id: 'TECH-CXL-POOL', track: 'TECH', group: '核心存储与封装技术专题', title: 'CXL 内存池化与 SOCAMM', subtitle: 'KV Cache 卸载 · SOCAMM2 · SRAM 协同', aliases: ['CXL', 'SOCAMM2'], keywords: ['CXL', 'SOCAMM', 'MARS', '内存池', 'Trainium3SR'] },
+      { id: 'TECH-LTA-POLICY', track: 'TECH', group: '商业范式与贸易政策专题', title: '多年期底价 LTA 与 §301 关税', subtitle: '80% 底价毛利锁单 · 履约担保 · USTR/MATCH', aliases: ['LTA', 'USTR'], keywords: ['LTA', '长期合约', '长约', '§301', 'USTR', 'MATCH 法案', 'WSTS'] }
+    ];
+
+    function getAllDossierEntries() {
+      return [...DOSSIER_CATALOG, ...Object.values(dynamicDossierMap)];
+    }
+
+    function clusterMatchesDossier(cluster, entry) {
+      const f15 = cluster.legacy_15_fields || {};
+      const clusterEntities = [...(f15.core_entities || []), ...(f15.related_parties || [])].map(s => String(s).toLowerCase());
+      for (const al of (entry.aliases || [])) {
+        const low = al.toLowerCase();
+        if (clusterEntities.some(ce => ce === low || ce.includes(low) || low.includes(ce))) {
+          return true;
+        }
+      }
+      const fullBlob = [
+        cluster.title,
+        cluster.storyline_title,
+        cluster.chief_insight,
+        ...(cluster.verified_facts || []),
+        ...(cluster.planned_guidance || []),
+        f15.subcategory,
+        f15.quote_spec
+      ].join(' ').toLowerCase();
+      return (entry.keywords || []).some(kw => fullBlob.includes(kw.toLowerCase()));
+    }
+
+    function openEntityDossier(rawName, fromItemId) {
+      const clean = String(rawName || '').trim();
+      if (!clean || clean === '无') return;
+      const low = clean.toLowerCase();
+      let matched = DOSSIER_CATALOG.find(e =>
+        e.id.toLowerCase() === low ||
+        e.title.toLowerCase() === low ||
+        (e.aliases || []).some(a => a.toLowerCase() === low || low.includes(a.toLowerCase()) || a.toLowerCase().includes(low))
+      );
+      if (!matched) {
+        const dynId = 'DYN-' + clean;
+        if (!dynamicDossierMap[dynId]) {
+          dynamicDossierMap[dynId] = {
+            id: dynId,
+            track: 'COMPANY',
+            group: '动态穿透主体',
+            title: clean,
+            subtitle: '全库实体动态穿透档案',
+            aliases: [clean],
+            keywords: [clean]
+          };
+        }
+        matched = dynamicDossierMap[dynId];
+      }
+      if (fromItemId) {
+        dossierReturnClusterId = fromItemId;
+      } else if (currentLayout === 'LAYOUT_SPLIT' && selectedClusterId) {
+        dossierReturnClusterId = selectedClusterId;
+      }
+      currentDossierTrack = matched.track;
+      selectedDossierId = matched.id;
+      switchLayout('LAYOUT_DOSSIER');
+    }
+
+    function returnFromDossier() {
+      if (dossierReturnClusterId) {
+        selectCluster(dossierReturnClusterId);
+      } else {
+        switchLayout('LAYOUT_SPLIT');
+      }
+    }
+
+    function setDossierTrack(track) {
+      currentDossierTrack = track;
+      const list = getAllDossierEntries().filter(e => e.track === track);
+      if (list.length > 0 && !list.some(e => e.id === selectedDossierId)) {
+        selectedDossierId = list[0].id;
+      }
+      renderCurrentView();
+    }
+
+    function selectDossier(dossierId) {
+      selectedDossierId = dossierId;
+      renderCurrentView();
+      const mainPane = document.getElementById('dossierMainPane');
+      if (mainPane) mainPane.scrollTop = 0;
+    }
+
+    function setDossierScope(mode) {
+      dossierScopeMode = mode;
+      renderCurrentView();
+    }
+
+    // 获取某条 storyline_cluster_id 在全库中的完整跨期节点（按日期从旧到新排列用于演进链）
+    function getStorylineThreadGlobal(storylineId) {
+      if (!storylineId) return [];
+      return appData.clusters
+        .filter(c => c.storyline_cluster_id === storylineId)
+        .slice()
+        .sort((a, b) => {
+          const da = resolveCapturedDate(a) + ' ' + (a.batch || '');
+          const db = resolveCapturedDate(b) + ' ' + (b.batch || '');
+          return da.localeCompare(db);
+        });
+    }
+
+    // 将当前列表按 indexGroupMode ('FLAT' | 'STORYLINE') 组装为左栏展示项
+    function buildDisplayIndexEntries(clusters) {
+      if (indexGroupMode !== 'STORYLINE') {
+        return clusters.map(c => {
+          const allThread = getStorylineThreadGlobal(c.storyline_cluster_id);
+          return {
+            head: c,
+            windowMembers: [c],
+            globalThreadCount: allThread.length || 1,
+            storylineTitle: c.storyline_title || ''
+          };
+        });
+      }
+      const groups = [];
+      const mapBySid = new Map();
+      clusters.forEach(c => {
+        const sid = c.storyline_cluster_id || c.item_id;
+        if (!mapBySid.has(sid)) {
+          const allThread = getStorylineThreadGlobal(sid);
+          const entry = {
+            head: c,
+            windowMembers: [c],
+            globalThreadCount: allThread.length || 1,
+            storylineTitle: c.storyline_title || ''
+          };
+          mapBySid.set(sid, entry);
+          groups.push(entry);
+        } else {
+          mapBySid.get(sid).windowMembers.push(c);
+        }
+      });
+      return groups;
+    }
+
+    function setIndexGroupMode(mode) {
+      indexGroupMode = mode;
+      safeSetItem('semi_index_group_mode', mode);
+      renderCurrentView();
+    }
+
+    function selectClusterInThread(itemId) {
+      if (!itemId) return;
+      selectedClusterId = itemId;
+      markClusterRead(itemId);
+      renderExecBriefStrip();
+      renderCurrentView();
+      const pane = document.getElementById('articleReadingPane');
+      if (pane) pane.scrollTop = 0;
     }
 
     // ========================================================================
@@ -6623,15 +7091,21 @@
           return;
         }
         if (currentLayout === 'LAYOUT_SPLIT' && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'j' || e.key === 'k')) {
-          const list = getFilteredClusters();
-          if (list.length < 2) return;
-          const idx = list.findIndex(c => c.item_id === selectedClusterId);
+          const entries = buildDisplayIndexEntries(getFilteredClusters());
+          if (entries.length < 2) return;
+          const curObj = appData.clusters.find(x => x.item_id === selectedClusterId);
+          const curSid = curObj ? curObj.storyline_cluster_id : '';
+          let idx = entries.findIndex(en =>
+            en.head.item_id === selectedClusterId ||
+            (indexGroupMode === 'STORYLINE' && curSid && en.head.storyline_cluster_id === curSid)
+          );
+          if (idx < 0) idx = 0;
           if (e.key === 'ArrowDown' || e.key === 'j') {
             e.preventDefault();
-            selectCluster(list[(idx + 1) % list.length].item_id);
+            selectCluster(entries[(idx + 1) % entries.length].head.item_id);
           } else if (e.key === 'ArrowUp' || e.key === 'k') {
             e.preventDefault();
-            selectCluster(list[(idx - 1 + list.length) % list.length].item_id);
+            selectCluster(entries[(idx - 1 + entries.length) % entries.length].head.item_id);
           }
         }
       });
@@ -6682,7 +7156,7 @@
       if (!grid) return;
 
       const ps = (appData.meta && appData.meta.last_patrol_status) || {};
-      if (modeEl) modeEl.innerText = ps.mode || 'V5.0';
+      if (modeEl) modeEl.innerText = ps.mode || 'V6.0';
 
       grid.innerHTML = `
         <div class="telemetry-cell">
@@ -6746,7 +7220,7 @@
       if (previewEl) {
         const stateObj = {
           github_repo: 'mrenduring-TSC/semi-intel-hub',
-          version: '5.0.0-Gemini4-SpeedReader',
+          version: '6.0.0-Gemini4-EntityDossier',
           schedule_batches_utc8: ['08:00', '20:00'],
           plan_a_enabled: appData.meta.plan_a_enabled,
           api_key_config: {
@@ -6772,6 +7246,11 @@
     function renderCurrentView() {
       const container = document.getElementById('viewContainer');
       const clusters = getFilteredClusters();
+
+      if (currentLayout === 'LAYOUT_DOSSIER') {
+        renderDossierView(container);
+        return;
+      }
 
       if (currentLayout === 'LAYOUT_BASELINES') {
         renderBaselinesIndexView(container);
@@ -6811,7 +7290,14 @@
     // VIEW 01: 晨会精读 · 双密度目录 + 等宽提亮与锚点折叠阅读器
     // ========================================================================
     function renderSplitView(container, clusters) {
-      const currentItem = clusters.find(c => c.item_id === selectedClusterId) || clusters[0];
+      let currentItem = clusters.find(c => c.item_id === selectedClusterId);
+      if (!currentItem && selectedClusterId) {
+        const globalHit = appData.clusters.find(c => c.item_id === selectedClusterId);
+        if (globalHit && globalHit.storyline_cluster_id && clusters.some(c => c.storyline_cluster_id === globalHit.storyline_cluster_id)) {
+          currentItem = globalHit;
+        }
+      }
+      if (!currentItem) currentItem = clusters[0];
       selectedClusterId = currentItem.item_id;
       markClusterRead(currentItem.item_id);
       const todayStr = getTodayUtc8Str();
@@ -6821,12 +7307,24 @@
       const unreadCnt = windowPool.filter(c => !readClusterIds.has(c.item_id)).length;
       const starredCnt = windowPool.filter(c => starredClusterIds.has(c.item_id)).length;
 
-      const leftItemsHtml = clusters.map((c, idx) => {
-        const isActive = (c.item_id === currentItem.item_id) ? 'active' : '';
-        const isRead = readClusterIds.has(c.item_id);
-        const isStarred = starredClusterIds.has(c.item_id);
+      const displayEntries = buildDisplayIndexEntries(clusters);
+      const storylineCountInWindow = new Set(clusters.map(c => c.storyline_cluster_id || c.item_id)).size;
+
+      const leftItemsHtml = displayEntries.map((entry, idx) => {
+        const c = entry.head;
+        const threadTotal = entry.globalThreadCount || 1;
+        const isCurrentSid = Boolean(
+          c.item_id === currentItem.item_id ||
+          (indexGroupMode === 'STORYLINE' && c.storyline_cluster_id && c.storyline_cluster_id === currentItem.storyline_cluster_id)
+        );
+        const isActive = isCurrentSid ? 'active' : '';
+        const isRead = entry.windowMembers.every(m => readClusterIds.has(m.item_id));
+        const isStarred = entry.windowMembers.some(m => starredClusterIds.has(m.item_id));
         const capDate = resolveCapturedDate(c);
         const isTodayNew = (capDate === todayStr);
+        const threadBadgeHtml = threadTotal > 1
+          ? `<span class="storyline-count-badge" title="同一事件主线跨全库共 ${threadTotal} 期演进">演进×${threadTotal}</span>`
+          : '';
 
         if (indexDensity === 'COMPACT') {
           return `
@@ -6836,13 +7334,20 @@
               <span class="index-folio-no">${pad2(idx + 1)}</span>
               <span class="meta-tag meta-tag--grade-${escapeHtml(c.confidence_grade)}" style="justify-content:center;padding:0 3px;">${escapeHtml(c.confidence_grade)}</span>
               <span class="compact-title">${escapeHtml(c.title)}</span>
-              <span class="index-item-date">${escapeHtml(capDate.slice(5))}</span>
+              <span style="display:inline-flex;align-items:center;gap:4px;">
+                ${threadTotal > 1 ? `<span class="storyline-count-badge">×${threadTotal}</span>` : ''}
+                <span class="index-item-date">${escapeHtml(capDate.slice(5))}</span>
+              </span>
             </article>
           `;
         }
 
         const newTag = isTodayNew ? '<span class="meta-tag meta-tag--new">今日</span>' : '';
         const deepTag = c.need_deep_research ? '<span class="meta-tag meta-tag--deep">深研</span>' : '';
+        const storylineLine = (indexGroupMode === 'STORYLINE' && threadTotal > 1 && entry.storylineTitle)
+          ? `<div class="index-storyline-kicker"><span>主线 · ${escapeHtml(entry.storylineTitle)}</span></div>`
+          : '';
+
         return `
           <article class="index-item ${isActive} ${isRead ? 'is-read' : ''}" onclick="selectCluster('${escapeHtml(c.item_id)}')">
             <div class="index-item-meta">
@@ -6851,12 +7356,14 @@
                 <button type="button" class="star-btn ${isStarred ? 'starred' : ''}" onclick="toggleStarCluster(event, '${escapeHtml(c.item_id)}')" title="标星重点 (快捷键 S)">${isStarred ? '★' : '☆'}</button>
                 <span class="index-folio-no">${pad2(idx + 1)}</span>
                 ${newTag}
+                ${threadBadgeHtml}
                 <span class="meta-tag meta-tag--grade-${escapeHtml(c.confidence_grade)}">${escapeHtml(c.confidence_grade)}级</span>
                 <span class="meta-tag">${escapeHtml(c.dimension_label)}</span>
                 ${deepTag}
               </div>
               <span class="index-item-date">入库 ${escapeHtml(capDate)}</span>
             </div>
+            ${storylineLine}
             <h3 class="index-item-title">${escapeHtml(c.title)}</h3>
             <div class="index-item-pub">发布: ${escapeHtml(getPublishedSubtitle(c))}</div>
             <p class="index-item-excerpt">${escapeHtml(c.chief_insight)}</p>
@@ -6960,6 +7467,44 @@
       const curCapDate = resolveCapturedDate(currentItem);
       const isCurStarred = starredClusterIds.has(currentItem.item_id);
 
+      // 实体一键穿透标签条 (核心主体 + 关联方)
+      const coreEnts = (f15.core_entities || []).filter(x => x && x !== '无');
+      const relEnts = (f15.related_parties || []).filter(x => x && x !== '无' && !coreEnts.includes(x));
+      const entityPillsHtml = [
+        ...coreEnts.map(ent => `<button type="button" class="entity-jump-pill" onclick="openEntityDossier('${escapeHtml(ent)}', '${escapeHtml(currentItem.item_id)}')" title="点击穿透查看 ${escapeHtml(ent)} 全景档案">${escapeHtml(ent)} <span class="mono" style="font-size:10px;">↗</span></button>`),
+        ...relEnts.map(ent => `<button type="button" class="entity-jump-pill is-related" onclick="openEntityDossier('${escapeHtml(ent)}', '${escapeHtml(currentItem.item_id)}')" title="关联方：点击穿透查看 ${escapeHtml(ent)} 全景档案">${escapeHtml(ent)} <span class="mono" style="font-size:10px;">↗</span></button>`)
+      ].join('');
+
+      // 同主线跨期演进链 (当全库同一 storyline_cluster_id >= 2 期时常驻展示)
+      const threadNodes = getStorylineThreadGlobal(currentItem.storyline_cluster_id);
+      let storylineThreadHtml = '';
+      if (threadNodes.length > 1) {
+        const stTitle = currentItem.storyline_title || currentItem.storyline_cluster_id;
+        const nodesHtml = threadNodes.map((node, nIdx) => {
+          const isCurNode = (node.item_id === currentItem.item_id);
+          const nDate = resolveCapturedDate(node);
+          return `
+            <button type="button" class="storyline-node-btn ${isCurNode ? 'is-current' : ''}" onclick="selectClusterInThread('${escapeHtml(node.item_id)}')">
+              <span class="mono" style="font-size:11px;color:${isCurNode ? 'var(--accent)' : 'var(--ink-3)'};font-weight:600;">第 ${nIdx + 1}/${threadNodes.length} 期</span>
+              <span class="mono" style="font-size:11px;color:var(--ink-3);">${escapeHtml(nDate)}</span>
+              <span class="meta-tag meta-tag--grade-${escapeHtml(node.confidence_grade)}" style="justify-content:center;padding:0 3px;">${escapeHtml(node.confidence_grade)}</span>
+              <span style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(node.title)}</span>
+              <span class="mono storyline-node-status" style="font-size:10.5px;color:${isCurNode ? 'var(--accent)' : 'var(--ink-3)'};">${isCurNode ? '● 当前阅读' : '切换对比 →'}</span>
+            </button>
+          `;
+        }).join('');
+
+        storylineThreadHtml = `
+          <section class="storyline-thread-box" aria-label="同事件主线跨期演进链">
+            <div class="section-kicker" style="margin-bottom:4px;">
+              <span style="color:var(--accent);">STORYLINE EVOLUTION · 同主线跨期演进：${escapeHtml(stTitle)}</span>
+              <span>全库共 ${threadNodes.length} 期串联 · 点击任意节点对比阅读</span>
+            </div>
+            <div class="storyline-node-list">${nodesHtml}</div>
+          </section>
+        `;
+      }
+
       let vaultActionHtml = '';
       if (dv.should_download) {
         vaultActionHtml = `
@@ -6979,6 +7524,11 @@
                 <div class="mini-seg" title="切换目录密度">
                   <button type="button" class="mini-seg-btn ${indexDensity === 'COMFORT' ? 'active' : ''}" onclick="setIndexDensity('COMFORT')">摘要</button>
                   <button type="button" class="mini-seg-btn ${indexDensity === 'COMPACT' ? 'active' : ''}" onclick="setIndexDensity('COMPACT')">紧凑</button>
+                </div>
+
+                <div class="mini-seg" title="切换按单篇平铺或按同一事件主线折叠归并">
+                  <button type="button" class="mini-seg-btn ${indexGroupMode === 'FLAT' ? 'active' : ''}" onclick="setIndexGroupMode('FLAT')">单篇(${clusters.length})</button>
+                  <button type="button" class="mini-seg-btn ${indexGroupMode === 'STORYLINE' ? 'active' : ''}" onclick="setIndexGroupMode('STORYLINE')">主线(${storylineCountInWindow})</button>
                 </div>
 
                 <div class="mini-seg" title="按阅读与星标过滤">
@@ -7022,6 +7572,15 @@
                 <span class="article-subtitle-time">发布时间：${escapeHtml(getPublishedSubtitle(currentItem))}</span>
                 <span>来源：${escapeHtml(f15.source || '')} · 抓取入库：${escapeHtml(curCapDate)} (${escapeHtml(currentItem.batch)})</span>
               </div>
+
+              ${entityPillsHtml ? `
+                <div class="entity-jump-bar">
+                  <span class="entity-jump-label">标的穿透 DOSSIER:</span>
+                  ${entityPillsHtml}
+                </div>
+              ` : ''}
+
+              ${storylineThreadHtml}
 
               <section class="insight-lede-block">
                 <div class="section-kicker">
@@ -7105,8 +7664,8 @@
                   <div class="spec-cell"><span class="spec-key">01 子类别</span><span>${escapeHtml(f15.subcategory)}</span></div>
                   <div class="spec-cell"><span class="spec-key">02 信息形态</span><span>${escapeHtml(f15.info_form)}</span></div>
                   <div class="spec-cell"><span class="spec-key">03 信息类型</span><span>${escapeHtml(f15.info_type)}</span></div>
-                  <div class="spec-cell"><span class="spec-key">04 核心主体</span><span>${escapeHtml((f15.core_entities || []).join('、'))}</span></div>
-                  <div class="spec-cell"><span class="spec-key">05 关联方</span><span>${escapeHtml((f15.related_parties || []).join('、'))}</span></div>
+                  <div class="spec-cell"><span class="spec-key">04 核心主体</span><span style="display:flex;gap:4px;flex-wrap:wrap;">${coreEnts.map(ent => `<button type="button" class="entity-jump-pill" style="height:20px;font-size:11px;" onclick="openEntityDossier('${escapeHtml(ent)}', '${escapeHtml(currentItem.item_id)}')">${escapeHtml(ent)} ↗</button>`).join('') || '-'}</span></div>
+                  <div class="spec-cell"><span class="spec-key">05 关联方</span><span style="display:flex;gap:4px;flex-wrap:wrap;">${relEnts.length > 0 ? relEnts.map(ent => `<button type="button" class="entity-jump-pill is-related" style="height:20px;font-size:11px;" onclick="openEntityDossier('${escapeHtml(ent)}', '${escapeHtml(currentItem.item_id)}')">${escapeHtml(ent)} ↗</button>`).join('') : '无'}</span></div>
                   <div class="spec-cell"><span class="spec-key">06 抓取入库</span><span class="mono">${escapeHtml(curCapDate)} (${escapeHtml(currentItem.batch)})</span></div>
                   <div class="spec-cell"><span class="spec-key">07 发布时间</span><span class="mono">${escapeHtml(getPublishedSubtitle(currentItem))}</span></div>
                   <div class="spec-cell"><span class="spec-key">08 来源机构</span><span>${escapeHtml(f15.source)}</span></div>
@@ -7153,7 +7712,7 @@
             <div class="fab-row-top">
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span class="mono" style="font-size:12px;color:var(--ink-3);">${pad2(fIdx + 1)}</span>
-                <span class="meta-tag">${escapeHtml(fab.company)}</span>
+                <button type="button" class="entity-jump-pill" onclick="openEntityDossier('${escapeHtml(fab.company)}')" title="点击穿透 ${escapeHtml(fab.company)} 全景档案">${escapeHtml(fab.company)} ↗</button>
                 <span class="meta-tag">${escapeHtml(fab.category)}</span>
                 <strong style="font-size:16px;color:var(--ink);">${escapeHtml(fab.fab_name)}</strong>
               </div>
@@ -7433,6 +7992,338 @@
     }
 
     // ========================================================================
+    // VIEW 06: 核心公司与关键技术专题「双轨全景档案」 (Entity & Tech Dossier)
+    // ========================================================================
+    function getDossierMatchedClusters(entry) {
+      const sourcePool = (dossierScopeMode === 'WINDOW') ? getWindowBaseClusters() : appData.clusters;
+      return sourcePool
+        .filter(c => clusterMatchesDossier(c, entry))
+        .slice()
+        .sort((a, b) => {
+          const da = resolveCapturedDate(b) + ' ' + (b.batch || '');
+          const db = resolveCapturedDate(a) + ' ' + (a.batch || '');
+          return da.localeCompare(db);
+        });
+    }
+
+    function getDossierMatchedFabs(entry) {
+      const fabs = appData.fab_state_machine || [];
+      return fabs.filter(fab => {
+        const blob = `${fab.company} ${fab.category} ${fab.fab_name} ${fab.verified_detail}`.toLowerCase();
+        const aliasHit = (entry.aliases || []).some(a => blob.includes(a.toLowerCase()));
+        if (aliasHit) return true;
+        if (entry.track === 'TECH') {
+          return (entry.keywords || []).some(k => blob.includes(k.toLowerCase()));
+        }
+        return false;
+      });
+    }
+
+    function getDossierMatchedBaselines(entry) {
+      return (baselinesData || []).filter(b => {
+        const blob = [b.title, b.verified_baseline, ...(b.entities || []), ...(b.keywords || [])].join(' ').toLowerCase();
+        if ((entry.aliases || []).some(a => blob.includes(a.toLowerCase()))) return true;
+        if (entry.track === 'TECH') {
+          return (entry.keywords || []).some(k => blob.includes(k.toLowerCase()));
+        }
+        return false;
+      });
+    }
+
+    function renderDossierView(container) {
+      const allEntries = getAllDossierEntries();
+      const companyEntries = allEntries.filter(e => e.track === 'COMPANY');
+      const techEntries = allEntries.filter(e => e.track === 'TECH');
+      const activeTrackList = (currentDossierTrack === 'TECH') ? techEntries : companyEntries;
+
+      let currentDossier = allEntries.find(e => e.id === selectedDossierId) || activeTrackList[0] || allEntries[0];
+      selectedDossierId = currentDossier.id;
+
+      // 按分组构建左栏目录
+      const groupedNav = new Map();
+      activeTrackList.forEach(e => {
+        const grp = e.group || '全景档案';
+        if (!groupedNav.has(grp)) groupedNav.set(grp, []);
+        groupedNav.get(grp).push(e);
+      });
+
+      let navHtml = '';
+      groupedNav.forEach((items, grpName) => {
+        navHtml += `<div class="dossier-group-head">${escapeHtml(grpName)}</div>`;
+        items.forEach(item => {
+          const cnt = getDossierMatchedClusters(item).length;
+          const isAct = (item.id === currentDossier.id) ? 'active' : '';
+          navHtml += `
+            <div class="dossier-nav-item ${isAct}" onclick="selectDossier('${escapeHtml(item.id)}')">
+              <div style="min-width:0;">
+                <div style="font-size:13.8px;font-weight:600;color:var(--ink);">${escapeHtml(item.title)}</div>
+                <div class="mono" style="font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(item.subtitle || '')}</div>
+              </div>
+              <span class="meta-tag ${cnt > 0 ? 'meta-tag--grade-A' : ''}">${pad2(cnt)}</span>
+            </div>
+          `;
+        });
+      });
+
+      const matchedClusters = getDossierMatchedClusters(currentDossier);
+      const matchedFabs = getDossierMatchedFabs(currentDossier);
+      const matchedBaselines = getDossierMatchedBaselines(currentDossier);
+      const highGradeCnt = matchedClusters.filter(c => c.confidence_grade === 'S' || c.confidence_grade === 'A').length;
+      const distinctStorylines = new Set(matchedClusters.map(c => c.storyline_cluster_id || c.item_id)).size;
+      const openTickets = matchedClusters.filter(c => c.need_deep_research && c.deep_research_ticket);
+
+      // 1. 首席洞察演进时间轴
+      const synthesisRowsHtml = matchedClusters.map(c => {
+        const capD = resolveCapturedDate(c);
+        return `
+          <div class="dossier-timeline-row">
+            <div>
+              <div class="mono" style="font-size:11px;font-weight:600;color:var(--ink);">${escapeHtml(capD)}</div>
+              <span class="meta-tag meta-tag--grade-${escapeHtml(c.confidence_grade)}" style="margin-top:3px;">${escapeHtml(c.confidence_grade)}级</span>
+            </div>
+            <div>
+              <div style="font-size:14.2px;font-weight:600;color:var(--ink);margin-bottom:3px;">${escapeHtml(c.title)}</div>
+              <div style="font-size:13.4px;line-height:1.6;color:var(--ink-2);">${highlightMetricsInEscapedHtml(escapeHtml(c.chief_insight))}</div>
+            </div>
+            <div>
+              <button type="button" class="ed-btn" onclick="selectCluster('${escapeHtml(c.item_id)}')">精读 →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 2. 关联晶圆厂 8 阶段状态机摘要 + 动态复核基线
+      const stages = ['01规划', '02环评', '03土建', '04洁净室', '05进机', '06投片', '07验证', '08量产'];
+      const fabsHtml = matchedFabs.map(fab => {
+        const cells = stages.map((st, idx) => {
+          const n = idx + 1;
+          let cls = '';
+          if (fab.current_stage === 0) cls = (n === 1) ? 'is-falsified' : '';
+          else if (n < fab.current_stage) cls = 'is-reached';
+          else if (n === fab.current_stage) cls = 'is-current';
+          return `<div class="fab-stage-cell ${cls}" style="padding:4px 3px;font-size:10px;">${st}</div>`;
+        }).join('');
+        return `
+          <div style="padding:10px 0;border-bottom:1px solid var(--rule);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <strong>${escapeHtml(fab.company)} · ${escapeHtml(fab.fab_name)}</strong>
+              <span class="meta-tag ${fab.current_stage === 0 ? 'meta-tag--deep' : 'meta-tag--grade-A'}">${escapeHtml((fab.status_badge || '').replace(/^[^\w\u4e00-\u9fa5]+/, ''))}</span>
+            </div>
+            <div class="fab-stage-grid" style="margin-bottom:6px;">${cells}</div>
+            <div style="font-size:13px;color:var(--ink-2);">${highlightMetricsInEscapedHtml(escapeHtml(fab.verified_detail))}</div>
+          </div>
+        `;
+      }).join('');
+
+      const targetDate = getTodayUtc8Str();
+      const baselinesHtml = matchedBaselines.map(b => {
+        const isAct = Boolean(b.always_active || (b.active_from <= targetDate && targetDate <= b.active_to));
+        return `
+          <div style="padding:8px 0;border-bottom:1px solid var(--rule);font-size:13px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:3px;">
+              <span style="font-weight:600;color:var(--ink);">${escapeHtml(b.baseline_id)} · ${escapeHtml(b.title)}</span>
+              <span class="meta-tag ${isAct ? 'meta-tag--grade-S' : ''}">${isAct ? '● 当期唤醒' : '○ 休眠等待'}</span>
+            </div>
+            <div style="color:var(--ink-2);">${highlightMetricsInEscapedHtml(escapeHtml(b.verified_baseline))}</div>
+          </div>
+        `;
+      }).join('');
+
+      // 3. 已证实硬事实 vs 原厂规划指引 (严格物理分栏隔离)
+      const allFactsRows = [];
+      const allPlansRows = [];
+      const redlineSet = new Set();
+      matchedClusters.forEach(c => {
+        const capD = resolveCapturedDate(c).slice(5);
+        (c.verified_facts || []).forEach((f, idx) => {
+          allFactsRows.push(`
+            <li style="grid-template-columns:46px 1fr;">
+              <span class="item-no">${escapeHtml(capD)}</span>
+              ${renderRichFactItemHtml(f, `dos-${c.item_id}-f${idx}`)}
+            </li>
+          `);
+        });
+        (c.planned_guidance || []).forEach(p => {
+          allPlansRows.push(`
+            <li style="grid-template-columns:46px 1fr;">
+              <span class="item-no">${escapeHtml(capD)}</span>
+              <div>${highlightMetricsInEscapedHtml(escapeHtml(p))}</div>
+            </li>
+          `);
+        });
+        const rl = (c.delta_vs_baseline || {}).guardrail_redline;
+        if (rl) redlineSet.add(rl);
+      });
+
+      const ticketsHtml = openTickets.map(c => {
+        const tk = c.deep_research_ticket;
+        return `
+          <div style="padding:9px 12px;border:1px solid var(--signal);background:var(--paper);margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+              <span class="meta-tag meta-tag--deep">${escapeHtml(tk.ticket_id)}</span>
+              <button type="button" class="mini-seg-btn" onclick="selectCluster('${escapeHtml(c.item_id)}')">打开工单原卡 →</button>
+            </div>
+            <div style="font-size:13.5px;font-weight:600;color:var(--ink);">${highlightMetricsInEscapedHtml(escapeHtml(tk.core_question))}</div>
+          </div>
+        `;
+      }).join('');
+
+      const redlinesHtml = [...redlineSet].map(rl => `
+        <div class="guardrail-strip" style="margin-top:8px;">
+          <div class="guardrail-text" style="font-size:13px;">${highlightMetricsInEscapedHtml(escapeHtml(rl))}</div>
+        </div>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="dossier-spread">
+          <aside class="dossier-nav-pane" aria-label="双轨全景档案目录">
+            <div class="dossier-track-bar">
+              <button type="button" class="dossier-track-btn ${currentDossierTrack === 'COMPANY' ? 'active' : ''}" onclick="setDossierTrack('COMPANY')">核心公司 (${companyEntries.length})</button>
+              <button type="button" class="dossier-track-btn ${currentDossierTrack === 'TECH' ? 'active' : ''}" onclick="setDossierTrack('TECH')">技术专题 (${techEntries.length})</button>
+            </div>
+            <div>${navHtml}</div>
+          </aside>
+
+          <section class="dossier-main-pane" id="dossierMainPane">
+            <div style="max-width:980px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:12px;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  ${dossierReturnClusterId ? `<button type="button" class="ed-btn" onclick="returnFromDossier()">← 返回刚才研报</button>` : ''}
+                  <span class="meta-tag meta-tag--grade-S">${currentDossier.track === 'TECH' ? 'TECH TRACK DOSSIER' : 'COMPANY DOSSIER'}</span>
+                  <span class="mono" style="font-size:11.5px;color:var(--ink-3);">${escapeHtml(currentDossier.group || '')}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <div class="mini-seg" title="选择穿透全库历史或仅限顶部时间窗">
+                    <button type="button" class="mini-seg-btn ${dossierScopeMode === 'ALL_DB' ? 'active' : ''}" onclick="setDossierScope('ALL_DB')">全库穿透</button>
+                    <button type="button" class="mini-seg-btn ${dossierScopeMode === 'WINDOW' ? 'active' : ''}" onclick="setDossierScope('WINDOW')">仅当前时间窗</button>
+                  </div>
+                  <button type="button" class="ed-btn ed-btn--solid" onclick="exportSingleDossierMarkdown()">导出该标的档案 MD ↓</button>
+                </div>
+              </div>
+
+              <h2 class="article-title" style="margin-bottom:4px;">${escapeHtml(currentDossier.title)} · 全景研究档案</h2>
+              <div class="mono" style="font-size:12px;color:var(--ink-3);">${escapeHtml(currentDossier.subtitle || '')} · 别名自动归一：${escapeHtml((currentDossier.aliases || [currentDossier.title]).join(' / '))}</div>
+
+              <div class="dossier-kpi-bar">
+                <div class="dossier-kpi-cell">
+                  <div class="kpi-label">命中核验情报</div>
+                  <div class="kpi-num">${pad2(matchedClusters.length)} <span style="font-size:11px;font-weight:400;color:var(--ink-3);">篇</span></div>
+                </div>
+                <div class="dossier-kpi-cell">
+                  <div class="kpi-label">S / A 级高置信</div>
+                  <div class="kpi-num accent">${pad2(highGradeCnt)} <span style="font-size:11px;font-weight:400;color:var(--ink-3);">篇</span></div>
+                </div>
+                <div class="dossier-kpi-cell">
+                  <div class="kpi-label">跨期演进主线</div>
+                  <div class="kpi-num">${pad2(distinctStorylines)} <span style="font-size:11px;font-weight:400;color:var(--ink-3);">条</span></div>
+                </div>
+                <div class="dossier-kpi-cell">
+                  <div class="kpi-label">产线 / 待解工单</div>
+                  <div class="kpi-num signal">${matchedFabs.length}厂 / ${openTickets.length}单</div>
+                </div>
+              </div>
+
+              ${matchedClusters.length === 0 ? `
+                <div style="padding:36px 16px;text-align:center;border:1px solid var(--rule);background:var(--paper);">
+                  <div style="font-size:14.5px;margin-bottom:10px;">当前范围（${dossierScopeMode === 'WINDOW' ? '仅顶部时间窗' : '全库'}）下暂无该标的记录。</div>
+                  ${dossierScopeMode === 'WINDOW' ? `<button class="ed-btn ed-btn--solid" onclick="setDossierScope('ALL_DB')">切换至全库全量穿透 →</button>` : ''}
+                </div>
+              ` : `
+                <section class="editorial-section">
+                  <div class="section-kicker">
+                    <span>01 · EXECUTIVE TIMELINE · 首席研判脉络综述（按时间倒序）</span>
+                    <span>共 ${matchedClusters.length} 篇串联</span>
+                  </div>
+                  <div style="border-top:1px solid var(--ink);">${synthesisRowsHtml}</div>
+                </section>
+
+                ${(matchedFabs.length > 0 || matchedBaselines.length > 0) ? `
+                  <section class="editorial-section">
+                    <div class="section-kicker">
+                      <span>02 · CAPACITY &amp; WATCHLIST · 关联 8 阶段产线状态机与动态基线</span>
+                      <span>${matchedFabs.length} 座产线 · ${matchedBaselines.length} 项基线</span>
+                    </div>
+                    <div style="border-top:1px solid var(--ink);">
+                      ${fabsHtml}
+                      ${baselinesHtml}
+                    </div>
+                  </section>
+                ` : ''}
+
+                <div class="dossier-dual-cols">
+                  <section>
+                    <div class="section-kicker">
+                      <span>03A · VERIFIED FACTS · 已证实事实汇总</span>
+                      <span>${allFactsRows.length} 条硬事实</span>
+                    </div>
+                    <ul class="numbered-list">${allFactsRows.join('')}</ul>
+                  </section>
+
+                  <section class="guidance-block" style="margin-bottom:0;align-self:start;">
+                    <div class="guidance-hatch-bar" aria-hidden="true"></div>
+                    <div class="section-kicker">
+                      <span>03B · PLANNED &amp; GUIDANCE · 规划与高管指引</span>
+                      <span>与实绩严格隔离</span>
+                    </div>
+                    <ul class="numbered-list" style="border-top-color:var(--rule);">${allPlansRows.join('') || '<li><span class="item-no">-</span><div>暂无远期规划条目</div></li>'}</ul>
+                  </section>
+                </div>
+
+                ${(openTickets.length > 0 || redlineSet.size > 0) ? `
+                  <section class="editorial-section">
+                    <div class="section-kicker">
+                      <span style="color:var(--signal);">04 · OPEN TICKETS &amp; REDLINES · 待解深研悬念与防错铁律红线汇总</span>
+                      <span>严禁跨口径外推</span>
+                    </div>
+                    ${ticketsHtml}
+                    ${redlinesHtml}
+                  </section>
+                ` : ''}
+              `}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function exportSingleDossierMarkdown() {
+      const allEntries = getAllDossierEntries();
+      const entry = allEntries.find(e => e.id === selectedDossierId) || allEntries[0];
+      const clusters = getDossierMatchedClusters(entry);
+      const fabs = getDossierMatchedFabs(entry);
+      let md = `# ${entry.title} · 半导体与存储全景研究档案 (${getTodayUtc8Str()})\n\n`;
+      md += `- 分类轨道：${entry.track === 'TECH' ? '关键技术专题' : '核心公司档案'} (${entry.group || ''})\n`;
+      md += `- 归一化别名：${(entry.aliases || [entry.title]).join(' / ')}\n`;
+      md += `- 命中核验情报：${clusters.length} 篇\n\n`;
+
+      if (fabs.length > 0) {
+        md += `## 一、关联 8 阶段产线状态机\n`;
+        fabs.forEach(f => {
+          md += `- **${f.company} · ${f.fab_name}** [${f.status_badge}]：${f.verified_detail}\n`;
+        });
+        md += `\n`;
+      }
+
+      md += `## 二、首席研判演进脉络\n`;
+      clusters.forEach((c, i) => {
+        md += `### ${i + 1}. [${resolveCapturedDate(c)} | ${c.confidence_grade}级] ${c.title}\n`;
+        md += `- 发布时间：${getPublishedSubtitle(c)}\n`;
+        md += `- 首席洞察：${c.chief_insight}\n`;
+        md += `- 已证实事实：\n` + (c.verified_facts || []).map(x => `  - ${x}`).join('\n') + `\n`;
+        md += `- 规划与指引：\n` + (c.planned_guidance || []).map(x => `  - ${x}`).join('\n') + `\n`;
+        md += `- 防错红线：${(c.delta_vs_baseline || {}).guardrail_redline || ''}\n\n`;
+      });
+
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `标的全景档案_${entry.title.replace(/[\\/:*?"<>|\s]+/g, '_')}_${getTodayUtc8Str()}.md`;
+      a.click();
+      showToast(`已导出《${entry.title}》全景研究档案 Markdown`);
+    }
+
+    // ========================================================================
     // 方案 A/B 控制与导出
     // ========================================================================
     function copyDeepPromptById(itemId) {
@@ -7485,7 +8376,7 @@
     function downloadEngineStateJson() {
       const stateObj = {
         system_name: '算存一体 · 全球半导体与存储高价值情报联动监控中枢',
-        version: '5.0.0-Gemini4-SpeedReader',
+        version: '6.0.0-Gemini4-EntityDossier',
         github_owner: 'mrenduring-TSC',
         github_repo: 'semi-intel-hub',
         github_pages_url: 'https://mrenduring-tsc.github.io/semi-intel-hub/',

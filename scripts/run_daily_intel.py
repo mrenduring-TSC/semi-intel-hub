@@ -679,6 +679,53 @@ def normalize_title_fingerprint(title: str) -> str:
     return re.sub(r"[\s\W_]+", "", t)
 
 
+CANONICAL_ENTITY_ALIASES = {
+    "cxmt": "长鑫存储",
+    "changxin": "长鑫存储",
+    "长鑫存储 (cxmt)": "长鑫存储",
+    "ymtc": "长江存储",
+    "长江存储 (ymtc)": "长江存储",
+    "micron": "美光",
+    "micron technology": "美光",
+    "美光科技": "美光",
+    "美光 (micron)": "美光",
+    "sk hynix": "SK海力士",
+    "sk海力士": "SK海力士",
+    "samsung": "三星电子",
+    "samsung electronics": "三星电子",
+    "三星": "三星电子",
+    "sandisk": "闪迪",
+    "闪迪 (sandisk)": "闪迪",
+    "kioxia": "铠侠",
+    "tsmc": "台积电",
+    "hanmi": "韩美半导体",
+    "hanmi semiconductor": "韩美半导体",
+    "phison": "群联电子",
+    "spil": "矽品",
+    "ase": "日月光投控",
+    "amat": "Applied Materials",
+    "应用材料": "Applied Materials",
+    "泛林": "Lam Research",
+    "泛林集团": "Lam Research",
+    "nvidia": "NVIDIA",
+    "英伟达": "NVIDIA",
+}
+
+
+def canonicalize_entity_list(entities: list) -> list:
+    out = []
+    seen = set()
+    for raw in (entities or []):
+        s = str(raw or "").strip()
+        if not s:
+            continue
+        mapped = CANONICAL_ENTITY_ALIASES.get(s.lower(), s)
+        if mapped not in seen:
+            seen.add(mapped)
+            out.append(mapped)
+    return out
+
+
 def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, idx: int, vault_filter: SmartDocumentVaultFilter) -> dict:
     dim_map = {
         "SUPPLY": "存储原厂供给与商业基本面",
@@ -703,9 +750,11 @@ def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, id
     core_entities = f15.get("core_entities") or raw_item.get("core_entities") or ["行业核心主体"]
     if isinstance(core_entities, str):
         core_entities = [core_entities]
+    core_entities = canonicalize_entity_list(core_entities) or ["行业核心主体"]
     related_parties = f15.get("related_parties") or raw_item.get("related_parties") or ["无"]
     if isinstance(related_parties, str):
         related_parties = [related_parties]
+    related_parties = [e for e in canonicalize_entity_list(related_parties) if e not in core_entities] or ["无"]
 
     url = f15.get("url") or raw_item.get("url") or "https://www.jedec.org/feeds/rss.xml"
     raw_disc_date = str(f15.get("disclosure_date") or target_date).strip()
@@ -785,9 +834,13 @@ def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, id
     if grade not in ("S", "A", "B", "C"):
         grade = "A"
 
+    storyline_id = str(raw_item.get("storyline_cluster_id") or "").strip() or f"STORY-{date_compact}-{idx:02d}"
+    storyline_title = str(raw_item.get("storyline_title") or "").strip() or title[:26]
+
     return {
         "item_id": item_id,
-        "storyline_cluster_id": raw_item.get("storyline_cluster_id") or f"CLUSTER-{date_compact}-{idx:02d}",
+        "storyline_cluster_id": storyline_id,
+        "storyline_title": storyline_title,
         "captured_date": target_date,
         "captured_at_utc8": f"{target_date} {norm_batch}",
         "published_time": {
@@ -1116,14 +1169,22 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
         ]
 
         existing_recent = [
-            {"title": c["title"], "url": (c.get("legacy_15_fields") or {}).get("url", ""), "captured_date": c.get("captured_date", "")}
-            for c in current_dashboard.get("clusters", [])[:25]
+            {
+                "storyline_cluster_id": c.get("storyline_cluster_id", ""),
+                "storyline_title": c.get("storyline_title", ""),
+                "title": c["title"],
+                "url": (c.get("legacy_15_fields") or {}).get("url", ""),
+                "captured_date": c.get("captured_date", "")
+            }
+            for c in current_dashboard.get("clusters", [])[:35]
         ]
 
         constitution_md = load_constitution_text()
 
         schema_example = [
             {
+                "storyline_cluster_id": "若属已入库主线的后续进展，请直接复用上表已有 storyline_cluster_id；若属全新事件主线，命名如 STORY-2026-SUPPLY-XXX",
+                "storyline_title": "12~22字的事件主线总标题（同一 storyline_cluster_id 保持统一）",
                 "dimension": "SUPPLY | BASEDIE | TECH | DEMAND | EQUIP | HR | POLICY",
                 "confidence_grade": "S | A | B",
                 "need_deep_research": True,
@@ -1185,7 +1246,7 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
             f"=== 终审入库铁律（弹性配额 0~10 条，全面覆盖、独立拆条、宁缺毋滥） ===\n"
             f"1. **全面性与独立拆条**：请通盘审视全部四轨线索，凡属过去 24~36 小时内新披露或相比既有基线有实质增量进展的高价值情报（覆盖供给报价、BaseDie封测、前沿器件、算力存力传导、设备订单招标、关键人事、标准关税及激活窗口专题），必须**全部独立成卡收录（弹性产出 0~10 条，严禁把多件独立大事压缩丢弃，也严禁将不同公司/不同突破混塞进同一张卡片）**。\n"
             f"2. **拒绝凑数**：若所有线索均为已收录历史旧闻的二手重复转述且无任何新数字/新状态，允许输出空数组 `[]`。\n"
-            f"3. **两步时区核验与事实隔离**：每条卡片必须准确填写 `source_local_time` 与 `source_timezone`（如美东 EST、美西 PST、韩国 KST、日本 JST、欧洲 CET、或北京时间 UTC+8），由程序精确换算为北京时间并在副标题展示 `北京时间（当地时间）`；算力芯片动态必须注明存力参数；规划指引与已装机实绩严格分离。\n"
+            f"3. **两步时区核验、主线继承与事实隔离**：每条卡片必须准确填写 `source_local_time` 与 `source_timezone`（如美东 EST、美西 PST、韩国 KST、日本 JST、欧洲 CET、或北京时间 UTC+8），由程序精确换算为北京时间并在副标题展示 `北京时间（当地时间）`；若本条线索属于已入库某条主线的后续进展，必须复用其 `storyline_cluster_id` 与 `storyline_title` 实现跨期演进串联；算力芯片动态必须注明存力参数；规划指引与已装机实绩严格分离。\n"
             f"4. **严格输出纯 JSON 数组**（格式如下，勿输出多余解释文本）：\n"
             f"{json.dumps(schema_example, ensure_ascii=False, indent=2)}"
         )
@@ -1358,7 +1419,7 @@ def main():
         vault_filter=vault_filter
     )
 
-    dashboard_data["meta"]["version"] = "5.0.0-Gemini4-SpeedReader"
+    dashboard_data["meta"]["version"] = "6.0.0-Gemini4-EntityDossier"
     dashboard_data["meta"]["current_date"] = args.date
     dashboard_data["meta"]["last_updated_utc8"] = f"{args.date} {args.batch} (UTC+8)"
     dashboard_data["meta"]["token_stats"]["active_baselines_count"] = len(active_bls)

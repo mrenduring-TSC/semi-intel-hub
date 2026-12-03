@@ -2,10 +2,10 @@ name: Semi-Intel-Hub Daily 08:00 & 20:00 (UTC+8) Auto-Patrol
 
 on:
   schedule:
-    # 每日北京时间 08:00 (UTC 00:00) 早盘批自动巡检
-    - cron: '0 0 * * *'
-    # 每日北京时间 20:00 (UTC 12:00) 晚盘批自动巡检
-    - cron: '0 12 * * *'
+    # 错峰防丢包：北京时间 07:47 (UTC 23:47) 启动早盘 08:00 批，避开 GitHub 整点队列拥堵，08:00 准点看盘时已落盘
+    - cron: '47 23 * * *'
+    # 错峰防丢包：北京时间 19:47 (UTC 11:47) 启动晚盘 20:00 批，避开 GitHub 整点队列拥堵，20:00 准点看盘时已落盘
+    - cron: '47 11 * * *'
   workflow_dispatch:
     inputs:
       batch_slot:
