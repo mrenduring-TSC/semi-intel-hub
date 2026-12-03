@@ -1,0 +1,3108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>算存一体 · 全球半导体与存储高价值情报联动监控中枢 V3.0</title>
+  <style>
+    :root {
+      --bg-primary: #f6f5f1;
+      --bg-card: #ffffff;
+      --bg-subtle: #efede6;
+      --text-fact: #141413;
+      --text-secondary: #4a4843;
+      --text-muted: #78756e;
+      --border-color: #dcd8ce;
+      --color-plan-bg: #eef4fc;
+      --color-plan-text: #154580;
+      --color-plan-border: #b8d0f2;
+      --color-insight-bg: #f4effc;
+      --color-insight-text: #4b1d8f;
+      --color-insight-border: #cbb5f0;
+      --color-deep-bg: #fff3ef;
+      --color-deep-text: #9e2a0e;
+      --color-deep-border: #f2b7a5;
+      --color-ok-bg: #eaf7ef;
+      --color-ok-text: #136535;
+      --color-ok-border: #a3dfb9;
+      --color-warn-bg: #fef7e6;
+      --color-warn-text: #8f5600;
+      --color-warn-border: #f5d487;
+      --accent-primary: #1a365d;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    body.dark-mode {
+      --bg-primary: #0d1117;
+      --bg-card: #161b22;
+      --bg-subtle: #21262d;
+      --text-fact: #e6edf3;
+      --text-secondary: #b1bac4;
+      --text-muted: #8b949e;
+      --border-color: #30363d;
+      --color-plan-bg: #112239;
+      --color-plan-text: #79c0ff;
+      --color-plan-border: #1f477a;
+      --color-insight-bg: #231836;
+      --color-insight-text: #d2a8ff;
+      --color-insight-border: #4e3178;
+      --color-deep-bg: #331814;
+      --color-deep-text: #ffa198;
+      --color-deep-border: #7a2d23;
+      --color-ok-bg: #0f291a;
+      --color-ok-text: #56d364;
+      --color-ok-border: #235c36;
+      --color-warn-bg: #2e2109;
+      --color-warn-text: #e3b341;
+      --color-warn-border: #6e4e10;
+      --accent-primary: #58a6ff;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+      --shadow-md: 0 4px 14px rgba(0,0,0,0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, 'KaiTi', 'STKaiti', '楷体', 'BiauKai', serif;
+      background-color: var(--bg-primary);
+      color: var(--text-fact);
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+
+    .top-header {
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--border-color);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-row-1 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title h1 {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .repo-badge {
+      font-size: 12.5px;
+      padding: 2px 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .engine-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-fact);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+      font-weight: bold;
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-plan-a-on {
+      background: var(--color-ok-bg);
+      color: var(--color-ok-text);
+      border-color: var(--color-ok-border);
+    }
+
+    .btn-plan-a-off {
+      background: var(--color-deep-bg);
+      color: var(--color-deep-text);
+      border-color: var(--color-deep-border);
+    }
+
+    .btn-api-dry {
+      background: var(--color-warn-bg);
+      color: var(--color-warn-text);
+      border-color: var(--color-warn-border);
+    }
+
+    .btn-api-ready {
+      background: var(--color-ok-bg);
+      color: var(--color-ok-text);
+      border-color: var(--color-ok-border);
+    }
+
+    .btn-plan-b {
+      background: var(--color-insight-bg);
+      color: var(--color-insight-text);
+      border-color: var(--color-insight-border);
+    }
+
+    .btn-primary {
+      background: var(--color-plan-bg);
+      color: var(--color-plan-text);
+      border-color: var(--color-plan-border);
+    }
+
+    .header-row-2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .layout-switcher, .dimension-filters, .batch-switcher {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-pill {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .tab-pill.active {
+      background: var(--text-fact);
+      color: var(--bg-card);
+      border-color: var(--text-fact);
+      font-weight: bold;
+    }
+
+    .engine-banner {
+      margin: 12px 20px 0;
+      padding: 9px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .main-container {
+      padding: 14px 20px 40px;
+      max-width: 1680px;
+      margin: 0 auto;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: 37% 63%;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1100px) {
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .left-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: calc(100vh - 165px);
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .nav-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-card:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .nav-card.active {
+      border: 2px solid var(--accent-primary);
+      box-shadow: var(--shadow-md);
+      background: var(--color-plan-bg);
+    }
+
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+    }
+
+    .badge {
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: bold;
+      border: 1px solid transparent;
+    }
+
+    .badge-grade-S { background: #136535; color: #fff; }
+    .badge-grade-A { background: #154580; color: #fff; }
+    .badge-grade-B { background: #8f5600; color: #fff; }
+    .badge-dim { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border-color); }
+    .badge-deep { background: var(--color-deep-bg); color: var(--color-deep-text); border-color: var(--color-deep-border); }
+
+    .nav-card-title {
+      font-size: 15.5px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: var(--text-fact);
+    }
+
+    .nav-card-insight {
+      font-size: 13.5px;
+      padding: 6px 9px;
+      border-radius: 5px;
+      background: var(--color-insight-bg);
+      color: var(--color-insight-text);
+      border-left: 3px solid var(--color-insight-border);
+    }
+
+    .right-detail-pane {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: 8px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .detail-header {
+      border-bottom: 1.5px solid var(--border-color);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .detail-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 8px 0;
+    }
+
+    .insight-hero-box {
+      background: var(--color-insight-bg);
+      color: var(--color-insight-text);
+      border: 1.5px solid var(--color-insight-border);
+      border-left: 5px solid #6b2bd9;
+      padding: 12px 15px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .section-block {
+      margin-bottom: 16px;
+      padding: 12px 15px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+    }
+
+    .section-block h3 {
+      font-size: 15.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fact-list, .plan-list {
+      padding-left: 18px;
+    }
+
+    .fact-list li {
+      color: var(--text-fact);
+      margin-bottom: 6px;
+    }
+
+    .plan-block {
+      background: var(--color-plan-bg);
+      border-color: var(--color-plan-border);
+      color: var(--color-plan-text);
+    }
+
+    .plan-list li {
+      color: var(--color-plan-text);
+      margin-bottom: 6px;
+    }
+
+    .deep-block {
+      background: var(--color-deep-bg);
+      border: 1.5px solid var(--color-deep-border);
+      color: var(--color-deep-text);
+    }
+
+    .guardrail-box {
+      background: var(--color-warn-bg);
+      border: 1px solid var(--color-warn-border);
+      color: var(--color-warn-text);
+      padding: 9px 12px;
+      border-radius: 5px;
+      margin-top: 8px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13.8px;
+    }
+
+    .matrix-table th, .matrix-table td {
+      border: 1px solid var(--border-color);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .matrix-table th {
+      background: var(--bg-subtle);
+      font-weight: bold;
+    }
+
+    .timeline-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .timeline-node {
+      flex: 1;
+      min-width: 170px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    .vault-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      margin-top: 12px;
+    }
+
+    .swimlane-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 1200px) {
+      .swimlane-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .swimlane-col {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .swimlane-col h3 {
+      font-size: 15px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 2px solid var(--border-color);
+      text-align: center;
+    }
+
+    .lane-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: 6px;
+      padding: 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .lane-card.highlighted {
+      border: 2px solid #9e2a0e;
+      box-shadow: 0 0 0 3px rgba(158,42,14,0.18);
+    }
+
+    .stage-track {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      margin: 8px 0;
+    }
+
+    .stage-cell {
+      padding: 4px 6px;
+      font-size: 11.5px;
+      text-align: center;
+      border-radius: 3px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+    }
+
+    .stage-cell.reached {
+      background: var(--color-ok-bg);
+      color: var(--color-ok-text);
+      border-color: var(--color-ok-border);
+      font-weight: bold;
+    }
+
+    .stage-cell.current {
+      background: var(--color-plan-bg);
+      color: var(--color-plan-text);
+      border: 1.5px solid var(--color-plan-text);
+      font-weight: bold;
+    }
+
+    .stage-cell.falsified {
+      background: var(--color-deep-bg);
+      color: var(--color-deep-text);
+      border-color: var(--color-deep-border);
+      font-weight: bold;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      color: var(--text-fact);
+      border: 1.5px solid var(--border-color);
+      border-radius: 10px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    textarea.code-input, input.text-input {
+      width: 100%;
+      font-family: 'Times New Roman', monospace;
+      font-size: 13.5px;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-fact);
+      margin: 8px 0;
+    }
+
+    /* 状态切换浮动提示 Toast */
+    .toast-notice {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: var(--text-fact);
+      color: var(--bg-card);
+      font-weight: bold;
+      font-size: 14px;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast-notice.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部总控导航栏 -->
+  <header class="top-header">
+    <div class="header-row-1">
+      <div class="brand-title">
+        <h1>算存一体 · 全球半导体与存储高价值情报监控中枢</h1>
+        <a class="repo-badge" href="https://github.com/mrenduring-TSC/semi-intel-hub" target="_blank">🔗 mrenduring-TSC/semi-intel-hub</a>
+      </div>
+
+      <!-- 方案 A + 方案 B 双擎混合控制台 -->
+      <div class="engine-controls">
+        <button id="btnPlanAToggle" class="btn btn-plan-a-on" onclick="togglePlanA()">
+          🟢 方案A 自动巡检 (08:00/17:00): 开启
+        </button>
+        <button id="btnApiKeyModal" class="btn btn-api-dry" onclick="openModal('modalApiKey')">
+          🔑 API Key 预留接口: 待填入 (Dry-Run)
+        </button>
+        <button class="btn btn-plan-b" onclick="openModal('modalPlanB')">
+          ⚡ 粘贴/导入 Scheduled JSON (方案B)
+        </button>
+        <button id="btnBaselinesModal" class="btn btn-primary" onclick="openModal('modalBaselines')">
+          🎯 动态基线库 (11唤醒 / 10休眠)
+        </button>
+        <button class="btn" onclick="export15FieldsMarkdown()">
+          📋 导出15字段MD
+        </button>
+        <button class="btn" onclick="toggleDarkMode()" id="btnTheme">
+          🌙 深色模式
+        </button>
+      </div>
+    </div>
+
+    <div class="header-row-2">
+      <!-- 四大视图切换器（默认样式一） -->
+      <div class="layout-switcher">
+        <span style="font-size:13px;font-weight:bold;color:var(--text-secondary);">视图范式：</span>
+        <button class="tab-pill active" id="tab-LAYOUT_SPLIT" onclick="switchLayout('LAYOUT_SPLIT')">样式一：投研晨会双栏穿透 (默认主页)</button>
+        <button class="tab-pill" id="tab-LAYOUT_SWIMLANE" onclick="switchLayout('LAYOUT_SWIMLANE')">样式二：五层泳道因果联动</button>
+        <button class="tab-pill" id="tab-LAYOUT_VISUAL" onclick="switchLayout('LAYOUT_VISUAL')">样式三：8阶段产能状态机 & 口径天平</button>
+        <button class="tab-pill" id="tab-LAYOUT_DEEPDIVE" onclick="switchLayout('LAYOUT_DEEPDIVE')">样式四：🔬 需深入研究作战室</button>
+      </div>
+
+      <!-- 批次与维度筛选 -->
+      <div class="dimension-filters">
+        <select id="batchSelect" class="tab-pill" onchange="applyFilters()" style="font-weight:bold;">
+          <option value="ALL">🕒 全部批次 (08:00 + 17:00)</option>
+          <option value="08:00">🌅 08:00 早盘批 (欧美盘后/顶会/韩台早盘)</option>
+          <option value="17:00">🌇 17:00 晚盘批 (亚太盘中/报价/国内招标)</option>
+        </select>
+        <button class="tab-pill active" data-dim="ALL" onclick="filterDimension('ALL')">全部维度</button>
+        <button class="tab-pill" data-dim="SUPPLY" onclick="filterDimension('SUPPLY')">1.原厂供给</button>
+        <button class="tab-pill" data-dim="BASEDIE" onclick="filterDimension('BASEDIE')">2.Base Die与封测</button>
+        <button class="tab-pill" data-dim="TECH" onclick="filterDimension('TECH')">3.前沿器件/闪存</button>
+        <button class="tab-pill" data-dim="DEMAND" onclick="filterDimension('DEMAND')">4.算力需求传导</button>
+        <button class="tab-pill" data-dim="EQUIP" onclick="filterDimension('EQUIP')">5.设备交付验证</button>
+        <button class="tab-pill" data-dim="HR" onclick="filterDimension('HR')">6.关键人事组织</button>
+        <button class="tab-pill" data-dim="POLICY" onclick="filterDimension('POLICY')">7.标准与合规</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 双擎状态与四色视觉图例横幅 -->
+  <div class="engine-banner">
+    <div id="engineStatusText">
+      <strong>⚙️ 双擎运行状态：</strong>
+      <span id="statusPlanAText" style="color:var(--color-ok-text);font-weight:bold;">[方案A 云端定时巡检已开启]</span> ·
+      <span id="statusKeyText" style="color:var(--color-warn-text);font-weight:bold;">[API Key 待填入：当前处于 Dry-Run 0-Token 安全预演模式]</span> ·
+      <span>基准批次：<strong id="currentBatchDate">2026-12-02 (08:00 / 17:00)</strong></span>
+    </div>
+    <div class="legend-bar">
+      <span class="legend-dot" style="background:var(--bg-subtle);color:var(--text-fact);border:1px solid var(--border-color);">■ 黑字：已证实事实 (T0/T1)</span>
+      <span class="legend-dot" style="background:var(--color-plan-bg);color:var(--color-plan-text);border:1px solid var(--color-plan-border);">■ 蓝底：原厂规划/高管指引</span>
+      <span class="legend-dot" style="background:var(--color-insight-bg);color:var(--color-insight-text);border:1px solid var(--color-insight-border);">💡 紫底：首席洞察判断</span>
+      <span class="legend-dot" style="background:var(--color-deep-bg);color:var(--color-deep-text);border:1px solid var(--color-deep-border);">🔬 红框：需深入研究 / 口径冲突</span>
+    </div>
+  </div>
+
+  <!-- 主视图挂载区 -->
+  <main class="main-container">
+    <div id="viewContainer"></div>
+  </main>
+
+  <!-- 状态切换提示 Toast -->
+  <div id="toastNotice" class="toast-notice"></div>
+
+  <!-- 弹窗 1：API Key 预留接口与方案A状态配置 -->
+  <div class="modal-backdrop" id="modalApiKey">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>🔑 API Key 预留接口与方案 A 手动熔断配置</h2>
+        <button class="btn" onclick="closeModal('modalApiKey')">✖ 关闭</button>
+      </div>
+      <p style="margin-bottom:10px;">
+        当前系统已为您预留好 <code>GEMINI_API_KEY</code> 安全读取插槽。在您尚未填入 API Key 或手动关闭方案 A 时，云端定时任务会在 <strong>0.1 秒内自动早退（0 Token 物理级熔断）</strong>，同时您可以随时通过右上角 <strong>[⚡ 粘贴/导入 Scheduled JSON (方案B)]</strong> 更新看板。
+      </p>
+      <div class="section-block">
+        <h3>1️⃣ 云端 GitHub Actions 生产环境配置位置（拿到 Key 后填入此处）</h3>
+        <p style="font-size:13.8px;color:var(--text-secondary);">
+          打开您的仓库 <code>mrenduring-TSC/semi-intel-hub</code> → <strong>Settings</strong> → <strong>Secrets and variables</strong> → <strong>Actions</strong> → 点击 <strong>New repository secret</strong>：<br/>
+          • Name: <code>GEMINI_API_KEY</code><br/>
+          • Secret: 粘贴您的 <code>AIzaSy...</code> 密钥（自动调用 Flash 初筛 + Pro 终审，优先抵扣每月 Ultra 赠金）。
+        </p>
+      </div>
+      <div class="section-block">
+        <h3>2️⃣ 本地浏览器预留调试插槽（仅保存在您本地浏览器）</h3>
+        <input type="password" id="inputLocalApiKey" class="text-input" placeholder="在此粘贴 AIzaSy... 密钥或点击下方『填入模拟Key测试激活』" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+          <button class="btn btn-primary" onclick="saveLocalApiKey()">💾 保存至本地预留插槽</button>
+          <button class="btn btn-plan-b" onclick="fillMockUltraKey()">🧪 填入模拟 Ultra API Key 测试激活态</button>
+          <button class="btn" onclick="clearLocalApiKey()">🗑️ 清空 Key 回到 Dry-Run 模式</button>
+        </div>
+      </div>
+      <div class="section-block">
+        <h3>3️⃣ 当前 config/engine_state.json 实时状态预览</h3>
+        <pre id="engineStatePreview" style="background:var(--bg-subtle);padding:10px;border-radius:5px;font-size:12.5px;overflow-x:auto;"></pre>
+        <button class="btn" style="margin-top:8px;" onclick="downloadEngineStateJson()">📥 下载最新 engine_state.json 配置文件</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：方案 B 粘贴/导入 Scheduled 任务 JSON 热刷新 -->
+  <div class="modal-backdrop" id="modalPlanB">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>⚡ 方案 B：粘贴 / 导入 Gemini Scheduled 定时任务 JSON 热刷新</h2>
+        <button class="btn" onclick="closeModal('modalPlanB')">✖ 关闭</button>
+      </div>
+      <p style="font-size:14px;margin-bottom:8px;">
+        将 Gemini 网页端 Scheduled 定时任务生成的 JSON 代码块粘贴至下方（或点击 <strong>[✨ 一键载入模拟 Scheduled 新增情报]</strong> 测试），前端将自动执行 <strong>跨批次去重合并</strong> 并即时刷新全部 4 种视图：
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <button class="btn btn-plan-b" onclick="loadMockScheduledJson()">✨ 一键载入模拟 Scheduled 17:00 新增情报 JSON</button>
+        <button class="btn btn-primary" onclick="mergeAndRefreshPlanB()">🚀 立即合并去重并热刷新看板</button>
+        <button class="btn" onclick="resetToDefaultData()">🔄 恢复默认基线数据</button>
+      </div>
+      <textarea id="planBJsonInput" class="code-input" rows="12" placeholder="在此粘贴 Scheduled 任务输出的 JSON 对象或数组（含 item_id, title, chief_insight, verified_facts 等字段）..."></textarea>
+      <div id="planBStatusMsg" style="font-size:13.5px;font-weight:bold;margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <!-- 弹窗 3：21项高内聚动态基线状态机 (11唤醒 / 10休眠) -->
+  <div class="modal-backdrop" id="modalBaselines">
+    <div class="modal-box" style="max-width:960px;">
+      <div class="modal-header">
+        <h2>🎯 动态基线状态机 (Stateful Watchlist DB — 按当日日期自动唤醒)</h2>
+        <button class="btn" onclick="closeModal('modalBaselines')">✖ 关闭</button>
+      </div>
+      <p style="font-size:14px;margin-bottom:10px;">
+        系统已将您原有的 30+ 段定点复核指令结构化为 21 个高内聚基线簇。今日（2026-12-02）自动唤醒处于激活窗的 <strong>11 项</strong> 注入上下文，其余 <strong>10 项</strong> 处于零 Token 休眠等待态（节省约 76% 背景 Token）：
+      </p>
+      <div id="baselinesModalList"></div>
+    </div>
+  </div>
+
+  <script>
+    // 兼容 file:// 协议的安全存储封装（防止部分浏览器在本地文件协议下禁用 localStorage 报错）
+    const memoryStore = {};
+    function safeGetItem(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return memoryStore[key] || null;
+      }
+    }
+    function safeSetItem(key, val) {
+      memoryStore[key] = val;
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {}
+    }
+    function safeRemoveItem(key) {
+      delete memoryStore[key];
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastNotice');
+      if (!el) return;
+      el.innerText = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 2600);
+    }
+
+    // 内嵌保底数据（确保本地双击 file:// 打开与 GitHub Pages 均 100% 即刻渲染）
+    const FALLBACK_DASHBOARD_DATA = {
+  "meta": {
+    "system_name": "算存一体 · 全球半导体与存储高价值情报联动监控中枢",
+    "version": "3.0.0-Production",
+    "github_repo": "mrenduring-TSC/semi-intel-hub",
+    "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
+    "current_date": "2026-12-02",
+    "current_batch": "ALL",
+    "last_updated_utc8": "2026-12-02 08:00 (UTC+8)",
+    "plan_a_enabled": true,
+    "api_key_status": "DRY_RUN_PLACEHOLDER",
+    "token_stats": {
+      "today_am_tokens": 51400,
+      "today_pm_tokens_est": 46200,
+      "active_baselines_count": 11,
+      "dormant_baselines_count": 10,
+      "saved_context_ratio": "76.4%"
+    }
+  },
+  "clusters": [
+    {
+      "item_id": "INTEL-20261202-AM-001",
+      "storyline_cluster_id": "CLUSTER-2026-HBM-001",
+      "batch": "08:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "🔍 发酵与多源交叉求证",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "华为昇腾950定制HBM (HiBL 1.0 / HiZQ 2.0) 与 ISSCC 2027 22.6 4096-DQ 架构多源口径核验",
+      "chief_insight": "W2W混合键合与4096-DQ超宽接口已成为定制HBM突破单栈带宽瓶颈的核心路径，但在ISSCC 2027年2月全文揭晓DQ物理端点前，必须将白皮书整芯片指标与顶会单篇议程严格物理隔离，严防除数外推谬误。",
+      "verified_facts": [
+        "华为《昇腾950 NPU架构白皮书》p.12-14确认：Ascend 950PR搭载8个HiBL 1.0合封模块，整芯片总配置为128GB或112GB，总带宽1.6 TB/s或1.4 TB/s；Ascend 950DT搭载4个HiZQ 2.0合封模块，整芯片总配置144GB或96GB，总带宽4 TB/s。",
+        "ISSCC 2027 Advance Program Session 22 Paper 22.6 披露面向AI的64通道、4096-DQ晶圆对晶圆（W2W）键合定制HBM架构（议程阶段未指明HiBL/HiZQ商业代号归属）。",
+        "华为云国际站服务声明 §2.5.6 核查确认：截至2026-12-02，相关云服务可用区声明仍限中国境内，尚无海外节点已普遍可购的一手配置证据（原文锚点：\"Section 2.5.6 Service Region Limited to Mainland China\"；原文时间：2026-12-01 23:00 UTC+8）。"
+      ],
+      "planned_guidance": [
+        "华为2026-09-17公布路线图目标：昇腾950海外云节点原计划11-30节点；下一代昇腾960DT目标CY2027 Q1可用、960PR目标CY2027 Q3就绪；Atlas 960E系统上限规划为4096 NPU / 最高1 PB HBM（系统级上限，严禁折算单颗参数）。",
+        "SemiAnalysis (2026-10-21) 假设8 stacks、单栈256 data bit、单引脚6.4 Gb/s推算HiBL 1.0理论峰值带宽1.6384 TB/s（第三方理论估算，未公开Pin Map）。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "市场传闻11-30华为昇腾950海外云节点已全面放开订购，且部分自媒体将ISSCC 22.6的4096-DQ直接等同于单颗HiZQ 2.0对主机位宽，并关联昇维旭2T0C专利。",
+        "what_changed": "12-01/12-02定向复核确认：海外云国际站条款§2.5.6未变更，判定无实质开通证据；明确锁定白皮书整芯片口径、ISSCC议程口径与SemiAnalysis估算口径的三方隔离边界。",
+        "guardrail_redline": "【铁律红线】1. 严禁用白皮书整芯片总容量/总带宽除以模块数（8或4）当作单颗模块实测规格；2. 2027-02 ISSCC全文发布前严禁将4096-DQ直接赋给HiBL 1.0或HiZQ 2.0；3. 昇维旭深圳水务批复/US12666589B2专利及西安紫光国芯(874451) 2+4小批量验证均无证据与ISSCC 22.6存在供货或代工关联。"
+      },
+      "discrepancy_matrix": [
+        {
+          "param": "适用模块与位宽/通道定义",
+          "source_a": "【华为白皮书 T0】950PR配8颗HiBL 1.0；950DT配4颗HiZQ 2.0（未披露单栈DQ位宽）",
+          "source_b": "【ISSCC 2027 22.6 T0】披露64通道 / 4096-DQ W2W键合定制HBM（未标明单栈对主机还是内部阵列TSV）",
+          "source_c": "【SemiAnalysis T1】按256 data bit/stack × 8 stacks推算HiBL 1.0（未公开Pin Map）",
+          "ruling": "三套基线独立并存；待2027-02-17 ISSCC正式Digest揭晓4096-DQ物理端点后再做对齐。"
+        },
+        {
+          "param": "容量与带宽口径层级",
+          "source_a": "950PR整芯片128/112GB (1.6/1.4 TB/s)；950DT整芯片144/96GB (4 TB/s)",
+          "source_b": "议程目录仅含论文题目与作者单位，无整颗SoC合封总容量数据",
+          "source_c": "理论峰值1.6384 TB/s（仅针对128GB形态微基准，不适用112GB Atlas 350）",
+          "ruling": "底表严格按『整芯片合封总规格』入库，禁止做除法拆解单颗HBM。"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-2026-001",
+        "core_question": "ISSCC 2027 Paper 22.6 的 64通道/4096-DQ 究竟指单颗HBM堆栈对主机接口、W2W键合阵列内部垂直互连，还是多堆栈合封总和？",
+        "checklist": [
+          "2027-02-14至03-01提取ISSCC 22.6正式Digest论文Fig.1架构图与Table 1参数表",
+          "核查W2W键合界面节距（Pitch μm）、Base Die逻辑节点与阵列层工艺制程",
+          "持续监控华为云国际站§2.5.6条款变更及海外区域实际实例上架状态"
+        ],
+        "next_review_window": "2027-02-14 至 2027-03-01 (ISSCC 2027 正式放榜窗)"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "🌱 出现",
+          "date": "2026-09-17",
+          "event": "华为全联接大会首次公布昇腾950 (HiBL 1.0/HiZQ 2.0) 与昇腾960路线图"
+        },
+        {
+          "stage": "🔍 发酵",
+          "date": "2026-10-21",
+          "event": "SemiAnalysis发布HiBL 1.0 256-bit/stack理论带宽拆解"
+        },
+        {
+          "stage": "🔍 发酵",
+          "date": "2026-11-15",
+          "event": "ISSCC 2027 Advance Program披露Paper 22.6 64通道/4096-DQ W2W定制HBM"
+        },
+        {
+          "stage": "⚖️ 核验",
+          "date": "2026-12-02",
+          "event": "复核海外云节点未实质开放，确立白皮书/ISSCC/第三方估算三源隔离红线"
+        },
+        {
+          "stage": "🎯 复核",
+          "date": "2027-02-18",
+          "event": "ISSCC 2027 Session 22旧金山现场报告与Digest全文核验"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261202-AM-004",
+          "target_title": "三星 & SK海力士定制HBM逻辑底座团队与TSMC 3nm招聘",
+          "relation": "技术同源印证：全球HBM4/定制HBM全面转向逻辑代工Base Die与超宽DQ接口"
+        },
+        {
+          "target_id": "INTEL-20261202-PM-001",
+          "target_title": "韩美半导体第7工厂与Besi混合键合设备订单核验",
+          "relation": "设备工艺印证：W2W/D2W混合键合设备研发采购加速，但尚未进入大规模HVM量产交机"
+        }
+      ],
+      "document_vault": {
+        "should_download": true,
+        "doc_type": "PDF_WHITE_PAPER",
+        "file_size_kb": 3840,
+        "page_anchor": "#page=12",
+        "saved_filename": "26-12-02_[底座-HBM]_华为_架构白皮书_昇腾950NPU架构与HiBL-HiZQ合封规格.pdf",
+        "download_url": "https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%84%E6%9E%B6%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf#page=12",
+        "filter_reason": "✅ 通过完备性校验：官方一手完整技术白皮书 PDF (3.84MB > 120KB)，精确定位至第12页存储架构章节（同事件关联的 ISSCC2027AdvanceProgram.pdf 因命中『AdvanceProgram』议程目录关键词已被系统自动拦截下载，仅保留页码锚点 #page=55）。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / Custom HBM",
+        "info_form": "多源核验与基线对齐",
+        "info_type": "技术路线与产品规格",
+        "core_entities": [
+          "华为",
+          "海思",
+          "昇腾"
+        ],
+        "related_parties": [
+          "ISSCC",
+          "SemiAnalysis",
+          "昇维旭",
+          "西安紫光国芯"
+        ],
+        "disclosure_date": "2026-12-02",
+        "occurrence_time": "2026Q4",
+        "source": "华为官网白皮书 / ISSCC",
+        "source_attribute": "一手官方",
+        "url": "https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%84%E6%9E%B6%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf#page=12",
+        "quote_spec": "950PR: 8×HiBL 1.0 (128/112GB, 1.6/1.4TB/s); 950DT: 4×HiZQ 2.0 (144/96GB, 4TB/s)",
+        "future_milestones": "2027-02-18: ISSCC 2027 Paper 22.6全文披露; 2027Q1: 昇腾960DT目标可用; 2027Q3: 昇腾960PR目标就绪",
+        "confidence_level": "高",
+        "confidence_basis": "华为官方架构白皮书原件与ISSCC 2027官方议程交叉核实（评级：A级）"
+      }
+    },
+    {
+      "item_id": "INTEL-20261202-AM-002",
+      "storyline_cluster_id": "CLUSTER-2026-CAP-008",
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "FALSIFIED_OR_CLARIFIED",
+      "lifecycle_label": "⚖️ 官方澄清与口径裁定",
+      "confidence_grade": "S",
+      "need_deep_research": true,
+      "title": "SK海力士6-K正式否认年底开建俄亥俄DRAM厂；美光UBS披露新增至2031+长约及新厂mid/late-2028口径分歧",
+      "chief_insight": "三大原厂对2027-2028新增绿地晶圆厂（Greenfield Fab）均保持极度克制的资本开支纪律：海力士直接证伪北美新建DRAM厂传闻，美光则通过延伸至2031年后的多年期SCA长约锁定远期ROIC，且部分Custom HBM4E Base Die确认引入客户定制逻辑。",
+      "verified_facts": [
+        "SK海力士于2026-12-01提交SEC Form 6-K法定澄清公告，正式否认韩媒关于『推进或已决定2026年底开建美国俄亥俄州DRAM晶圆厂』的报道，明确相关事项均未决定（原文锚点：\"nothing has been decided with respect to the construction of a DRAM fab in Ohio\"；原文时间：2026-12-01 16:30 EST）。",
+        "SK海力士同一份6-K确认美国印第安纳州先进封装厂维持既有规划：目标2028年10月完成洁净室（Cleanroom），2029年下半年（2029H2）实现HBM量产；此前11-27 6-K亦确认Solidigm美国NAND厂扩产方案未定（60万亿韩元仅为媒体猜测金额），续披露期延至3个月后。",
+        "美光于北京时间2026-12-01 23:15 UBS全球科技大会披露：在9月底已签署26份多年期供应协议（SCA）基础上继续签署新SCA，部分长约期限延伸至2031年及以后；同时确认部分客户的Custom HBM4E Base Die包含客户自有定制逻辑（需要更深度的前道/后道联合认证）。"
+      ],
+      "planned_guidance": [
+        "美光CFO在12-01 UBS会议Q&A口头提及日本广岛与爱达荷ID2新厂时间窗口为『mid-2028』，而美光2026年9月书面10-K财报及演示讲义标注Japan/ID2首批晶圆产出（First Wafer Out）为『late-2028』（自然年2028年底）。",
+        "美光新加坡HBM先进封装厂于2026-11-19完成首台设备进场（Tool Move-in），维持2027年初首批产出目标（非HVM规模量产）。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "1. 韩媒传闻海力士拟于2026年底在俄亥俄州动工建设DRAM厂；2. 美光9-30披露CY2027公司总体出货量覆盖>75%（常被误读为HBM专属），且书面锚定ID2/广岛新厂late-2028产出。",
+        "what_changed": "1. 海力士6-K法定文件直接证伪俄亥俄DRAM厂年底动工；2. 美光SCA长约数量在26份基础上进一步增加且突破2031年，但CFO口头mid-2028与书面late-2028出现半年度口径偏差。",
+        "guardrail_redline": "【铁律红线】1. 严禁将海力士俄亥俄DRAM厂或Solidigm美国60万亿韩元NAND传闻计入已承诺产能，严禁与印第安纳封装厂混同；2. 美光9-30的>75%为CY2027公司总体出货量覆盖，非HBM专属；3. 美光新厂mid-2028(口头)与late-2028(书面)分歧留待2026-12-18 08:00 (FY27Q1财报电话会)复核，当前产能底表暂不修改。"
+      },
+      "discrepancy_matrix": [
+        {
+          "param": "美光 Japan 广岛新厂 / 爱达荷 ID2 首批晶圆时间",
+          "source_a": "【美光 2026-09 10-K 书面财报 T0】明确标注 First Wafer Out 为 late-2028",
+          "source_b": "【美光 2026-12-01 UBS 会议 CFO 口头指引 T0】问答环节口头表述为 mid-2028",
+          "source_c": "【设备供应链交机排期 T1】ASML/TEL核心前道机台大批量交付仍锚定2028Q2-Q3",
+          "ruling": "书面法定财报优先级高于会议口头概述；暂维持 late-2028 产能底表基线，挂载 2026-12-18 FY27Q1 电话会定点核验。"
+        },
+        {
+          "param": "SK海力士北美建厂规划",
+          "source_a": "【SEC Form 6-K 2026-12-01 T0】否认决定开建俄亥俄DRAM厂；印州封装厂2028-10洁净室/2029H2量产",
+          "source_b": "【SEC Form 6-K 2026-11-27 T0】Solidigm美国NAND厂扩产未决定，延后3个月至2027-02-26续披露",
+          "source_c": "【韩媒 10-29 传闻 C级】宣称拟投60万亿韩元在美扩建NAND与俄亥俄DRAM厂",
+          "ruling": "采信S级6-K法定澄清，北美DRAM与Solidigm NAND扩产传闻全部从2027-2030有效供给模型中剔除。"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-2026-002",
+        "core_question": "美光FY2027 Q1财报电话会（北京时间2026-12-18 05:30/08:00批次）是否会在官方Slide中正式调整ID2与日本广岛厂的投片时间表，并披露Custom HBM4E Base Die代工伙伴与256GB SOCAMM2认证进展？",
+        "checklist": [
+          "2026-12-18 08:00批次核查美光FY27Q1 (对应自然年2026年9-11月) 正式财报演示文稿中的Fab Timeline图表",
+          "核查美光Manassas厂1α DDR4年底合格生产目标是否正式兑现（区分美光单厂4×晶圆供应与全美现货）",
+          "2026-12-08至12-11复核SK海力士重庆封测股权续披露、12-17至12-21复核日本生产基地传闻"
+        ],
+        "next_review_window": "2026-12-18 08:00 (美光 FY2027 Q1 财报发布窗)"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "🌱 出现",
+          "date": "2026-09-30",
+          "event": "美光披露已签26份多年期SCA长约，CY2027公司总体出货量覆盖>75%"
+        },
+        {
+          "stage": "🌱 出现",
+          "date": "2026-10-29",
+          "event": "韩媒传闻SK海力士拟投60万亿韩元扩建美国Solidigm NAND与俄亥俄DRAM厂"
+        },
+        {
+          "stage": "🔍 发酵",
+          "date": "2026-11-19",
+          "event": "新加坡JTC确认美光新加坡HBM先进封装厂首台设备进场（目标2027初首批产出）"
+        },
+        {
+          "stage": "⚖️ 证伪",
+          "date": "2026-12-01",
+          "event": "海力士6-K正式证伪俄亥俄DRAM厂年底动工；美光UBS披露新增至2031+长约及mid/late-2028口头与书面分歧"
+        },
+        {
+          "stage": "🎯 复核",
+          "date": "2026-12-18",
+          "event": "美光FY27Q1电话会复核ID2/广岛厂书面时间表与HBM4E/SOCAMM2增量"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261202-PM-001",
+          "target_title": "韩美半导体第7工厂与Besi键合设备核验",
+          "relation": "设备交叉验证：北美无对应新建DRAM前道/后道批量设备交机订单，印证海力士6-K辟谣"
+        },
+        {
+          "target_id": "INTEL-20261202-AM-004",
+          "target_title": "三星 & SK海力士定制HBM组织人事与TSMC 3nm招聘",
+          "relation": "底座路线印证：美光确认Custom HBM4E Base Die含客户逻辑，与韩系两大原厂强化逻辑底座团队形成共振"
+        }
+      ],
+      "document_vault": {
+        "should_download": true,
+        "doc_type": "SEC_EDGAR_6K",
+        "file_size_kb": 245,
+        "page_anchor": "",
+        "saved_filename": "26-12-01_[供给-DRAM]_SK海力士_SEC-6K_澄清俄亥俄DRAM厂传闻与印第安纳封测计划.htm",
+        "download_url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526482781/d150693d6k.htm",
+        "filter_reason": "✅ 通过完备性校验：SEC EDGAR Form 6-K 法定完整监管公告原件 (Accession No. 0001193125-26-482781)（同事件关联的美光UBS音频回放页因属于流媒体网页已被自动拦截下载）。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / HBM",
+        "info_form": "法定澄清与会议增量",
+        "info_type": "产能扩产与长约锁量",
+        "core_entities": [
+          "SK海力士",
+          "美光"
+        ],
+        "related_parties": [
+          "Solidigm",
+          "UBS"
+        ],
+        "disclosure_date": "2026-12-01",
+        "occurrence_time": "2026-12-01",
+        "source": "SEC EDGAR / 美光投资者关系官网",
+        "source_attribute": "一手官方",
+        "url": "https://www.sec.gov/Archives/edgar/data/2120882/000119312526482781/d150693d6k.htm",
+        "quote_spec": "新增SCA延伸至2031+；印州封装厂2028-10洁净室/2029H2量产",
+        "future_milestones": "2026-12-18: 美光FY27Q1电话会; 2027-02-26: 海力士Solidigm美国厂续披露窗口",
+        "confidence_level": "高",
+        "confidence_basis": "SEC Form 6-K法定公告与美光官方投资者会议一手实录（评级：S级）"
+      }
+    },
+    {
+      "item_id": "INTEL-20261202-AM-003",
+      "storyline_cluster_id": "CLUSTER-2026-FLASH-005",
+      "batch": "08:00",
+      "dimension": "TECH",
+      "dimension_label": "前沿存储器件与系统架构",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "🔍 架构分层与样片等待期",
+      "confidence_grade": "S",
+      "need_deep_research": true,
+      "title": "铠侠NVIDIA SCADA机柜PoC (144块XD8) 与 XL-FLASH Gen3 / GP2 指标物理隔离及闪迪HBF前瞻",
+      "chief_insight": "GPU直连高并发闪存层（GPU-Accessible Flash Tier）正分化为『基于现有PCIe Gen5 TLC的机柜级向量卸载（铠侠SCADA+XD8）』、『超低延迟SLC芯片/极速SSD（XL-FLASH Gen3/GP2）』与『HBM式3D堆叠高带宽闪存（SanDisk/海力士HBF）』三条截然不同的技术支线，严禁跨层级混套延迟与IOPS参数。",
+      "verified_facts": [
+        "铠侠（Kioxia）于2026-11-26正式披露与NVIDIA合作的SCADA（Scalable Capacity Accelerated Data Access）机柜概念验证（PoC）：基于单台NVIDIA GB200 NVL72机柜、18个计算节点、搭载144块现有Kioxia XD8 7.68TB E1.S（BiCS FLASH Gen5 TLC）SSD，整机柜原始闪存容量合计约1.106 PB，面向2万亿个512B向量规模的潜在负载（原文锚点：\"144 KIOXIA XD8 Series 7.68TB E1.S SSDs totaling 1.106 PB raw flash capacity in a single GB200 NVL72 rack\"；原文时间：2026-11-26 10:00 JST）。",
+        "铠侠于2026-11-25披露下一代原型指标：XL-FLASH Gen3 芯片层（Die-level）原型实现3 μs平均读取延迟；GP2 SSD单盘原厂内测实现大于1,800万（>18M）随机读IOPS（512B）及28 GB/s顺序读取带宽。"
+      ],
+      "planned_guidance": [
+        "铠侠路线图规划：XL-FLASH Gen3 计划于2027年3月向选定客户发放功能评估芯片（Functional Evaluation Dies）；GP2 SSD 计划于2027年底提供SSD评估样品。",
+        "闪迪（SanDisk）将于北京时间2026-12-03至12-07在UBS全球科技大会进行演讲，需定点核查其是否披露High Bandwidth Flash (HBF) 在既有tape-out与CY2027样品规划之外的实质样片进展。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "部分市场研报将铠侠GP2单盘>1800万IOPS和XL-FLASH Gen3的3μs延迟直接套入NVIDIA GB200 NVL72 SCADA机柜PoC中，或将其统称为HBF（高带宽闪存）并推算HBM替代比例。",
+        "what_changed": "通过交叉核对铠侠11-25与11-26两份官方原件，明确锁定SCADA机柜PoC使用的是现有量产BiCS Gen5 TLC规格的XD8，而非2027年底才送样的GP2或芯片级XL-FLASH Gen3。",
+        "guardrail_redline": "【铁律红线】1. 严禁把GP2单盘>18M IOPS或XL-FLASH Gen3芯片层3μs延迟套到SCADA XD8机柜PoC上，亦不得归作HBF；2. 1.106 PB为原始闪存容量、2万亿向量为潜在负载，非端到端实测吞吐或物理HBM替代比例；3. 闪迪HBF必须将单颗HBF memory die、HBF-based产品样品、客户送样/验证严格区分。"
+      },
+      "discrepancy_matrix": [
+        {
+          "param": "铠侠三大闪存项目层级与状态",
+          "source_a": "【SCADA 机柜 PoC】用现有144块XD8 (BiCS5 TLC)，原始容量1.106PB，属系统级概念验证",
+          "source_b": "【XL-FLASH Gen3】3μs读延迟属单颗芯片层(Die-level)，计划2027-03发评估裸片",
+          "source_c": "【GP2 SSD】单盘内测>18M随机读IOPS (512B) / 28GB/s，计划2027年底送SSD样品",
+          "ruling": "三项技术处于完全不同的硬件层级与时间节点，禁止跨项拼接性能参数。"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-2026-003",
+        "core_question": "2026-12-03至12-07闪迪（SanDisk）UBS大会回放是否披露HBF单颗Die或产品级样品的最新实测进展？ISSCC 2027 30.2铠侠128Gb SLC论文与XL-FLASH Gen3的具体对应关系如何？",
+        "checklist": [
+          "2026-12-03至12-07巡检SanDisk IR官网UBS会议回放，核查HBF是否有新里程碑",
+          "2026-12-14至2027-01-15核查SK海力士AIN-P（高IOPS NAND+控制器，非AIN-B堆叠HBF）年末工程样品进展",
+          "2027-02-14至03-01核查ISSCC 2027 Paper 30.2铠侠128Gb SLC die级指标"
+        ],
+        "next_review_window": "2026-12-03 至 2026-12-07 (SanDisk UBS 全球科技大会复核窗)"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "🌱 出现",
+          "date": "2025-10-15",
+          "event": "OCP峰会闪迪与SK海力士分别阐述HBF与AIN-P/AIN-B下一代AI闪存路线"
+        },
+        {
+          "stage": "🔍 发酵",
+          "date": "2026-11-25",
+          "event": "铠侠发布XL-FLASH Gen3 (3μs芯片层延迟) 与GP2 SSD (>18M IOPS) 研发原型路线图"
+        },
+        {
+          "stage": "⚖️ 核验",
+          "date": "2026-11-26",
+          "event": "铠侠披露NVIDIA GB200 NVL72 SCADA机柜PoC采用144块现有XD8 (1.106PB原始容量)"
+        },
+        {
+          "stage": "🎯 复核",
+          "date": "2026-12-03",
+          "event": "定点核查闪迪UBS大会HBF样片进展（区分单Die、产品样品与客户验证）"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261202-PM-002",
+          "target_title": "AWS Trainium3SR/Trainium4与Google TPU 8i存力传导核验",
+          "relation": "需求架构印证：云厂商同步推进片上SRAM解码、HBM主存扩展与机柜级闪存KV卸载三级架构"
+        }
+      ],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_PRESS_RELEASE",
+        "file_size_kb": 48,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.kioxia.com/en-jp/business/news/2026/20261126-2.html",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标链接为普通 HTML 新闻稿网页 (.html, 48KB)，非完整技术白皮书 PDF 或 SEC 法定完整财报，仅在看板保留原文链接与核验结论。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "NAND / AI Storage",
+        "info_form": "技术发布与口径核验",
+        "info_type": "前沿技术与产品路线",
+        "core_entities": [
+          "铠侠",
+          "NVIDIA",
+          "闪迪"
+        ],
+        "related_parties": [
+          "OCP",
+          "SK海力士"
+        ],
+        "disclosure_date": "2026-11-26",
+        "occurrence_time": "2026-11",
+        "source": "铠侠官网 / 闪迪投资者关系官网",
+        "source_attribute": "一手官方",
+        "url": "https://www.kioxia.com/en-jp/business/news/2026/20261126-2.html",
+        "quote_spec": "SCADA PoC: 144×XD8 7.68TB (1.106PB raw); XL-FLASH Gen3: 3μs die latency; GP2: >18M IOPS",
+        "future_milestones": "2026-12-03~07: 闪迪UBS会议复核HBF; 2027-03: XL-FLASH Gen3评估芯片; 2027底: GP2 SSD送样",
+        "confidence_level": "高",
+        "confidence_basis": "铠侠官方两份独立新闻公报交叉比对（评级：S级）"
+      }
+    },
+    {
+      "item_id": "INTEL-20261202-AM-004",
+      "storyline_cluster_id": "CLUSTER-2026-HR-011",
+      "batch": "08:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFIED",
+      "lifecycle_label": "⚖️ 事实与推演物理隔离",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "三星任命黄相准执掌存储、晋升朴镇彪主导Custom HBM并新设逻辑团队；SK海力士招聘锚定TSMC 3nm Base Die",
+      "chief_insight": "HBM4/4E竞争的胜负手已从单纯的DRAM单元堆叠转向『先进逻辑代工Base Die定制能力』——三星通过换帅+设立独立Custom HBM与逻辑开发团队重构研发现场，海力士则直接按台积电3nm工艺与UCIe/CXL IP配置数字前端/后端团队。",
+      "verified_facts": [
+        "【已证实事实 1】三星电子于2026-11-20正式任命黄相准（Sang Joon Hwang）担任存储业务负责人（Head of Memory Business）；11-24官方高管晋升公告明确列明朴镇彪（박진표 / Park Jin-pyo）晋升并主导下一代Custom HBM研发，同时单列HBM4设计及量产良率负责人。",
+        "【已证实事实 2】韩联社（Yonhap）11-26报道三星在Memory Solutions下新设独立的逻辑开发团队（Logic Development Team），专门强化HBM逻辑底座开发（官方尚未公布该新设团队具体负责人及汇报线）。",
+        "【已证实事实 3】SK海力士于2026-11-24发布官方社招启事（编号 R262558）：HBM数字前端设计岗将『拥有TSMC 3nm工艺项目经验（TSMC 3nm process experience preferred）』列为明确优待项，后端实现岗列明负责按客户定制需求集成PCIe / UCIe / CXL等高速接口IP（原文锚点：\"Recruit R262558: TSMC 3nm experience preferred for HBM Base Die frontend/backend\"；原文时间：2026-11-24 KST）。"
+      ],
+      "planned_guidance": [
+        "【战略影响推演（与事实物理隔离）】三星将Custom HBM与HBM4标准品设计/良率职责拆分并增设逻辑开发团队，预示其正加速弥补在定制化Base Die与Foundry协同上的组织短板；海力士R262558招聘则印证其HBM4E/定制HBM底座高度倾向采用台积电3nm节点并集成UCIe/CXL协议栈。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "部分媒体将三星新设逻辑开发团队直接推定为由朴镇彪兼任领导，或将海力士TSMC 3nm招聘直接当作HBM4E 3nm Base Die已完成流片/客户认证的证据。",
+        "what_changed": "严格执行人事核验铁律，将三星官方任免通报、韩联社团队设立报道与海力士R262558招聘原文拆解为独立事实层与战略推演层。",
+        "guardrail_redline": "【铁律红线】1. 三星新设逻辑开发团队的负责人及汇报线只按官方可核实口径记录，严禁无依据推定由朴镇표领导；2. SK海力士招聘启事（R262558）仅反映研发人才储备方向，严禁将其作为3nm节点最终选定、产品流片、客户认证或量产的证据。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "🌱 出现",
+          "date": "2026-11-20",
+          "event": "三星电子年末人事调整任命黄相准（Sang Joon Hwang）主管存储业务"
+        },
+        {
+          "stage": "🔍 发酵",
+          "date": "2026-11-24",
+          "event": "三星晋升朴镇彪主导下一代Custom HBM；同日SK海力士发布R262558招聘列明TSMC 3nm经验优待"
+        },
+        {
+          "stage": "⚖️ 落地",
+          "date": "2026-11-26",
+          "event": "韩联社披露三星Solutions下新设逻辑开发团队，完成『已证实事实 vs 战略推演』双层隔离入库"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261202-AM-001",
+          "target_title": "华为定制HBM与ISSCC 2027 22.6核验",
+          "relation": "行业趋势印证：定制HBM逻辑底座与超宽接口成为头部算力芯片与存储原厂共同焦距点"
+        },
+        {
+          "target_id": "INTEL-20261202-AM-002",
+          "target_title": "美光UBS披露Custom HBM4E Base Die含客户逻辑",
+          "relation": "三大原厂同步印证：三星、海力士、美光全面进入客户定制Base Die架构周期"
+        }
+      ],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_RECRUIT_POST",
+        "file_size_kb": 35,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.skcareers.com/Recruit/Detail/R262558",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为网页版招聘启事 (.html)，系统已提取原文锚点与岗位要求，不生成独立文件下载按钮。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / HBM",
+        "info_form": "组织人事与研发招聘",
+        "info_type": "其他",
+        "core_entities": [
+          "三星电子",
+          "SK海力士"
+        ],
+        "related_parties": [
+          "台积电"
+        ],
+        "disclosure_date": "2026-11-26",
+        "occurrence_time": "2026-11",
+        "source": "三星电子公告 / SK Careers / 韩联社",
+        "source_attribute": "一手官方",
+        "url": "https://www.skcareers.com/Recruit/Detail/R262558",
+        "quote_spec": "无",
+        "future_milestones": "持续跟踪三星新设逻辑开发团队正式汇报线与HBM4流片良率进展",
+        "confidence_level": "高",
+        "confidence_basis": "原厂官方人事通告与官方招聘系统R262558原件核实（评级：A级）"
+      }
+    },
+    {
+      "item_id": "INTEL-20261202-PM-001",
+      "storyline_cluster_id": "CLUSTER-2026-EQP-015",
+      "batch": "17:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "🔍 交易所公告定点核验窗",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "韩美半导体第7工厂投资期终点 (12-01~12-05) KRX披露核验与Besi混合键合研发订单隔离",
+      "chief_insight": "后道键合设备订单是戳穿原厂HBM扩产泡沫的硬标尺：当前TC Bonder（韩美第7工厂）仍处扩产建设与交易所投资额口径核对阶段，而Hybrid Bonder（Besi 10-22披露）仍停留在未具名原厂的研发级采购，说明HBM4世代主流产线短期仍以增强型TC/MR-MUF为主、混合键合尚在研发导入期。",
+      "verified_facts": [
+        "韩美半导体（Hanmi Semiconductor）第7工厂原定投资期终点为2026-11-30，此前KRX交易所正式公告披露投资金额为578.24亿韩元（约合0.58千亿韩元）。",
+        "Besi于2026-10-22官方披露的订单口径为：一家未具名主流存储原厂同时采购了研发用途（R&D）的混合键合机（Hybrid Bonder）与热压键合机（TC Bonder）（原文锚点：\"orders from a leading memory manufacturer for both hybrid bonding and TC bonding systems for R&D applications\"；原文时间：2026-10-22 CET）。"
+      ],
+      "planned_guidance": [
+        "韩国媒体于2026-11-13报道引述韩美半导体第7工厂预计2027年上半年（2027H1）完工，并提及约1,000亿韩元总投资规模（与交易所旧披露578.24亿韩元统计范围待核，两者严禁直接相加）。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "11-20部分媒体报道称SK海力士已向Besi下达具名大批量HBM混合键合机商业量产订单，且将韩美第7工厂11-30投资期届满直接计为新增HBM封装产能。",
+        "what_changed": "进入2026-12-01至12-05定点复核窗：核查KRX KIND/DART是否发布韩美第7工厂展期或竣工公告；明确将Besi 10-22未具名研发订单与11-20媒体具名批量传闻物理切割。",
+        "guardrail_redline": "【铁律红线】1. 严禁把设备厂商自己的工厂完工日期当作存储原厂的新增HBM晶圆或堆栈产能；2. 交易所披露的578.24亿韩元与媒体报道的1,000亿韩元在核清口径前严禁相加；3. Besi 10-22研发级未具名订单不能用于核实11-20媒体报道的海力士具名批量跟单、台数或对应HBM SKU。"
+      },
+      "discrepancy_matrix": [
+        {
+          "param": "韩美半导体第7工厂投资额与完工节点",
+          "source_a": "【KRX 交易所历史正式公告 T0】投资额 578.24亿韩元，原定投资期截止 2026-11-30",
+          "source_b": "【韩媒 2026-11-13 报道 T2】引述总投资约 1,000亿韩元，预计 2027H1 完工",
+          "source_c": "【Besi 2026-10-22 官方公告 T0】未具名原厂采购 R&D 用途 Hybrid + TC Bonder（非11-20媒体所称海力士具名批量单）",
+          "ruling": "12-01至12-05紧盯KRX/DART正式续披露；两套金额数字严禁相加；Besi订单严格锁定为『未具名研发级』。"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-2026-004",
+        "core_question": "韩美半导体在2026-12-01至12-05窗口内是否向KRX/DART提交第7工厂投资期变更或金额修正公告？",
+        "checklist": [
+          "每日巡检KRX KIND (000077) 与DART韩美半导体法定披露文件",
+          "核对578.24亿韩元（建筑/土地分项）与1,000亿韩元（含设备总投）的官方明细拆分",
+          "跟踪Besi Q4订单披露中是否首次出现具名存储原厂的HVM量产级Hybrid Bonder订单"
+        ],
+        "next_review_window": "2026-12-01 至 2026-12-05 (当前激活窗口每日巡检)"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "🌱 出现",
+          "date": "2025-06-20",
+          "event": "韩美半导体KRX公告披露第7工厂578.24亿韩元投资计划（原定投资期至2026-11-30）"
+        },
+        {
+          "stage": "🔍 发酵",
+          "date": "2026-10-22",
+          "event": "Besi披露获未具名存储原厂研发用Hybrid Bonder与TC Bonder组合订单"
+        },
+        {
+          "stage": "🔍 发酵",
+          "date": "2026-11-13",
+          "event": "韩媒报道韩美第7工厂预计2027H1完工、提及1,000亿韩元口径"
+        },
+        {
+          "stage": "⚖️ 核验",
+          "date": "2026-12-02",
+          "event": "处于12-01至12-05 KRX/DART专项核验窗，拦截媒体具名批量订单外推"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261202-AM-002",
+          "target_title": "SK海力士6-K澄清与美光UBS产能核验",
+          "relation": "产能反推：后道键合机交机节奏与美光新加坡封测厂（2027初产出）、海力士清州M15X爬坡严格对应"
+        }
+      ],
+      "document_vault": {
+        "should_download": true,
+        "doc_type": "KRX_FILING_HTM",
+        "file_size_kb": 180,
+        "page_anchor": "",
+        "saved_filename": "26-12-02_[设备-键合]_韩美半导体_KRX法定公告_第7工厂578亿韩元投资基线原件.htm",
+        "download_url": "https://kind.krx.co.kr/external/2025/06/20/000077/20250619001242/99111.htm",
+        "filter_reason": "✅ 通过完备性校验：韩国交易所 KRX KIND 法定披露公告原件 (180KB)，支持一键归档备查。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "封装与测试设备",
+        "info_form": "定点核验与口径对齐",
+        "info_type": "设备订单与扩产",
+        "core_entities": [
+          "韩美半导体",
+          "Besi"
+        ],
+        "related_parties": [
+          "SK海力士",
+          "美光"
+        ],
+        "disclosure_date": "2026-12-02",
+        "occurrence_time": "2026-12",
+        "source": "KRX KIND / Besi官网",
+        "source_attribute": "一手官方",
+        "url": "https://kind.krx.co.kr/external/2025/06/20/000077/20250619001242/99111.htm",
+        "quote_spec": "韩美第7工厂交易所披露578.24亿韩元（媒体口径1,000亿韩元待核）",
+        "future_milestones": "2026-12-01~05: 核查KRX最新公告; 2027H1: 媒体引述第7工厂预计完工期",
+        "confidence_level": "中",
+        "confidence_basis": "交易所历史法定公告与媒体近期完工报道存在口径差异，正处定点核验期（评级：B级）"
+      }
+    },
+    {
+      "item_id": "INTEL-20261202-PM-002",
+      "storyline_cluster_id": "CLUSTER-2026-DEMAND-020",
+      "batch": "17:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFIED",
+      "lifecycle_label": "⚖️ 存力传导锚点锁定",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "AWS Trainium4 (带宽5×/容量2×) 与 Trainium3SR (SRAM辅助解码) 基线锁定；Google TPU 8i 存力参数隔离",
+      "chief_insight": "云大厂自研AI ASIC正出现显著的『训推存力架构分叉』：旗舰训练/通用芯片（如Trainium4、TPU 8i Max）继续激进拉升HBM总带宽（2×~5×），而专用推理Decode芯片（如Trainium3SR）则引入大容量片上SRAM直接卸载KV Cache高频访存，结构性改变HBM容量与带宽配比诉求。",
+      "verified_facts": [
+        "AWS官方披露（2026-12-01基线）：Trainium3SR定位为采用片上SRAM辅助加速LLM推理Decode阶段的专用芯片；AWS P7实例（Capacity Blocks）中，弗吉尼亚区域72-GPU集群配置与俄勒冈区域8-GPU配置（总显存2,016GB）硬件规格不同（原文锚点：\"Trainium3SR leverages on-chip SRAM-assisted decode; Trainium4 targets 5x memory bandwidth and 2x capacity in H2 2027\"；原文时间：2026-12-01 PST）。",
+        "Google Cloud官方博客确认：TPU 8i 单芯片搭载288GB显存、提供8,601 GB/s（约8.6 TB/s）内存带宽；TPU 8i Max总带宽在此基础上翻倍（原件未披露对应HBM具体供应商份额及CoWoS/EMIB子版本明细）。"
+      ],
+      "planned_guidance": [
+        "AWS Trainium4 规划目标：相比前代实现5倍内存带宽（5× Bandwidth）、2倍内存容量（2× Capacity），目标于2027年下半年（H2 2027）推出；北京时间12-04至12-06将持续巡检AWS re:Invent主题演讲是否披露具体HBM4/4E堆栈层数或供应商。",
+        "市场关于Google下一代研发代号『Quillfish / Icefish』采用512GB HBM5及EMIB-T封装的传闻，目前均无Google官方原件证实。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "部分渠道将AWS P7实例中288GB/GPU的单一规格直接套入总显存2,016GB的俄勒冈8-GPU配置（2016÷8=252GB≠288GB），或将512GB HBM5/EMIB-T当作Google TPU已确认官方规格。",
+        "what_changed": "明确区分AWS P7弗吉尼亚72-GPU与俄勒冈8-GPU（2,016GB）的不同单卡有效显存配置；锁定Google TPU 8i (288GB / 8601GB/s) 官方实绩基线，剥离Quillfish未证实传闻。",
+        "guardrail_redline": "【铁律红线】1. AWS P7严禁把288GB/GPU硬套入2,016GB的8-GPU实例项，且在官方未披露前严禁倒推HBM供应商或单颗绝对参数；2. Google TPU只认官方已发布的8i (288GB/8601GB/s) 与8i Max总带宽翻倍口径，严禁把512GB HBM5/EMIB-T当作Quillfish确认规格。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "🌱 出现",
+          "date": "2026-11-18",
+          "event": "Google Cloud正式公布TPU 8i (288GB / 8601GB/s) 与TPU 8i Max官方规格"
+        },
+        {
+          "stage": "🔍 发酵",
+          "date": "2026-12-01",
+          "event": "AWS披露Trainium3SR (SRAM辅助decode) 与Trainium4 (带宽5×/容量2×, H2 2027) 基线"
+        },
+        {
+          "stage": "🎯 复核",
+          "date": "2026-12-05",
+          "event": "12-04至12-06巡检AWS re:Invent Keynote是否有存力参数实质新增"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261202-AM-003",
+          "target_title": "铠侠NVIDIA SCADA机柜PoC与闪存层核验",
+          "relation": "系统架构协同：片上SRAM (Trainium3SR) + 高带宽HBM (TPU 8i/Trainium4) + 机柜级闪存 (SCADA) 共同构成AI推理三级存储层次"
+        }
+      ],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_BLOG_POST",
+        "file_size_kb": 62,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为官方新闻博客网页 (.html)，无独立架构白皮书 PDF 附件，已在卡片保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI ASIC / 云端算力",
+        "info_form": "产品发布与规格核验",
+        "info_type": "下游需求传导",
+        "core_entities": [
+          "AWS",
+          "Google"
+        ],
+        "related_parties": [
+          "NVIDIA",
+          "RIKEN",
+          "Fujitsu"
+        ],
+        "disclosure_date": "2026-12-01",
+        "occurrence_time": "2026-12",
+        "source": "AWS官网 / Google Cloud Blog",
+        "source_attribute": "一手官方",
+        "url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+        "quote_spec": "TPU 8i: 288GB, 8601GB/s; Trainium4: 5x BW, 2x Cap (H2 2027); P7 Oregon 8-GPU: 2016GB",
+        "future_milestones": "2026-12-04~06: AWS re:Invent核查; 2026-12-27~2027-01-08: FugakuNEXT存储选型核查; 2027H2: Trainium4目标推出",
+        "confidence_level": "高",
+        "confidence_basis": "AWS与Google官方新闻稿及技术博客一手数据（评级：A级）"
+      }
+    },
+    {
+      "item_id": "INTEL-20261202-PM-003",
+      "storyline_cluster_id": "CLUSTER-2026-POLICY-021",
+      "batch": "17:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFIED",
+      "lifecycle_label": "⚖️ 分母隔离与税号锁定",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "WSTS秋季存储预测 (+249.5%)、TrendForce 3Q26 DRAM营收 (>1926亿美元) 与美国USTR韩国§301关税排除草案核验",
+      "chief_insight": "全球存储产业在2026年迎来史诗级营收扩张（WSTS确认全年突破8,039亿美元，3Q26单季DRAM超1,926亿美元），但在量化建模时必须严守『销售额≠ASP/bit涨幅』、『自有DRAM增速≠含代工总增速』以及『8位HTS税号精准对位』三大财务与合规铁律。",
+      "verified_facts": [
+        "WSTS（世界半导体贸易统计组织）于北京时间2026-12-01 15:00正式发布秋季预测：2026年全球存储芯片（Memory）销售额预计达8,039.41亿美元（同比增长+249.5%），2027年预计达10,620.85亿美元（同比增长+32.1%）；此前8月公布的+302%仅为以Q2实绩替换后的季度中间更新（原文锚点：\"WSTS Autumn 2026 Forecast: Memory category expected to reach $803,941M in 2026 (+249.5%) and $1,062,085M in 2027 (+32.1%)\"；原文时间：2026-12-01 07:00 UTC）。",
+        "TrendForce于2026-12-01发布3Q26全球DRAM产业调查：3Q26全球DRAM总营收突破1,926亿美元（环比增长+24.5% QoQ）；其中力积电（PSMC）自有消费级DRAM营收为2亿美元（环比暴增+74.2% QoQ），若计入DRAM代工业务后整体环比增速为+47%（两个分母口径完全不同，不可混用）。",
+        "美国USTR关于韩国§301调查的联邦公报草案（Korea FRN.pdf）拟排除原产于韩国且归类符合的两项特定8位HTS税号产品：第119页列明 8542.32.00（存储集成电路 Memory ICs），第116页列明 8523.51.00（固态非易失性存储设备 SSD）；文件中引用的OECD 236万片/月（WSPM）为8英寸等效DRAM/NAND规划及在建总口径。"
+      ],
+      "planned_guidance": [
+        "TrendForce 11-27公开预测基准：传统DRAM合约价基准情景下将于2027H2走平、2028Q1转跌（悲观情景下2027Q4转跌）；11-30晶圆合约调查显示10月MLC/TLC/QLC晶圆持平后11月转跌（高密度SLC续涨）。",
+        "美国USTR韩国§301关税草案后续法定节点：2027-01-05公众评议截止，北京时间2027-01-25 23:00举行听证会。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "部分市场分析将WSTS +249.5%销售额增速直接当作DRAM bit单价涨幅，或混用力积电+74.2%与+47%的分母，以及将USTR 8542.32.00/8523.51.00拟排除草案泛化至所有服务器整机或§232调查。",
+        "what_changed": "12-02完成WSTS秋季官方数据、TrendForce 3Q26营收分母与USTR §301第116/119页税号原件的三重锁定。",
+        "guardrail_redline": "【铁律红线】1. WSTS销售额增长包含Bit出货增长与HBM产品结构上移，严禁转作DRAM ASP/bit涨幅；2. 力积电自有DRAM (+74.2%) 与含代工 (+47%) 分母严禁共用；韩国MOTIE 11月出口金额严禁当作bit出货量；3. USTR §301排除仅限韩国原产8542.32.00与8523.51.00，不推广至整机系统或§232，且OECD 236万WSPM（8英寸等效规划/在建）严禁当作已装机或HBM产能。"
+      },
+      "discrepancy_matrix": [
+        {
+          "param": "力积电 (PSMC) 3Q26 DRAM 营收环比增速",
+          "source_a": "【自有品牌消费级 DRAM 口径】营收 2.0 亿美元，环比增长 +74.2% QoQ",
+          "source_b": "【自有 DRAM + 晶圆代工合计口径】环比增长 +47.0% QoQ",
+          "source_c": "【全球 3Q26 DRAM 行业整体】总营收 >1,926 亿美元，环比增长 +24.5% QoQ",
+          "ruling": "引用力积电增速时必须显式注明『仅自有消费DRAM』或『含代工』，严禁跨表共用分母。"
+        }
+      ],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "🌱 出现",
+          "date": "2026-11-27",
+          "event": "TrendForce发布传统DRAM价格周期拐点预测（基准2027H2走平/2028Q1转跌）"
+        },
+        {
+          "stage": "⚖️ 落地",
+          "date": "2026-12-01",
+          "event": "WSTS发布2026秋季预测（存储8039.41亿美元/+249.5%）；TrendForce发布3Q26 DRAM营收（>1926亿美元）"
+        },
+        {
+          "stage": "🎯 复核",
+          "date": "2027-01-05",
+          "event": "USTR韩国§301关税排除草案（8542.32.00 / 8523.51.00）评议截止与01-25听证会核查"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261202-AM-002",
+          "target_title": "SK海力士与美光产能及SCA长约核验",
+          "relation": "基本面印证：3Q26 DRAM营收暴增与WSTS今明两年高增预测，解释了下游客户争签延伸至2031+长约的紧迫性"
+        }
+      ],
+      "document_vault": {
+        "should_download": true,
+        "doc_type": "PDF_GOV_FILING",
+        "file_size_kb": 1420,
+        "page_anchor": "#page=116",
+        "saved_filename": "26-12-01_[政策-关税]_美国USTR_联邦公报原件_韩国301条款85423200存储IC与85235100SSD排除附件.pdf",
+        "download_url": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/Korea%20FRN.pdf#page=116",
+        "filter_reason": "✅ 通过完备性校验：美国贸易代表办公室 (USTR) 联邦公报官方完整 PDF 原件 (1.42MB > 120KB)，直接锚定第116页与第119页税则号列。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "行业全局与贸易政策",
+        "info_form": "数据发布与政策核验",
+        "info_type": "市场规模与关税合规",
+        "core_entities": [
+          "WSTS",
+          "TrendForce",
+          "力积电",
+          "USTR"
+        ],
+        "related_parties": [
+          "MOTIE",
+          "JEDEC"
+        ],
+        "disclosure_date": "2026-12-01",
+        "occurrence_time": "2026Q3",
+        "source": "WSTS / TrendForce / USTR",
+        "source_attribute": "一手官方",
+        "url": "https://ustr.gov/sites/default/files/files/Press/Releases/2026/Korea%20FRN.pdf#page=116",
+        "quote_spec": "WSTS 2026 Memory: $803.94B (+249.5%); 3Q26 DRAM: >$192.6B (+24.5% QoQ)",
+        "future_milestones": "2027-01-05: USTR韩国301评议截止; 2027-01-25 23:00: USTR听证会",
+        "confidence_level": "高",
+        "confidence_basis": "WSTS官方统计公报、TrendForce一手研报与USTR官方PDF原件（评级：S级）"
+      }
+    }
+  ],
+  "fab_state_machine": [
+    {
+      "fab_name": "美光 新加坡 HBM 先进封装厂",
+      "company": "美光 (Micron)",
+      "category": "HBM 先进封装",
+      "current_stage": 5,
+      "stage_name": "5.首台设备进场 (Tool Move-in)",
+      "status_badge": "🟢 2026-11-19 JTC官方确认进机",
+      "verified_detail": "2026-11-19完成首台设备进场；目标2027年初首批产出（严禁当作HVM规模量产，勿与同园区NAND厂混用）。",
+      "next_window": "2026-12-18 ~ 2027-01-10"
+    },
+    {
+      "fab_name": "美光 弗吉尼亚 Manassas 厂 (1α DDR4)",
+      "company": "美光 (Micron)",
+      "category": "DRAM 前道晶圆",
+      "current_stage": 6,
+      "stage_name": "6.首批投片 (First Wafer)",
+      "status_badge": "🟢 10-K已确认首片 / 待核年底合格生产",
+      "verified_detail": "10-K已披露首批投片；4×仅为该厂DDR4晶圆供应，非全美现货。12-18起核查年底合格生产目标兑现。",
+      "next_window": "2026-12-18 ~ 2027-01-10"
+    },
+    {
+      "fab_name": "美光 爱达荷 ID2 & 日本广岛新厂",
+      "company": "美光 (Micron)",
+      "category": "DRAM 前道晶圆",
+      "current_stage": 3,
+      "stage_name": "3.土建施工 (Construction)",
+      "status_badge": "🟠 口径冲突: 口头mid-2028 vs 书面late-2028",
+      "verified_detail": "12-01 UBS会议CFO口头称mid-2028，但9月10-K书面为late-2028首批晶圆；暂不改底表，待12-18 FY27Q1电话会复核。",
+      "next_window": "2026-12-18 08:00"
+    },
+    {
+      "fab_name": "SK海力士 印第安纳州 先进封装厂",
+      "company": "SK海力士",
+      "category": "HBM 先进封装",
+      "current_stage": 2,
+      "stage_name": "2.环评与批复 (Approval)",
+      "status_badge": "🔵 6-K确认维持 2028-10 洁净室 / 2029H2 量产",
+      "verified_detail": "2026-12-01 Form 6-K法定确认维持2028年10月洁净室交付、2029年下半年量产规划。",
+      "next_window": "常态巡检"
+    },
+    {
+      "fab_name": "SK海力士 俄亥俄州 DRAM 厂 (传闻证伪)",
+      "company": "SK海力士",
+      "category": "DRAM 前道晶圆",
+      "current_stage": 0,
+      "stage_name": "❌ 已证伪 / 未决定 (Falsified)",
+      "status_badge": "🔴 12-01 6-K正式否认年底动工传闻",
+      "verified_detail": "12-01 Form 6-K正式否认推进或决定2026年底开建俄亥俄DRAM厂；Solidigm美国NAND厂亦未决定（延至2027-02-26复核）。",
+      "next_window": "2027-02-22 ~ 03-02"
+    },
+    {
+      "fab_name": "三星 平泽 P4 Phase 2 (下栋)",
+      "company": "三星电子",
+      "category": "DRAM / HBM 前道",
+      "current_stage": 4,
+      "stage_name": "4.洁净室/临时使用批准",
+      "status_badge": "⚪ 11-11获临时使用批准 (休眠待2027-03复核)",
+      "verified_detail": "2026-11-11获平泽市临时使用批准；不把券商爬坡预测当实绩，2027-03-22至04-07定向复核设备验收与首片。",
+      "next_window": "2027-03-22 ~ 04-07"
+    },
+    {
+      "fab_name": "长江存储 三期 (YMTC Fab 3) vs 一期 FAB3-2",
+      "company": "长江存储",
+      "category": "3D NAND 前道",
+      "current_stage": 3,
+      "stage_name": "3.土建已开工 (待核设备/投片)",
+      "status_badge": "⚪ 严禁将一期FAB3-2混作三期 (12-20唤醒)",
+      "verified_detail": "武汉政府工作报告确认三期已开工；CEC公告中FAB3-2明指一期3号厂房。12-20至01-15核查三期实质设备验收或投片。",
+      "next_window": "2026-12-20 ~ 2027-01-15"
+    },
+    {
+      "fab_name": "深科技 深圳沛顿新桥项目 & 力成 新竹 P11 (FOPLP)",
+      "company": "沛顿 / 力成",
+      "category": "先进封测 OSAT",
+      "current_stage": 2,
+      "stage_name": "2.工程招标 / 初期装机",
+      "status_badge": "⚪ 保留原单位 (万片/月 & 3,000 panels/月)",
+      "verified_detail": "沛顿新桥18.5亿元（2.5D 1万片/月，2028-12建成，11-24处招标准备）；力成新竹P11初期3,000 panels/月，严禁折算HBM颗数。",
+      "next_window": "2026-12-27 ~ 2027-01-10"
+    }
+  ]
+};
+    const FALLBACK_BASELINES_DATA = [
+  {
+    "baseline_id": "BL-JEDEC-OCP-001",
+    "title": "JEDEC 固定必查 & OCP HBF 标准分层基线",
+    "dimension": "POLICY",
+    "always_active": true,
+    "active_from": "2026-01-01",
+    "active_to": "2027-12-31",
+    "entities": [
+      "JEDEC",
+      "OCP",
+      "SanDisk",
+      "SK海力士",
+      "三星电子",
+      "美光"
+    ],
+    "keywords": [
+      "JEDEC",
+      "JESD270-4A",
+      "JESD271-4",
+      "MO-362B",
+      "JESD330-4-1",
+      "SPHBM4",
+      "JC-42.6",
+      "ONFI",
+      "High Bandwidth Flash",
+      "HBF"
+    ],
+    "check_urls": [
+      "https://www.jedec.org/feeds/rss.xml",
+      "https://www.opencompute.org/projects/semi-private-workstreams/high-bandwidth-flash/"
+    ],
+    "verified_baseline": "HBM4 正文 JESD270-4A、标准 HBM4 Bump Matrix JESD271-4、外形 MO-362B 与 SPHBM4 的 JESD330-4-1 分别独立发布；JC-42.6 LPDDR 持久内存工作组目前仅为探索基线；HBF 在 OCP 下属工作组推进。",
+    "guardrails": [
+      "核对正文和配套文件分别发布的情况，只有新闻稿或预览时不把草案说成正式标准。",
+      "NAND 标准只核实到版次元数据时不推断条文，ONFI 不归作 JEDEC，OCP 贡献草案不是 JEDEC 定稿。",
+      "标准定稿不等于产品量产。"
+    ]
+  },
+  {
+    "baseline_id": "BL-HUAWEI-HBM-002",
+    "title": "华为定制 HBM (HiBL 1.0 / HiZQ 2.0) 与 ISSCC 2027 22.6 参数核验基线",
+    "dimension": "BASEDIE",
+    "always_active": true,
+    "active_from": "2026-11-01",
+    "active_to": "2027-06-30",
+    "entities": [
+      "华为",
+      "海思",
+      "昇腾",
+      "SemiAnalysis",
+      "ISSCC"
+    ],
+    "keywords": [
+      "HiBL",
+      "HiZQ",
+      "950PR",
+      "950DT",
+      "4096-DQ",
+      "ISSCC",
+      "22.6",
+      "昇腾950"
+    ],
+    "check_urls": [
+      "https://public-download.obs.cn-east-2.myhuaweicloud.com/ascend/%E6%98%87%E8%85%BE950%20NPU%E6%9E%84%E6%9E%B6%E7%99%BD%E7%9A%AE%E4%B9%A6.pdf#page=12",
+      "https://submissions.mirasmart.com/ISSCC2027/PDF/ISSCC2027AdvanceProgram.pdf#page=55",
+      "https://newsletter.semianalysis.com/p/huawei-deepseek#mem-bw"
+    ],
+    "verified_baseline": "1. 华为《昇腾950 NPU架构白皮书》p.12-14确认：950PR搭载8个HiBL 1.0合封模块（整芯片128/112GB，1.6/1.4 TB/s）；950DT搭载4个HiZQ 2.0合封模块（整芯片144/96GB，总带宽4 TB/s）。2. ISSCC 2027 Paper 22.6 披露 64通道/4096-DQ W2W键合定制HBM。3. SemiAnalysis (2026-10-21) 以 256 data bit/stack、6.4 Gb/s/pin、8 stacks 估算 HiBL 1.0 理论峰值 1.6384 TB/s（未公开 pin map）。",
+    "guardrails": [
+      "严禁将白皮书整芯片总容量/总带宽做简单除法当作单颗模块物理实测规格。",
+      "在 ISSCC 2027年2月全文揭晓 DQ 端点（单栈对主机 vs 内部阵列TSV vs 整卡合计）及明确归属前，严禁将 4096-DQ 直接赋给 HiBL 1.0 或 HiZQ 2.0。",
+      "不得用无比例尺照片估算裸 die/中介层面积，SemiAnalysis 微基准不外推至 112GB Atlas 350 或 HiZQ。"
+    ]
+  },
+  {
+    "baseline_id": "BL-HUAWEI-CLOUD-960-003",
+    "title": "华为昇腾 950 海外云节点与昇腾 960 / Atlas 960E 路线图核验",
+    "dimension": "DEMAND",
+    "always_active": false,
+    "active_from": "2026-11-28",
+    "active_to": "2027-09-30",
+    "entities": [
+      "华为",
+      "华为云",
+      "昇腾"
+    ],
+    "keywords": [
+      "Ascend 950",
+      "Ascend 960",
+      "960DT",
+      "960PR",
+      "Atlas 960E",
+      "海外云"
+    ],
+    "check_urls": [
+      "https://www.huawei.com/en/news/2026/9/hc-wang-keynote",
+      "https://www.huaweicloud.com/intl/zh-cn/declaration/aics.html"
+    ],
+    "verified_baseline": "华为 950 海外云 11-30 为 9 月公布的计划节点，国际站声明 §2.5.6 仍限中国境内；昇腾 960 路线图（2026-09-17 基线）：960DT 目标 CY2027 Q1 可用、960PR 目标 CY2027 Q3 就绪；Atlas 960E 系统上限为 4096 NPU / 最高 1 PB HBM。",
+    "guardrails": [
+      "无原厂已开通区域或配置实质证据前，不确认海外 A5 已普遍可购。",
+      "Atlas 960E 的 4096 NPU 和 1 PB HBM 是系统上限，严禁折算单 NPU、单颗内存或 HiZQ 参数。"
+    ]
+  },
+  {
+    "baseline_id": "BL-SWAYSURE-UNILC-004",
+    "title": "昇维旭 (SwaySure) 与西安紫光国芯 (874451) 隔离核查基线",
+    "dimension": "SUPPLY",
+    "always_active": true,
+    "active_from": "2026-11-01",
+    "active_to": "2027-12-31",
+    "entities": [
+      "昇维旭",
+      "章阁仪器",
+      "西安紫光国芯",
+      "华为"
+    ],
+    "keywords": [
+      "昇维旭",
+      "深圳市昇维旭技术有限公司",
+      "深圳市章阁仪器有限公司",
+      "US12666589B2",
+      "西安紫光国芯",
+      "874451",
+      "2T0C"
+    ],
+    "check_urls": [
+      "https://swj.sz.gov.cn/gkmlpt/content/12/12809/post_12809582.html"
+    ],
+    "verified_baseline": "昇维旭拥有深圳水务/环评记录及 US12666589B2 已授权垂直堆叠 2T0C 单元结构专利（与信号布线案分开）；西安紫光国芯（874451）2026-06-30 北交所原招股书称 2+4 技术、小批量验证出货。",
+    "guardrails": [
+      "历史生产用水与 2T0C 专利均不能证明定制 HBM 商业供应、产品工艺、WSPM、良率，或与华为 ISSCC 22.6 有关联。",
+      "西安紫光国芯的小批量验证不得当作同一 ATLAS 样片或商业量产。"
+    ]
+  },
+  {
+    "baseline_id": "BL-KIOXIA-SCADA-005",
+    "title": "铠侠 NVIDIA SCADA 机柜 PoC 与 XL-FLASH Gen3 / GP2 口径隔离基线",
+    "dimension": "TECH",
+    "always_active": true,
+    "active_from": "2026-11-25",
+    "active_to": "2027-12-31",
+    "entities": [
+      "铠侠",
+      "Kioxia",
+      "NVIDIA"
+    ],
+    "keywords": [
+      "SCADA",
+      "XD8",
+      "GP2",
+      "XL-FLASH",
+      "NVL72"
+    ],
+    "check_urls": [
+      "https://www.kioxia.com/en-jp/business/news/2026/20261125-1.html",
+      "https://www.kioxia.com/en-jp/business/news/2026/20261126-2.html"
+    ],
+    "verified_baseline": "铠侠 11-26 披露 NVIDIA SCADA 概念验证（GB200 NVL72 单机柜、18节点、144块 XD8 7.68TB E1.S BiCS Gen5 TLC，原始容量合计约 1.106 PB，2万亿个 512B 向量为潜在负载）。XL-FLASH Gen3 原型 3μs 读延迟属芯片层（计划 2027-03 发功能评估芯片）；GP2 单盘内测 >1800万随机读 IOPS、28 GB/s 顺序读（计划 2027 年底送 SSD 样品）。",
+    "guardrails": [
+      "SCADA PoC 使用现有 XD8，不是 GP2；严禁把 GP2 单盘随机读指标或 XL-FLASH Gen3 芯片层参数套到 XD8 机柜或归作 HBF。",
+      "不得据此推算 HBM 替代比例或商用渗透率；到 2027-03 / 2027年底仅在有实质兑现时更新。"
+    ]
+  },
+  {
+    "baseline_id": "BL-SANDISK-HBF-006",
+    "title": "闪迪 (SanDisk) UBS 全球科技大会 HBF 样片进展定点核验",
+    "dimension": "TECH",
+    "always_active": false,
+    "active_from": "2026-12-03",
+    "active_to": "2026-12-07",
+    "entities": [
+      "SanDisk",
+      "闪迪",
+      "Western Digital"
+    ],
+    "keywords": [
+      "SanDisk",
+      "UBS",
+      "HBF",
+      "High Bandwidth Flash"
+    ],
+    "check_urls": [
+      "https://investor.sandisk.com/events/event-details/ubs-30th-annual-global-technology-and-ai-conference"
+    ],
+    "verified_baseline": "旧的 HBF tape-out 和 CY2027 产品样品规划已知。12-03 至 12-07 核查闪迪 UBS 官网回放是否披露可核验的 HBF 样片新进展。",
+    "guardrails": [
+      "必须将单颗 HBF memory die、HBF-based 产品样品、客户送样/验证严格分开。",
+      "旧的 tape-out 和 CY2027 规划不因转述而重复收录。"
+    ]
+  },
+  {
+    "baseline_id": "BL-MICRON-WSTS-007",
+    "title": "WSTS 秋季预测与美光 UBS 会议 / FY2027 Q1 财报电话会定点复核",
+    "dimension": "SUPPLY",
+    "always_active": false,
+    "active_from": "2026-12-01",
+    "active_to": "2026-12-20",
+    "entities": [
+      "WSTS",
+      "美光",
+      "Micron"
+    ],
+    "keywords": [
+      "WSTS",
+      "Micron",
+      "UBS",
+      "SCA",
+      "HBM4E",
+      "SOCAMM2",
+      "ID2",
+      "Hiroshima",
+      "FY2027 Q1"
+    ],
+    "check_urls": [
+      "https://www.wsts.org/135/263/Global-WSTS-Meeting---Kobe---November-2026",
+      "https://investors.micron.com/events-and-presentations/"
+    ],
+    "verified_baseline": "1. WSTS 秋季预测：2026年存储销售额 8039.41亿美元 (+249.5%)、2027年 10620.85亿美元 (+32.1%)；8月 +302% 是以 Q2 实绩替换的更新。2. 美光 9-30 Q&A 的 >75% 是 CY2027 公司总体出货量覆盖（非 HBM 专属）。3. 美光 12-01 UBS 披露 26 份后新增 SCA（有至 2031+），部分 custom HBM4E Base Die 含客户逻辑；CFO 口头 mid-2028 与 9月书面 Japan/ID2 late-2028 首批晶圆口径不同。",
+    "guardrails": [
+      "WSTS 销售额增长不得转作 DRAM ASP/bit 涨幅。",
+      "美光部分 custom HBM4E Base Die 联合认证不等于已通过；CFO 口头 mid-2028 与书面 late-2028 分歧留待 12-18 08:00 (FY27Q1 电话会) 复核，暂不改产能底表。"
+    ]
+  },
+  {
+    "baseline_id": "BL-MICRON-FAB-008",
+    "title": "美光新加坡 HBM 封装厂 & Manassas 1α DDR4 合格生产核验",
+    "dimension": "SUPPLY",
+    "always_active": false,
+    "active_from": "2026-12-18",
+    "active_to": "2027-01-10",
+    "entities": [
+      "美光",
+      "Micron",
+      "JTC"
+    ],
+    "keywords": [
+      "Singapore HBM",
+      "Manassas",
+      "1-alpha",
+      "1α DDR4"
+    ],
+    "check_urls": [
+      "https://www.jtc.gov.sg/about-jtc/news-and-stories/industry-news/micron-marks-first-tool-move-in-at-singapore-hbm-advanced-packaging-facility"
+    ],
+    "verified_baseline": "美光新加坡 HBM 封装厂首台设备进场发生于 2026-11-19（2027年初为首批产出目标）；Manassas 1α DDR4 10-K 已披露首批投片，核查年底合格生产目标是否兑现。",
+    "guardrails": [
+      "新加坡厂不把 2027 年初首批产出当规模化量产（HVM），不得与同园区 NAND 晶圆厂混用。",
+      "Manassas 厂 4× 仅为美光该厂 DDR4 晶圆供应，不是全球/全美现货或实增投片。"
+    ]
+  },
+  {
+    "baseline_id": "BL-SKHYNIX-GLOBAL-FAB-009",
+    "title": "SK海力士俄亥俄/印州厂澄清、Solidigm美国厂、重庆封测与日本基地定点复核",
+    "dimension": "SUPPLY",
+    "always_active": false,
+    "active_from": "2026-11-28",
+    "active_to": "2027-03-02",
+    "entities": [
+      "SK海力士",
+      "Solidigm"
+    ],
+    "keywords": [
+      "Ohio DRAM",
+      "Indiana",
+      "Solidigm",
+      "6-K",
+      "重庆封测",
+      "日本生产基地"
+    ],
+    "check_urls": [
+      "https://www.sec.gov/Archives/edgar/data/2120882/000119312526482781/d150693d6k.htm",
+      "https://www.sec.gov/Archives/edgar/data/2120882/000119312526479067/d139543d6k.htm"
+    ],
+    "verified_baseline": "1. 海力士 12-01 6-K 正式否认推进或决定 2026 年底开建俄亥俄 DRAM 厂，印州封装维持 2028-10 洁净室、2029H2 量产计划。2. 11-27 6-K 更新 Solidigm 美国 NAND 厂扩产方案仍未决定（60万亿韩元仅为媒体金额），续披露延至 3 个月后（2027-02-22 至 03-02 复核）。3. 12-08 至 12-11 查重庆封测股权，12-17 至 12-21 查日本基地传闻。",
+    "guardrails": [
+      "俄亥俄 DRAM 厂与 Solidigm 美国 NAND 厂传闻均严禁计入已承诺产能，勿与印第安纳 HBM 封装厂合并。",
+      "只报实质变化，不把回应期限到期当作项目获批。"
+    ]
+  },
+  {
+    "baseline_id": "BL-SKHYNIX-KIOXIA-SPC2-010",
+    "title": "SK海力士—铠侠 SPC2 债转股与股权交割专项核验",
+    "dimension": "SUPPLY",
+    "always_active": false,
+    "active_from": "2026-12-04",
+    "active_to": "2026-12-10",
+    "entities": [
+      "SK海力士",
+      "铠侠",
+      "Kioxia",
+      "SPC2"
+    ],
+    "keywords": [
+      "SPC2",
+      "129,000",
+      "1,001",
+      "债转股",
+      "Kioxia Holdings"
+    ],
+    "check_urls": [
+      "https://www.sec.gov/Archives/edgar/data/2120882/000119312526469266/d79768d6k.htm"
+    ],
+    "verified_baseline": "12-04 至 12-10 分别核实 SPC2 129,000 股债转股和另购 1,001 股完成或改期；若都完成则 SPC2 全资、约 14.1% 间接股权。",
+    "guardrails": [
+      "勿把直接持有人、投票权、股本总数和不同披露日期混同，严禁合并两家公司 NAND 产量；重复 11 月公告不刊。"
+    ]
+  },
+  {
+    "baseline_id": "BL-KR-CUSTOM-HBM-ORG-011",
+    "title": "三星 & SK海力士定制 HBM 组织人事与 TSMC 3nm Base Die 招聘去重基线",
+    "dimension": "HR",
+    "always_active": true,
+    "active_from": "2026-11-20",
+    "active_to": "2027-06-30",
+    "entities": [
+      "三星电子",
+      "SK海力士",
+      "台积电"
+    ],
+    "keywords": [
+      "Sang Joon Hwang",
+      "박진표",
+      "Park Jin-pyo",
+      "R262558",
+      "Logic Development Team",
+      "Base Die"
+    ],
+    "check_urls": [
+      "https://www.skcareers.com/Recruit/Detail/R262558"
+    ],
+    "verified_baseline": "三星 11-20 任命 Sang Joon Hwang 主管存储业务；11-24 晋升 박진표 主导下一代 Custom HBM，另列 HBM4 设计及良率负责人；11-26 韩联社报 Solutions 下新设逻辑开发团队。SK海力士 11-24 招聘 R262558 确认 TSMC 3nm 经验列在 HBM 数字前端岗优待项，后端实现 PCIe/UCIe/CXL IP。",
+    "guardrails": [
+      "三星新设逻辑开发团队负责人及汇报线只按可核实口径，不推定由 박진표 领导。",
+      "海力士招聘启事不证明节点最终选定、产品集成、流片、客户认证或量产。"
+    ]
+  },
+  {
+    "baseline_id": "BL-SAMSUNG-P4P2-012",
+    "title": "三星平泽 P4 Phase 2 (下栋) 设备验收与投片定点复核",
+    "dimension": "SUPPLY",
+    "always_active": false,
+    "active_from": "2027-03-22",
+    "active_to": "2027-04-07",
+    "entities": [
+      "三星电子"
+    ],
+    "keywords": [
+      "Pyeongtaek P4",
+      "Phase 2",
+      "平泽 P4",
+      "临时使用批准"
+    ],
+    "check_urls": [
+      "https://kr.investing.com/news/stock-market-news/article-2178412",
+      "https://stock.mk.co.kr/news/disclosure/template/1129398"
+    ],
+    "verified_baseline": "2026-11-11 获平泽市临时使用批准。2027-03-22 至 04-07 定向复核实际设备验收、首批晶圆、持续投片或产品资格验证。",
+    "guardrails": [
+      "不重发临时使用许可，不把券商（Hana）爬坡窗口预测当实绩，勿将 P4 全厂预测写成 Phase 2 或 HBM 增量。"
+    ]
+  },
+  {
+    "baseline_id": "BL-CXL-POOL-REUSE-013",
+    "title": "三星 CXL MD310、美光 Abaco 与 Marvell/Penguin DDR4 复用专项核验",
+    "dimension": "TECH",
+    "always_active": false,
+    "active_from": "2026-12-18",
+    "active_to": "2027-03-07",
+    "entities": [
+      "三星电子",
+      "美光",
+      "Marvell",
+      "Penguin Solutions",
+      "AMD"
+    ],
+    "keywords": [
+      "MD310",
+      "MD220",
+      "CMM-D",
+      "Abaco",
+      "Structera X",
+      "CXL-8F2W-D4"
+    ],
+    "check_urls": [
+      "https://semiconductor.samsung.com/cxl-memory/cmm-d/",
+      "https://www.micron.com/about/blog/applications/ai/abaco-breaking-the-memory-wall-for-hpc-and-ai",
+      "https://www.marvell.com/company/newsroom/marvell-penguin-solutions-data-center-ai-memory-inference.html"
+    ],
+    "verified_baseline": "1. 三星 MD310 (256GB DDR5, CXL 3.2, PCIe 6.0, 72GB/s)，2027年初样品/2H27有条件量产为高管规划。2. 美光 Abaco (2027-02-22至03-07复核)：99% 为池化对本地吞吐对照，7× 为 89% KV复用对无共享对照。3. Penguin CXL-8F2W-D4 / Marvell Structera X (12-18至01-10复核)：最多 8 条旧 DDR4 RDIMM 复用。",
+    "guardrails": [
+      "不把三星 MD220 CXL 2.0 缓存实验结果冠给 MD310；AMD 制造测试合作非已部署。",
+      "美光 Abaco 的 7× 增益不得推为 CXL 固有增益或 HBM/DDR 替代比例。",
+      "Penguin/Marvell 可装旧 DDR4 容量不得等同于新 DRAM 需求替代。"
+    ]
+  },
+  {
+    "baseline_id": "BL-FOUNDRY-OSAT-014",
+    "title": "GUC/台积电 HBM4E IP、海力士 HBM5-CoWoS、深科技沛顿、矽品华亚与力成 XCIP/P11 核验",
+    "dimension": "BASEDIE",
+    "always_active": false,
+    "active_from": "2026-12-27",
+    "active_to": "2027-01-10",
+    "entities": [
+      "GUC",
+      "创意电子",
+      "台积电",
+      "SK海力士",
+      "深科技",
+      "沛顿科技",
+      "矽品",
+      "力成",
+      "Broadcom"
+    ],
+    "keywords": [
+      "HBM4E PHY",
+      "N2P",
+      "SoIC-X",
+      "HBM5",
+      "沛顿新桥",
+      "華亞",
+      "XCIP",
+      "P11"
+    ],
+    "check_urls": [
+      "https://www.guc-asic.com/public/en/news/all/PR_20260922",
+      "https://news.skhynix.com/en/tsmc-oip-conference-2026/",
+      "https://static.cninfo.com.cn/finalpage/2026-09-10/1225555678.PDF",
+      "https://www.pti.com.tw/Handlers/ConferenceDownload.ashx?col=briefing&id=4759fd98-e514-490c-89fe-53c007e745e3&lang=zh#page=24"
+    ],
+    "verified_baseline": "1. GUC N2P 16Gb/s PHY CoWoS-L 流片 (16Gb/s 为签核口径；普通版硅验证 2027Q1，SoIC-X face-up 流片 2026Q4 / 硅验证 2027Q4)。2. 海力士 HBM5-CoWoS 为早期集成验证。3. 深科技沛顿新桥 18.5亿元（2.5D 1万片/月，2028-12建成）。4. 矽品华亚 197亿新台币购地。5. 力成/Broadcom 新加坡 XCIP 核准出资 4亿美元，新竹 P11 初期 3,000 panels/月。",
+    "guardrails": [
+      "GUC SoIC 底层测试 die 不等同存储原厂量产 Base Die；海力士 HBM5-CoWoS 早期验证不等于 JEDEC 定型或送样。",
+      "深科技沛顿、矽品购地、力成 P11 面板产能（panels/月）保留原单位，严禁直接折算或相加为 HBM 芯片产能。"
+    ]
+  },
+  {
+    "baseline_id": "BL-EQP-BONDER-015",
+    "title": "韩美半导体 (Hanmi) 第7工厂 KRX 披露与 Besi 混合键合订单交叉核验",
+    "dimension": "EQUIP",
+    "always_active": false,
+    "active_from": "2026-12-01",
+    "active_to": "2026-12-05",
+    "entities": [
+      "韩美半导体",
+      "Hanmi Semiconductor",
+      "Besi",
+      "SK海力士"
+    ],
+    "keywords": [
+      "Hanmi",
+      "第7工厂",
+      "TC Bonder",
+      "Besi",
+      "Hybrid Bonder"
+    ],
+    "check_urls": [
+      "https://kind.krx.co.kr/external/2025/06/20/000077/20250619001242/99111.htm"
+    ],
+    "verified_baseline": "12-01 至 12-05 复核韩美第7工厂最新 KRX/DART 公告（原 11-30 为投资期终点，11-13 报道引述 2027H1 完工；旧交易所披露 578.24亿韩元 vs 媒体 1,000亿韩元，口径待核不相加）。Besi 10-22 表述为未具名原厂同时采购研发用混合键合与热压键合设备。",
+    "guardrails": [
+      "不把设备工厂完工日期当新增 HBM 晶圆或堆栈产能。",
+      "Besi 10-22 研发级未具名订单不能核实 11-20 媒体报道的海力士具名批量跟单、台数或 HBM SKU。"
+    ]
+  },
+  {
+    "baseline_id": "BL-CN-TW-FAB-016",
+    "title": "长江存储三期 (YMTC Fab 3) 与华邦高雄 Module B 动工/设备核验",
+    "dimension": "SUPPLY",
+    "always_active": false,
+    "active_from": "2026-12-20",
+    "active_to": "2027-01-15",
+    "entities": [
+      "长江存储",
+      "YMTC",
+      "华邦",
+      "Winbond"
+    ],
+    "keywords": [
+      "长江存储三期",
+      "FAB3-2",
+      "华邦",
+      "高雄厂",
+      "Module B"
+    ],
+    "check_urls": [
+      "https://www.winbond.com/export/sites/winbond/about-winbond/investor/investor-conference/3Q26-investor-conference_CH_Final.pdf"
+    ],
+    "verified_baseline": "1. 12-20 至 01-15 查长存三期是否有原厂/监管可核验的设备验收、投片或出货（CEC 2026070104 的 FAB3-2 明指一期3号厂房）。2. 12-27 至 01-08 查华邦高雄 Module B 实际动土或改期（12月29日为CEO媒体口径，月产5-6万片为规划无尘室容量）。",
+    "guardrails": [
+      "长存严禁用 FAB3-2 简称把三期提前；供应商 2027年 5万片/月目标与新增规划 10万片/月不相加、不作实绩，必须核对 array/CMOS 口径。",
+      "华邦 5-6万片无尘室容量严禁写成实际投片或量产。"
+    ]
+  },
+  {
+    "baseline_id": "BL-IEDM-2026-017",
+    "title": "IEDM 2026 顶会原文专项核验 (3D NAND / 新型存储 / 车规 eNVM / 向量检索)",
+    "dimension": "TECH",
+    "always_active": false,
+    "active_from": "2026-12-15",
+    "active_to": "2026-12-24",
+    "entities": [
+      "IEDM",
+      "Solidigm",
+      "SK海力士",
+      "台积电",
+      "Avalanche",
+      "imec",
+      "AMD",
+      "英飞凌",
+      "旺宏"
+    ],
+    "keywords": [
+      "IEDM",
+      "11-8",
+      "11-5",
+      "2-1",
+      "20-4",
+      "20-6",
+      "37-3",
+      "20-2",
+      "33-8",
+      "38-2",
+      "24-7",
+      "MRAM Global Innovation Forum"
+    ],
+    "check_urls": [
+      "https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf#page=45",
+      "https://www.snia.org/news-events/calendar"
+    ],
+    "verified_baseline": "12-15 至 12-24 核查 IEDM 正式论文：11-8 Solidigm 240层浮栅 PLC (30.9 Gb/mm², 数字定时 SSPC)；11-5 30nm Z-pitch SiN；2-1 海力士 176层 Poly-Si FeNAND (每bit能耗降32%为推算)；20-4 台积电 16nm eMRAM (0.0187µm²) 与 5nm优化 <10ns 128Mb 测试芯片；20-6 Avalanche MRAM；37-3 imec/AMD 300mm IGZO 2T0C 与 N7 BEOL 32KiB 宏；20-2 英飞凌 28nm eRRAM (175°C/1000h)；33-8 Si FinFET >30V 与 38-2 垂直 IGZO GAA；24-7 旺宏/台大 192层 3D NAND 向量检索 (SIFT-1B >98% recall, 20×延迟改善, 22.5× DRAM缩减)。同期关注 12-17 MRAM 论坛。",
+    "guardrails": [
+      "不重发旧议程；台积电 16nm bitcell 面积与 5nm 优化测试芯片指标不得合并为同一量产规格。",
+      "imec/AMD IGZO 2T0C 查清实测还是 DTCO 仿真，严禁关联昇维旭；英飞凌 175°C/1000h 不等于 20 年现场寿命；旺宏 192层研究与 96层量产/312层研发严格分开。"
+    ]
+  },
+  {
+    "baseline_id": "BL-ISSCC-2027-018",
+    "title": "ISSCC 2027 正式 Digest 论文核验 (Session 30 NAND & Session 15 PIM/CIM)",
+    "dimension": "TECH",
+    "always_active": false,
+    "active_from": "2027-02-14",
+    "active_to": "2027-03-01",
+    "entities": [
+      "ISSCC",
+      "SK海力士",
+      "铠侠",
+      "三星电子",
+      "Solidigm"
+    ],
+    "keywords": [
+      "ISSCC",
+      "Session 30",
+      "30.1",
+      "30.2",
+      "30.3",
+      "30.4",
+      "30.5",
+      "Session 15",
+      "15.2",
+      "15.4",
+      "15.5",
+      "LPDDR5X-PIM"
+    ],
+    "check_urls": [
+      "https://submissions.mirasmart.com/ISSCC2027/PDF/ISSCC2027AdvanceProgram.pdf#page=70",
+      "https://submissions.mirasmart.com/ISSCC2027/PDF/ISSCC2027AdvanceProgram.pdf#page=45"
+    ],
+    "verified_baseline": "2027-02-14 至 03-01 核查 ISSCC 正式全文：30.1 海力士 375层 TLC 能效条件；30.2 铠侠 128Gb SLC die 级指标（非 GP2 SSD）；30.3 三星 5XX TLC 有效字线/HARC deck/键合接口与面积；30.4 Solidigm 240层 PLC (与 IEDM 30.9 Gb/mm² 同平台核对，不把 31 Gb/mm² 舍入当突破)；30.5 1Gb RRAM MountTai；15.2 三星 LPDDR5X-PIM (区分 614 GB/s bank 内部与主机口)；15.4/15.5 RRAM/NAND CIM。",
+    "guardrails": [
+      "议程不是当期新事件，仅以新披露原文或可核验增量入选；严禁由论文题目推断良率、商业供货或产能。",
+      "LPDDR6-PIM 只以 JEDEC 正式文档确认。"
+    ]
+  },
+  {
+    "baseline_id": "BL-EMERGING-AUTO-019",
+    "title": "SK海力士 AIN-P、ST/GF 车规存储、Weebit ReRAM 与 TetraMem 年末样片定点核验",
+    "dimension": "TECH",
+    "always_active": false,
+    "active_from": "2026-12-14",
+    "active_to": "2027-01-15",
+    "entities": [
+      "SK海力士",
+      "STMicroelectronics",
+      "GlobalFoundries",
+      "Weebit Nano",
+      "TetraMem",
+      "Mottronix"
+    ],
+    "keywords": [
+      "AIN-P",
+      "AIN-B",
+      "Stellar P3E",
+      "SR6P3EC4",
+      "AutoPro150",
+      "Weebit",
+      "MLX200",
+      "Mottronix"
+    ],
+    "check_urls": [
+      "https://news.skhynix.com/en/sk-hynix-presents-next-generation-nand-storage-product-strategy-at-ocp-2025/",
+      "https://www.st.com/en/microcontrollers-microprocessors/sr6p3ec4.html",
+      "https://investors.gf.com/news-releases/news-release-details/globalfoundries-announces-availability-autopro150-emram",
+      "https://announcements.asx.com.au/asxpdf/20261123/pdf/076y5kxdx0x325.pdf",
+      "https://tetramem.com/tetramem-completes-mlx200-silicon-validation/"
+    ],
+    "verified_baseline": "1. 海力士 AIN-P 为高 IOPS NAND+控制器（非 AIN-B 堆叠 HBF），核查年末工程样品。2. ST 19.5MB ePCM Stellar P3E 与 GF Dresden AutoPro150 eMRAM 量产确认。3. Weebit Nano 第三款客户 ReRAM 首批样片。4. TetraMem 22nm MLX200 实际评估套件发放。5. Mottronix 仅跟进首次阵列实测或具名制造合作。",
+    "guardrails": [
+      "严格区分代工节点 PDK 认证、客户芯片硅验证、系统演示、量产投片与商业出货版税，严禁混同。"
+    ]
+  },
+  {
+    "baseline_id": "BL-COMPUTE-CONF-020",
+    "title": "AWS Trainium4/3SR、Google TPU、FugakuNEXT 及 TechInsights/TrendForce/UCIe 峰会巡检",
+    "dimension": "DEMAND",
+    "always_active": false,
+    "active_from": "2026-12-01",
+    "active_to": "2027-01-08",
+    "entities": [
+      "AWS",
+      "Google",
+      "NVIDIA",
+      "RIKEN",
+      "Fujitsu",
+      "TechInsights",
+      "TrendForce",
+      "UCIe"
+    ],
+    "keywords": [
+      "Trainium4",
+      "Trainium3SR",
+      "P7 Capacity Blocks",
+      "TPU 8i",
+      "Quillfish",
+      "Icefish",
+      "FugakuNEXT",
+      "UCIe.mem",
+      "Roadshow"
+    ],
+    "check_urls": [
+      "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+      "https://aws.amazon.com/events/reinvent/sessions/keynotes/",
+      "https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max",
+      "https://www.techinsights.com/webinar/2027-outlook-packaging-manufacturing",
+      "https://seminar.trendforce.com/roadshow/japan2026/JP/Index/",
+      "https://www.uciexpress.org/webinars",
+      "https://www.r-ccs.riken.jp/fugaku-next/fugakunext_basicdesign-technicalreport_en.pdf#page=21"
+    ],
+    "verified_baseline": "1. AWS (12-01基线)：Trainium4 带宽目标 5×、容量 2×、H2 2027；Trainium3SR 为 SRAM 辅助 decode；P7 弗吉尼亚 72 GPU 与俄勒冈 8 GPU 配置不同。12-04至12-06查 re:Invent 实质新增。2. Google 官方 8i 为 288GB/8601GB/s，8i Max 总带宽翻倍；不把 512GB HBM5/EMIB-T 作 Quillfish 确认规格。3. 12-04至12-08查 TechInsights 封装讲义；12-09至12-12查 TrendForce 东京场；12-09至12-13查 UCIe.mem 硅片互操作；12-27至01-08查 FugakuNEXT 存储首选确认。",
+    "guardrails": [
+      "AWS P7 严禁把 288GB/GPU 套入 2,016GB 的 8 GPU 项；不推内存供应商或绝对单颗参数。",
+      "UCIe.mem 的 SoC→控制器逻辑芯粒链路与下游原生 HBM/LPDDR 接口分别记，仿真 VIP 不是硅片。",
+      "遇到会议登录墙只查公开摘要，不注册、不付费。"
+    ]
+  },
+  {
+    "baseline_id": "BL-POLICY-PRICE-021",
+    "title": "TrendForce 价格/营收调查、韩国 11月出口额与美国 USTR 韩国 §301 关税听证核验",
+    "dimension": "SUPPLY",
+    "always_active": false,
+    "active_from": "2026-12-01",
+    "active_to": "2027-01-28",
+    "entities": [
+      "TrendForce",
+      "力积电",
+      "PSMC",
+      "MOTIE",
+      "USTR"
+    ],
+    "keywords": [
+      "TrendForce",
+      "3Q26 DRAM",
+      "力积电",
+      "8542.32.00",
+      "8523.51.00",
+      "USTR",
+      "MOTIE"
+    ],
+    "check_urls": [
+      "https://www.trendforce.com/presscenter/news/20261201-13333.html",
+      "https://www.trendforce.com/presscenter/news/20261127-13327.html",
+      "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+      "https://ustr.gov/sites/default/files/files/Press/Releases/2026/Korea%20FRN.pdf"
+    ],
+    "verified_baseline": "1. TrendForce (12-01)：3Q26 全球 DRAM 收入 >1926亿美元 (+24.5% QoQ)；力积电 2亿美元 (+74.2%) 为自有消费 DRAM（计入代工后 +47%，分母不可共用）。11-30 晶圆合约调查与 11-19 Q4 NAND 整体 +8-13% 区分。2. 韩国 11月出口按 MOTIE 原件核内存/SSD 金额，勿作 bit 出货。3. 韩国 USTR §301 拟排除韩国原产 8542.32.00 存储 IC 及 8523.51.00 SSD（OECD 236万 WSPM 为 8英寸等效规划及在建）；2027-01-05 评议截止与 01-25 听证前后核查实质变化。",
+    "guardrails": [
+      "力积电自有 DRAM 与含代工增速严禁混用分母；韩国出口金额严禁当作 bit 出货量。",
+      "USTR §301 关税排除逐件核对 8 位税号与原产地，不推广至所有系统或 §232；OECD 236万 WSPM 不是已装机或 HBM 产能。"
+    ]
+  }
+];
+
+    let appData = JSON.parse(JSON.stringify(FALLBACK_DASHBOARD_DATA));
+    let baselinesData = JSON.parse(JSON.stringify(FALLBACK_BASELINES_DATA));
+    let currentLayout = "LAYOUT_SPLIT";
+    let currentDimFilter = "ALL";
+    let currentBatchFilter = "ALL";
+    let selectedClusterId = appData.clusters[0].item_id;
+    let highlightedSwimlaneId = null;
+
+    async function initDashboard() {
+      if (window.location.protocol !== 'file:') {
+        try {
+          const res = await fetch('./data/dashboard_data.json?t=' + Date.now(), { cache: 'no-store' });
+          if (res.ok) {
+            const remoteData = await res.json();
+            if (remoteData && remoteData.clusters) {
+              appData = remoteData;
+            }
+          }
+        } catch (e) {}
+      }
+
+      const savedPlanA = safeGetItem('semi_plan_a_enabled');
+      if (savedPlanA !== null) {
+        appData.meta.plan_a_enabled = (savedPlanA === 'true');
+      }
+      const savedKey = safeGetItem('semi_local_api_key');
+      if (savedKey) {
+        appData.meta.api_key_status = "ACTIVE_KEY_CONFIGURED";
+        document.getElementById('inputLocalApiKey').value = savedKey;
+      }
+
+      const savedPlanBItems = safeGetItem('semi_plan_b_custom_clusters');
+      if (savedPlanBItems) {
+        try {
+          const customClusters = JSON.parse(savedPlanBItems);
+          customClusters.forEach(c => {
+            if (!appData.clusters.some(existing => existing.item_id === c.item_id)) {
+              appData.clusters.unshift(c);
+            }
+          });
+        } catch (err) {}
+      }
+
+      selectedClusterId = appData.clusters[0] ? appData.clusters[0].item_id : "";
+      updateEngineHeaderUI();
+      renderCurrentView();
+      renderBaselinesModal();
+    }
+
+    function getFilteredClusters() {
+      return appData.clusters.filter(c => {
+        const matchDim = (currentDimFilter === "ALL") || (c.dimension === currentDimFilter);
+        const matchBatch = (currentBatchFilter === "ALL") || (c.batch === currentBatchFilter);
+        return matchDim && matchBatch;
+      });
+    }
+
+    function switchLayout(layoutName) {
+      currentLayout = layoutName;
+      document.querySelectorAll('.layout-switcher .tab-pill').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById('tab-' + layoutName);
+      if (activeBtn) activeBtn.classList.add('active');
+      renderCurrentView();
+    }
+
+    function filterDimension(dim) {
+      currentDimFilter = dim;
+      document.querySelectorAll('.dimension-filters [data-dim]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-dim') === dim);
+      });
+      const list = getFilteredClusters();
+      if (list.length > 0 && !list.some(c => c.item_id === selectedClusterId)) {
+        selectedClusterId = list[0].item_id;
+      }
+      renderCurrentView();
+    }
+
+    function applyFilters() {
+      currentBatchFilter = document.getElementById('batchSelect').value;
+      const list = getFilteredClusters();
+      if (list.length > 0 && !list.some(c => c.item_id === selectedClusterId)) {
+        selectedClusterId = list[0].item_id;
+      }
+      renderCurrentView();
+    }
+
+    function selectCluster(itemId) {
+      selectedClusterId = itemId;
+      if (currentLayout !== 'LAYOUT_SPLIT') {
+        switchLayout('LAYOUT_SPLIT');
+      } else {
+        renderCurrentView();
+      }
+    }
+
+    function renderCurrentView() {
+      const container = document.getElementById('viewContainer');
+      const clusters = getFilteredClusters();
+      if (clusters.length === 0) {
+        container.innerHTML = '<div class="section-block" style="text-align:center;padding:40px;">当前筛选条件下暂无情报簇，请切换『全部维度』或『全部批次』。</div>';
+        return;
+      }
+
+      if (currentLayout === 'LAYOUT_SPLIT') {
+        renderSplitView(container, clusters);
+      } else if (currentLayout === 'LAYOUT_SWIMLANE') {
+        renderSwimlaneView(container, clusters);
+      } else if (currentLayout === 'LAYOUT_VISUAL') {
+        renderVisualView(container, clusters);
+      } else if (currentLayout === 'LAYOUT_DEEPDIVE') {
+        renderDeepDiveView(container, clusters);
+      }
+    }
+
+    // 样式一：投研晨会双栏穿透布局
+    function renderSplitView(container, clusters) {
+      const currentItem = clusters.find(c => c.item_id === selectedClusterId) || clusters[0];
+      selectedClusterId = currentItem.item_id;
+
+      const leftCardsHtml = clusters.map(c => {
+        const isActive = (c.item_id === currentItem.item_id) ? 'active' : '';
+        const deepBadge = c.need_deep_research ? '<span class="badge badge-deep">🔬 需深入研究</span>' : '';
+        return `
+          <div class="nav-card ${isActive}" onclick="selectCluster('${c.item_id}')">
+            <div class="card-meta-row">
+              <div>
+                <span class="badge badge-grade-${c.confidence_grade}">${c.confidence_grade}级置信</span>
+                <span class="badge badge-dim">${c.dimension_label}</span>
+                ${deepBadge}
+              </div>
+              <span style="color:var(--text-muted);font-weight:bold;">${c.legacy_15_fields.disclosure_date} · ${c.batch}批</span>
+            </div>
+            <div class="nav-card-title">${c.title}</div>
+            <div class="nav-card-insight">💡 <strong>洞察：</strong>${c.chief_insight}</div>
+          </div>
+        `;
+      }).join('');
+
+      const factsHtml = currentItem.verified_facts.map(f => `<li>${f}</li>`).join('');
+      const plansHtml = currentItem.planned_guidance.map(p => `<li>${p}</li>`).join('');
+
+      let matrixHtml = '';
+      if (currentItem.discrepancy_matrix && currentItem.discrepancy_matrix.length > 0) {
+        const rows = currentItem.discrepancy_matrix.map(r => `
+          <tr>
+            <td><strong>${r.param}</strong></td>
+            <td>${r.source_a}</td>
+            <td>${r.source_b}</td>
+            <td>${r.source_c}</td>
+            <td style="background:var(--color-warn-bg);color:var(--color-warn-text);font-weight:bold;">⚖️ ${r.ruling}</td>
+          </tr>
+        `).join('');
+        matrixHtml = `
+          <div class="section-block">
+            <h3>⚖️ 同一事件「多源口径对齐与冲突矩阵」(Discrepancy Matrix)</h3>
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th style="width:16%">核验维度 / 参数</th>
+                  <th style="width:21%">信源 A (一手/基准)</th>
+                  <th style="width:21%">信源 B (顶会/高管口头)</th>
+                  <th style="width:20%">信源 C (第三方/传闻)</th>
+                  <th style="width:22%">系统底表采信裁定</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      let deepTicketHtml = '';
+      if (currentItem.need_deep_research && currentItem.deep_research_ticket) {
+        const tk = currentItem.deep_research_ticket;
+        const chkList = tk.checklist.map(item => `<li>☐ ${item}</li>`).join('');
+        deepTicketHtml = `
+          <div class="section-block deep-block">
+            <h3>🔬 需深入研究专项标注 (Deep Research Ticket: ${tk.ticket_id})</h3>
+            <p style="margin-bottom:6px;"><strong>核心待解悬念：</strong>${tk.core_question}</p>
+            <ul style="list-style:none;padding-left:6px;margin-bottom:8px;">${chkList}</ul>
+            <div style="font-size:13.5px;font-weight:bold;">⏰ 下次定点复核时间窗：${tk.next_review_window}</div>
+          </div>
+        `;
+      }
+
+      const timelineHtml = (currentItem.lifecycle_timeline || []).map(t => `
+        <div class="timeline-node">
+          <div style="font-weight:bold;color:var(--accent-primary);">${t.stage} · ${t.date}</div>
+          <div style="margin-top:4px;">${t.event}</div>
+        </div>
+      `).join('');
+
+      const linksHtml = (currentItem.cross_domain_links || []).map(l => `
+        <div style="padding:7px 10px;background:var(--bg-subtle);border-radius:5px;margin-top:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span>🔗 <strong>${l.target_title}</strong> — ${l.relation}</span>
+          <button class="btn" onclick="selectCluster('${l.target_id}')">定位关联节点 →</button>
+        </div>
+      `).join('');
+
+      const dv = currentItem.document_vault;
+      let vaultActionBtn = '';
+      if (dv && dv.should_download) {
+        vaultActionBtn = `
+          <a class="btn btn-plan-a-on" href="${dv.download_url}" target="_blank" download="${dv.saved_filename}" onclick="copyStandardFilename('${dv.saved_filename}')">
+            📥 下载完整原件 (${dv.doc_type} · ${dv.file_size_kb}KB ${dv.page_anchor})
+          </a>
+        `;
+      } else {
+        vaultActionBtn = '<span class="badge badge-deep" style="padding:5px 10px;">🛡️ 已拦截非完整原件下载 (仅保留原文链接)</span>';
+      }
+
+      const f15 = currentItem.legacy_15_fields;
+
+      container.innerHTML = `
+        <div class="split-layout">
+          <div class="left-nav-list">${leftCardsHtml}</div>
+          <div class="right-detail-pane">
+            <div class="detail-header">
+              <div class="card-meta-row">
+                <div>
+                  <span class="badge badge-grade-${currentItem.confidence_grade}">${currentItem.confidence_grade}级置信度</span>
+                  <span class="badge badge-dim">${currentItem.dimension_label}</span>
+                  <span class="badge badge-dim">${currentItem.lifecycle_label}</span>
+                  ${currentItem.need_deep_research ? '<span class="badge badge-deep">🔬 需深入研究</span>' : ''}
+                </div>
+                <span>事件簇 ID: <strong>${currentItem.storyline_cluster_id}</strong> | 披露日期: <strong>${f15.disclosure_date}</strong></span>
+              </div>
+              <div class="detail-title">${currentItem.title}</div>
+            </div>
+
+            <div class="insight-hero-box">
+              <div style="font-weight:bold;font-size:16px;margin-bottom:4px;">💡 首席投研洞察判断 (Chief Insight)</div>
+              <div>${currentItem.chief_insight}</div>
+            </div>
+
+            ${deepTicketHtml}
+
+            <div class="section-block">
+              <h3>✅ 已证实事实 (Verified Facts — 一手原件/法定披露/实测基线)</h3>
+              <ul class="fact-list">${factsHtml}</ul>
+              <div class="guardrail-box">🛡️ ${currentItem.delta_vs_baseline.guardrail_redline}</div>
+            </div>
+
+            <div class="section-block plan-block">
+              <h3>🔵 原厂规划、高管指引与战略推演 (Planned / Guidance — 与已装机实绩严格隔离)</h3>
+              <ul class="plan-list">${plansHtml}</ul>
+            </div>
+
+            ${matrixHtml}
+
+            <div class="section-block">
+              <h3>📈 事件全生命周期演进脉络轴 (Lifecycle Timeline & Delta)</h3>
+              <p style="font-size:13.8px;margin-bottom:6px;">
+                <strong>[历史基线]</strong> ${currentItem.delta_vs_baseline.previous_baseline}<br/>
+                <strong>[本期实质增量 Delta]</strong> <span style="color:var(--color-ok-text);font-weight:bold;">${currentItem.delta_vs_baseline.what_changed}</span>
+              </p>
+              <div class="timeline-row">${timelineHtml}</div>
+            </div>
+
+            <div class="section-block">
+              <h3>🔗 「供—技—需—验—人」跨维度因果印证网</h3>
+              ${linksHtml || '<p style="font-size:13.5px;color:var(--text-muted);">当前节点暂无跨维跳转项。</p>'}
+            </div>
+
+            <div class="vault-bar">
+              <div style="flex:1;min-width:260px;">
+                <div style="font-weight:bold;font-size:14.5px;">📂 高置信度原件清洗与归档校验 (Smart Document Vault)</div>
+                <div style="font-size:13px;color:var(--text-secondary);margin-top:3px;">${dv.filter_reason}</div>
+                ${dv.saved_filename ? `<div style="font-size:12.5px;color:var(--accent-primary);margin-top:2px;">标准归档命名: <code>${dv.saved_filename}</code></div>` : ''}
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                ${vaultActionBtn}
+                <a class="btn" href="${f15.url}" target="_blank">🌐 查看原始信源网页 ↗</a>
+              </div>
+            </div>
+
+            <details style="margin-top:14px;border:1px dashed var(--border-color);padding:10px;border-radius:6px;">
+              <summary style="cursor:pointer;font-weight:bold;font-size:14px;">📋 展开查看兼容本地解析器的「15字段标准契约」明细</summary>
+              <div style="font-size:13.5px;margin-top:8px;line-height:1.7;">
+                - <strong>子类别：</strong>${f15.subcategory} | <strong>信息形式：</strong>${f15.info_form} | <strong>信息类型：</strong>${f15.info_type}<br/>
+                - <strong>核心主体：</strong>${f15.core_entities.join('、')} | <strong>关联方：</strong>${f15.related_parties.join('、')}<br/>
+                - <strong>披露日期：</strong>${f15.disclosure_date} | <strong>发生时间：</strong>${f15.occurrence_time}<br/>
+                - <strong>来源：</strong>${f15.source} | <strong>信源属性：</strong>${f15.source_attribute}<br/>
+                - <strong>报价/规格：</strong>${f15.quote_spec}<br/>
+                - <strong>未来里程碑：</strong>${f15.future_milestones}<br/>
+                - <strong>置信度：</strong>${f15.confidence_level}（依据：${f15.confidence_basis}）
+              </div>
+            </details>
+          </div>
+        </div>
+      `;
+    }
+
+    // 样式二：五层泳道因果联动
+    function renderSwimlaneView(container, clusters) {
+      const lanes = [
+        { key: "EQUIP", title: "① 上游设备与材料验证" },
+        { key: "BASEDIE", title: "② Base Die与先进封测" },
+        { key: "SUPPLY", title: "③ 存储原厂供给与长约" },
+        { key: "TECH", title: "④ 前沿器件与闪存架构" },
+        { key: "DEMAND_HR_POLICY", title: "⑤ 算力传导 / 人事 / 政策" }
+      ];
+
+      const colsHtml = lanes.map(lane => {
+        const laneItems = clusters.filter(c => {
+          if (lane.key === "DEMAND_HR_POLICY") return ["DEMAND", "HR", "POLICY"].includes(c.dimension);
+          return c.dimension === lane.key;
+        });
+
+        const cards = laneItems.map(c => {
+          const isHl = (highlightedSwimlaneId === c.item_id) ||
+            (highlightedSwimlaneId && (c.cross_domain_links || []).some(l => l.target_id === highlightedSwimlaneId));
+          return `
+            <div class="lane-card ${isHl ? 'highlighted' : ''}" onclick="highlightSwimlaneChain('${c.item_id}')">
+              <div class="card-meta-row">
+                <span class="badge badge-grade-${c.confidence_grade}">${c.confidence_grade}级</span>
+                <span class="badge badge-dim">${c.dimension_label}</span>
+                ${c.need_deep_research ? '<span class="badge badge-deep">🔬深研</span>' : ''}
+              </div>
+              <div style="font-weight:bold;font-size:14.5px;margin:6px 0;">${c.title}</div>
+              <div class="nav-card-insight" style="font-size:12.8px;">💡 ${c.chief_insight}</div>
+              <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:12px;color:var(--text-muted);">关联印证: ${(c.cross_domain_links || []).length} 项</span>
+                <button class="btn" style="font-size:12px;padding:2px 7px;" onclick="event.stopPropagation();selectCluster('${c.item_id}')">穿透详情 →</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="swimlane-col">
+            <h3>${lane.title} (${laneItems.length})</h3>
+            ${cards || '<div style="font-size:13px;color:var(--text-muted);text-align:center;padding:20px;">无对应批次条目</div>'}
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="section-block" style="margin-bottom:12px;">
+          <strong>🕸️ 五层泳道跨维因果沙盘：</strong>点击下方任意卡片，系统将自动以<strong>红框高亮</strong>与其存在「设备验产能 / 人事验路线 / 顶会验产品」因果印证关系的上下游节点；点击 <strong>[穿透详情 →]</strong> 可跳回双栏主页查看完整口径对比表。
+        </div>
+        <div class="swimlane-grid">${colsHtml}</div>
+      `;
+    }
+
+    function highlightSwimlaneChain(itemId) {
+      highlightedSwimlaneId = (highlightedSwimlaneId === itemId) ? null : itemId;
+      renderCurrentView();
+    }
+
+    // 样式三：8阶段产能状态机
+    function renderVisualView(container, clusters) {
+      const stages = ["1.规划", "2.环评/批复", "3.土建", "4.洁净室", "5.设备进场", "6.首批投片", "7.客户验证", "8.规模量产"];
+
+      const fabRows = (appData.fab_state_machine || []).map(fab => {
+        const trackCells = stages.map((stName, idx) => {
+          const stNum = idx + 1;
+          let cls = "";
+          if (fab.current_stage === 0) {
+            cls = (stNum === 1) ? "falsified" : "";
+          } else if (stNum < fab.current_stage) {
+            cls = "reached";
+          } else if (stNum === fab.current_stage) {
+            cls = "current";
+          }
+          return `<div class="stage-cell ${cls}">${stName}</div>`;
+        }).join('');
+
+        return `
+          <div class="section-block" style="margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <div>
+                <span class="badge badge-dim">${fab.company}</span>
+                <span class="badge badge-dim">${fab.category}</span>
+                <strong style="font-size:16px;margin-left:6px;">${fab.fab_name}</strong>
+              </div>
+              <div>
+                <span class="badge" style="background:var(--bg-subtle);border:1px solid var(--border-color);font-size:13px;">${fab.status_badge}</span>
+                <span style="font-size:12.5px;color:var(--text-muted);margin-left:6px;">下次核验窗: ${fab.next_window}</span>
+              </div>
+            </div>
+            <div class="stage-track">${trackCells}</div>
+            <div style="font-size:13.8px;color:var(--text-secondary);">🛡️ <strong>核验基线与防错红线：</strong>${fab.verified_detail}</div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="section-block">
+          <h3>🏭 全球核心晶圆厂 / 先进封测厂「8阶段产能状态机」全景监控矩阵</h3>
+          <p style="font-size:13.8px;color:var(--text-secondary);margin-bottom:12px;">
+            严格区分无尘室物理上限（WSPM）与已装机投片产能、区分首台设备进场（Tool Move-in）与规模量产（HVM）、并对官方 6-K 证伪项目（如海力士俄亥俄 DRAM 厂）执行红灯剔除：
+          </p>
+          ${fabRows}
+        </div>
+      `;
+    }
+
+    // 样式四：需深入研究作战室
+    function renderDeepDiveView(container, clusters) {
+      const deepItems = clusters.filter(c => c.need_deep_research && c.deep_research_ticket);
+      const cardsHtml = deepItems.map(c => {
+        const tk = c.deep_research_ticket;
+        const chkHtml = tk.checklist.map(i => `<li>☐ ${i}</li>`).join('');
+        return `
+          <div class="section-block deep-block" style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <div>
+                <span class="badge badge-deep">工单编号: ${tk.ticket_id}</span>
+                <span class="badge badge-grade-${c.confidence_grade}">${c.confidence_grade}级基线</span>
+                <strong style="font-size:17px;margin-left:6px;">${c.title}</strong>
+              </div>
+              <span style="font-weight:bold;font-size:13.5px;">⏰ 定点复核窗口: ${tk.next_review_window}</span>
+            </div>
+            <div class="insight-hero-box" style="margin-bottom:10px;">
+              <strong>💡 首席洞察判断：</strong>${c.chief_insight}
+            </div>
+            <p style="margin-bottom:6px;"><strong>❓ 核心待解悬念：</strong>${tk.core_question}</p>
+            <ul style="list-style:none;padding-left:8px;margin-bottom:10px;">${chkHtml}</ul>
+            <div class="guardrail-box" style="margin-bottom:10px;">${c.delta_vs_baseline.guardrail_redline}</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="copyDeepPromptById('${c.item_id}')">🤖 一键复制专项深挖 Prompt</button>
+              <button class="btn" onclick="selectCluster('${c.item_id}')">🔎 跳转至双栏主页查看完整多源口径表 →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="section-block">
+          <h3>🔬 需深入研究专项作战室 (Deep Research War Room — 共 ${deepItems.length} 项硬核悬念工单)</h3>
+          <p style="font-size:13.8px;color:var(--text-secondary);margin-bottom:12px;">
+            集中追踪存在多源口径冲突（如高管口头 vs 10-K 书面）、顶会议程待全文揭晓（如 ISSCC 2027 22.6 4096-DQ 物理端点）、或交易所公告处于定点核验窗的高价值课题：
+          </p>
+          ${cardsHtml}
+        </div>
+      `;
+    }
+
+    function copyDeepPromptById(itemId) {
+      const c = appData.clusters.find(x => x.item_id === itemId);
+      if (!c || !c.deep_research_ticket) return;
+      const tk = c.deep_research_ticket;
+      const text = `请针对【${tk.ticket_id} ${c.title}】执行专项深挖核验：\n核心待解问题：${tk.core_question}\n必须核对清单：${tk.checklist.join('；')}\n防错红线：${c.delta_vs_baseline.guardrail_redline}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+      }
+      showToast("✅ 专项深挖 Prompt 已复制到剪贴板！");
+    }
+
+    // 方案 A 手动启停开关 + API Key 预留配置 + 方案 B JSON 热导入逻辑
+    function togglePlanA() {
+      appData.meta.plan_a_enabled = !appData.meta.plan_a_enabled;
+      safeSetItem('semi_plan_a_enabled', String(appData.meta.plan_a_enabled));
+      updateEngineHeaderUI();
+      if (appData.meta.plan_a_enabled) {
+        showToast("🟢 已开启【方案A 云端自动巡检 (08:00/17:00)】");
+      } else {
+        showToast("⏸️ 已手动关闭【方案A 自动巡检】（云端 0.1秒早退 / 0 Token 物理级熔断）");
+      }
+    }
+
+    function updateEngineHeaderUI() {
+      const btnA = document.getElementById('btnPlanAToggle');
+      const statusA = document.getElementById('statusPlanAText');
+      if (appData.meta.plan_a_enabled) {
+        btnA.className = "btn btn-plan-a-on";
+        btnA.innerHTML = "🟢 方案A 自动巡检 (08:00/17:00): 开启";
+        statusA.style.color = "var(--color-ok-text)";
+        statusA.innerText = "[方案A 云端定时巡检已开启]";
+      } else {
+        btnA.className = "btn btn-plan-a-off";
+        btnA.innerHTML = "⏸️ 方案A 自动巡检: 已手动关闭 (0 Token 物理熔断)";
+        statusA.style.color = "var(--color-deep-text)";
+        statusA.innerText = "[方案A 已手动关闭：云端脚本 0.1秒早退 / 0 Token 消耗，当前仅使用方案B]";
+      }
+
+      const batchDateEl = document.getElementById('currentBatchDate');
+      if (batchDateEl && appData.meta) {
+        batchDateEl.innerText = `${appData.meta.last_updated_utc8 || appData.meta.current_date} · 共 ${appData.clusters.length} 条情报簇`;
+      }
+      const btnBl = document.getElementById('btnBaselinesModal');
+      if (btnBl && appData.meta && appData.meta.token_stats) {
+        btnBl.innerHTML = `🎯 动态基线库 (${appData.meta.token_stats.active_baselines_count}唤醒 / ${appData.meta.token_stats.dormant_baselines_count}休眠)`;
+      }
+
+      const btnKey = document.getElementById('btnApiKeyModal');
+      const statusKey = document.getElementById('statusKeyText');
+      if (appData.meta.api_key_status === "ACTIVE_KEY_CONFIGURED") {
+        btnKey.className = "btn btn-api-ready";
+        btnKey.innerHTML = "🔑 API Key: 已就绪 (Flash初筛+Pro终审激活)";
+        statusKey.style.color = "var(--color-ok-text)";
+        statusKey.innerText = "[API Key 已就绪：高低阶模型分流引擎激活]";
+      } else {
+        btnKey.className = "btn btn-api-dry";
+        btnKey.innerHTML = "🔑 API Key 预留接口: 待填入 (Dry-Run)";
+        statusKey.style.color = "var(--color-warn-text)";
+        statusKey.innerText = "[API Key 待填入：当前处于 Dry-Run 0-Token 安全预演模式]";
+      }
+
+      const previewEl = document.getElementById('engineStatePreview');
+      if (previewEl) {
+        const stateObj = {
+          github_repo: "mrenduring-TSC/semi-intel-hub",
+          plan_a_enabled: appData.meta.plan_a_enabled,
+          plan_b_paste_enabled: true,
+          api_key_config: {
+            env_var_name: "GEMINI_API_KEY",
+            status: appData.meta.api_key_status,
+            tier1_filter_model: "gemini-2.5-flash",
+            tier2_verify_model: "gemini-2.5-pro",
+            dry_run_when_key_missing: true
+          }
+        };
+        previewEl.innerText = JSON.stringify(stateObj, null, 2);
+      }
+    }
+
+    function saveLocalApiKey() {
+      const val = document.getElementById('inputLocalApiKey').value.trim();
+      if (!val) {
+        alert("请输入有效的 Gemini API Key 或点击『填入模拟 Ultra API Key 测试激活态』");
+        return;
+      }
+      safeSetItem('semi_local_api_key', val);
+      appData.meta.api_key_status = "ACTIVE_KEY_CONFIGURED";
+      updateEngineHeaderUI();
+      showToast("✅ API Key 已保存至本地预留插槽，系统已切换至激活态！");
+    }
+
+    function fillMockUltraKey() {
+      const mockKey = "AIzaSy_ULTRA_CREDITS_MOCK_KEY_2026_READY";
+      document.getElementById('inputLocalApiKey').value = mockKey;
+      safeSetItem('semi_local_api_key', mockKey);
+      appData.meta.api_key_status = "ACTIVE_KEY_CONFIGURED";
+      updateEngineHeaderUI();
+      showToast("🧪 已填入模拟 Ultra API Key，高低阶分流引擎已激活！");
+    }
+
+    function clearLocalApiKey() {
+      safeRemoveItem('semi_local_api_key');
+      document.getElementById('inputLocalApiKey').value = "";
+      appData.meta.api_key_status = "DRY_RUN_PLACEHOLDER";
+      updateEngineHeaderUI();
+      showToast("🗑️ 已清空本地 API Key，恢复 Dry-Run 0-Token 预演模式");
+    }
+
+    function downloadEngineStateJson() {
+      const stateObj = {
+        system_name: "算存一体 · 全球半导体与存储高价值情报联动监控中枢",
+        version: "3.0.0-Production",
+        github_owner: "mrenduring-TSC",
+        github_repo: "semi-intel-hub",
+        github_pages_url: "https://mrenduring-tsc.github.io/semi-intel-hub/",
+        schedule_batches_utc8: ["08:00", "17:00"],
+        default_layout: "LAYOUT_SPLIT",
+        plan_a_enabled: appData.meta.plan_a_enabled,
+        plan_b_paste_enabled: true,
+        api_key_config: {
+          env_var_name: "GEMINI_API_KEY",
+          local_key_placeholder: "",
+          tier1_filter_model: "gemini-2.5-flash",
+          tier2_verify_model: "gemini-2.5-pro",
+          dry_run_when_key_missing: true
+        }
+      };
+      const blob = new Blob([JSON.stringify(stateObj, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "engine_state.json";
+      a.click();
+    }
+
+    function loadMockScheduledJson() {
+      const mockNewCluster = [
+        {
+          "item_id": "INTEL-20261202-PM-NEW01",
+          "storyline_cluster_id": "CLUSTER-2026-POLICY-JEDEC",
+          "batch": "17:00",
+          "dimension": "POLICY",
+          "dimension_label": "标准演进与贸易价格合规",
+          "lifecycle_stage": "VERIFIED",
+          "lifecycle_label": "⚡ 方案B热导入 · 标准分层核验",
+          "confidence_grade": "S",
+          "need_deep_research": false,
+          "title": "【方案B热刷新实测】JEDEC HBM4标准体系四件套独立发布核验 (JESD270-4A / JESD271-4 / MO-362B / SPHBM4)",
+          "chief_insight": "JEDEC已将HBM4正文规范（JESD270-4A）、标准Bump Matrix（JESD271-4）、封装外形（MO-362B）及SPHBM4（JESD330-4-1）拆分为独立标准文件发布；标准定稿仅确立互操作物理边界，绝不等于商业量产，且OCP推进的HBF工作组草案严禁混同为JEDEC定稿。",
+          "verified_facts": [
+            "JEDEC官方RSS目录核实：HBM4正文标准JESD270-4A、标准HBM4 Bump Matrix JESD271-4、封装外形MO-362B与SPHBM4标准JESD330-4-1系分别独立发布。",
+            "JC-42.6委员会下的LPDDR持久内存（Persistent Memory）工作组目前仅处于探索基线阶段；High Bandwidth Flash (HBF) 则在OCP（Open Compute Project）下属Semi-Private Workstream推进（原文锚点：'OCP High Bandwidth Flash workstream draft is separate from JEDEC JC-42 standards'；原文时间：2026-12-02 17:00 UTC+8）。"
+          ],
+          "planned_guidance": [
+            "各存储原厂基于JESD270-4A标准的HBM4 12Hi/16Hi工程样片与客户定制Base Die联合认证将贯穿2026Q4至2027H1。"
+          ],
+          "delta_vs_baseline": {
+            "previous_baseline": "市场传闻常将OCP HBF贡献草案或ONFI接口更新误传为JEDEC正式定稿标准，或将JEDEC发布新闻稿预览等同于全套配套文件齐备及产品量产。",
+            "what_changed": "通过方案B Scheduled任务定向核对JEDEC RSS与OCP工作组目录，完成四份HBM4独立编号文件与OCP HBF草案的严格分层。",
+            "guardrail_redline": "【铁律红线】1. 严格区分JEDEC正文与配套Bump Matrix/外形文件分别发布的情况；2. ONFI不归作JEDEC，OCP贡献草案不是JEDEC定稿；3. 标准定稿不等于产品量产。"
+          },
+          "discrepancy_matrix": [],
+          "deep_research_ticket": null,
+          "lifecycle_timeline": [
+            {"stage": "🌱 出现", "date": "2026-07-15", "event": "JEDEC首次发布HBM4 JESD270-4主规范发布公告"},
+            {"stage": "⚖️ 落地", "date": "2026-12-02", "event": "方案B热导入核验：确认JESD270-4A、JESD271-4、MO-362B与JESD330-4-1独立分层基线"}
+          ],
+          "cross_domain_links": [
+            {"target_id": "INTEL-20261202-AM-001", "target_title": "华为定制HBM与ISSCC 2027 22.6核验", "relation": "标准对照：JEDEC标准HBM4 (2048-DQ) 与定制W2W HBM (4096-DQ) 形成标准品与定制化双轨演进"}
+          ],
+          "document_vault": {
+            "should_download": false,
+            "doc_type": "RSS_METADATA_CATALOG",
+            "file_size_kb": 22,
+            "page_anchor": "",
+            "saved_filename": "",
+            "download_url": "https://www.jedec.org/feeds/rss.xml",
+            "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：JEDEC RSS 为 XML 标准元数据目录，系统已完成标准编号核验，不下载目录页。"
+          },
+          "legacy_15_fields": {
+            "subcategory": "行业标准 / HBM4",
+            "info_form": "标准核验",
+            "info_type": "标准发布与分层",
+            "core_entities": ["JEDEC", "OCP"],
+            "related_parties": ["SK海力士", "三星电子", "美光", "闪迪"],
+            "disclosure_date": "2026-12-02",
+            "occurrence_time": "2026-12",
+            "source": "JEDEC / OCP",
+            "source_attribute": "一手官方",
+            "url": "https://www.jedec.org/feeds/rss.xml",
+            "quote_spec": "JESD270-4A / JESD271-4 / MO-362B / JESD330-4-1 (SPHBM4)",
+            "future_milestones": "常态巡检JEDEC RSS与OCP HBF工作组后续规范演进",
+            "confidence_level": "高",
+            "confidence_basis": "JEDEC官方RSS与OCP官方工作组页面直接核验（评级：S级）"
+          }
+        }
+      ];
+      document.getElementById('planBJsonInput').value = JSON.stringify(mockNewCluster, null, 2);
+      document.getElementById('planBStatusMsg').innerText = "✨ 已载入 1 条模拟 Scheduled 17:00 晚盘批情报 JSON，请点击『🚀 立即合并去重并热刷新看板』！";
+    }
+
+    function mergeAndRefreshPlanB() {
+      const raw = document.getElementById('planBJsonInput').value.trim();
+      if (!raw) {
+        alert("请先粘贴 JSON 或点击『一键载入模拟 Scheduled 新增情报 JSON』");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        const items = Array.isArray(parsed) ? parsed : (parsed.clusters || [parsed]);
+        let addedCount = 0;
+        let dupCount = 0;
+
+        const savedCustom = JSON.parse(safeGetItem('semi_plan_b_custom_clusters') || "[]");
+
+        items.forEach(item => {
+          if (!item.item_id || !item.title) return;
+          const exists = appData.clusters.some(c => c.item_id === item.item_id || c.title === item.title);
+          if (!exists) {
+            appData.clusters.unshift(item);
+            savedCustom.unshift(item);
+            addedCount++;
+          } else {
+            dupCount++;
+          }
+        });
+
+        safeSetItem('semi_plan_b_custom_clusters', JSON.stringify(savedCustom));
+        if (appData.clusters.length > 0) {
+          selectedClusterId = appData.clusters[0].item_id;
+        }
+        renderCurrentView();
+        document.getElementById('planBStatusMsg').style.color = "var(--color-ok-text)";
+        document.getElementById('planBStatusMsg').innerText = `✅ 合并完成：新增 ${addedCount} 条独立高价值情报簇，自动拦截重复旧闻 ${dupCount} 条！看板已热刷新。`;
+        showToast(`⚡ 方案B热刷新成功：新增 ${addedCount} 条情报簇`);
+        setTimeout(() => closeModal('modalPlanB'), 900);
+      } catch (e) {
+        alert("JSON 格式解析失败，请检查括号是否完整：" + e.message);
+      }
+    }
+
+    function resetToDefaultData() {
+      safeRemoveItem('semi_plan_b_custom_clusters');
+      appData = JSON.parse(JSON.stringify(FALLBACK_DASHBOARD_DATA));
+      selectedClusterId = appData.clusters[0].item_id;
+      renderCurrentView();
+      document.getElementById('planBStatusMsg').innerText = "🔄 已恢复至 2026-12-02 初始核验基线数据。";
+      showToast("🔄 已恢复默认基线数据");
+    }
+
+    function renderBaselinesModal() {
+      const targetDate = (appData.meta && appData.meta.current_date) ? appData.meta.current_date : new Date(Date.now() + 8*3600*1000).toISOString().slice(0, 10);
+      const activeList = [];
+      const dormantList = [];
+      baselinesData.forEach(b => {
+        const inWin = (b.active_from <= targetDate && targetDate <= b.active_to);
+        if (b.always_active || inWin) activeList.push(b);
+        else dormantList.push(b);
+      });
+
+      const renderRows = (arr, isActive) => arr.map(b => `
+        <div class="section-block" style="margin-bottom:8px;padding:10px 12px;border-left:4px solid ${isActive ? '#136535' : '#8b949e'};">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+            <strong>${isActive ? '🟢 [当期唤醒]' : '⚪ [休眠等待]'} [${b.baseline_id}] ${b.title}</strong>
+            <span style="font-size:12.5px;color:var(--text-muted);">激活窗口: ${b.active_from} ~ ${b.active_to} | 维度: ${b.dimension}</span>
+          </div>
+          <div style="font-size:13.2px;margin-top:4px;"><strong>已核实基线：</strong>${b.verified_baseline}</div>
+          <div style="font-size:12.8px;color:var(--color-deep-text);margin-top:3px;"><strong>防错红线：</strong>${b.guardrails.join(' ')}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('baselinesModalList').innerHTML = `
+        <h3 style="margin-bottom:8px;color:var(--color-ok-text);">🟢 当期自动唤醒基线簇 (${activeList.length} 项 — 注入当次 Agent 上下文)</h3>
+        ${renderRows(activeList, true)}
+        <h3 style="margin:16px 0 8px;color:var(--text-muted);">⚪ 零 Token 休眠等待基线簇 (${dormantList.length} 项 — 未到窗口期，不占当次 Token)</h3>
+        ${renderRows(dormantList, false)}
+      `;
+    }
+
+    function export15FieldsMarkdown() {
+      const clusters = getFilteredClusters();
+      let md = `# 算存一体 · 全球半导体与存储高价值情报简报 (${appData.meta.current_date})\n\n`;
+      clusters.forEach((c, idx) => {
+        const f = c.legacy_15_fields;
+        md += `### ${idx + 1}. ${c.title}\n`;
+        md += `- 子类别：${f.subcategory}\n`;
+        md += `- 信息形式：${f.info_form}\n`;
+        md += `- 信息类型：${f.info_type}\n`;
+        md += `- 核心主体：${f.core_entities.join('、')}\n`;
+        md += `- 关联方：${f.related_parties.join('、')}\n`;
+        md += `- 披露日期：${f.disclosure_date}\n`;
+        md += `- 发生时间：${f.occurrence_time}\n`;
+        md += `- 来源：${f.source}\n`;
+        md += `- 信源属性：${f.source_attribute}\n`;
+        md += `- 链接：${f.url}\n`;
+        md += `- 报价/规格：${f.quote_spec}\n`;
+        md += `- 未来里程碑：${f.future_milestones}\n`;
+        md += `- 置信度：${f.confidence_level}\n`;
+        md += `- 置信度依据：${f.confidence_basis}\n`;
+        md += `- 详情与首席洞察：【首席洞察】${c.chief_insight} 【已证实事实】${c.verified_facts.join(' ')} 【规划与指引】${c.planned_guidance.join(' ')} 【防错红线】${c.delta_vs_baseline.guardrail_redline}\n\n`;
+      });
+
+      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `半导体情报简报_15字段标准版_${appData.meta.current_date}.md`;
+      a.click();
+    }
+
+    function copyStandardFilename(fname) {
+      if (navigator.clipboard && fname) {
+        navigator.clipboard.writeText(fname);
+      }
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      document.getElementById('btnTheme').innerText = isDark ? "☀️ 浅色纸感" : "🌙 深色模式";
+    }
+
+    function openModal(id) {
+      updateEngineHeaderUI();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    window.addEventListener('DOMContentLoaded', initDashboard);
+  </script>
+</body>
+</html>
