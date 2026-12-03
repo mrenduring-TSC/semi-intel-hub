@@ -1299,6 +1299,28 @@ def export_15_fields_markdown(dashboard_data: dict, target_date: str, batch_slot
     return BRIEFING_MD_PATH
 
 
+def build_executive_brief(clusters: list, target_date: str, batch_slot: str) -> dict:
+    """自动从最新高置信度卡片中提炼当批 30 秒晨会核心边际要点。"""
+    grade_rank = {"S": 0, "A": 1, "B": 2, "C": 3}
+    today_items = [c for c in clusters if c.get("captured_date") == target_date]
+    pool = today_items if today_items else clusters[:6]
+    ranked = sorted(pool, key=lambda x: (grade_rank.get(x.get("confidence_grade", "A"), 2), x.get("item_id", "")))
+    takeaways = []
+    for c in ranked[:4]:
+        takeaways.append({
+            "item_id": c["item_id"],
+            "grade": c.get("confidence_grade", "A"),
+            "dimension_label": c.get("dimension_label", ""),
+            "headline": c["title"],
+            "point": c.get("chief_insight", "")
+        })
+    return {
+        "generated_for": f"{target_date} {batch_slot} (UTC+8)",
+        "is_today_new": bool(today_items),
+        "takeaways": takeaways
+    }
+
+
 def main():
     default_date_utc8 = datetime.now(UTC8).strftime("%Y-%m-%d")
     parser = argparse.ArgumentParser(description="算存一体·半导体情报监控中枢 每日四轨全景巡检引擎")
@@ -1336,12 +1358,15 @@ def main():
         vault_filter=vault_filter
     )
 
-    dashboard_data["meta"]["version"] = "4.1.0-Gemini4-FullSpectrum"
+    dashboard_data["meta"]["version"] = "5.0.0-Gemini4-SpeedReader"
     dashboard_data["meta"]["current_date"] = args.date
     dashboard_data["meta"]["last_updated_utc8"] = f"{args.date} {args.batch} (UTC+8)"
     dashboard_data["meta"]["token_stats"]["active_baselines_count"] = len(active_bls)
     dashboard_data["meta"]["token_stats"]["dormant_baselines_count"] = len(dormant_bls)
     dashboard_data["meta"]["token_stats"]["saved_context_ratio"] = saved_ratio
+    dashboard_data["meta"]["executive_brief"] = build_executive_brief(
+        dashboard_data.get("clusters", []), args.date, args.batch
+    )
 
     with open(DASHBOARD_DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(dashboard_data, f, ensure_ascii=False, indent=2)

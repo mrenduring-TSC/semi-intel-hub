@@ -1,7 +1,7 @@
 {
   "meta": {
     "system_name": "算存一体 · 全球半导体与存储高价值情报联动监控中枢",
-    "version": "4.1.0-Gemini4-FullSpectrum",
+    "version": "5.0.0-Gemini4-SpeedReader",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-03",
@@ -27,6 +27,26 @@
       "retro_woken_baselines": 4,
       "added_clusters_count": 22,
       "note": "近两周 (11-20~12-03) 一次性补充抓取完成：新增核验入库 22 条，累计 29 条情报簇（含今日 12-03 新增 2 条）"
+    },
+    "executive_brief": {
+      "generated_for": "2026-12-03 20:00 (UTC+8)",
+      "is_today_new": true,
+      "takeaways": [
+        {
+          "item_id": "INTEL-20261203-AM-001",
+          "grade": "S",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "闪迪 UBS 全球科技大会披露：长约底价毛利率达 80%，在手 LTA 最低营收 939 亿美元与 165 亿美元履约担保",
+          "point": "AI 基础设施正将存储商业模式从季度现货议价重塑为“带金融履约担保的多年期底价长约”；闪迪 939 亿美元底价营收与 165 亿美元现金/金融担保对冲了 2027 年消费级 NAND 回调风险，同时 AI 推理对 SLC 需求上升将从物理端压缩同等晶圆产出位元数。"
+        },
+        {
+          "item_id": "INTEL-20261203-PM-001",
+          "grade": "S",
+          "dimension_label": "算力与终端需求传导",
+          "headline": "长鑫存储 (CXMT) 拟出资 9 亿元战略入股翱捷科技 (ASR) 定制端侧 AI 芯片子公司 20% 股权",
+          "point": "科创板上市募资 666.1 亿元后，长鑫存储首次通过全资投资平台直接切入本土定制端侧 AI ASIC 生态；结合翱捷 Q3 ASIC 营收暴增 948% 与在手订单 28.5 亿元，国产存储龙头正加速从“纯颗粒卖方”向“端侧算存协同定义者”延伸。"
+        }
+      ]
     }
   },
   "clusters": [
