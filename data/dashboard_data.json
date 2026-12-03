@@ -1,7 +1,7 @@
 {
   "meta": {
     "system_name": "算存一体 · 全球半导体与存储高价值情报联动监控中枢",
-    "version": "6.0.0-Gemini4-EntityDossier",
+    "version": "7.0.0-Gemini4-RumorRadar",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-03",
@@ -47,6 +47,13 @@
           "point": "科创板上市募资 666.1 亿元后，长鑫存储首次通过全资投资平台直接切入本土定制端侧 AI ASIC 生态；结合翱捷 Q3 ASIC 营收暴增 948% 与在手订单 28.5 亿元，国产存储龙头正加速从“纯颗粒卖方”向“端侧算存协同定义者”延伸。"
         }
       ]
+    },
+    "rumor_stats": {
+      "total": 4,
+      "active": 3,
+      "pending_verdict": 2,
+      "verified": 0,
+      "falsified": 1
     }
   },
   "clusters": [

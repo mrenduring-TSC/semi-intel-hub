@@ -45,7 +45,7 @@ jobs:
           for f in engine_state.json system_constitution.md plan_b_scheduled_prompt.md daily_intel_cron.yml.backup; do
             if [ -f "$f" ]; then git mv -f "$f" "config/$f"; fi
           done
-          for f in dashboard_data.json watchlist_baselines.json latest_15fields_briefing.md; do
+          for f in dashboard_data.json watchlist_baselines.json latest_15fields_briefing.md rumor_radar.json; do
             if [ -f "$f" ]; then git mv -f "$f" "data/$f"; fi
           done
           if [ -f "run_daily_intel.py" ]; then git mv -f "run_daily_intel.py" "scripts/run_daily_intel.py"; fi

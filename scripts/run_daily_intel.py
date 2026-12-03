@@ -38,6 +38,7 @@ CONFIG_PATH = PROJECT_ROOT / "config" / "engine_state.json"
 CONSTITUTION_PATH = PROJECT_ROOT / "config" / "system_constitution.md"
 BASELINES_PATH = PROJECT_ROOT / "data" / "watchlist_baselines.json"
 DASHBOARD_DATA_PATH = PROJECT_ROOT / "data" / "dashboard_data.json"
+RUMOR_RADAR_PATH = PROJECT_ROOT / "data" / "rumor_radar.json"
 BRIEFING_MD_PATH = PROJECT_ROOT / "data" / "latest_15fields_briefing.md"
 
 UTC8 = timezone(timedelta(hours=8))
@@ -1042,21 +1043,175 @@ def build_four_search_tracks(target_date: str, batch_slot: str, active_baselines
     ]
 
 
+def load_rumor_radar() -> list:
+    if not RUMOR_RADAR_PATH.exists():
+        return []
+    try:
+        with open(RUMOR_RADAR_PATH, "r", encoding="utf-8") as f:
+            items = json.load(f)
+        if not isinstance(items, list):
+            return []
+        for r in items:
+            if isinstance(r, dict):
+                r.pop("private_note", None)
+                r.pop("privateMemo", None)
+        return items
+    except Exception:
+        return []
+
+
+def get_active_rumors(rumors: list) -> list:
+    return [
+        r for r in (rumors or [])
+        if isinstance(r, dict) and r.get("status") in ("UNVERIFIED", "CORROBORATING", "DISPUTED")
+    ]
+
+
+def compute_rumor_stats(rumors: list) -> dict:
+    total = len(rumors or [])
+    active = sum(1 for r in (rumors or []) if r.get("status") in ("UNVERIFIED", "CORROBORATING", "DISPUTED"))
+    corroborating = sum(1 for r in (rumors or []) if r.get("status") in ("CORROBORATING", "DISPUTED"))
+    verified = sum(1 for r in (rumors or []) if r.get("status") == "VERIFIED")
+    falsified = sum(1 for r in (rumors or []) if r.get("status") == "FALSIFIED")
+    return {
+        "total": total,
+        "active": active,
+        "pending_verdict": corroborating,
+        "verified": verified,
+        "falsified": falsified
+    }
+
+
+def build_rumor_track_e(target_date: str, batch_slot: str, active_rumors: list):
+    if not active_rumors:
+        return None
+    lines = []
+    for r in active_rumors[:12]:
+        rid = r.get("rumor_id", "")
+        ents = ", ".join(r.get("entities") or [])
+        kws = ", ".join(r.get("search_keywords") or [])
+        v_sig = "；".join((r.get("verify_signals") or [])[:2])
+        f_sig = "；".join((r.get("falsify_signals") or [])[:2])
+        lines.append(
+            f"- [{rid}] 标的:{ents} | 待求证假说:{r.get('claim', '')}\n"
+            f"  正向证实锚点:{v_sig} | 反向证伪红线:{f_sig} | 检索词:{kws}"
+        )
+    rumor_block = "\n".join(lines)
+    prompt = (
+        f"当前北京时间批次: {target_date} {batch_slot} (UTC+8)。\n"
+        f"请使用 Google Search 针对以下【待求证线下产业链传闻】执行靶向求证与侧面信号深挖：\n"
+        f"{rumor_block}\n\n"
+        f"求证方法论要求：\n"
+        f"1. 直接检索目标公司是否发布 SEC 6-K/8-K、KRX/DART、上交所/深交所/港交所正式公告或澄清声明（T0 法定原件）；\n"
+        f"2. 同步检索侧面交叉验证信号：上下游设备交机/PO订单、地方环评/水电批复、封测与载板排产、高阶岗位招聘、财报预收款/资本开支变动；\n"
+        f"3. 请逐条标明对应 `[RMR-xxx]` 是否有最新证实、侧面印证或反向证伪线索，保留准确数字、日期与原始 URL（无新线索则写无实质新增）。"
+    )
+    return ("Track-E 线下传闻靶向求证轨", prompt)
+
+
+def apply_rumor_updates(rumors: list, raw_updates: list, target_date: str, batch_slot: str, added_clusters: list = None) -> int:
+    """
+    执行 Python 侧结案硬门禁：
+    仅当 is_t0_official_ruling == True（交易所公告 / SEC 6-K·8-K / 原厂正式声明）时，才允许自动变更为 VERIFIED 或 FALSIFIED；
+    其余任何媒体报道或侧面信号一律降级锁定在 CORROBORATING（侧面印证·待拍板）或 DISPUTED（疑似相悖·待拍板），交由研究员最终裁定。
+    """
+    if not rumors or not isinstance(raw_updates, list):
+        return 0
+
+    by_id = {r.get("rumor_id"): r for r in rumors if isinstance(r, dict) and r.get("rumor_id")}
+    added_clusters = added_clusters or []
+    updated_cnt = 0
+
+    for upd in raw_updates:
+        if not isinstance(upd, dict):
+            continue
+        rid = str(upd.get("rumor_id") or "").strip()
+        summary = str(upd.get("summary") or "").strip()
+        if not rid or rid not in by_id or not summary:
+            continue
+
+        target = by_id[rid]
+        if target.get("status") in ("VERIFIED", "FALSIFIED", "ARCHIVED"):
+            continue
+
+        proposed_status = str(upd.get("new_status") or "CORROBORATING").upper().strip()
+        is_t0 = bool(upd.get("is_t0_official_ruling", False))
+        direction = str(upd.get("evidence_direction") or "CORROBORATE").upper().strip()
+
+        if proposed_status == "VERIFIED":
+            if is_t0:
+                final_status = "VERIFIED"
+                direction = "T0_VERIFIED"
+                target["resolution_summary"] = summary
+            else:
+                final_status = "CORROBORATING"
+                direction = "CORROBORATE"
+        elif proposed_status == "FALSIFIED":
+            if is_t0:
+                final_status = "FALSIFIED"
+                direction = "T0_FALSIFIED"
+                target["resolution_summary"] = summary
+            else:
+                final_status = "DISPUTED"
+                direction = "CONTRADICT"
+        elif proposed_status in ("CORROBORATING", "DISPUTED", "UNVERIFIED"):
+            final_status = proposed_status
+        else:
+            final_status = "CORROBORATING"
+
+        src_url = str(upd.get("url") or "").strip()
+        linked_cid = str(upd.get("linked_item_id") or "").strip()
+        if not linked_cid and src_url:
+            u_norm = normalize_url_for_dedup(src_url)
+            for c in added_clusters:
+                cu = normalize_url_for_dedup((c.get("legacy_15_fields") or {}).get("url", ""))
+                if u_norm and cu == u_norm:
+                    linked_cid = c["item_id"]
+                    break
+
+        trail = target.setdefault("evidence_trail", [])
+        dup = any(
+            e.get("date") == target_date and str(e.get("summary", ""))[:36] == summary[:36]
+            for e in trail
+        )
+        if not dup:
+            trail.append({
+                "date": target_date,
+                "direction": direction,
+                "source": str(upd.get("source") or "巡检靶向核查").strip(),
+                "url": src_url,
+                "linked_item_id": linked_cid,
+                "summary": summary
+            })
+            target["status"] = final_status
+            target["updated_at_utc8"] = f"{target_date} {batch_slot}"
+            if final_status in ("VERIFIED", "FALSIFIED") and linked_cid:
+                target["resolved_cluster_id"] = linked_cid
+            updated_cnt += 1
+
+    return updated_cnt
+
+
 def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, dormant_baselines: list, target_date: str, batch_slot: str, vault_filter: SmartDocumentVaultFilter) -> dict:
     with open(DASHBOARD_DATA_PATH, "r", encoding="utf-8") as f:
         current_dashboard = json.load(f)
 
     ensure_clusters_capture_metadata(current_dashboard.get("clusters", []), fallback_date="2026-12-02")
 
+    rumors_list = load_rumor_radar()
+    active_rumors = get_active_rumors(rumors_list)
+
     patrol_diag = {
         "run_time_utc8": f"{target_date} {batch_slot} (UTC+8)",
         "mode": "DRY_RUN",
         "direct_sources_probed": 0,
         "direct_items_fetched": 0,
-        "tracks_succeeded": "0/4",
+        "tracks_succeeded": f"0/{5 if active_rumors else 4}",
         "tier1_model_used": "N/A",
         "tier2_model_used": "N/A",
         "retro_woken_baselines": 0,
+        "active_rumors_tracked": len(active_rumors),
+        "rumors_updated_count": 0,
         "added_clusters_count": 0,
         "note": "Dry-Run 0-Token 安全预演（未检测到 GEMINI_API_KEY）"
     }
@@ -1065,6 +1220,7 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
         print("🟡 [Dry-Run 安全预演模式] 当前未检测到 GEMINI_API_KEY (预留接口待填入)。", flush=True)
         current_dashboard["meta"]["api_key_status"] = "DRY_RUN_PLACEHOLDER"
         current_dashboard["meta"]["last_patrol_status"] = patrol_diag
+        current_dashboard["meta"]["rumor_stats"] = compute_rumor_stats(rumors_list)
         return current_dashboard
 
     try:
@@ -1092,9 +1248,13 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
         patrol_diag["direct_items_fetched"] = fetched_cnt
         print(f"   ✓ [Stage 0] 已探测 {probed_cnt} 个权威源，提取 {fetched_cnt} 条实时一手标题/时间指纹", flush=True)
 
-        # Stage 1: 四轨并行分域深度检索
+        # Stage 1: 四轨 + 动态第 5 轨 (Track-E 线下传闻靶向求证轨) 并行分域深度检索
         tracks = build_four_search_tracks(target_date, batch_slot, active_baselines)
-        print(f"   ▶ [Stage 1] 正在并发执行 4 条专业检索轨道 (单轨限时 85s)...", flush=True)
+        track_e = build_rumor_track_e(target_date, batch_slot, active_rumors)
+        if track_e:
+            tracks.append(track_e)
+        total_tracks_cnt = len(tracks)
+        print(f"   ▶ [Stage 1] 正在并发执行 {total_tracks_cnt} 条专业检索轨道 (含待求证传闻 {len(active_rumors)} 条, 单轨限时 85s)...", flush=True)
 
         track_outputs = []
         tracks_ok = 0
@@ -1138,7 +1298,7 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
                 except Exception as te:
                     print(f"   ⚠️ [{tr_label}] 检索异常: {te}", flush=True)
 
-        patrol_diag["tracks_succeeded"] = f"{tracks_ok}/4"
+        patrol_diag["tracks_succeeded"] = f"{tracks_ok}/{total_tracks_cnt}"
         patrol_diag["tier1_model_used"] = ", ".join(sorted(used_t1_models)) if used_t1_models else "FAILED"
 
         combined_clues = ""
@@ -1234,6 +1394,32 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
             }
         ]
 
+        rumor_briefs = [
+            {
+                "rumor_id": r.get("rumor_id"),
+                "entities": r.get("entities", []),
+                "claim": r.get("claim", ""),
+                "verify_signals": r.get("verify_signals", []),
+                "falsify_signals": r.get("falsify_signals", [])
+            }
+            for r in active_rumors
+        ]
+
+        output_envelope_example = {
+            "clusters": schema_example,
+            "rumor_updates": [
+                {
+                    "rumor_id": "RMR-2026xxxx-xxx (仅当本批线索对该待求证传闻提供了新印证/相悖证据或官方定论时填写，无进展则不输出)",
+                    "new_status": "CORROBORATING | DISPUTED | VERIFIED | FALSIFIED",
+                    "is_t0_official_ruling": False,
+                    "evidence_direction": "CORROBORATE | CONTRADICT | T0_VERIFIED | T0_FALSIFIED",
+                    "source": "披露机构或媒体名",
+                    "url": "https://完整原始链接",
+                    "summary": "简明阐述本批捕获的侧面印证证据或 T0 法定公告证实/证伪结论"
+                }
+            ]
+        }
+
         verify_prompt = (
             f"你是顶尖半导体、存储与 AI 算力基础设施首席情报核验官。当前巡检批次为北京时间 {target_date} {batch_slot} (UTC+8)。\n\n"
             f"=== 采编宪法核心准则 ===\n{constitution_md}\n\n"
@@ -1241,17 +1427,19 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
             f"{json.dumps(existing_recent, ensure_ascii=False)}\n\n"
             f"=== 当期激活及反向唤醒的核查基线与防错红线 ===\n"
             f"{json.dumps(compact_guardrails, ensure_ascii=False)}\n\n"
-            f"=== 本批次直连预抓与四轨全网深度检索原始线索 ===\n"
+            f"=== 当前持续追踪中的线下待求证传闻池（绝不可将未证实传闻本身混入 clusters 事实卡！） ===\n"
+            f"{json.dumps(rumor_briefs, ensure_ascii=False)}\n\n"
+            f"=== 本批次直连预抓与多轨全网深度检索原始线索 ===\n"
             f"{combined_clues}\n\n"
-            f"=== 终审入库铁律（弹性配额 0~10 条，全面覆盖、独立拆条、宁缺毋滥） ===\n"
-            f"1. **全面性与独立拆条**：请通盘审视全部四轨线索，凡属过去 24~36 小时内新披露或相比既有基线有实质增量进展的高价值情报（覆盖供给报价、BaseDie封测、前沿器件、算力存力传导、设备订单招标、关键人事、标准关税及激活窗口专题），必须**全部独立成卡收录（弹性产出 0~10 条，严禁把多件独立大事压缩丢弃，也严禁将不同公司/不同突破混塞进同一张卡片）**。\n"
-            f"2. **拒绝凑数**：若所有线索均为已收录历史旧闻的二手重复转述且无任何新数字/新状态，允许输出空数组 `[]`。\n"
-            f"3. **两步时区核验、主线继承与事实隔离**：每条卡片必须准确填写 `source_local_time` 与 `source_timezone`（如美东 EST、美西 PST、韩国 KST、日本 JST、欧洲 CET、或北京时间 UTC+8），由程序精确换算为北京时间并在副标题展示 `北京时间（当地时间）`；若本条线索属于已入库某条主线的后续进展，必须复用其 `storyline_cluster_id` 与 `storyline_title` 实现跨期演进串联；算力芯片动态必须注明存力参数；规划指引与已装机实绩严格分离。\n"
-            f"4. **严格输出纯 JSON 数组**（格式如下，勿输出多余解释文本）：\n"
-            f"{json.dumps(schema_example, ensure_ascii=False, indent=2)}"
+            f"=== 终审入库与传闻求证双轨铁律 ===\n"
+            f"1. **公开事实卡 `clusters`（弹性配额 0~10 条，宁缺毋滥）**：凡属过去 24~36 小时内新披露或相比既有基线有实质增量的已核实高价值情报，全部独立成卡收录；严禁把未经证实的线下传闻塞进 `clusters`。\n"
+            f"2. **线下传闻靶向裁定 `rumor_updates`**：对照待求证传闻池，若本批线索出现相关新证据，请在 `rumor_updates` 中输出进展。**严格门禁**：只有命中一手法定原件（SEC 6-K/8-K、交易所正式公告、原厂官方声明）明确证实或否认时，才可将 `is_t0_official_ruling` 设为 `true` 并标为 `VERIFIED` 或 `FALSIFIED`；凡属媒体报道、供应链侧面信号（设备/环评/封测排单等），`is_t0_official_ruling` 必须为 `false`，状态仅可设为 `CORROBORATING`（侧面印证）或 `DISPUTED`（疑似相悖）。若某传闻本批无新线索，不要输出该传闻条目。\n"
+            f"3. **两步时区核验、主线继承与事实隔离**：每条公开卡片准确填写 `source_local_time` 与 `source_timezone`；若属已入库主线后续进展，复用其 `storyline_cluster_id` 与 `storyline_title`；规划指引与已装机实绩严格分离。\n"
+            f"4. **严格输出纯 JSON 对象**（包含 `clusters` 与 `rumor_updates` 两个数组，勿输出多余解释文本）：\n"
+            f"{json.dumps(output_envelope_example, ensure_ascii=False, indent=2)}"
         )
 
-        print(f"   ▶ [Stage 2] 正在执行 Tier-2 ({tier2_model} | {tier2_level}) 采编宪法终审与多维拆条生成 (限时 110s)...", flush=True)
+        print(f"   ▶ [Stage 2] 正在执行 Tier-2 ({tier2_model} | {tier2_level}) 采编宪法终审与传闻求证比对 (限时 110s)...", flush=True)
         tier2_resp, t2_used = call_gemini_with_timeout(
             client=client,
             types_module=types,
@@ -1265,10 +1453,15 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
         )
         patrol_diag["tier2_model_used"] = t2_used
 
-        raw_json_text = (tier2_resp.text or "[]").strip()
+        raw_json_text = (tier2_resp.text or "{}").strip()
         parsed_data = extract_json_payload(raw_json_text)
+        raw_rumor_updates = []
         if isinstance(parsed_data, dict):
-            new_items = parsed_data.get("clusters") or [parsed_data]
+            if "clusters" in parsed_data or "rumor_updates" in parsed_data:
+                new_items = parsed_data.get("clusters") or []
+                raw_rumor_updates = parsed_data.get("rumor_updates") or []
+            else:
+                new_items = [parsed_data]
         elif isinstance(parsed_data, list):
             new_items = parsed_data
         else:
@@ -1283,6 +1476,7 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
         existing_ids_set = {c["item_id"] for c in current_dashboard["clusters"]}
 
         added = 0
+        added_cluster_objs = []
         for idx, item in enumerate(reversed(new_items), start=1):
             if isinstance(item, dict) and item.get("title"):
                 norm_item = normalize_cluster_item(item, target_date, batch_slot, idx, vault_filter)
@@ -1298,18 +1492,33 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
                     norm_item["item_id"] = f"{norm_item['item_id']}-{added + 1}"
 
                 current_dashboard["clusters"].insert(0, norm_item)
+                added_cluster_objs.append(norm_item)
                 existing_title_fps.add(t_fp)
                 if u_fp:
                     existing_urls.add(u_fp)
                 existing_ids_set.add(norm_item["item_id"])
                 added += 1
 
-        patrol_diag["mode"] = "ACTIVE_4TRACK_PATROL"
+        rumors_updated_cnt = apply_rumor_updates(
+            rumors=rumors_list,
+            raw_updates=raw_rumor_updates,
+            target_date=target_date,
+            batch_slot=batch_slot,
+            added_clusters=added_cluster_objs
+        )
+        if rumors_updated_cnt > 0:
+            with open(RUMOR_RADAR_PATH, "w", encoding="utf-8") as rf:
+                json.dump(rumors_list, rf, ensure_ascii=False, indent=2)
+            print(f"   📡 [传闻求证雷达] 本批次捕获并更新 {rumors_updated_cnt} 条传闻求证轨迹！", flush=True)
+
+        patrol_diag["mode"] = "ACTIVE_5TRACK_RUMOR_RADAR" if active_rumors else "ACTIVE_4TRACK_PATROL"
+        patrol_diag["rumors_updated_count"] = rumors_updated_cnt
         patrol_diag["added_clusters_count"] = added
-        patrol_diag["note"] = f"四轨全景巡检完成，新增入库 {added} 条独立情报簇"
-        print(f"✅ [LLM 四轨终审完成] 本批次 ({target_date} {batch_slot}) 新增置顶入库 {added} 条核验情报簇！", flush=True)
+        patrol_diag["note"] = f"多轨巡检完成：新增事实卡 {added} 条，更新传闻求证轨迹 {rumors_updated_cnt} 条"
+        print(f"✅ [LLM 终审完成] 本批次 ({target_date} {batch_slot}) 新增置顶入库 {added} 条核验情报簇，更新传闻 {rumors_updated_cnt} 条！", flush=True)
         current_dashboard["meta"]["api_key_status"] = "ACTIVE_KEY_CONFIGURED"
         current_dashboard["meta"]["last_patrol_status"] = patrol_diag
+        current_dashboard["meta"]["rumor_stats"] = compute_rumor_stats(rumors_list)
     except Exception as e:
         patrol_diag["mode"] = "ERROR_FALLBACK"
         patrol_diag["note"] = f"调用异常安全回退: {str(e)[:160]}"
@@ -1419,7 +1628,8 @@ def main():
         vault_filter=vault_filter
     )
 
-    dashboard_data["meta"]["version"] = "6.0.0-Gemini4-EntityDossier"
+    dashboard_data["meta"]["version"] = "7.0.0-Gemini4-RumorRadar"
+    dashboard_data["meta"]["rumor_stats"] = compute_rumor_stats(load_rumor_radar())
     dashboard_data["meta"]["current_date"] = args.date
     dashboard_data["meta"]["last_updated_utc8"] = f"{args.date} {args.batch} (UTC+8)"
     dashboard_data["meta"]["token_stats"]["active_baselines_count"] = len(active_bls)

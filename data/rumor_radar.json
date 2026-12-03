@@ -1,0 +1,180 @@
+[
+  {
+    "rumor_id": "RMR-20261203-004",
+    "created_at_utc8": "2026-12-03 22:15",
+    "updated_at_utc8": "2026-12-03 22:15",
+    "status": "UNVERIFIED",
+    "category": "YIELD_QUAL",
+    "category_label": "良率与客户导入",
+    "entities": [
+      "三星电子",
+      "NVIDIA"
+    ],
+    "dimension": "BASEDIE",
+    "claim": "供应链初步传闻：三星平泽 P4 产线 1c nm DRAM 面向 HBM4 的良率近期爬坡突破 60% 内部门槛，拟于 2027Q1 向北美头部 GPU 客户送交 12Hi 最终量产资格样片 (CS Sample)。",
+    "expected_window": "2027Q1",
+    "verify_signals": [
+      "平泽 P4 前道及 TSV 晶圆测试机（Advantest / Techwing）出现批量追加交机公告",
+      "三星财报法说会或北美 GPU 大厂供应链正式确认 1c nm HBM4 12Hi 通过量产资格认证",
+      "配套定制/标准 Base Die 流片与硅中介层封装排产上调"
+    ],
+    "falsify_signals": [
+      "三星官方或法说会确认 1c nm HBM4 量产时间窗推迟至 2027H2 以后",
+      "曝光 1c nm 核心阵列或 Base Die 需重新流片改版 (Redesign)"
+    ],
+    "search_keywords": [
+      "Samsung 1c nm HBM4 yield",
+      "Pyeongtaek P4 HBM4 CS sample",
+      "三星 HBM4 1c 良率 NVIDIA 验证"
+    ],
+    "linked_storyline_id": "STORY-2026-CUSTOM-BASEDIE",
+    "resolution_summary": "",
+    "resolved_cluster_id": "",
+    "evidence_trail": [
+      {
+        "date": "2026-12-02",
+        "direction": "CORROBORATE",
+        "source": "三星电子组织架构公告",
+        "url": "",
+        "linked_item_id": "INTEL-20261202-AM-004",
+        "summary": "背景参照：三星任命黄相准执掌存储、晋升朴镇彪主导 Custom HBM 并新设逻辑团队，组织端正全力攻坚 HBM4 客户导入，但尚未披露 1c nm 实际良率数字。"
+      }
+    ]
+  },
+  {
+    "rumor_id": "RMR-20261201-003",
+    "created_at_utc8": "2026-12-01 20:40",
+    "updated_at_utc8": "2026-12-03 15:00",
+    "status": "CORROBORATING",
+    "category": "POLICY_MNA",
+    "category_label": "并购股权与生态绑定",
+    "entities": [
+      "长鑫存储",
+      "翱捷科技"
+    ],
+    "dimension": "DEMAND",
+    "claim": "产业调研传闻：长鑫存储在科创板 IPO 募资后，正与本土头部云厂商参股的定制 ASIC 芯片公司洽谈直接股权投资，拟捆绑端侧/推理 AI 定制芯片的 LPDDR5X/HBM 存储配套。",
+    "expected_window": "2026Q4–2027Q1",
+    "verify_signals": [
+      "相关上市 ASIC 芯片设计公司发布上交所/深交所正式增资或股权转让公告",
+      "工商登记变更确认长鑫旗下投资平台入股，或披露存储联合定义/排他供货条款"
+    ],
+    "falsify_signals": [
+      "相关上市公司发布澄清公告否认与长鑫存储存在股权或业务合作洽谈"
+    ],
+    "search_keywords": [
+      "长鑫存储 战略入股 ASIC 子公司",
+      "CXMT 翱捷科技 定制芯片 LPDDR5X",
+      "长鑫 投资 端侧 AI 芯片"
+    ],
+    "linked_storyline_id": "STORY-2026-CXMT-ECOSYSTEM",
+    "resolution_summary": "",
+    "resolved_cluster_id": "",
+    "evidence_trail": [
+      {
+        "date": "2026-12-03",
+        "direction": "CORROBORATE",
+        "source": "上交所公告 / SCMP",
+        "url": "https://www.scmp.com/tech/tech-war/article/3376671/chinas-memory-giant-cxmt-bets-domestic-ai-chip-design-us-tightens-curbs",
+        "linked_item_id": "INTEL-20261203-PM-001",
+        "summary": "强印证：翱捷科技正式公告长鑫全资投资平台拟出资 9 亿元认购其定制芯片子公司 20% 股权（股权入股已证实；但是否包含具体 LPDDR/HBM 排他采购条款仍待工商交割与后续订单核实，保留待拍板状态）。"
+      }
+    ]
+  },
+  {
+    "rumor_id": "RMR-20261120-002",
+    "created_at_utc8": "2026-11-20 09:30",
+    "updated_at_utc8": "2026-12-02 20:00",
+    "status": "CORROBORATING",
+    "category": "CAPACITY_FAB",
+    "category_label": "产能扩建与设备定标",
+    "entities": [
+      "SK海力士",
+      "Besi",
+      "韩美半导体"
+    ],
+    "dimension": "EQUIP",
+    "claim": "设备链传闻：SK 海力士面向 16Hi+ HBM 的无凸点混合键合 (W2W Hybrid Bonding) 首批量产评估线拟全单交由欧洲 Besi，韩美半导体面临高端键合份额旁落风险。",
+    "expected_window": "2026Q4–2027H1",
+    "verify_signals": [
+      "Besi 财报披露来自韩国头部存储客户的多台量产级 (HVM) 混合键合机正式 PO 订单",
+      "SK 海力士清州/利川后道产线环评或设备进场名单确认 Besi 批量导入"
+    ],
+    "falsify_signals": [
+      "韩美半导体或韩华精密获 SK 海力士 HBM 混合键合主力批量订单公告",
+      "核实 Besi 机台仅停留在单台实验室研发评估而非量产采购"
+    ],
+    "search_keywords": [
+      "SK hynix Besi hybrid bonding order",
+      "Hanmi Semiconductor Factory 7 hybrid bonder KRX",
+      "海力士 混合键合 Besi 韩美半导体"
+    ],
+    "linked_storyline_id": "STORY-2026-HB-BONDER",
+    "resolution_summary": "",
+    "resolved_cluster_id": "",
+    "evidence_trail": [
+      {
+        "date": "2026-11-20",
+        "direction": "CORROBORATE",
+        "source": "韩国产业媒体",
+        "url": "",
+        "linked_item_id": "INTEL-20261120-AM-001",
+        "summary": "初步线索：韩媒曝 Besi 凭 100nm 对准精度优势获海力士 16Hi+ 早期评估青睐。"
+      },
+      {
+        "date": "2026-11-30",
+        "direction": "CONTRADICT",
+        "source": "韩国金融监督院 FSS 公告",
+        "url": "",
+        "linked_item_id": "INTEL-20261130-PM-001",
+        "summary": "反向对冲信号：韩美半导体公告仁川第 7 工厂混合键合投资大幅追加 56.4% 至 445.6 亿韩元，工期延至 2027-06，并未放弃下世代混合键合卡位。"
+      },
+      {
+        "date": "2026-12-02",
+        "direction": "CORROBORATE",
+        "source": "KRX 披露核验",
+        "url": "",
+        "linked_item_id": "INTEL-20261202-PM-001",
+        "summary": "口径收敛：确认 Besi 当前订单仍属研发/小批评估性质，绝非全量 HVM 独占定标；双方胜负手仍需追踪 2027H1 量产招标。"
+      }
+    ]
+  },
+  {
+    "rumor_id": "RMR-20261118-001",
+    "created_at_utc8": "2026-11-18 19:00",
+    "updated_at_utc8": "2026-12-02 08:00",
+    "status": "FALSIFIED",
+    "category": "CAPACITY_FAB",
+    "category_label": "产能扩建与设备定标",
+    "entities": [
+      "SK海力士"
+    ],
+    "dimension": "SUPPLY",
+    "claim": "外媒与地方渠道传闻：SK 海力士计划于 2026 年底前在美国俄亥俄州破土动工新建一座大型前端先进 DRAM 晶圆制造厂。",
+    "expected_window": "2026Q4",
+    "verify_signals": [
+      "SK 海力士董事会资本开支决议或 SEC 6-K / KRX 建厂公告",
+      "俄亥俄州政府补贴协议与环评土地批复"
+    ],
+    "falsify_signals": [
+      "SK 海力士向韩国交易所 (KRX) 或美国 SEC 提交正式澄清公告否认该建厂计划"
+    ],
+    "search_keywords": [
+      "SK hynix Ohio DRAM fab 6-K",
+      "SK海力士 俄亥俄 晶圆厂 澄清"
+    ],
+    "linked_storyline_id": "STORY-2026-LTA-REGIME",
+    "resolution_summary": "已由 T0 法定公告正式证伪：SK 海力士提交 SEC Form 6-K / KRX 澄清公告明确否认年底开建俄亥俄 DRAM 厂，目前在美仅印第安纳州西拉斐特先进封装厂按计划推进。",
+    "resolved_cluster_id": "INTEL-20261202-AM-002",
+    "evidence_trail": [
+      {
+        "date": "2026-12-02",
+        "direction": "T0_FALSIFIED",
+        "source": "SK海力士 SEC Form 6-K / KRX 官方澄清",
+        "url": "",
+        "linked_item_id": "INTEL-20261202-AM-002",
+        "summary": "【T0 法定原件自动证伪结案】SK 海力士正式发布 6-K 澄清否认俄亥俄州年底新建 DRAM 厂传闻，同步将该厂在产能状态机标红剔除。"
+      }
+    ]
+  }
+]

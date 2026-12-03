@@ -1817,6 +1817,104 @@
       .dossier-timeline-row { grid-template-columns: 1fr; gap: 4px; }
     }
 
+    /* ==========================================================================
+       9. V7.0 OFFLINE RUMOR VERIFICATION RADAR & PUBLIC/PRIVATE SPLIT
+       ========================================================================== */
+    .rumor-dashed-alert {
+      border: 1.5px dashed var(--signal);
+      background: var(--signal-soft);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+    }
+
+    .rumor-card {
+      background: var(--paper-raised);
+      border: 1px solid var(--ink);
+      border-top: 3px solid var(--ink-3);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .rumor-card.status-UNVERIFIED {
+      border-style: dashed;
+      border-top: 3px solid var(--ink);
+    }
+    .rumor-card.status-CORROBORATING {
+      border-top: 3px solid var(--accent);
+    }
+    .rumor-card.status-DISPUTED {
+      border-top: 3px solid var(--signal);
+    }
+    .rumor-card.status-VERIFIED {
+      border-top: 3px solid var(--ok);
+    }
+    .rumor-card.status-FALSIFIED,
+    .rumor-card.status-ARCHIVED {
+      opacity: 0.86;
+      background: var(--paper);
+    }
+
+    .rumor-proxy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 0;
+      margin: 10px 0;
+      font-size: 13px;
+    }
+    @media (max-width: 720px) {
+      .rumor-proxy-grid { grid-template-columns: 1fr; }
+    }
+
+    .private-memo-box {
+      border: 1px dashed var(--ink-3);
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--hatch-line),
+        var(--hatch-line) 4px,
+        var(--paper) 4px,
+        var(--paper) 10px
+      );
+      padding: 9px 12px;
+      margin: 9px 0;
+      font-size: 12.8px;
+    }
+
+    .rumor-trail-item {
+      display: grid;
+      grid-template-columns: 88px 92px 1fr auto;
+      gap: 8px;
+      align-items: baseline;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--rule);
+      font-size: 13px;
+    }
+    .rumor-trail-item:last-child { border-bottom: none; }
+    @media (max-width: 680px) {
+      .rumor-trail-item { grid-template-columns: 1fr; gap: 3px; }
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.8fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 680px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.8px;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+      letter-spacing: 0.03em;
+    }
+
     /* Slide-over Control Drawer */
     .drawer-backdrop {
       display: none;
@@ -1963,7 +2061,7 @@
         <span class="pager-num">02</span><span class="pager-text">产能矩阵</span>
       </button>
       <button class="pager-btn" id="tab-LAYOUT_DEEPDIVE" onclick="switchLayout('LAYOUT_DEEPDIVE')">
-        <span class="pager-num">03</span><span class="pager-text">深研工单</span>
+        <span class="pager-num">03</span><span class="pager-text">求证雷达</span>
       </button>
       <button class="pager-btn" id="tab-LAYOUT_SWIMLANE" onclick="switchLayout('LAYOUT_SWIMLANE')">
         <span class="pager-num">04</span><span class="pager-text">因果沙盘</span>
@@ -1977,6 +2075,9 @@
     </nav>
 
     <div class="band-right">
+      <button class="band-btn" id="btnNewRumor" onclick="openRumorModal()" title="10秒录入线下初步传闻并纳入云端求证雷达 (快捷键 R)" style="border-color:var(--band-ink);font-weight:600;">
+        + 录入传闻
+      </button>
       <button class="band-status-pill" id="bandPlanAPill" onclick="togglePlanA()" title="点击切换方案 A 云端定时巡检 (08:00/20:00)">
         <span class="status-dot" id="bandPlanADot"></span>
         <span id="bandPlanAShort">PLAN-A ON</span>
@@ -2018,9 +2119,9 @@
           <span class="kpi-label">S/A高置信</span>
           <span class="kpi-num accent" id="kpiHighGrade">02</span>
         </div>
-        <div class="kpi-cell" onclick="switchLayout('LAYOUT_DEEPDIVE')" title="点击进入 03 深研工单">
-          <span class="kpi-label">深研工单</span>
-          <span class="kpi-num signal" id="kpiDeepTickets">01</span>
+        <div class="kpi-cell" onclick="switchLayout('LAYOUT_DEEPDIVE')" title="点击进入 03 传闻求证雷达与深研工单 (活跃传闻/窗口深研工单)">
+          <span class="kpi-label">求证/工单</span>
+          <span class="kpi-num signal" id="kpiDeepTickets">03/01</span>
         </div>
         <div class="kpi-cell" onclick="switchLayout('LAYOUT_BASELINES')" title="点击进入 05 动态基线">
           <span class="kpi-label">唤醒基线</span>
@@ -2129,6 +2230,39 @@
       </div>
 
       <div class="drawer-section">
+        <div class="section-kicker">
+          <span>GITHUB CLOUD SYNC · 传闻上云与即时巡检</span>
+          <span id="unsyncedRumorBadge" class="mono" style="color:var(--signal);"></span>
+        </div>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+          <button class="ed-btn ed-btn--solid" onclick="closeControlDrawer();openRumorModal()">
+            📡 + 录入线下传闻 / 调研假说 (快捷键 R)
+          </button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="ed-btn ed-btn--accent" onclick="syncRumorsToGithub()">☁️ 同步传闻池上云</button>
+            <button class="ed-btn" onclick="triggerCloudPatrolNow()">🚀 立即触发云端巡检</button>
+          </div>
+          <div style="border:1px solid var(--rule);padding:10px;background:var(--paper);">
+            <div class="mono" style="font-size:10.5px;color:var(--ink-3);margin-bottom:5px;">
+              LOCAL GITHUB TOKEN (仅存本机浏览器 · 用于直写 rumor_radar.json 与触发巡检)
+            </div>
+            <input
+              type="password"
+              id="inputGithubPat"
+              class="field-input"
+              placeholder="粘贴 github_pat_... 或 ghp_... (赋予本仓库 Contents &amp; Actions 写权限)"
+            />
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;">
+              <button class="ed-btn ed-btn--solid" onclick="saveGithubPat()">保存本机 Token</button>
+              <button class="ed-btn" onclick="clearGithubPat()">清空</button>
+              <button class="ed-btn" onclick="downloadRumorRadarJson()">下载传闻 JSON ↓</button>
+            </div>
+            <div id="githubSyncStatusMsg" class="mono" style="font-size:11px;margin-top:6px;color:var(--ink-2);"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-section">
         <div class="section-kicker"><span>DATA &amp; WORKFLOW · 热导入与筛选/星标导出</span></div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
           <button class="ed-btn ed-btn--solid" onclick="closeControlDrawer();openModal('modalPlanB')">
@@ -2211,6 +2345,116 @@
     </div>
   </div>
 
+  <!-- ========================================================================
+       5. V7.0 OFFLINE RUMOR & HYPOTHESIS ENTRY MODAL (PUBLIC / PRIVATE SPLIT)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalRumorEntry" onclick="if(event.target===this)closeModal('modalRumorEntry')">
+    <div class="modal-sheet" style="max-width:860px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:11px;border-bottom:1.5px solid var(--ink);margin-bottom:14px;">
+        <div>
+          <div class="mono" style="font-size:11px;color:var(--signal);font-weight:600;letter-spacing:0.06em;">RUMOR &amp; HYPOTHESIS RADAR · 线下初步传闻靶向求证录入</div>
+          <h2 style="font-size:18.5px;font-weight:600;margin-top:2px;">10 秒录入初步传闻 · 公私双层物理分流 · 持续追踪直至证实/证伪</h2>
+        </div>
+        <button class="ed-btn" onclick="closeModal('modalRumorEntry')">关闭 ×</button>
+      </div>
+
+      <!-- 上半区：云端公开求证区 -->
+      <div style="border:1px solid var(--ink);background:var(--paper);padding:13px 15px;margin-bottom:12px;">
+        <div class="section-kicker" style="margin-bottom:6px;">
+          <span style="color:var(--accent);">☁️ ZONE A · 云端公开求证假说（将同步至 rumor_radar.json 供每日 Track-E 靶向深挖）</span>
+          <span>请用中性产业假说表述 · 勿写人名渠道</span>
+        </div>
+
+        <label class="form-label" for="rumorClaimInput">一句话待求证传闻 / 产业假说 *</label>
+        <textarea
+          id="rumorClaimInput"
+          class="code-textarea"
+          rows="2"
+          style="font-family:var(--font-sans);font-size:13.8px;"
+          placeholder="例如：供应链传闻某原厂平泽产线 1c nm HBM4 良率近期突破 60%，拟于 2027Q1 送样北美头部 GPU 客户…"
+          oninput="autoFillRumorProxyIfPristine()"
+        ></textarea>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="rumorEntitiesInput">关联公司 / 核心标的（逗号分隔）*</label>
+            <input
+              type="text"
+              id="rumorEntitiesInput"
+              class="field-input"
+              style="font-family:var(--font-sans);"
+              placeholder="如：三星电子, NVIDIA"
+              oninput="autoFillRumorProxyIfPristine()"
+            />
+          </div>
+          <div>
+            <label class="form-label" for="rumorCategorySelect">传闻求证类型（决定侧面信号模板）</label>
+            <select id="rumorCategorySelect" class="field-input" style="font-family:var(--font-sans);" onchange="regenerateRumorProxyMatrix()">
+              <option value="YIELD_QUAL">良率爬坡与大客户验证导入</option>
+              <option value="CAPACITY_FAB">晶圆厂扩产 / 产线建设与设备定标</option>
+              <option value="ORDER_LTA">价格异动 / 砍单加单与长约锁单</option>
+              <option value="ARCH_ROADMAP">下世代架构路线 / Base Die 与顶会</option>
+              <option value="POLICY_MNA">战略入股并购 / 管制与关税合规</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="rumorWindowInput">预期兑现/水落石出窗口</label>
+            <input
+              type="text"
+              id="rumorWindowInput"
+              class="field-input"
+              placeholder="如：2027Q1 / 2026-12"
+            />
+          </div>
+        </div>
+
+        <details id="rumorProxyDetails" open style="margin-top:11px;border-top:1px dashed var(--rule);padding-top:9px;">
+          <summary class="mono" style="font-size:11px;font-weight:600;color:var(--ink-2);cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+            <span>🎯 半导体侧面交叉求证矩阵（已按类型自动生成 · 可直接保存或按需微调）</span>
+            <button type="button" class="mini-seg-btn" onclick="event.preventDefault();regenerateRumorProxyMatrix()">重新自动生成 ↻</button>
+          </summary>
+          <div class="rumor-proxy-grid" style="border-bottom:none;padding-bottom:0;margin-bottom:6px;">
+            <div>
+              <label class="form-label" for="rumorVerifyInput" style="color:var(--ok);">✓ 正向证实信号（每行一条：设备/环评/封测/公告）</label>
+              <textarea id="rumorVerifyInput" class="code-textarea" rows="3" style="font-family:var(--font-sans);font-size:12.5px;" oninput="window._rumorProxyTouched=true"></textarea>
+            </div>
+            <div>
+              <label class="form-label" for="rumorFalsifyInput" style="color:var(--signal);">✗ 反向证伪红线（每行一条：澄清公告/延期/砍单）</label>
+              <textarea id="rumorFalsifyInput" class="code-textarea" rows="3" style="font-family:var(--font-sans);font-size:12.5px;" oninput="window._rumorProxyTouched=true"></textarea>
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="rumorKeywordsInput">Track-E 云端每日靶向检索词（逗号分隔）</label>
+            <input type="text" id="rumorKeywordsInput" class="field-input" oninput="window._rumorProxyTouched=true" />
+          </div>
+        </details>
+      </div>
+
+      <!-- 下半区：本机私密信源备忘区（硬件级隔离） -->
+      <div class="private-memo-box" style="margin-bottom:14px;">
+        <div class="section-kicker" style="margin-bottom:5px;">
+          <span style="color:var(--ink);">🔒 ZONE B · 本机私密信源备忘（硬件级隔离：100% 锁死当前浏览器 localStorage · 绝不上传 GitHub）</span>
+          <span>PRIVATE LOCAL ONLY</span>
+        </div>
+        <textarea
+          id="rumorPrivateNoteInput"
+          class="code-textarea"
+          rows="2"
+          style="font-family:var(--font-sans);font-size:13px;background:var(--paper-raised);"
+          placeholder="可选：记录谁告诉您的、专家背景、场合或个人主观把握度（此栏受代码级白名单硬拦截，任何云同步与公开导出均彻底剥离）…"
+        ></textarea>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <span id="rumorEntryHint" class="mono" style="font-size:11.5px;color:var(--ink-3);">与 S/A/B 已证实事实库严格物理隔离</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="ed-btn" onclick="saveNewRumor(false)">💾 仅存本机追踪</button>
+          <button type="button" class="ed-btn ed-btn--solid" onclick="saveNewRumor(true)">☁️ 保存并上云持续求证 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toastNotice" class="toast-notice"></div>
 
   <script>
@@ -2258,7 +2502,7 @@
     const FALLBACK_DASHBOARD_DATA = {
   "meta": {
     "system_name": "算存一体 · 全球半导体与存储高价值情报联动监控中枢",
-    "version": "6.0.0-Gemini4-EntityDossier",
+    "version": "7.0.0-Gemini4-RumorRadar",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-03",
@@ -2304,6 +2548,13 @@
           "point": "科创板上市募资 666.1 亿元后，长鑫存储首次通过全资投资平台直接切入本土定制端侧 AI ASIC 生态；结合翱捷 Q3 ASIC 营收暴增 948% 与在手订单 28.5 亿元，国产存储龙头正加速从“纯颗粒卖方”向“端侧算存协同定义者”延伸。"
         }
       ]
+    },
+    "rumor_stats": {
+      "total": 4,
+      "active": 3,
+      "pending_verdict": 2,
+      "verified": 0,
+      "falsified": 1
     }
   },
   "clusters": [
@@ -6130,6 +6381,187 @@
   }
 ];
 
+    const FALLBACK_RUMORS_DATA = [
+  {
+    "rumor_id": "RMR-20261203-004",
+    "created_at_utc8": "2026-12-03 22:15",
+    "updated_at_utc8": "2026-12-03 22:15",
+    "status": "UNVERIFIED",
+    "category": "YIELD_QUAL",
+    "category_label": "良率与客户导入",
+    "entities": [
+      "三星电子",
+      "NVIDIA"
+    ],
+    "dimension": "BASEDIE",
+    "claim": "供应链初步传闻：三星平泽 P4 产线 1c nm DRAM 面向 HBM4 的良率近期爬坡突破 60% 内部门槛，拟于 2027Q1 向北美头部 GPU 客户送交 12Hi 最终量产资格样片 (CS Sample)。",
+    "expected_window": "2027Q1",
+    "verify_signals": [
+      "平泽 P4 前道及 TSV 晶圆测试机（Advantest / Techwing）出现批量追加交机公告",
+      "三星财报法说会或北美 GPU 大厂供应链正式确认 1c nm HBM4 12Hi 通过量产资格认证",
+      "配套定制/标准 Base Die 流片与硅中介层封装排产上调"
+    ],
+    "falsify_signals": [
+      "三星官方或法说会确认 1c nm HBM4 量产时间窗推迟至 2027H2 以后",
+      "曝光 1c nm 核心阵列或 Base Die 需重新流片改版 (Redesign)"
+    ],
+    "search_keywords": [
+      "Samsung 1c nm HBM4 yield",
+      "Pyeongtaek P4 HBM4 CS sample",
+      "三星 HBM4 1c 良率 NVIDIA 验证"
+    ],
+    "linked_storyline_id": "STORY-2026-CUSTOM-BASEDIE",
+    "resolution_summary": "",
+    "resolved_cluster_id": "",
+    "evidence_trail": [
+      {
+        "date": "2026-12-02",
+        "direction": "CORROBORATE",
+        "source": "三星电子组织架构公告",
+        "url": "",
+        "linked_item_id": "INTEL-20261202-AM-004",
+        "summary": "背景参照：三星任命黄相准执掌存储、晋升朴镇彪主导 Custom HBM 并新设逻辑团队，组织端正全力攻坚 HBM4 客户导入，但尚未披露 1c nm 实际良率数字。"
+      }
+    ]
+  },
+  {
+    "rumor_id": "RMR-20261201-003",
+    "created_at_utc8": "2026-12-01 20:40",
+    "updated_at_utc8": "2026-12-03 15:00",
+    "status": "CORROBORATING",
+    "category": "POLICY_MNA",
+    "category_label": "并购股权与生态绑定",
+    "entities": [
+      "长鑫存储",
+      "翱捷科技"
+    ],
+    "dimension": "DEMAND",
+    "claim": "产业调研传闻：长鑫存储在科创板 IPO 募资后，正与本土头部云厂商参股的定制 ASIC 芯片公司洽谈直接股权投资，拟捆绑端侧/推理 AI 定制芯片的 LPDDR5X/HBM 存储配套。",
+    "expected_window": "2026Q4–2027Q1",
+    "verify_signals": [
+      "相关上市 ASIC 芯片设计公司发布上交所/深交所正式增资或股权转让公告",
+      "工商登记变更确认长鑫旗下投资平台入股，或披露存储联合定义/排他供货条款"
+    ],
+    "falsify_signals": [
+      "相关上市公司发布澄清公告否认与长鑫存储存在股权或业务合作洽谈"
+    ],
+    "search_keywords": [
+      "长鑫存储 战略入股 ASIC 子公司",
+      "CXMT 翱捷科技 定制芯片 LPDDR5X",
+      "长鑫 投资 端侧 AI 芯片"
+    ],
+    "linked_storyline_id": "STORY-2026-CXMT-ECOSYSTEM",
+    "resolution_summary": "",
+    "resolved_cluster_id": "",
+    "evidence_trail": [
+      {
+        "date": "2026-12-03",
+        "direction": "CORROBORATE",
+        "source": "上交所公告 / SCMP",
+        "url": "https://www.scmp.com/tech/tech-war/article/3376671/chinas-memory-giant-cxmt-bets-domestic-ai-chip-design-us-tightens-curbs",
+        "linked_item_id": "INTEL-20261203-PM-001",
+        "summary": "强印证：翱捷科技正式公告长鑫全资投资平台拟出资 9 亿元认购其定制芯片子公司 20% 股权（股权入股已证实；但是否包含具体 LPDDR/HBM 排他采购条款仍待工商交割与后续订单核实，保留待拍板状态）。"
+      }
+    ]
+  },
+  {
+    "rumor_id": "RMR-20261120-002",
+    "created_at_utc8": "2026-11-20 09:30",
+    "updated_at_utc8": "2026-12-02 20:00",
+    "status": "CORROBORATING",
+    "category": "CAPACITY_FAB",
+    "category_label": "产能扩建与设备定标",
+    "entities": [
+      "SK海力士",
+      "Besi",
+      "韩美半导体"
+    ],
+    "dimension": "EQUIP",
+    "claim": "设备链传闻：SK 海力士面向 16Hi+ HBM 的无凸点混合键合 (W2W Hybrid Bonding) 首批量产评估线拟全单交由欧洲 Besi，韩美半导体面临高端键合份额旁落风险。",
+    "expected_window": "2026Q4–2027H1",
+    "verify_signals": [
+      "Besi 财报披露来自韩国头部存储客户的多台量产级 (HVM) 混合键合机正式 PO 订单",
+      "SK 海力士清州/利川后道产线环评或设备进场名单确认 Besi 批量导入"
+    ],
+    "falsify_signals": [
+      "韩美半导体或韩华精密获 SK 海力士 HBM 混合键合主力批量订单公告",
+      "核实 Besi 机台仅停留在单台实验室研发评估而非量产采购"
+    ],
+    "search_keywords": [
+      "SK hynix Besi hybrid bonding order",
+      "Hanmi Semiconductor Factory 7 hybrid bonder KRX",
+      "海力士 混合键合 Besi 韩美半导体"
+    ],
+    "linked_storyline_id": "STORY-2026-HB-BONDER",
+    "resolution_summary": "",
+    "resolved_cluster_id": "",
+    "evidence_trail": [
+      {
+        "date": "2026-11-20",
+        "direction": "CORROBORATE",
+        "source": "韩国产业媒体",
+        "url": "",
+        "linked_item_id": "INTEL-20261120-AM-001",
+        "summary": "初步线索：韩媒曝 Besi 凭 100nm 对准精度优势获海力士 16Hi+ 早期评估青睐。"
+      },
+      {
+        "date": "2026-11-30",
+        "direction": "CONTRADICT",
+        "source": "韩国金融监督院 FSS 公告",
+        "url": "",
+        "linked_item_id": "INTEL-20261130-PM-001",
+        "summary": "反向对冲信号：韩美半导体公告仁川第 7 工厂混合键合投资大幅追加 56.4% 至 445.6 亿韩元，工期延至 2027-06，并未放弃下世代混合键合卡位。"
+      },
+      {
+        "date": "2026-12-02",
+        "direction": "CORROBORATE",
+        "source": "KRX 披露核验",
+        "url": "",
+        "linked_item_id": "INTEL-20261202-PM-001",
+        "summary": "口径收敛：确认 Besi 当前订单仍属研发/小批评估性质，绝非全量 HVM 独占定标；双方胜负手仍需追踪 2027H1 量产招标。"
+      }
+    ]
+  },
+  {
+    "rumor_id": "RMR-20261118-001",
+    "created_at_utc8": "2026-11-18 19:00",
+    "updated_at_utc8": "2026-12-02 08:00",
+    "status": "FALSIFIED",
+    "category": "CAPACITY_FAB",
+    "category_label": "产能扩建与设备定标",
+    "entities": [
+      "SK海力士"
+    ],
+    "dimension": "SUPPLY",
+    "claim": "外媒与地方渠道传闻：SK 海力士计划于 2026 年底前在美国俄亥俄州破土动工新建一座大型前端先进 DRAM 晶圆制造厂。",
+    "expected_window": "2026Q4",
+    "verify_signals": [
+      "SK 海力士董事会资本开支决议或 SEC 6-K / KRX 建厂公告",
+      "俄亥俄州政府补贴协议与环评土地批复"
+    ],
+    "falsify_signals": [
+      "SK 海力士向韩国交易所 (KRX) 或美国 SEC 提交正式澄清公告否认该建厂计划"
+    ],
+    "search_keywords": [
+      "SK hynix Ohio DRAM fab 6-K",
+      "SK海力士 俄亥俄 晶圆厂 澄清"
+    ],
+    "linked_storyline_id": "STORY-2026-LTA-REGIME",
+    "resolution_summary": "已由 T0 法定公告正式证伪：SK 海力士提交 SEC Form 6-K / KRX 澄清公告明确否认年底开建俄亥俄 DRAM 厂，目前在美仅印第安纳州西拉斐特先进封装厂按计划推进。",
+    "resolved_cluster_id": "INTEL-20261202-AM-002",
+    "evidence_trail": [
+      {
+        "date": "2026-12-02",
+        "direction": "T0_FALSIFIED",
+        "source": "SK海力士 SEC Form 6-K / KRX 官方澄清",
+        "url": "",
+        "linked_item_id": "INTEL-20261202-AM-002",
+        "summary": "【T0 法定原件自动证伪结案】SK 海力士正式发布 6-K 澄清否认俄亥俄州年底新建 DRAM 厂传闻，同步将该厂在产能状态机标红剔除。"
+      }
+    ]
+  }
+];
+
     const EDITORIAL_THEMES = [
       {
         id: 'newsprint',
@@ -6166,7 +6598,7 @@
     const LAYOUT_FOLIO_MAP = {
       LAYOUT_SPLIT: '01 / EDITORIAL BRIEF',
       LAYOUT_VISUAL: '02 / FAB 8-STAGE MATRIX',
-      LAYOUT_DEEPDIVE: '03 / DEEP RESEARCH WAR ROOM',
+      LAYOUT_DEEPDIVE: '03 / RUMOR RADAR & WAR ROOM',
       LAYOUT_SWIMLANE: '04 / CAUSAL SUPPLY LINKAGE',
       LAYOUT_BASELINES: '05 / STATEFUL WATCHLIST DB',
       LAYOUT_DOSSIER: '06 / ENTITY & TECH DOSSIER'
@@ -6184,6 +6616,11 @@
 
     let appData = JSON.parse(JSON.stringify(FALLBACK_DASHBOARD_DATA));
     let baselinesData = JSON.parse(JSON.stringify(FALLBACK_BASELINES_DATA));
+    let rumorsData = JSON.parse(JSON.stringify(FALLBACK_RUMORS_DATA));
+    let rumorStatusFilter = 'ALL'; // 'ALL' | 'ACTIVE' | 'PENDING_VERDICT' | 'VERIFIED' | 'FALSIFIED'
+    let warRoomSubTab = 'COMBINED'; // 'COMBINED' | 'RUMORS' | 'TICKETS'
+    let highlightedRumorId = '';
+    let hasUnsyncedRumors = (safeGetItem('semi_rumors_unsynced') === 'true');
     let currentLayout = 'LAYOUT_SPLIT';
     let currentDimFilter = 'ALL';
     let currentBatchFilter = 'ALL';
@@ -6377,6 +6814,571 @@
           </div>
         </div>
       `;
+    }
+
+    // ========================================================================
+    // V7.0 线下传闻求证雷达 · 公私双层物理分流 & GitHub API 云同步引擎
+    // ========================================================================
+    const RUMOR_CATEGORY_META = {
+      YIELD_QUAL: {
+        label: '良率与客户导入',
+        dim: 'BASEDIE',
+        verifyFn: ents => [
+          `${ents} 产线晶圆测试/老化设备（Advantest / Techwing / 精测）追加交机或验收公告`,
+          `下游头部 GPU / 云厂商供应链确认样品通过量产资格认证 (CS Sample / Qual Pass)`,
+          `配套先进封测 (CoWoS / OSAT) 与 ABF 载板排产出现实质上调`
+        ],
+        falsifyFn: ents => [
+          `${ents} 法说会或官方公告确认目标节点量产窗口延后`,
+          `曝光核心裸片或逻辑底座需重新流片改版 (Redesign) 或良率未达标`
+        ],
+        kwSuffix: ['良率', '验证通过', 'yield', 'qualification']
+      },
+      CAPACITY_FAB: {
+        label: '产能扩建与设备定标',
+        dim: 'EQUIP',
+        verifyFn: ents => [
+          `${ents} 董事会资本开支决议、地方环评/水务/电力批复或无尘室总包中标公示`,
+          `核心设备商（ASML / AMAT / Lam / Besi / 韩美 / 北方华创 / 中微）披露对应批量 PO 订单`
+        ],
+        falsifyFn: ents => [
+          `${ents} 发布 SEC 6-K / KRX / 交易所正式澄清公告否认新建或扩产计划`,
+          `设备交机推迟 (Push-out) 或工期延长公告`
+        ],
+        kwSuffix: ['扩产', '招标', '设备订单', 'fab', 'CapEx']
+      },
+      ORDER_LTA: {
+        label: '价格异动与长约订单',
+        dim: 'SUPPLY',
+        verifyFn: ents => [
+          `TrendForce / CFM 合约价调查或模组厂财报存货与预付款（合同负债）同步印证`,
+          `${ents} 财报或投资者大会正式披露多年期 LTA 锁单规模或提价幅度`
+        ],
+        falsifyFn: ents => [
+          `权威渠道报价走势与传闻方向背离，或原厂法说会否认砍单/涨价幅度`
+        ],
+        kwSuffix: ['长约', 'LTA', '合约价', '订单']
+      },
+      ARCH_ROADMAP: {
+        label: '架构路线与顶会披露',
+        dim: 'TECH',
+        verifyFn: ents => [
+          `ISSCC / IEDM / VLSI / OCP 正式论文全文或 JEDEC 标准定稿披露对应物理参数`,
+          `${ents} 官方白皮书、专利公开或核心架构师招聘岗位印证该技术路线`
+        ],
+        falsifyFn: ents => [
+          `顶会终版正文或官方路线图确认未采用该架构参数`
+        ],
+        kwSuffix: ['架构', 'ISSCC', 'IEDM', 'JEDEC']
+      },
+      POLICY_MNA: {
+        label: '并购股权与贸易政策',
+        dim: 'POLICY',
+        verifyFn: ents => [
+          `上交所/深交所/KRX/SEC 正式披露股权投资、增资协议或工商股东变更登记`,
+          `BIS / USTR / 政府公报正式发布相关管制或关税豁免条文`
+        ],
+        falsifyFn: ents => [
+          `涉事上市公司发布正式澄清公告否认存在股权合作或并购谈判`
+        ],
+        kwSuffix: ['公告', '战略投资', '入股', 'USTR']
+      }
+    };
+
+    const RUMOR_STATUS_META = {
+      UNVERIFIED: { badge: '◌ 待求证追踪中', tagCls: '' },
+      CORROBORATING: { badge: '⚡ 侧面印证·待拍板', tagCls: 'meta-tag--grade-A' },
+      DISPUTED: { badge: '⚠️ 疑似相悖·待拍板', tagCls: 'meta-tag--deep' },
+      VERIFIED: { badge: '✓ 已证实结案', tagCls: 'meta-tag--grade-S' },
+      FALSIFIED: { badge: '✗ 已证伪结案', tagCls: 'meta-tag--deep' },
+      ARCHIVED: { badge: '⏸ 已归档搁置', tagCls: '' }
+    };
+
+    // 代码级白名单序列化器：任何上云或公开导出的传闻对象绝不可能携带 private_note！
+    function sanitizePublicRumor(r) {
+      return {
+        rumor_id: String(r.rumor_id || ''),
+        created_at_utc8: String(r.created_at_utc8 || ''),
+        updated_at_utc8: String(r.updated_at_utc8 || ''),
+        status: String(r.status || 'UNVERIFIED'),
+        category: String(r.category || 'YIELD_QUAL'),
+        category_label: String(r.category_label || '良率与客户导入'),
+        entities: Array.isArray(r.entities) ? r.entities.map(x => String(x).trim()).filter(Boolean) : [],
+        dimension: String(r.dimension || 'SUPPLY'),
+        claim: String(r.claim || '').trim(),
+        expected_window: String(r.expected_window || '').trim(),
+        verify_signals: Array.isArray(r.verify_signals) ? r.verify_signals.map(x => String(x).trim()).filter(Boolean) : [],
+        falsify_signals: Array.isArray(r.falsify_signals) ? r.falsify_signals.map(x => String(x).trim()).filter(Boolean) : [],
+        search_keywords: Array.isArray(r.search_keywords) ? r.search_keywords.map(x => String(x).trim()).filter(Boolean) : [],
+        linked_storyline_id: String(r.linked_storyline_id || ''),
+        resolution_summary: String(r.resolution_summary || ''),
+        resolved_cluster_id: String(r.resolved_cluster_id || ''),
+        evidence_trail: Array.isArray(r.evidence_trail) ? r.evidence_trail.map(ev => ({
+          date: String(ev.date || ''),
+          direction: String(ev.direction || 'CORROBORATE'),
+          source: String(ev.source || ''),
+          url: String(ev.url || ''),
+          linked_item_id: String(ev.linked_item_id || ''),
+          summary: String(ev.summary || '')
+        })) : []
+      };
+    }
+
+    function getPublicRumorsPayloadJson() {
+      const cleanArr = (rumorsData || []).map(sanitizePublicRumor);
+      return JSON.stringify(cleanArr, null, 2);
+    }
+
+    function loadPrivateRumorNotesMap() {
+      try {
+        return JSON.parse(safeGetItem('semi_rumor_private_notes') || '{}') || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function getPrivateRumorNote(rumorId) {
+      const m = loadPrivateRumorNotesMap();
+      return m[rumorId] || '';
+    }
+
+    function setPrivateRumorNote(rumorId, noteText) {
+      if (!rumorId) return;
+      const m = loadPrivateRumorNotesMap();
+      const clean = String(noteText || '').trim();
+      if (clean) {
+        m[rumorId] = clean;
+      } else {
+        delete m[rumorId];
+      }
+      safeSetItem('semi_rumor_private_notes', JSON.stringify(m));
+    }
+
+    function persistLocalRumorsOverlay(markUnsynced = true) {
+      const cleanList = (rumorsData || []).map(sanitizePublicRumor);
+      safeSetItem('semi_local_rumors_snapshot', JSON.stringify(cleanList));
+      hasUnsyncedRumors = Boolean(markUnsynced);
+      safeSetItem('semi_rumors_unsynced', String(hasUnsyncedRumors));
+      updateEngineHeaderUI();
+    }
+
+    function mergeRemoteAndLocalRumors(remoteList) {
+      const cleanRemote = (Array.isArray(remoteList) ? remoteList : []).map(sanitizePublicRumor);
+      const localRaw = safeGetItem('semi_local_rumors_snapshot');
+      if (!localRaw || !hasUnsyncedRumors) {
+        return cleanRemote;
+      }
+      try {
+        const localList = JSON.parse(localRaw).map(sanitizePublicRumor);
+        const deletedIds = new Set(JSON.parse(safeGetItem('semi_deleted_rumor_ids') || '[]'));
+        const mergedMap = new Map();
+        cleanRemote.forEach(r => {
+          if (!deletedIds.has(r.rumor_id)) mergedMap.set(r.rumor_id, r);
+        });
+        localList.forEach(lr => {
+          if (deletedIds.has(lr.rumor_id)) return;
+          const rem = mergedMap.get(lr.rumor_id);
+          if (!rem || (lr.updated_at_utc8 || '') >= (rem.updated_at_utc8 || '')) {
+            mergedMap.set(lr.rumor_id, lr);
+          }
+        });
+        return [...mergedMap.values()].sort((a, b) => (b.updated_at_utc8 || '').localeCompare(a.updated_at_utc8 || ''));
+      } catch (e) {
+        return cleanRemote;
+      }
+    }
+
+    function canonicalizeInputEntities(rawStr) {
+      const aliasLut = {
+        cxmt: '长鑫存储', ymtc: '长江存储', micron: '美光', 'sk hynix': 'SK海力士',
+        samsung: '三星电子', '三星': '三星电子', sandisk: '闪迪', kioxia: '铠侠',
+        tsmc: '台积电', hanmi: '韩美半导体', phison: '群联电子', nvidia: 'NVIDIA', '英伟达': 'NVIDIA'
+      };
+      const parts = String(rawStr || '').split(/[,，、/]+/).map(s => s.trim()).filter(Boolean);
+      const out = [];
+      parts.forEach(p => {
+        const mapped = aliasLut[p.toLowerCase()] || p;
+        if (!out.includes(mapped)) out.push(mapped);
+      });
+      return out;
+    }
+
+    function buildProxyMatrixObject(catKey, entitiesArr, claimStr) {
+      const meta = RUMOR_CATEGORY_META[catKey] || RUMOR_CATEGORY_META.YIELD_QUAL;
+      const entLabel = entitiesArr.length > 0 ? entitiesArr.join(' / ') : '目标公司';
+      const verifyList = meta.verifyFn(entLabel);
+      const falsifyList = meta.falsifyFn(entLabel);
+      const specTokens = (String(claimStr || '').match(/\b(?:HBM[345]\w*|1[abc]\s*nm|N[23]\w*|CoWoS\w*|LPDDR[56]\w*|3D\s*DRAM|W2W|HBF)\b/gi) || []).slice(0, 3);
+      const kwList = [...entitiesArr, ...specTokens, ...meta.kwSuffix.slice(0, 2)];
+      const dedupKw = [...new Set(kwList.filter(Boolean))];
+      return {
+        verifySignals: verifyList,
+        falsifySignals: falsifyList,
+        keywords: dedupKw
+      };
+    }
+
+    function regenerateRumorProxyMatrix() {
+      const cat = (document.getElementById('rumorCategorySelect') || {}).value || 'YIELD_QUAL';
+      const ents = canonicalizeInputEntities((document.getElementById('rumorEntitiesInput') || {}).value || '');
+      const claim = (document.getElementById('rumorClaimInput') || {}).value || '';
+      const mx = buildProxyMatrixObject(cat, ents, claim);
+      const vEl = document.getElementById('rumorVerifyInput');
+      const fEl = document.getElementById('rumorFalsifyInput');
+      const kEl = document.getElementById('rumorKeywordsInput');
+      if (vEl) vEl.value = mx.verifySignals.join('\n');
+      if (fEl) fEl.value = mx.falsifySignals.join('\n');
+      if (kEl) kEl.value = mx.keywords.join(', ');
+      window._rumorProxyTouched = false;
+    }
+
+    function autoFillRumorProxyIfPristine() {
+      if (!window._rumorProxyTouched) {
+        regenerateRumorProxyMatrix();
+      }
+    }
+
+    function openRumorModal(prefillEntity) {
+      window._rumorProxyTouched = false;
+      const cIn = document.getElementById('rumorClaimInput');
+      const eIn = document.getElementById('rumorEntitiesInput');
+      const wIn = document.getElementById('rumorWindowInput');
+      const pIn = document.getElementById('rumorPrivateNoteInput');
+      if (cIn) cIn.value = '';
+      if (eIn) eIn.value = prefillEntity ? String(prefillEntity) : '';
+      if (wIn) wIn.value = '2027Q1';
+      if (pIn) pIn.value = '';
+      regenerateRumorProxyMatrix();
+      openModal('modalRumorEntry');
+    }
+
+    async function saveNewRumor(syncCloud) {
+      const claim = ((document.getElementById('rumorClaimInput') || {}).value || '').trim();
+      const rawEnts = ((document.getElementById('rumorEntitiesInput') || {}).value || '').trim();
+      if (!claim) {
+        alert('请填写一句话待求证传闻或产业假说');
+        return;
+      }
+      const entities = canonicalizeInputEntities(rawEnts);
+      if (entities.length === 0) entities.push('半导体产业链');
+
+      const catKey = (document.getElementById('rumorCategorySelect') || {}).value || 'YIELD_QUAL';
+      const catMeta = RUMOR_CATEGORY_META[catKey] || RUMOR_CATEGORY_META.YIELD_QUAL;
+      const expWin = ((document.getElementById('rumorWindowInput') || {}).value || '').trim() || '持续追踪';
+      const vLines = (((document.getElementById('rumorVerifyInput') || {}).value || '').split(/\n+/).map(s => s.trim()).filter(Boolean));
+      const fLines = (((document.getElementById('rumorFalsifyInput') || {}).value || '').split(/\n+/).map(s => s.trim()).filter(Boolean));
+      const kwArr = (((document.getElementById('rumorKeywordsInput') || {}).value || '').split(/[,，]+/).map(s => s.trim()).filter(Boolean));
+      const privNote = (((document.getElementById('rumorPrivateNoteInput') || {}).value || '').trim());
+
+      const todayStr = getTodayUtc8Str();
+      const nowHm = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(11, 16);
+      const rid = `RMR-${todayStr.replace(/-/g, '')}-${String(Date.now()).slice(-4)}`;
+
+      // 自动匹配是否可关联既有事件主线
+      let matchedStoryline = '';
+      for (const c of appData.clusters) {
+        const ce = (c.legacy_15_fields || {}).core_entities || [];
+        if (entities.some(e => ce.includes(e))) {
+          matchedStoryline = c.storyline_cluster_id || '';
+          break;
+        }
+      }
+
+      const newRumorPublic = sanitizePublicRumor({
+        rumor_id: rid,
+        created_at_utc8: `${todayStr} ${nowHm}`,
+        updated_at_utc8: `${todayStr} ${nowHm}`,
+        status: 'UNVERIFIED',
+        category: catKey,
+        category_label: catMeta.label,
+        entities,
+        dimension: catMeta.dim,
+        claim,
+        expected_window: expWin,
+        verify_signals: vLines,
+        falsify_signals: fLines,
+        search_keywords: kwArr.length > 0 ? kwArr : entities,
+        linked_storyline_id: matchedStoryline,
+        resolution_summary: '',
+        resolved_cluster_id: '',
+        evidence_trail: []
+      });
+
+      // 私密备注 100% 锁死本机 localStorage
+      if (privNote) {
+        setPrivateRumorNote(rid, privNote);
+      }
+
+      rumorsData.unshift(newRumorPublic);
+      persistLocalRumorsOverlay(true);
+      closeModal('modalRumorEntry');
+      highlightedRumorId = rid;
+      warRoomSubTab = 'COMBINED';
+      rumorStatusFilter = 'ALL';
+      switchLayout('LAYOUT_DEEPDIVE');
+
+      if (syncCloud) {
+        const pat = safeGetItem('semi_github_pat') || '';
+        if (pat) {
+          await syncRumorsToGithub();
+        } else {
+          showToast('已存入本机求证雷达（如需云端每日自动巡检追踪，请在右上角 ◐ 控制台配置一次 GitHub Token）');
+        }
+      } else {
+        showToast('已保存至本机传闻求证雷达（私密备忘已加密锁死本机）');
+      }
+    }
+
+    async function verdictRumor(rumorId, nextStatus, resolutionNote) {
+      const target = rumorsData.find(r => r.rumor_id === rumorId);
+      if (!target) return;
+      const todayStr = getTodayUtc8Str();
+      const nowHm = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(11, 16);
+
+      target.status = nextStatus;
+      target.updated_at_utc8 = `${todayStr} ${nowHm}`;
+      if (nextStatus === 'VERIFIED' || nextStatus === 'FALSIFIED') {
+        const defaultMsg = nextStatus === 'VERIFIED'
+          ? '研究员人工拍板：多源交叉证据链闭合，确认该传闻属实结案。'
+          : '研究员人工拍板：经官方/产业证据核实证伪结案。';
+        const note = (resolutionNote !== undefined) ? resolutionNote : defaultMsg;
+        target.resolution_summary = note;
+        target.evidence_trail = target.evidence_trail || [];
+        target.evidence_trail.push({
+          date: todayStr,
+          direction: nextStatus === 'VERIFIED' ? 'T0_VERIFIED' : 'T0_FALSIFIED',
+          source: '研究员拍板裁定',
+          url: '',
+          linked_item_id: '',
+          summary: note
+        });
+      }
+      persistLocalRumorsOverlay(true);
+      renderCurrentView();
+
+      const pat = safeGetItem('semi_github_pat') || '';
+      if (pat) {
+        await syncRumorsToGithub();
+      } else {
+        showToast(`已更新传闻状态为：${(RUMOR_STATUS_META[nextStatus] || {}).badge || nextStatus}`);
+      }
+    }
+
+    function appendManualRumorClue(rumorId) {
+      const inputEl = document.getElementById('clue-input-' + rumorId);
+      const dirEl = document.getElementById('clue-dir-' + rumorId);
+      if (!inputEl) return;
+      const text = inputEl.value.trim();
+      if (!text) return;
+      const dir = dirEl ? dirEl.value : 'CORROBORATE';
+      const target = rumorsData.find(r => r.rumor_id === rumorId);
+      if (!target) return;
+
+      const todayStr = getTodayUtc8Str();
+      const nowHm = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(11, 16);
+      target.evidence_trail = target.evidence_trail || [];
+      target.evidence_trail.push({
+        date: todayStr,
+        direction: dir,
+        source: '手动补录线索',
+        url: '',
+        linked_item_id: '',
+        summary: text
+      });
+      if (target.status === 'UNVERIFIED') {
+        target.status = (dir === 'CONTRADICT') ? 'DISPUTED' : 'CORROBORATING';
+      }
+      target.updated_at_utc8 = `${todayStr} ${nowHm}`;
+      inputEl.value = '';
+      persistLocalRumorsOverlay(true);
+      renderCurrentView();
+      showToast('已追加求证线索至时间轴');
+    }
+
+    function saveInlinePrivateNote(rumorId) {
+      const el = document.getElementById('priv-edit-' + rumorId);
+      if (!el) return;
+      setPrivateRumorNote(rumorId, el.value);
+      renderCurrentView();
+      showToast('本机私密信源备忘已更新（仅存本机浏览器，不上云）');
+    }
+
+    function deleteRumorItem(rumorId) {
+      rumorsData = rumorsData.filter(r => r.rumor_id !== rumorId);
+      const delSet = new Set(JSON.parse(safeGetItem('semi_deleted_rumor_ids') || '[]'));
+      delSet.add(rumorId);
+      safeSetItem('semi_deleted_rumor_ids', JSON.stringify([...delSet]));
+      setPrivateRumorNote(rumorId, '');
+      persistLocalRumorsOverlay(true);
+      renderCurrentView();
+      showToast('已移除该传闻条目');
+    }
+
+    function jumpToRumorInRadar(rumorId) {
+      highlightedRumorId = rumorId || '';
+      warRoomSubTab = 'COMBINED';
+      rumorStatusFilter = 'ALL';
+      switchLayout('LAYOUT_DEEPDIVE');
+    }
+
+    function getActiveRumorsForCluster(cluster) {
+      if (!cluster) return [];
+      const f15 = cluster.legacy_15_fields || {};
+      const cEnts = [...(f15.core_entities || []), ...(f15.related_parties || [])].map(s => String(s).toLowerCase());
+      return (rumorsData || []).filter(r => {
+        if (!['UNVERIFIED', 'CORROBORATING', 'DISPUTED'].includes(r.status)) return false;
+        if (r.linked_storyline_id && r.linked_storyline_id === cluster.storyline_cluster_id) return true;
+        return (r.entities || []).some(re => cEnts.includes(String(re).toLowerCase()));
+      });
+    }
+
+    function getRumorsForDossier(entry) {
+      if (!entry) return [];
+      return (rumorsData || []).filter(r => {
+        const rEnts = (r.entities || []).map(x => String(x).toLowerCase());
+        const blob = `${r.claim} ${(r.search_keywords || []).join(' ')}`.toLowerCase();
+        if ((entry.aliases || []).some(a => rEnts.some(re => re.includes(a.toLowerCase()) || a.toLowerCase().includes(re)) || blob.includes(a.toLowerCase()))) {
+          return true;
+        }
+        if (entry.track === 'TECH') {
+          return (entry.keywords || []).some(k => blob.includes(k.toLowerCase()));
+        }
+        return false;
+      });
+    }
+
+    // UTF-8 安全的 Base64 编码器（兼容中文写回 GitHub Contents API）
+    function encodeUtf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function saveGithubPat() {
+      const el = document.getElementById('inputGithubPat');
+      const val = el ? el.value.trim() : '';
+      if (!val) {
+        alert('请粘贴有效的 GitHub Fine-grained PAT (需授予 semi-intel-hub 仓库 Contents 与 Actions 读写权限)');
+        return;
+      }
+      safeSetItem('semi_github_pat', val);
+      const msgEl = document.getElementById('githubSyncStatusMsg');
+      if (msgEl) msgEl.innerText = '✓ 本机 GitHub Token 已就绪（仅存当前浏览器）';
+      showToast('本机 GitHub Token 已保存，现可一键上云同步传闻与拉起巡检');
+    }
+
+    function clearGithubPat() {
+      safeRemoveItem('semi_github_pat');
+      const el = document.getElementById('inputGithubPat');
+      if (el) el.value = '';
+      const msgEl = document.getElementById('githubSyncStatusMsg');
+      if (msgEl) msgEl.innerText = '已清空本机 GitHub Token';
+      showToast('已清空本机 GitHub Token');
+    }
+
+    async function syncRumorsToGithub() {
+      const pat = safeGetItem('semi_github_pat') || '';
+      const msgEl = document.getElementById('githubSyncStatusMsg');
+      if (!pat) {
+        toggleControlDrawer();
+        if (msgEl) msgEl.innerText = '⚠️ 请先在此填入本机 GitHub Token 后再点击同步上云';
+        showToast('请先在控制台填入一次本机 GitHub Token');
+        return false;
+      }
+      try {
+        if (msgEl) msgEl.innerText = '正在同步 data/rumor_radar.json 至 GitHub 云端...';
+        const apiUrl = 'https://api.github.com/repos/mrenduring-TSC/semi-intel-hub/contents/data/rumor_radar.json';
+        const headers = {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': `Bearer ${pat}`
+        };
+        let sha = undefined;
+        const getRes = await fetch(apiUrl + '?ref=main&t=' + Date.now(), { headers, cache: 'no-store' });
+        if (getRes.ok) {
+          const metaJson = await getRes.json();
+          sha = metaJson.sha;
+        }
+        // 严格调用 sanitizePublicRumor 白名单，确保私密备注 0 泄露
+        const cleanJsonStr = getPublicRumorsPayloadJson() + '\n';
+        const putBody = {
+          message: `chore(rumor): sync ${rumorsData.length} rumors via web radar [${getTodayUtc8Str()}]`,
+          content: encodeUtf8ToBase64(cleanJsonStr),
+          branch: 'main'
+        };
+        if (sha) putBody.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify(putBody)
+        });
+        if (!putRes.ok) {
+          const errTxt = await putRes.text();
+          throw new Error(`HTTP ${putRes.status}: ${errTxt.slice(0, 100)}`);
+        }
+        hasUnsyncedRumors = false;
+        safeSetItem('semi_rumors_unsynced', 'false');
+        safeRemoveItem('semi_deleted_rumor_ids');
+        updateEngineHeaderUI();
+        if (msgEl) msgEl.innerText = `✓ 已成功写回云端 main 分支 (${rumorsData.length} 条公开求证项，私密备忘已隔离留存本机)`;
+        showToast('☁️ 传闻求证池已同步至 GitHub 云端，早晚巡检将自动靶向追踪！');
+        return true;
+      } catch (err) {
+        if (msgEl) msgEl.innerText = '✗ 云同步失败: ' + err.message;
+        showToast('云同步失败，已安全保存在本机：' + err.message);
+        return false;
+      }
+    }
+
+    async function triggerCloudPatrolNow() {
+      const pat = safeGetItem('semi_github_pat') || '';
+      const msgEl = document.getElementById('githubSyncStatusMsg');
+      if (!pat) {
+        toggleControlDrawer();
+        if (msgEl) msgEl.innerText = '⚠️ 请先填入本机 GitHub Token (需含 Actions 写权限)';
+        showToast('请先在控制台配置本机 GitHub Token 以触发云端巡检');
+        return false;
+      }
+      try {
+        if (hasUnsyncedRumors) {
+          await syncRumorsToGithub();
+        }
+        const curHourUtc8 = new Date(Date.now() + 8 * 3600 * 1000).getUTCHours();
+        const slot = curHourUtc8 < 14 ? '08:00' : '20:00';
+        const dispatchUrl = 'https://api.github.com/repos/mrenduring-TSC/semi-intel-hub/actions/workflows/daily_intel_cron.yml/dispatches';
+        const res = await fetch(dispatchUrl, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/vnd.github+json',
+            'Authorization': `Bearer ${pat}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            ref: 'main',
+            inputs: { batch_slot: slot, override_plan_a: 'true' }
+          })
+        });
+        if (!res.ok) {
+          const errTxt = await res.text();
+          throw new Error(`HTTP ${res.status}: ${errTxt.slice(0, 100)}`);
+        }
+        if (msgEl) msgEl.innerText = `🚀 已拉起云端 ${slot} 批五轨全景+传闻求证巡检（约 2~3 分钟落盘刷新）`;
+        showToast('🚀 已成功触发 GitHub Actions 云端即时巡检求证！');
+        return true;
+      } catch (err) {
+        if (msgEl) msgEl.innerText = '✗ 触发巡检失败: ' + err.message;
+        showToast('触发云端巡检失败：' + err.message);
+        return false;
+      }
+    }
+
+    function downloadRumorRadarJson() {
+      const cleanJson = getPublicRumorsPayloadJson();
+      const blob = new Blob([cleanJson], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rumor_radar.json';
+      a.click();
+      showToast('已下载脱敏后的公开传闻池 rumor_radar.json（不含本机私密备忘）');
     }
 
     // ========================================================================
@@ -6814,6 +7816,23 @@
             }
           }
         } catch (e) {}
+        try {
+          const rmRes = await fetch('./data/rumor_radar.json?t=' + Date.now(), { cache: 'no-store' });
+          if (rmRes.ok) {
+            const remoteRumors = await rmRes.json();
+            if (Array.isArray(remoteRumors)) {
+              rumorsData = mergeRemoteAndLocalRumors(remoteRumors);
+            }
+          }
+        } catch (e) {}
+      } else {
+        rumorsData = mergeRemoteAndLocalRumors(rumorsData);
+      }
+
+      const savedPat = safeGetItem('semi_github_pat');
+      if (savedPat) {
+        const patIn = document.getElementById('inputGithubPat');
+        if (patIn) patIn.value = savedPat;
       }
 
       const savedPlanA = safeGetItem('semi_plan_a_enabled');
@@ -7073,10 +8092,17 @@
           if (isZenMode) toggleZenMode();
           closeControlDrawer();
           closeModal('modalPlanB');
+          closeModal('modalRumorEntry');
           return;
         }
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
         if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (e.key === 'r' || e.key === 'R') {
+          e.preventDefault();
+          openRumorModal();
+          return;
+        }
 
         if (e.key === 'z' || e.key === 'Z') {
           e.preventDefault();
@@ -7143,7 +8169,8 @@
       if (elHigh) elHigh.innerText = pad2(highGrade);
 
       const elDeep = document.getElementById('kpiDeepTickets');
-      if (elDeep) elDeep.innerText = pad2(deepCount);
+      const activeRumorsCnt = (rumorsData || []).filter(r => ['UNVERIFIED', 'CORROBORATING', 'DISPUTED'].includes(r.status)).length;
+      if (elDeep) elDeep.innerText = `${pad2(activeRumorsCnt)}/${pad2(deepCount)}`;
 
       const elBl = document.getElementById('kpiActiveBaselines');
       if (elBl) elBl.innerText = `${pad2(activeBlCount)}/${pad2(totalBl)}`;
@@ -7216,11 +8243,16 @@
         btnBl.innerText = `查看动态基线库 (${appData.meta.token_stats.active_baselines_count}唤醒 / ${appData.meta.token_stats.dormant_baselines_count}休眠) →`;
       }
 
+      const unsyncedBadge = document.getElementById('unsyncedRumorBadge');
+      if (unsyncedBadge) {
+        unsyncedBadge.innerText = hasUnsyncedRumors ? '● 本机有待上云更改' : '已同步';
+      }
+
       const previewEl = document.getElementById('engineStatePreview');
       if (previewEl) {
         const stateObj = {
           github_repo: 'mrenduring-TSC/semi-intel-hub',
-          version: '6.0.0-Gemini4-EntityDossier',
+          version: '7.0.0-Gemini4-RumorRadar',
           schedule_batches_utc8: ['08:00', '20:00'],
           plan_a_enabled: appData.meta.plan_a_enabled,
           api_key_config: {
@@ -7259,6 +8291,11 @@
 
       if (currentLayout === 'LAYOUT_VISUAL') {
         renderVisualView(container);
+        return;
+      }
+
+      if (currentLayout === 'LAYOUT_DEEPDIVE') {
+        renderDeepDiveView(container, clusters);
         return;
       }
 
@@ -7582,6 +8619,32 @@
 
               ${storylineThreadHtml}
 
+              ${(() => {
+                const relatedRumors = getActiveRumorsForCluster(currentItem);
+                if (relatedRumors.length === 0) return '';
+                const rRows = relatedRumors.map(r => {
+                  const st = RUMOR_STATUS_META[r.status] || RUMOR_STATUS_META.UNVERIFIED;
+                  return `
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:4px 0;">
+                      <div style="font-size:13.2px;color:var(--ink);">
+                        <span class="meta-tag ${st.tagCls}" style="margin-right:6px;">${st.badge}</span>
+                        <span>${highlightMetricsInEscapedHtml(escapeHtml(r.claim))}</span>
+                      </div>
+                      <button type="button" class="mini-seg-btn" onclick="jumpToRumorInRadar('${escapeHtml(r.rumor_id)}')">进入求证雷达 →</button>
+                    </div>
+                  `;
+                }).join('');
+                return `
+                  <section class="rumor-dashed-alert" aria-label="关联待求证传闻提示">
+                    <div class="section-kicker" style="margin-bottom:4px;color:var(--signal);">
+                      <span>📡 ACTIVE RUMOR RADAR · 关联待求证线下传闻 (${relatedRumors.length}条 · 与下方已证实事实严格物理隔离)</span>
+                      <span>未经官方最终定案</span>
+                    </div>
+                    ${rRows}
+                  </section>
+                `;
+              })()}
+
               <section class="insight-lede-block">
                 <div class="section-kicker">
                   <span>CHIEF INSIGHT · 首席投研洞察判断</span>
@@ -7751,12 +8814,175 @@
     }
 
     // ========================================================================
-    // VIEW 03: 需深入研究专项工单作战室
+    // VIEW 03: 线下传闻靶向求证雷达 & 需深入研究专项工单作战室 (V7.0)
     // ========================================================================
-    function renderDeepDiveView(container, clusters) {
-      const deepItems = clusters.filter(c => c.need_deep_research && c.deep_research_ticket);
+    function setWarRoomSubTab(tab) {
+      warRoomSubTab = tab;
+      renderCurrentView();
+    }
 
-      const cardsHtml = deepItems.map(c => {
+    function setRumorStatusFilter(st) {
+      rumorStatusFilter = st;
+      renderCurrentView();
+    }
+
+    function renderDeepDiveView(container, clusters) {
+      const deepItems = (clusters || []).filter(c => c.need_deep_research && c.deep_research_ticket);
+
+      const allRumors = rumorsData || [];
+      const activeCnt = allRumors.filter(r => ['UNVERIFIED', 'CORROBORATING', 'DISPUTED'].includes(r.status)).length;
+      const pendingVerdictCnt = allRumors.filter(r => ['CORROBORATING', 'DISPUTED'].includes(r.status)).length;
+      const verifiedCnt = allRumors.filter(r => r.status === 'VERIFIED').length;
+      const falsifiedCnt = allRumors.filter(r => r.status === 'FALSIFIED').length;
+
+      const filteredRumors = allRumors.filter(r => {
+        if (rumorStatusFilter === 'ACTIVE' && !['UNVERIFIED', 'CORROBORATING', 'DISPUTED'].includes(r.status)) return false;
+        if (rumorStatusFilter === 'PENDING_VERDICT' && !['CORROBORATING', 'DISPUTED'].includes(r.status)) return false;
+        if (rumorStatusFilter === 'VERIFIED' && r.status !== 'VERIFIED') return false;
+        if (rumorStatusFilter === 'FALSIFIED' && r.status !== 'FALSIFIED') return false;
+        if (currentDimFilter !== 'ALL' && r.dimension && r.dimension !== currentDimFilter) return false;
+        if (currentSearchQuery) {
+          const kw = currentSearchQuery.toLowerCase();
+          const blob = [r.rumor_id, r.claim, ...(r.entities || []), ...(r.search_keywords || [])].join(' ').toLowerCase();
+          if (!blob.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      const rumorCardsHtml = filteredRumors.map(r => {
+        const stMeta = RUMOR_STATUS_META[r.status] || RUMOR_STATUS_META.UNVERIFIED;
+        const privNote = getPrivateRumorNote(r.rumor_id);
+        const isHighlighted = (highlightedRumorId === r.rumor_id);
+        const entPills = (r.entities || []).map(ent =>
+          `<button type="button" class="entity-jump-pill" onclick="openEntityDossier('${escapeHtml(ent)}')">${escapeHtml(ent)} ↗</button>`
+        ).join('');
+
+        const vListHtml = (r.verify_signals || []).map(v => `<div style="padding:2px 0;color:var(--ink-2);">• ${highlightMetricsInEscapedHtml(escapeHtml(v))}</div>`).join('');
+        const fListHtml = (r.falsify_signals || []).map(f => `<div style="padding:2px 0;color:var(--ink-2);">• ${highlightMetricsInEscapedHtml(escapeHtml(f))}</div>`).join('');
+
+        const trailRows = (r.evidence_trail || []).map(ev => {
+          let dirBadge = '<span class="meta-tag">线索</span>';
+          if (ev.direction === 'CORROBORATE') dirBadge = '<span class="meta-tag meta-tag--grade-A">⚡ 侧面印证</span>';
+          else if (ev.direction === 'CONTRADICT') dirBadge = '<span class="meta-tag meta-tag--deep">⚠️ 相悖信号</span>';
+          else if (ev.direction === 'T0_VERIFIED') dirBadge = '<span class="meta-tag meta-tag--grade-S">✓ T0证实</span>';
+          else if (ev.direction === 'T0_FALSIFIED') dirBadge = '<span class="meta-tag meta-tag--deep">✗ T0证伪</span>';
+
+          const jumpBtn = ev.linked_item_id
+            ? `<button type="button" class="mini-seg-btn" onclick="selectCluster('${escapeHtml(ev.linked_item_id)}')">查看原卡 →</button>`
+            : (ev.url ? `<a class="mini-seg-btn" href="${escapeHtml(ev.url)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;">信源 ↗</a>` : '');
+
+          return `
+            <div class="rumor-trail-item">
+              <span class="mono" style="font-size:11px;color:var(--ink-3);">${escapeHtml(ev.date)}</span>
+              <span>${dirBadge}</span>
+              <div>
+                <strong style="font-size:12px;color:var(--ink);margin-right:6px;">[${escapeHtml(ev.source || '核查记录')}]</strong>
+                <span style="color:var(--ink-2);">${highlightMetricsInEscapedHtml(escapeHtml(ev.summary))}</span>
+              </div>
+              <div>${jumpBtn}</div>
+            </div>
+          `;
+        }).join('');
+
+        const isClosed = ['VERIFIED', 'FALSIFIED', 'ARCHIVED'].includes(r.status);
+
+        return `
+          <article class="rumor-card status-${escapeHtml(r.status)}" id="card-${escapeHtml(r.rumor_id)}" style="${isHighlighted ? 'outline:2px solid var(--accent);' : ''}">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:9px;border-bottom:1px solid var(--rule);margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="meta-tag ${stMeta.tagCls}">${stMeta.badge}</span>
+                <span class="meta-tag">${escapeHtml(r.category_label || '传闻求证')}</span>
+                <span class="mono" style="font-size:11px;color:var(--ink-3);">${escapeHtml(r.rumor_id)}</span>
+                ${entPills}
+              </div>
+              <div class="mono" style="font-size:11px;color:var(--ink-3);">
+                录入: ${escapeHtml(r.created_at_utc8)} · 预期兑现窗: <strong>${escapeHtml(r.expected_window || '持续追踪')}</strong>
+              </div>
+            </div>
+
+            <h3 style="font-size:16.5px;font-weight:600;line-height:1.48;color:var(--ink);margin-bottom:8px;">
+              ${highlightMetricsInEscapedHtml(escapeHtml(r.claim))}
+            </h3>
+
+            ${r.resolution_summary ? `
+              <div class="guardrail-strip" style="margin-bottom:10px;border-left-color:${r.status === 'VERIFIED' ? 'var(--ok)' : 'var(--signal)'};background:${r.status === 'VERIFIED' ? 'var(--ok-soft)' : 'var(--signal-soft)'};">
+                <div class="mono" style="font-size:10.5px;font-weight:600;color:${r.status === 'VERIFIED' ? 'var(--ok)' : 'var(--signal)'};">FINAL VERDICT · 结案定论</div>
+                <div style="font-size:13.4px;font-weight:500;color:var(--ink);margin-top:2px;">${highlightMetricsInEscapedHtml(escapeHtml(r.resolution_summary))}</div>
+              </div>
+            ` : ''}
+
+            <details class="private-memo-box" ${privNote ? 'open' : ''}>
+              <summary class="mono" style="font-size:10.8px;font-weight:600;color:var(--ink-2);cursor:pointer;">
+                🔒 本机私密信源备忘（仅存当前浏览器 localStorage · 绝不上传云端）${privNote ? ' · 已记录' : ' · 点击添加备忘'}
+              </summary>
+              <div style="display:flex;gap:6px;margin-top:6px;align-items:center;">
+                <input
+                  type="text"
+                  id="priv-edit-${escapeHtml(r.rumor_id)}"
+                  class="field-input"
+                  style="font-family:var(--font-sans);background:var(--paper-raised);"
+                  value="${escapeHtml(privNote)}"
+                  placeholder="仅您本机可见：记录访谈专家/渠道出处/主观把握度…"
+                />
+                <button type="button" class="ed-btn" onclick="saveInlinePrivateNote('${escapeHtml(r.rumor_id)}')">保存私密备忘</button>
+              </div>
+            </details>
+
+            <div class="rumor-proxy-grid">
+              <div>
+                <div class="mono" style="font-size:10.5px;font-weight:600;color:var(--ok);margin-bottom:4px;">✓ VERIFY SIGNALS · 正向证实靶向锚点</div>
+                ${vListHtml || '<div style="color:var(--ink-3);">待补充</div>'}
+              </div>
+              <div>
+                <div class="mono" style="font-size:10.5px;font-weight:600;color:var(--signal);margin-bottom:4px;">✗ FALSIFY REDLINES · 反向证伪红线</div>
+                ${fListHtml || '<div style="color:var(--ink-3);">待补充</div>'}
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <div class="mono" style="font-size:10.5px;font-weight:600;color:var(--ink-3);margin-bottom:4px;">
+                EVIDENCE TRAIL · 持续求证轨迹 (${(r.evidence_trail || []).length} 条记录 · Track-E 检索词: ${escapeHtml((r.search_keywords || []).join(', '))})
+              </div>
+              ${trailRows
+                ? `<div style="border-top:1px solid var(--rule);">${trailRows}</div>`
+                : `<div style="font-size:12.5px;color:var(--ink-3);padding:6px 0;">尚无公开印证/证伪线索，云端每日早晚巡检正按检索词与侧面信号持续盯防中。</div>`
+              }
+
+              ${!isClosed ? `
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+                  <select id="clue-dir-${escapeHtml(r.rumor_id)}" class="field-input" style="width:auto;padding:4px 8px;height:28px;">
+                    <option value="CORROBORATE">⚡ 侧面印证</option>
+                    <option value="CONTRADICT">⚠️ 相悖线索</option>
+                  </select>
+                  <input
+                    type="text"
+                    id="clue-input-${escapeHtml(r.rumor_id)}"
+                    class="field-input"
+                    style="flex:1;min-width:200px;height:28px;font-family:var(--font-sans);"
+                    placeholder="随手补录最新线下核实进展或公告线索…"
+                  />
+                  <button type="button" class="ed-btn" onclick="appendManualRumorClue('${escapeHtml(r.rumor_id)}')">+ 追加轨迹</button>
+                </div>
+              ` : ''}
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:9px;border-top:1px solid var(--rule);">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${!isClosed ? `
+                  <button type="button" class="ed-btn ed-btn--solid" onclick="verdictRumor('${escapeHtml(r.rumor_id)}', 'VERIFIED')">✓ 拍板证实结案</button>
+                  <button type="button" class="ed-btn ed-btn--signal" onclick="verdictRumor('${escapeHtml(r.rumor_id)}', 'FALSIFIED')">✗ 拍板证伪结案</button>
+                  <button type="button" class="ed-btn" onclick="verdictRumor('${escapeHtml(r.rumor_id)}', 'ARCHIVED')">⏸ 暂存搁置</button>
+                ` : `
+                  <button type="button" class="ed-btn" onclick="verdictRumor('${escapeHtml(r.rumor_id)}', 'UNVERIFIED', '')">↺ 重新激活追踪</button>
+                `}
+              </div>
+              <button type="button" class="mini-seg-btn" onclick="deleteRumorItem('${escapeHtml(r.rumor_id)}')" title="删除该条传闻">移除 ×</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const ticketCardsHtml = deepItems.map(c => {
         const tk = c.deep_research_ticket;
         const chkHtml = (tk.checklist || []).map(i => `
           <li><span class="ticket-box-glyph">[ ]</span><span>${highlightMetricsInEscapedHtml(escapeHtml(i))}</span></li>
@@ -7802,15 +9028,50 @@
         <section class="full-view-section">
           <div class="view-intro-bar">
             <div>
-              <div class="mono" style="font-size:11px;color:var(--ink-3);letter-spacing:0.06em;">SECTION 03 · DEEP RESEARCH WAR ROOM</div>
-              <h2 class="view-h2">需深入研究专项工单（当前窗口共 ${deepItems.length} 项）</h2>
-              <p class="view-desc">集中追踪高管口头指引与法定年报分歧、顶会议程待全文揭晓物理端点、或交易所公告处于定点核验窗的硬核议题。</p>
+              <div class="mono" style="font-size:11px;color:var(--ink-3);letter-spacing:0.06em;">SECTION 03 · RUMOR VERIFICATION RADAR &amp; DEEP WAR ROOM</div>
+              <h2 class="view-h2">线下传闻靶向求证雷达（${activeCnt} 项追踪中）&amp; 公开深研工单（${deepItems.length} 项）</h2>
+              <p class="view-desc">物理隔离未经证实的初步传闻与已核实事实底表：支持公私双层分流录入、每日 Track-E 侧面信号深挖，仅 T0 法定原件自动结案，其余由您一键拍板定性。</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="ed-btn ed-btn--solid" onclick="openRumorModal()">+ 录入线下传闻 (R)</button>
+              <button type="button" class="ed-btn" onclick="syncRumorsToGithub()">☁️ 同步上云 ${hasUnsyncedRumors ? '●' : ''}</button>
+              <div class="seg-group">
+                <button class="seg-btn ${warRoomSubTab === 'COMBINED' ? 'active' : ''}" onclick="setWarRoomSubTab('COMBINED')">全部视图</button>
+                <button class="seg-btn ${warRoomSubTab === 'RUMORS' ? 'active' : ''}" onclick="setWarRoomSubTab('RUMORS')">📡 传闻求证 (${allRumors.length})</button>
+                <button class="seg-btn ${warRoomSubTab === 'TICKETS' ? 'active' : ''}" onclick="setWarRoomSubTab('TICKETS')">🔬 公开深研工单 (${deepItems.length})</button>
+              </div>
             </div>
           </div>
-          ${deepItems.length > 0
-            ? `<div class="warroom-grid">${cardsHtml}</div>`
-            : `<div style="padding:40px;text-align:center;color:var(--ink-3);">当前日期窗口与筛选条件下暂无专项深研工单。</div>`
-          }
+
+          ${warRoomSubTab !== 'TICKETS' ? `
+            <div style="margin-bottom:28px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                <div class="section-kicker" style="margin-bottom:0;">
+                  <span style="color:var(--accent);">PART A · OFFLINE RUMOR &amp; HYPOTHESIS RADAR · 线下初步传闻求证池</span>
+                </div>
+                <div class="seg-group">
+                  <button class="seg-btn ${rumorStatusFilter === 'ALL' ? 'active' : ''}" onclick="setRumorStatusFilter('ALL')">全部 (${allRumors.length})</button>
+                  <button class="seg-btn ${rumorStatusFilter === 'ACTIVE' ? 'active' : ''}" onclick="setRumorStatusFilter('ACTIVE')">持续追踪中 (${activeCnt})</button>
+                  <button class="seg-btn ${rumorStatusFilter === 'PENDING_VERDICT' ? 'active' : ''}" onclick="setRumorStatusFilter('PENDING_VERDICT')">⚡ 有新线索待拍板 (${pendingVerdictCnt})</button>
+                  <button class="seg-btn ${rumorStatusFilter === 'VERIFIED' ? 'active' : ''}" onclick="setRumorStatusFilter('VERIFIED')">✓ 已证实 (${verifiedCnt})</button>
+                  <button class="seg-btn ${rumorStatusFilter === 'FALSIFIED' ? 'active' : ''}" onclick="setRumorStatusFilter('FALSIFIED')">✗ 已证伪 (${falsifiedCnt})</button>
+                </div>
+              </div>
+              ${rumorCardsHtml || `<div style="padding:28px;text-align:center;border:1px dashed var(--rule);color:var(--ink-3);">当前过滤条件下暂无传闻记录，可点击右上角『+ 录入线下传闻』新增追踪。</div>`}
+            </div>
+          ` : ''}
+
+          ${warRoomSubTab !== 'RUMORS' ? `
+            <div>
+              <div class="section-kicker" style="margin-bottom:12px;">
+                <span style="color:var(--signal);">PART B · PUBLIC DEEP RESEARCH TICKETS · 公开披露分歧与顶会悬念专项工单（当前时间窗 ${deepItems.length} 项）</span>
+              </div>
+              ${deepItems.length > 0
+                ? `<div class="warroom-grid">${ticketCardsHtml}</div>`
+                : `<div style="padding:28px;text-align:center;border:1px solid var(--rule);color:var(--ink-3);">当前顶部日期窗口下暂无公开专项深研工单（可切换顶部时间窗至『全部历史』查看全库工单）。</div>`
+              }
+            </div>
+          ` : ''}
         </section>
       `;
     }
@@ -8197,6 +9458,7 @@
                     <button type="button" class="mini-seg-btn ${dossierScopeMode === 'ALL_DB' ? 'active' : ''}" onclick="setDossierScope('ALL_DB')">全库穿透</button>
                     <button type="button" class="mini-seg-btn ${dossierScopeMode === 'WINDOW' ? 'active' : ''}" onclick="setDossierScope('WINDOW')">仅当前时间窗</button>
                   </div>
+                  <button type="button" class="ed-btn" onclick="openRumorModal('${escapeHtml(currentDossier.title)}')">+ 录入该标的传闻</button>
                   <button type="button" class="ed-btn ed-btn--solid" onclick="exportSingleDossierMarkdown()">导出该标的档案 MD ↓</button>
                 </div>
               </div>
@@ -8222,6 +9484,32 @@
                   <div class="kpi-num signal">${matchedFabs.length}厂 / ${openTickets.length}单</div>
                 </div>
               </div>
+
+              ${(() => {
+                const dossierRumors = getRumorsForDossier(currentDossier);
+                if (dossierRumors.length === 0) return '';
+                const rItems = dossierRumors.map(r => {
+                  const st = RUMOR_STATUS_META[r.status] || RUMOR_STATUS_META.UNVERIFIED;
+                  return `
+                    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0;border-bottom:1px dashed var(--rule);">
+                      <div style="font-size:13.4px;color:var(--ink);">
+                        <span class="meta-tag ${st.tagCls}" style="margin-right:6px;">${st.badge}</span>
+                        <span>${highlightMetricsInEscapedHtml(escapeHtml(r.claim))}</span>
+                      </div>
+                      <button type="button" class="mini-seg-btn" onclick="jumpToRumorInRadar('${escapeHtml(r.rumor_id)}')">详情与拍板 →</button>
+                    </div>
+                  `;
+                }).join('');
+                return `
+                  <section class="rumor-dashed-alert" style="margin-bottom:20px;">
+                    <div class="section-kicker" style="margin-bottom:4px;color:var(--signal);">
+                      <span>📡 FIELD RUMOR RADAR · 该标的关联线下传闻求证追踪 (${dossierRumors.length}条 · 与下方已证实事实物理隔离)</span>
+                      <span>点击右侧可裁定结案</span>
+                    </div>
+                    ${rItems}
+                  </section>
+                `;
+              })()}
 
               ${matchedClusters.length === 0 ? `
                 <div style="padding:36px 16px;text-align:center;border:1px solid var(--rule);background:var(--paper);">
@@ -8376,7 +9664,7 @@
     function downloadEngineStateJson() {
       const stateObj = {
         system_name: '算存一体 · 全球半导体与存储高价值情报联动监控中枢',
-        version: '6.0.0-Gemini4-EntityDossier',
+        version: '7.0.0-Gemini4-RumorRadar',
         github_owner: 'mrenduring-TSC',
         github_repo: 'semi-intel-hub',
         github_pages_url: 'https://mrenduring-tsc.github.io/semi-intel-hub/',
