@@ -4,16 +4,16 @@
     "version": "3.0.0-Production",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-02",
+    "current_date": "2026-12-03",
     "current_batch": "ALL",
-    "last_updated_utc8": "2026-12-02 ALL (UTC+8)",
+    "last_updated_utc8": "2026-12-03 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
       "today_am_tokens": 51400,
       "today_pm_tokens_est": 46200,
-      "active_baselines_count": 11,
-      "dormant_baselines_count": 10,
+      "active_baselines_count": 12,
+      "dormant_baselines_count": 9,
       "saved_context_ratio": "76.4%"
     }
   },
