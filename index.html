@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>算存一体 · 全球半导体与存储高价值情报联动监控中枢 V3.0</title>
+  <title>算存一体 · 全球半导体与存储高价值情报联动监控中枢 V3.2</title>
   <style>
     :root {
       --bg-primary: #f6f5f1;
@@ -769,8 +769,8 @@
         <h2>🎯 动态基线状态机 (Stateful Watchlist DB — 按当日日期自动唤醒)</h2>
         <button class="btn" onclick="closeModal('modalBaselines')">✖ 关闭</button>
       </div>
-      <p style="font-size:14px;margin-bottom:10px;">
-        系统已将您原有的 30+ 段定点复核指令结构化为 21 个高内聚基线簇。今日（2026-12-02）自动唤醒处于激活窗的 <strong>11 项</strong> 注入上下文，其余 <strong>10 项</strong> 处于零 Token 休眠等待态（节省约 76% 背景 Token）：
+      <p id="baselinesModalSummary" style="font-size:14px;margin-bottom:10px;">
+        系统已将您原有的 30+ 段定点复核指令结构化为 21 个高内聚基线簇，按当前北京时间自动唤醒处于激活窗的基线簇注入上下文，其余处于零 Token 休眠等待态：
       </p>
       <div id="baselinesModalList"></div>
     </div>
@@ -2351,6 +2351,15 @@
             }
           }
         } catch (e) {}
+        try {
+          const blRes = await fetch('./data/watchlist_baselines.json?t=' + Date.now(), { cache: 'no-store' });
+          if (blRes.ok) {
+            const remoteBaselines = await blRes.json();
+            if (Array.isArray(remoteBaselines) && remoteBaselines.length > 0) {
+              baselinesData = remoteBaselines;
+            }
+          }
+        } catch (e) {}
       }
 
       const savedPlanA = safeGetItem('semi_plan_a_enabled');
@@ -2822,9 +2831,9 @@
       const statusKey = document.getElementById('statusKeyText');
       if (appData.meta.api_key_status === "ACTIVE_KEY_CONFIGURED") {
         btnKey.className = "btn btn-api-ready";
-        btnKey.innerHTML = "🔑 API Key: 已就绪 (Flash初筛+Pro终审激活)";
+        btnKey.innerHTML = "🔑 API Key: 已就绪 (Gemini 4 Neon 双层激活)";
         statusKey.style.color = "var(--color-ok-text)";
-        statusKey.innerText = "[API Key 已就绪：高低阶模型分流引擎激活]";
+        statusKey.innerText = "[API Key 已就绪：Gemini 4 Neon (Medium/High) 双层引擎激活]";
       } else {
         btnKey.className = "btn btn-api-dry";
         btnKey.innerHTML = "🔑 API Key 预留接口: 待填入 (Dry-Run)";
@@ -2836,13 +2845,16 @@
       if (previewEl) {
         const stateObj = {
           github_repo: "mrenduring-TSC/semi-intel-hub",
+          version: "3.2.0-Gemini4-Production",
           plan_a_enabled: appData.meta.plan_a_enabled,
           plan_b_paste_enabled: true,
           api_key_config: {
             env_var_name: "GEMINI_API_KEY",
             status: appData.meta.api_key_status,
-            tier1_filter_model: "gemini-2.5-flash",
-            tier2_verify_model: "gemini-2.5-pro",
+            tier1_filter_model: "gemini-4-neon",
+            tier1_thinking_level: "medium",
+            tier2_verify_model: "gemini-4-neon",
+            tier2_thinking_level: "high",
             dry_run_when_key_missing: true
           }
         };
@@ -2882,7 +2894,7 @@
     function downloadEngineStateJson() {
       const stateObj = {
         system_name: "算存一体 · 全球半导体与存储高价值情报联动监控中枢",
-        version: "3.0.0-Production",
+        version: "3.2.0-Gemini4-Production",
         github_owner: "mrenduring-TSC",
         github_repo: "semi-intel-hub",
         github_pages_url: "https://mrenduring-tsc.github.io/semi-intel-hub/",
@@ -2893,8 +2905,10 @@
         api_key_config: {
           env_var_name: "GEMINI_API_KEY",
           local_key_placeholder: "",
-          tier1_filter_model: "gemini-2.5-flash",
-          tier2_verify_model: "gemini-2.5-pro",
+          tier1_filter_model: "gemini-4-neon",
+          tier1_thinking_level: "medium",
+          tier2_verify_model: "gemini-4-neon",
+          tier2_thinking_level: "high",
           dry_run_when_key_missing: true
         }
       };
@@ -3002,6 +3016,7 @@
         if (appData.clusters.length > 0) {
           selectedClusterId = appData.clusters[0].item_id;
         }
+        updateEngineHeaderUI();
         renderCurrentView();
         document.getElementById('planBStatusMsg').style.color = "var(--color-ok-text)";
         document.getElementById('planBStatusMsg').innerText = `✅ 合并完成：新增 ${addedCount} 条独立高价值情报簇，自动拦截重复旧闻 ${dupCount} 条！看板已热刷新。`;
@@ -3030,6 +3045,13 @@
         if (b.always_active || inWin) activeList.push(b);
         else dormantList.push(b);
       });
+
+      const summaryEl = document.getElementById('baselinesModalSummary');
+      if (summaryEl) {
+        const total = activeList.length + dormantList.length;
+        const savedPct = total > 0 ? ((dormantList.length / total) * 100).toFixed(1) : '0.0';
+        summaryEl.innerHTML = `系统已将您原有的 30+ 段定点复核指令结构化为 ${total} 个高内聚基线簇。当前基准日（<strong>${targetDate}</strong>）自动唤醒处于激活窗的 <strong>${activeList.length} 项</strong> 注入上下文，其余 <strong>${dormantList.length} 项</strong> 处于零 Token 休眠等待态（节省约 ${savedPct}% 背景上下文）：`;
+      }
 
       const renderRows = (arr, isActive) => arr.map(b => `
         <div class="section-block" style="margin-bottom:8px;padding:10px 12px;border-left:4px solid ${isActive ? '#136535' : '#8b949e'};">

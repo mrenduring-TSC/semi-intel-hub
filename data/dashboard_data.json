@@ -1,7 +1,7 @@
 {
   "meta": {
     "system_name": "算存一体 · 全球半导体与存储高价值情报联动监控中枢",
-    "version": "3.0.0-Production",
+    "version": "3.2.0-Gemini4-Production",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-03",
@@ -14,7 +14,7 @@
       "today_pm_tokens_est": 46200,
       "active_baselines_count": 12,
       "dormant_baselines_count": 9,
-      "saved_context_ratio": "76.4%"
+      "saved_context_ratio": "42.9%"
     }
   },
   "clusters": [

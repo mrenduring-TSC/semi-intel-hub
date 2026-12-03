@@ -288,12 +288,22 @@ def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, id
         "guardrail_redline": delta.get("guardrail_redline", "【铁律红线】严格区分已证实实绩与规划指引，严禁跨口径外推。")
     }
 
+    raw_dv = raw_item.get("document_vault") if isinstance(raw_item.get("document_vault"), dict) else {}
+    dv_url = raw_dv.get("download_url") or url
+    known_size_kb = raw_dv.get("file_size_kb", 0)
+    if not isinstance(known_size_kb, int):
+        try:
+            known_size_kb = int(known_size_kb)
+        except Exception:
+            known_size_kb = 0
+
     dv = vault_filter.evaluate_candidate(
-        url=url,
+        url=dv_url,
         title=title,
         dimension=dim,
         core_entity=core_entities[0],
-        disclosure_date=disclosure_date
+        disclosure_date=disclosure_date,
+        known_size_kb=known_size_kb
     )
 
     verified_facts = raw_item.get("verified_facts") or [f"{target_date} {batch_slot} 批次核实动态：{title}"]
@@ -340,10 +350,40 @@ def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, id
     }
 
 
+def extract_json_payload(raw_text: str):
+    """
+    容错 JSON 提取器：自动剥离 Markdown 代码块围栏及前后多余解释文本，确保稳定解析 JSON 数组/对象。
+    """
+    text = (raw_text or "").strip()
+    if not text:
+        return []
+
+    fence_match = re.search(r"```(?:json)?\s*([\s\S]*?)```", text, re.IGNORECASE)
+    if fence_match:
+        text = fence_match.group(1).strip()
+
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+
+    arr_start = text.find("[")
+    arr_end = text.rfind("]")
+    if arr_start != -1 and arr_end > arr_start:
+        return json.loads(text[arr_start:arr_end + 1])
+
+    obj_start = text.find("{")
+    obj_end = text.rfind("}")
+    if obj_start != -1 and obj_end > obj_start:
+        return json.loads(text[obj_start:obj_end + 1])
+
+    raise ValueError("无法从 Tier-2 模型响应中提取合法 JSON 数组或对象")
+
+
 def build_gen_config(types_module, thinking_level: str, use_search: bool = False, json_output: bool = False):
     kwargs = {
         "temperature": 0.1,
-        "max_output_tokens": 2000 if use_search else 3500
+        "max_output_tokens": 4096 if use_search else 8192
     }
     if use_search:
         kwargs["tools"] = [types_module.Tool(google_search=types_module.GoogleSearch())]
@@ -492,6 +532,15 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, t
                     "what_changed": f"{target_date} {batch_slot} 批次最新进展或定点核验状态",
                     "guardrail_redline": "【铁律红线】防错边界说明"
                 },
+                "document_vault": {
+                    "should_download": False,
+                    "doc_type": "HTML_WEB_PAGE | PDF_FULL_DOCUMENT | SEC_EDGAR_6K | KRX_FILING_HTM",
+                    "file_size_kb": 0,
+                    "page_anchor": "",
+                    "saved_filename": "",
+                    "download_url": "https://原始链接",
+                    "filter_reason": "原件完备性校验说明"
+                },
                 "legacy_15_fields": {
                     "subcategory": "DRAM / NAND / AI ASIC / 设备",
                     "info_form": "事件进展",
@@ -534,7 +583,7 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, t
         )
 
         raw_json_text = (tier2_resp.text or "[]").strip()
-        parsed_data = json.loads(raw_json_text)
+        parsed_data = extract_json_payload(raw_json_text)
         if isinstance(parsed_data, dict):
             new_items = parsed_data.get("clusters") or [parsed_data]
         elif isinstance(parsed_data, list):
@@ -543,13 +592,17 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, t
             new_items = []
 
         existing_titles_set = {c["title"] for c in current_dashboard["clusters"]}
+        existing_ids_set = {c["item_id"] for c in current_dashboard["clusters"]}
         added = 0
         for idx, item in enumerate(reversed(new_items), start=1):
             if isinstance(item, dict) and item.get("title"):
                 norm_item = normalize_cluster_item(item, target_date, batch_slot, idx, vault_filter)
                 if norm_item["title"] not in existing_titles_set:
+                    while norm_item["item_id"] in existing_ids_set:
+                        norm_item["item_id"] = f"{norm_item['item_id']}-{added + 1}"
                     current_dashboard["clusters"].insert(0, norm_item)
                     existing_titles_set.add(norm_item["title"])
+                    existing_ids_set.add(norm_item["item_id"])
                     added += 1
 
         print(f"✅ [LLM 终审完成] 本批次 ({target_date} {batch_slot}) 新增置顶入库 {added} 条核验情报簇！", flush=True)
@@ -626,10 +679,12 @@ def main():
     vault_filter = SmartDocumentVaultFilter(state.get("document_vault_policy", {}))
     dashboard_data = run_llm_tiered_pipeline(api_key, state, active_bls, args.date, args.batch, vault_filter)
 
+    dashboard_data["meta"]["version"] = state.get("version", "3.2.0-Gemini4-Production")
     dashboard_data["meta"]["current_date"] = args.date
     dashboard_data["meta"]["last_updated_utc8"] = f"{args.date} {args.batch} (UTC+8)"
     dashboard_data["meta"]["token_stats"]["active_baselines_count"] = len(active_bls)
     dashboard_data["meta"]["token_stats"]["dormant_baselines_count"] = len(dormant_bls)
+    dashboard_data["meta"]["token_stats"]["saved_context_ratio"] = saved_ratio
 
     with open(DASHBOARD_DATA_PATH, "w", encoding="utf-8") as f:
         json.dump(dashboard_data, f, ensure_ascii=False, indent=2)
