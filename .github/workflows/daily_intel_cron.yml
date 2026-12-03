@@ -33,7 +33,7 @@ permissions:
 jobs:
   patrol_and_update_dashboard:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
       - name: 1. 检出仓库代码 (Checkout Repository)

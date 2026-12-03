@@ -160,7 +160,8 @@
     .kpi-num,
     .band-folio,
     .pager-btn,
-    .meta-tag {
+    .meta-tag,
+    .date-input {
       font-family: var(--font-mono);
       font-variant-numeric: lining-nums tabular-nums;
     }
@@ -179,7 +180,6 @@
       border-radius: 0;
     }
 
-    /* Custom subtle scrollbars */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -195,7 +195,7 @@
     }
 
     /* ==========================================================================
-       2. FIXED 42PX TOP MASTHEAD BAND (ZERO CLUTTER)
+       2. FIXED 42PX TOP MASTHEAD BAND
        ========================================================================== */
     .masthead-band {
       position: fixed;
@@ -395,7 +395,7 @@
     }
 
     /* ==========================================================================
-       3. EDITORIAL PUBLICATION HEADER & SEGMENTED FILTER BAR
+       3. EDITORIAL PUBLICATION HEADER & TWO-ROW GLOBAL FILTER SYSTEM
        ========================================================================== */
     .shell-container {
       max-width: var(--container-max);
@@ -408,7 +408,7 @@
       grid-template-columns: 1.25fr 1fr;
       gap: 24px;
       align-items: end;
-      padding: 18px 0 14px;
+      padding: 16px 0 12px;
       border-bottom: 1px solid var(--ink);
     }
 
@@ -422,7 +422,7 @@
     .pub-kicker {
       font-family: var(--font-mono);
       font-size: 11px;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink-3);
       margin-bottom: 4px;
@@ -440,7 +440,7 @@
     }
 
     .pub-title {
-      font-size: clamp(20px, 2vw, 26px);
+      font-size: clamp(20px, 2vw, 25px);
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.2;
@@ -482,7 +482,7 @@
     }
 
     .kpi-num {
-      font-size: clamp(22px, 2vw, 30px);
+      font-size: clamp(22px, 1.9vw, 28px);
       font-weight: 500;
       line-height: 1.15;
       letter-spacing: -0.03em;
@@ -508,14 +508,69 @@
       }
     }
 
-    /* Filter Bar (Folio .seg-group shared 1px borders + solid inversion) */
+    /* Two-tier Editorial Filter System: Row 1 = Global Date Window + Batch + Search, Row 2 = Dimensions */
+    .date-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .date-toolbar-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toolbar-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .custom-range-box {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    .custom-range-box.visible {
+      display: inline-flex;
+    }
+
+    .date-input {
+      height: 28px;
+      padding: 0 7px;
+      font-size: 12px;
+      background: var(--paper-raised);
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .date-status-hint {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .filter-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 10px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--rule);
     }
 
@@ -525,9 +580,9 @@
     }
 
     .seg-btn {
-      height: 30px;
-      padding: 0 11px;
-      font-size: 12.5px;
+      height: 28px;
+      padding: 0 10px;
+      font-size: 12.2px;
       font-weight: 500;
       background: transparent;
       color: var(--ink-2);
@@ -561,10 +616,10 @@
     }
 
     .search-input {
-      height: 30px;
+      height: 28px;
       width: 220px;
       padding: 0 26px 0 10px;
-      font-size: 12.5px;
+      font-size: 12.2px;
       background: var(--paper-raised);
       border: 1px solid var(--ink);
       color: var(--ink);
@@ -574,7 +629,6 @@
       color: var(--ink-3);
     }
     .search-input:focus {
-      background: var(--paper-raised);
       box-shadow: inset 0 0 0 1px var(--ink);
     }
 
@@ -595,7 +649,7 @@
     }
 
     /* ==========================================================================
-       4. REUSABLE EDITORIAL BUTTONS, TAGS & TABLES
+       4. REUSABLE EDITORIAL BUTTONS, TAGS & SWISS TABLES
        ========================================================================== */
     .ed-btn {
       height: 30px;
@@ -657,6 +711,13 @@
       white-space: nowrap;
     }
 
+    .meta-tag--new {
+      border-color: var(--ok);
+      background: var(--ok);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
     .meta-tag--grade-S {
       border-color: var(--ok);
       color: var(--ok);
@@ -680,7 +741,6 @@
       font-weight: 600;
     }
 
-    /* Swiss Three-Line Editorial Table */
     .swiss-table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -731,7 +791,7 @@
       display: grid;
       grid-template-columns: 37% 63%;
       border-bottom: 1px solid var(--ink);
-      min-height: calc(100vh - 188px);
+      min-height: calc(100vh - 228px);
     }
 
     @media (max-width: 1040px) {
@@ -745,7 +805,7 @@
       border-right: 1px solid var(--ink);
       display: flex;
       flex-direction: column;
-      max-height: calc(100vh - 188px);
+      max-height: calc(100vh - 228px);
       overflow-y: auto;
     }
 
@@ -818,7 +878,7 @@
 
     .index-item-date {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-3);
     }
 
@@ -840,11 +900,10 @@
       overflow: hidden;
     }
 
-    /* Right Reading Sheet */
     .article-pane {
       background: var(--paper-raised);
       padding: 28px clamp(20px, 3vw, 44px) 44px;
-      max-height: calc(100vh - 188px);
+      max-height: calc(100vh - 228px);
       overflow-y: auto;
     }
 
@@ -878,7 +937,6 @@
       margin-bottom: 18px;
     }
 
-    /* Chief Insight Lede (Editorial Pull-Block) */
     .insight-lede-block {
       border-top: 1.5px solid var(--ink);
       border-bottom: 1px solid var(--rule);
@@ -907,7 +965,6 @@
       color: var(--ink);
     }
 
-    /* Fact vs Guidance Sections */
     .editorial-section {
       margin-bottom: 26px;
     }
@@ -936,7 +993,6 @@
       padding-top: 3px;
     }
 
-    /* Guardrail Redline Strip */
     .guardrail-strip {
       margin-top: 14px;
       padding: 12px 16px;
@@ -956,7 +1012,6 @@
       font-weight: 500;
     }
 
-    /* Planned / Guidance Block with Folio Diagonal Hatch Header */
     .guidance-block {
       border: 1px solid var(--rule);
       border-left: 3px solid var(--accent);
@@ -981,7 +1036,6 @@
       color: var(--accent);
     }
 
-    /* Deep Research Ticket Inline Frame */
     .ticket-frame {
       border: 1px solid var(--signal);
       background: var(--paper);
@@ -1022,7 +1076,6 @@
       flex-shrink: 0;
     }
 
-    /* Delta Comparison Grid + Lifecycle Track */
     .delta-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1078,7 +1131,6 @@
       margin-bottom: 4px;
     }
 
-    /* Cross-domain links & Vault Bar */
     .link-row {
       display: flex;
       justify-content: space-between;
@@ -1132,7 +1184,7 @@
     }
 
     /* ==========================================================================
-       6. VIEW 02 (FAB MATRIX), VIEW 03 (WAR ROOM), VIEW 04 (SWIMLANE), VIEW 05 (BASELINES)
+       6. VIEWS 02–05
        ========================================================================== */
     .full-view-section {
       padding: 22px 0 56px;
@@ -1163,7 +1215,6 @@
       margin-top: 4px;
     }
 
-    /* View 02: Fab 8-Stage Geometric State Machine */
     .fab-legend {
       display: flex;
       gap: 14px;
@@ -1181,20 +1232,10 @@
       margin-right: 5px;
       border: 1px solid var(--ink);
     }
-    .legend-swatch.reached {
-      background: var(--ink);
-    }
-    .legend-swatch.current {
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-    .legend-swatch.planned {
-      background: repeating-linear-gradient(-45deg, var(--hatch-line), var(--hatch-line) 2px, transparent 2px, transparent 5px);
-    }
-    .legend-swatch.falsified {
-      background: var(--signal);
-      border-color: var(--signal);
-    }
+    .legend-swatch.reached { background: var(--ink); }
+    .legend-swatch.current { background: var(--accent); border-color: var(--accent); }
+    .legend-swatch.planned { background: repeating-linear-gradient(-45deg, var(--hatch-line), var(--hatch-line) 2px, transparent 2px, transparent 5px); }
+    .legend-swatch.falsified { background: var(--signal); border-color: var(--signal); }
 
     .fab-row-card {
       border-bottom: 1px solid var(--ink);
@@ -1238,9 +1279,7 @@
       );
       color: var(--ink-3);
     }
-    .fab-stage-cell:last-child {
-      border-right: none;
-    }
+    .fab-stage-cell:last-child { border-right: none; }
 
     .fab-stage-cell.is-reached {
       background: var(--ink);
@@ -1248,29 +1287,24 @@
       border-right-color: var(--paper-sunken);
       font-weight: 500;
     }
-
     .fab-stage-cell.is-current {
       background: var(--accent);
       color: #ffffff;
       font-weight: 600;
     }
-
     .fab-stage-cell.is-falsified {
       background: var(--signal);
       color: #ffffff;
       font-weight: 600;
     }
 
-    /* View 03: Deep Research War Room Grid */
     .warroom-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
     @media (max-width: 980px) {
-      .warroom-grid {
-        grid-template-columns: 1fr;
-      }
+      .warroom-grid { grid-template-columns: 1fr; }
     }
 
     .warroom-card {
@@ -1283,23 +1317,17 @@
       justify-content: space-between;
     }
 
-    /* View 04: 5-Column Architectural Swimlane */
     .swimlane-board {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       border-top: 1px solid var(--ink);
       border-left: 1px solid var(--ink);
     }
-
     @media (max-width: 1200px) {
-      .swimlane-board {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .swimlane-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 680px) {
-      .swimlane-board {
-        grid-template-columns: 1fr;
-      }
+      .swimlane-board { grid-template-columns: 1fr; }
     }
 
     .swimlane-column {
@@ -1334,21 +1362,14 @@
       border: 1px solid var(--rule);
       padding: 12px 13px;
       cursor: pointer;
-      transition: opacity 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      transition: opacity 0.16s ease, border-color 0.16s ease;
     }
-    .swim-node:hover {
-      border-color: var(--ink);
-    }
-    .swim-node.is-linked {
-      border: 2px solid var(--signal);
-      background: var(--paper-raised);
-    }
-    .swim-node.is-dim {
-      opacity: 0.36;
-    }
+    .swim-node:hover { border-color: var(--ink); }
+    .swim-node.is-linked { border: 2px solid var(--signal); background: var(--paper-raised); }
+    .swim-node.is-dim { opacity: 0.36; }
 
     /* ==========================================================================
-       7. SLIDE-OVER RIGHT CONTROL DRAWER (420PX FOLIO CONTROL PANEL) & PLAN-B MODAL
+       7. SLIDE-OVER RIGHT CONTROL DRAWER & TELEMETRY
        ========================================================================== */
     .drawer-backdrop {
       display: none;
@@ -1357,16 +1378,14 @@
       background: rgba(12, 12, 14, 0.42);
       z-index: 350;
     }
-    .drawer-backdrop.open {
-      display: block;
-    }
+    .drawer-backdrop.open { display: block; }
 
     .control-drawer {
       position: fixed;
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(430px, 100vw);
+      width: min(440px, 100vw);
       background: var(--paper-raised);
       color: var(--ink);
       border-left: 1px solid var(--ink);
@@ -1376,9 +1395,7 @@
       display: flex;
       flex-direction: column;
     }
-    .control-drawer.open {
-      transform: translateX(0);
-    }
+    .control-drawer.open { transform: translateX(0); }
 
     .drawer-band {
       height: var(--band-h);
@@ -1407,7 +1424,36 @@
       margin-bottom: 0;
     }
 
-    /* Theme Radio Cards with Mini Wireframe SVG */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    .telemetry-cell {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+    }
+    .telemetry-cell:nth-child(2n) {
+      border-right: none;
+    }
+    .telemetry-k {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      text-transform: uppercase;
+    }
+    .telemetry-v {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
     .theme-option {
       display: grid;
       grid-template-columns: 64px 1fr 18px;
@@ -1417,9 +1463,7 @@
       border-bottom: 1px solid var(--rule);
       cursor: pointer;
     }
-    .theme-option:last-child {
-      border-bottom: none;
-    }
+    .theme-option:last-child { border-bottom: none; }
 
     .theme-swatch-svg {
       width: 64px;
@@ -1433,14 +1477,12 @@
       font-weight: 600;
       color: var(--ink);
     }
-
     .theme-desc {
       font-size: 12px;
       color: var(--ink-3);
       line-height: 1.4;
       margin-top: 2px;
     }
-
     .theme-check {
       width: 13px;
       height: 13px;
@@ -1451,7 +1493,6 @@
       background: var(--ink);
     }
 
-    /* Plan B Wide Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -1462,9 +1503,7 @@
       align-items: center;
       padding: 20px;
     }
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-sheet {
       background: var(--paper-raised);
@@ -1489,7 +1528,6 @@
       outline: none;
     }
 
-    /* Toast Notice */
     .toast-notice {
       position: fixed;
       bottom: 20px;
@@ -1559,30 +1597,30 @@
   </header>
 
   <!-- ========================================================================
-       2. EDITORIAL HEADER, 4-CELL KPI STRIP & SEGMENTED FILTER BAR
+       2. EDITORIAL HEADER, 4-CELL KPI STRIP & GLOBAL DATE + DIMENSION FILTERS
        ======================================================================== -->
   <div class="shell-container">
     <section class="pub-masthead">
       <div>
         <div class="pub-kicker">
-          <span>GLOBAL SEMICONDUCTOR &amp; MEMORY INTELLIGENCE</span>
+          <span>GLOBAL SEMICONDUCTOR &amp; MEMORY INTELLIGENCE · V4.1</span>
           <span>·</span>
-          <span id="statusPlanAText">方案A 云端巡检开启</span>
+          <span id="statusPlanAText">方案A 四轨巡检开启</span>
           <span>·</span>
           <span id="statusKeyText">Gemini 4 Neon 双层激活</span>
         </div>
         <div class="pub-title-row">
           <h1 class="pub-title">全球半导体与存储高价值情报监控中枢</h1>
-          <span class="pub-batch-meta">基准批次: <strong id="currentBatchDate">2026-12-03 08:00 (UTC+8)</strong></span>
+          <span class="pub-batch-meta">最近同步: <strong id="currentBatchDate">2026-12-03 08:00 (UTC+8)</strong></span>
         </div>
       </div>
 
       <div class="kpi-strip">
-        <div class="kpi-cell" onclick="switchLayout('LAYOUT_SPLIT')" title="查看当期全部核验情报簇">
-          <div class="kpi-label">01 · 情报簇 (筛选/总计)</div>
-          <div class="kpi-num" id="kpiTotalClusters">07</div>
+        <div class="kpi-cell" onclick="switchLayout('LAYOUT_SPLIT')" title="当前筛选窗口命中情报簇 / 库内累计总数">
+          <div class="kpi-label">01 · 当前展示 / 库内累计</div>
+          <div class="kpi-num" id="kpiTotalClusters">07/07</div>
         </div>
-        <div class="kpi-cell" onclick="switchLayout('LAYOUT_SPLIT')" title="S级与A级一手高置信情报数">
+        <div class="kpi-cell" onclick="switchLayout('LAYOUT_SPLIT')" title="当前筛选窗口内 S级与A级一手高置信情报数">
           <div class="kpi-label">02 · S/A 高置信度</div>
           <div class="kpi-num accent" id="kpiHighGrade">07</div>
         </div>
@@ -1597,6 +1635,38 @@
       </div>
     </section>
 
+    <!-- ROW 1: GLOBAL DATE WINDOW FILTER (DEFAULT = TODAY WITH SMART FALLBACK) -->
+    <section class="date-toolbar" aria-label="全局日期时间窗筛选">
+      <div class="date-toolbar-left">
+        <span class="toolbar-label">DATE WINDOW · 时间窗</span>
+
+        <div class="seg-group" id="datePresetGroup">
+          <button class="seg-btn active" id="btnPresetToday" data-preset="TODAY" onclick="setDatePreset('TODAY')">★ 今日新增</button>
+          <button class="seg-btn" data-preset="LAST_3D" onclick="setDatePreset('LAST_3D')">近 3 天</button>
+          <button class="seg-btn" data-preset="LAST_7D" onclick="setDatePreset('LAST_7D')">近 7 天</button>
+          <button class="seg-btn" data-preset="LAST_30D" onclick="setDatePreset('LAST_30D')">近 30 天</button>
+          <button class="seg-btn" id="btnPresetAll" data-preset="ALL" onclick="setDatePreset('ALL')">全部历史</button>
+          <button class="seg-btn" data-preset="CUSTOM" onclick="setDatePreset('CUSTOM')">自定义日期区间</button>
+        </div>
+
+        <div class="custom-range-box" id="customDateRangeBox">
+          <input type="date" id="dateStartInput" class="date-input" onchange="handleCustomDateChange()" />
+          <span class="mono" style="font-size:11.5px;color:var(--ink-3);">至</span>
+          <input type="date" id="dateEndInput" class="date-input" onchange="handleCustomDateChange()" />
+        </div>
+
+        <span class="date-status-hint" id="dateWindowHint"></span>
+      </div>
+
+      <div class="filter-controls-right">
+        <div class="seg-group" id="dateBasisGroup" title="切换按系统抓取入库日期或事件原始披露日期过滤">
+          <button class="seg-btn active" data-basis="CAPTURED" onclick="setDateBasis('CAPTURED')">按抓取入库日</button>
+          <button class="seg-btn" data-basis="DISCLOSURE" onclick="setDateBasis('DISCLOSURE')">按原始披露日</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 2: INDUSTRY DIMENSION + BATCH SLOT + KEYWORD SEARCH -->
     <section class="filter-bar" aria-label="维度与批次筛选栏">
       <div class="seg-group" id="dimensionSegGroup">
         <button class="seg-btn active" data-dim="ALL" onclick="filterDimension('ALL')">全部维度</button>
@@ -1636,7 +1706,7 @@
   </div>
 
   <!-- ========================================================================
-       4. SLIDE-OVER RIGHT CONTROL DRAWER (FOLIO-INSPIRED CONTROL PANEL)
+       4. SLIDE-OVER RIGHT CONTROL DRAWER
        ======================================================================== -->
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeControlDrawer()"></div>
   <aside class="control-drawer" id="controlDrawer" aria-label="系统控制台与主题面板">
@@ -1646,28 +1716,35 @@
     </div>
 
     <div class="drawer-body">
-      <!-- Section A: Paper & Ink Themes -->
+      <!-- Section A: Cloud Patrol Telemetry -->
+      <div class="drawer-section">
+        <div class="section-kicker">
+          <span>PATROL TELEMETRY · 四轨巡检健康度遥测</span>
+          <span id="telemetryModeBadge">V4.1</span>
+        </div>
+        <div class="telemetry-grid" id="patrolTelemetryGrid"></div>
+        <div id="patrolTelemetryNote" style="font-size:12px;color:var(--ink-2);margin-top:6px;line-height:1.5;"></div>
+      </div>
+
+      <!-- Section B: Paper & Ink Themes -->
       <div class="drawer-section">
         <div class="section-kicker">
           <span>COLOUR &amp; PAPER THEME · 纸张主题</span>
-          <span id="themeSavedHint">自动记忆</span>
+          <span>自动记忆</span>
         </div>
-        <p style="font-size:12.5px;color:var(--ink-3);margin-bottom:8px;">
-          全局重设纸张底色、报头与语义墨色，排版结构与数据保持不变。
-        </p>
         <div id="themeOptionsList"></div>
       </div>
 
-      <!-- Section B: Quick Actions (Plan B & Exports) -->
+      <!-- Section C: Quick Actions (Plan B & Exports) -->
       <div class="drawer-section">
-        <div class="section-kicker"><span>DATA &amp; WORKFLOW · 数据热导入与导出</span></div>
+        <div class="section-kicker"><span>DATA &amp; WORKFLOW · 数据热导入与当前筛选导出</span></div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
           <button class="ed-btn ed-btn--solid" onclick="closeControlDrawer();openModal('modalPlanB')">
             ⚡ 粘贴 / 热导入 Scheduled JSON (方案 B)
           </button>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button class="ed-btn" onclick="export15FieldsMarkdown()">导出 15 字段 MD ↓</button>
-            <button class="ed-btn" onclick="exportClustersCsv()">导出 CSV 索引表 ↓</button>
+            <button class="ed-btn" onclick="export15FieldsMarkdown()">导出当前筛选 MD ↓</button>
+            <button class="ed-btn" onclick="exportClustersCsv()">导出当前筛选 CSV ↓</button>
           </div>
           <button class="ed-btn" id="btnBaselinesModal" onclick="closeControlDrawer();switchLayout('LAYOUT_BASELINES')">
             查看动态基线库 (12唤醒 / 9休眠) →
@@ -1675,7 +1752,7 @@
         </div>
       </div>
 
-      <!-- Section C: Plan A & Gemini 4 Neon API Slot -->
+      <!-- Section D: Plan A & Gemini 4 Neon API Slot -->
       <div class="drawer-section">
         <div class="section-kicker"><span>DUAL-ENGINE · 方案 A 熔断锁与 API 接口</span></div>
         <div style="margin-top:8px;display:flex;flex-direction:column;gap:10px;">
@@ -1698,9 +1775,6 @@
               <button class="ed-btn" onclick="fillMockUltraKey()">模拟激活态</button>
               <button class="ed-btn" onclick="clearLocalApiKey()">清空回退</button>
             </div>
-            <p style="font-size:11.8px;color:var(--ink-3);margin-top:8px;line-height:1.5;">
-              云端生产环境请配置于仓库 <code>Settings → Secrets → Actions → GEMINI_API_KEY</code>（默认锁定 <code>gemini-4-neon</code> Medium 初筛 + High 终审）。
-            </p>
           </div>
 
           <details style="border:1px solid var(--rule);padding:9px 12px;background:var(--paper);">
@@ -1731,11 +1805,11 @@
       </div>
 
       <p style="font-size:13.8px;color:var(--ink-2);margin-bottom:12px;">
-        将 Gemini 定时任务产出的 JSON 对象或数组粘贴至下方，系统将自动执行<strong>跨批次去重合并</strong>并即时刷新全部 5 个模块视图：
+        将 Gemini 定时任务产出的 JSON 对象或数组粘贴至下方，系统将自动标记为<strong>今日抓取入库</strong>、执行跨批次去重并即时切入『★ 今日新增』视图：
       </p>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <button class="ed-btn ed-btn--accent" onclick="loadMockScheduledJson()">载入模拟 17:00 新增情报 JSON</button>
+        <button class="ed-btn ed-btn--accent" onclick="loadMockScheduledJson()">载入模拟今日 17:00 新增情报 JSON</button>
         <button class="ed-btn ed-btn--solid" onclick="mergeAndRefreshPlanB()">立即合并去重并热刷新 →</button>
         <button class="ed-btn ed-btn--signal" onclick="resetToDefaultData()">恢复默认核验基线数据</button>
       </div>
@@ -1750,13 +1824,9 @@
     </div>
   </div>
 
-  <!-- Toast Notice -->
   <div id="toastNotice" class="toast-notice"></div>
 
   <script>
-    // ========================================================================
-    // 安全本地存储封装（兼容 file:// 离线双击打开与隐私沙箱）
-    // ========================================================================
     const memoryStore = {};
     function safeGetItem(key) {
       try {
@@ -1795,14 +1865,13 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         el.classList.remove('show');
-      }, 2500);
+      }, 2600);
     }
 
-    // 内嵌保底数据总线（确保 file:// 本地双击与 GitHub Pages 均即刻可用）
     const FALLBACK_DASHBOARD_DATA = {
   "meta": {
     "system_name": "算存一体 · 全球半导体与存储高价值情报联动监控中枢",
-    "version": "3.2.0-Gemini4-Production",
+    "version": "4.1.0-Gemini4-FullSpectrum",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-03",
@@ -1816,6 +1885,18 @@
       "active_baselines_count": 12,
       "dormant_baselines_count": 9,
       "saved_context_ratio": "42.9%"
+    },
+    "last_patrol_status": {
+      "run_time_utc8": "2026-12-03 08:00 (UTC+8)",
+      "mode": "READY_V4_4TRACK",
+      "direct_sources_probed": 17,
+      "direct_items_fetched": 0,
+      "tracks_succeeded": "4/4 (待触发)",
+      "tier1_model_used": "gemini-4-neon (含实盘兜底链)",
+      "tier2_model_used": "gemini-4-neon (含实盘兜底链)",
+      "retro_woken_baselines": 0,
+      "added_clusters_count": 0,
+      "note": "V4.1 四轨全景引擎已部署就绪，下次 17:00 批次或手动触发 Actions 即刻写入实盘遥测"
     }
   },
   "clusters": [
@@ -1943,7 +2024,9 @@
         "future_milestones": "2027-02-18: ISSCC 2027 Paper 22.6全文披露; 2027Q1: 昇腾960DT目标可用; 2027Q3: 昇腾960PR目标就绪",
         "confidence_level": "高",
         "confidence_basis": "华为官方架构白皮书原件与ISSCC 2027官方议程交叉核实（评级：A级）"
-      }
+      },
+      "captured_date": "2026-12-02",
+      "captured_at_utc8": "2026-12-02 08:00"
     },
     {
       "item_id": "INTEL-20261202-AM-002",
@@ -2066,7 +2149,9 @@
         "future_milestones": "2026-12-18: 美光FY27Q1电话会; 2027-02-26: 海力士Solidigm美国厂续披露窗口",
         "confidence_level": "高",
         "confidence_basis": "SEC Form 6-K法定公告与美光官方投资者会议一手实录（评级：S级）"
-      }
+      },
+      "captured_date": "2026-12-02",
+      "captured_at_utc8": "2026-12-02 08:00"
     },
     {
       "item_id": "INTEL-20261202-AM-003",
@@ -2172,7 +2257,9 @@
         "future_milestones": "2026-12-03~07: 闪迪UBS会议复核HBF; 2027-03: XL-FLASH Gen3评估芯片; 2027底: GP2 SSD送样",
         "confidence_level": "高",
         "confidence_basis": "铠侠官方两份独立新闻公报交叉比对（评级：S级）"
-      }
+      },
+      "captured_date": "2026-12-02",
+      "captured_at_utc8": "2026-12-02 08:00"
     },
     {
       "item_id": "INTEL-20261202-AM-004",
@@ -2259,7 +2346,9 @@
         "future_milestones": "持续跟踪三星新设逻辑开发团队正式汇报线与HBM4流片良率进展",
         "confidence_level": "高",
         "confidence_basis": "原厂官方人事通告与官方招聘系统R262558原件核实（评级：A级）"
-      }
+      },
+      "captured_date": "2026-12-02",
+      "captured_at_utc8": "2026-12-02 08:00"
     },
     {
       "item_id": "INTEL-20261202-PM-001",
@@ -2363,7 +2452,9 @@
         "future_milestones": "2026-12-01~05: 核查KRX最新公告; 2027H1: 媒体引述第7工厂预计完工期",
         "confidence_level": "中",
         "confidence_basis": "交易所历史法定公告与媒体近期完工报道存在口径差异，正处定点核验期（评级：B级）"
-      }
+      },
+      "captured_date": "2026-12-02",
+      "captured_at_utc8": "2026-12-02 17:00"
     },
     {
       "item_id": "INTEL-20261202-PM-002",
@@ -2447,7 +2538,9 @@
         "future_milestones": "2026-12-04~06: AWS re:Invent核查; 2026-12-27~2027-01-08: FugakuNEXT存储选型核查; 2027H2: Trainium4目标推出",
         "confidence_level": "高",
         "confidence_basis": "AWS与Google官方新闻稿及技术博客一手数据（评级：A级）"
-      }
+      },
+      "captured_date": "2026-12-02",
+      "captured_at_utc8": "2026-12-02 17:00"
     },
     {
       "item_id": "INTEL-20261202-PM-003",
@@ -2541,7 +2634,9 @@
         "future_milestones": "2027-01-05: USTR韩国301评议截止; 2027-01-25 23:00: USTR听证会",
         "confidence_level": "高",
         "confidence_basis": "WSTS官方统计公报、TrendForce一手研报与USTR官方PDF原件（评级：S级）"
-      }
+      },
+      "captured_date": "2026-12-02",
+      "captured_at_utc8": "2026-12-02 17:00"
     }
   ],
   "fab_state_machine": [
@@ -3321,9 +3416,6 @@
   }
 ];
 
-    // ========================================================================
-    // 5 套刊物级主题定义（含迷你 SVG 缩略预览）
-    // ========================================================================
     const EDITORIAL_THEMES = [
       {
         id: 'newsprint',
@@ -3372,13 +3464,202 @@
     let currentBatchFilter = 'ALL';
     let currentSearchQuery = '';
     let currentBaselineStatusFilter = 'ALL';
-    let selectedClusterId = appData.clusters[0] ? appData.clusters[0].item_id : '';
+
+    // 全局日期筛选核心状态（默认锁定 TODAY，无当日新增时自动回退最近一次有新增的日期批次）
+    let currentDatePreset = 'TODAY';
+    let currentDateBasis = 'CAPTURED'; // 'CAPTURED' (按抓取入库日) | 'DISCLOSURE' (按原始披露日)
+    let customDateStart = '';
+    let customDateEnd = '';
+
+    let selectedClusterId = '';
     let highlightedSwimlaneId = null;
     let currentTheme = safeGetItem('semi_editorial_theme') || 'newsprint';
     let lastLightTheme = safeGetItem('semi_last_light_theme') || 'newsprint';
 
     // ========================================================================
-    // 初始化与远端实时数据同步（强制时间戳破除浏览器缓存）
+    // 日期解析与加减工具函数
+    // ========================================================================
+    function getTodayUtc8Str() {
+      const realUtc8 = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+      const metaDate = (appData.meta && appData.meta.current_date) ? appData.meta.current_date : '';
+      return (metaDate && metaDate > realUtc8) ? metaDate : realUtc8;
+    }
+
+    function shiftDateStr(yyyyMmDd, deltaDays) {
+      const parts = yyyyMmDd.split('-').map(Number);
+      const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + deltaDays));
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function resolveCapturedDate(cluster) {
+      if (cluster.captured_date && /^\d{4}-\d{2}-\d{2}$/.test(cluster.captured_date)) {
+        return cluster.captured_date;
+      }
+      const m = String(cluster.item_id || '').match(/INTEL-(\d{4})(\d{2})(\d{2})-/);
+      if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+      const disc = (cluster.legacy_15_fields || {}).disclosure_date || '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(disc)) return disc;
+      return (appData.meta && appData.meta.current_date) || '2026-12-02';
+    }
+
+    function resolveDisclosureDate(cluster) {
+      const disc = (cluster.legacy_15_fields || {}).disclosure_date || '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(disc)) return disc;
+      return resolveCapturedDate(cluster);
+    }
+
+    function getClusterEffectiveDate(cluster) {
+      return currentDateBasis === 'DISCLOSURE'
+        ? resolveDisclosureDate(cluster)
+        : resolveCapturedDate(cluster);
+    }
+
+    function getDateStats() {
+      const todayStr = getTodayUtc8Str();
+      const dates = appData.clusters.map(c => getClusterEffectiveDate(c)).filter(Boolean).sort().reverse();
+      const latestDate = dates.length > 0 ? dates[0] : todayStr;
+      const earliestDate = dates.length > 0 ? dates[dates.length - 1] : todayStr;
+      const strictTodayCount = appData.clusters.filter(c => getClusterEffectiveDate(c) === todayStr).length;
+      const latestBatchCount = appData.clusters.filter(c => getClusterEffectiveDate(c) === latestDate).length;
+      const effectiveTodayTarget = strictTodayCount > 0 ? todayStr : latestDate;
+      const isUsingFallback = (strictTodayCount === 0 && latestDate !== todayStr && appData.clusters.length > 0);
+      return {
+        todayStr,
+        latestDate,
+        earliestDate,
+        strictTodayCount,
+        latestBatchCount,
+        effectiveTodayTarget,
+        isUsingFallback
+      };
+    }
+
+    function matchesDateWindow(cluster, stats) {
+      const d = getClusterEffectiveDate(cluster);
+      if (!d) return true;
+
+      if (currentDatePreset === 'ALL') {
+        return true;
+      }
+      if (currentDatePreset === 'TODAY') {
+        return d === stats.effectiveTodayTarget;
+      }
+      if (currentDatePreset === 'LAST_3D') {
+        const start = shiftDateStr(stats.todayStr, -2);
+        return d >= start && d <= stats.todayStr;
+      }
+      if (currentDatePreset === 'LAST_7D') {
+        const start = shiftDateStr(stats.todayStr, -6);
+        return d >= start && d <= stats.todayStr;
+      }
+      if (currentDatePreset === 'LAST_30D') {
+        const start = shiftDateStr(stats.todayStr, -29);
+        return d >= start && d <= stats.todayStr;
+      }
+      if (currentDatePreset === 'CUSTOM') {
+        if (customDateStart && d < customDateStart) return false;
+        if (customDateEnd && d > customDateEnd) return false;
+        return true;
+      }
+      return true;
+    }
+
+    function updateDateToolbarUI() {
+      const stats = getDateStats();
+      const btnToday = document.getElementById('btnPresetToday');
+      if (btnToday) {
+        btnToday.innerText = stats.strictTodayCount > 0
+          ? `★ 今日新增 (${stats.strictTodayCount})`
+          : `★ 今日新增 (0 · 回退 ${stats.latestDate.slice(5)})`;
+      }
+
+      const btnAll = document.getElementById('btnPresetAll');
+      if (btnAll) {
+        btnAll.innerText = `全部历史 (${appData.clusters.length})`;
+      }
+
+      document.querySelectorAll('#datePresetGroup .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-preset') === currentDatePreset);
+      });
+      document.querySelectorAll('#dateBasisGroup .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-basis') === currentDateBasis);
+      });
+
+      const customBox = document.getElementById('customDateRangeBox');
+      if (customBox) {
+        customBox.classList.toggle('visible', currentDatePreset === 'CUSTOM');
+      }
+
+      const hintEl = document.getElementById('dateWindowHint');
+      if (hintEl) {
+        const basisLabel = currentDateBasis === 'CAPTURED' ? '抓取日' : '披露日';
+        if (currentDatePreset === 'TODAY') {
+          if (stats.strictTodayCount > 0) {
+            hintEl.innerText = `● 已锁定今日 (${stats.todayStr}) 新增 ${stats.strictTodayCount} 条`;
+          } else if (stats.isUsingFallback) {
+            hintEl.innerText = `○ 今日 (${stats.todayStr}) 暂无新入库 · 已自动定位最近新增日 ${stats.latestDate} (${stats.latestBatchCount}条)`;
+          } else {
+            hintEl.innerText = `● 当前日期 ${stats.todayStr}`;
+          }
+        } else if (currentDatePreset === 'LAST_3D') {
+          hintEl.innerText = `${basisLabel}: ${shiftDateStr(stats.todayStr, -2)} 至 ${stats.todayStr}`;
+        } else if (currentDatePreset === 'LAST_7D') {
+          hintEl.innerText = `${basisLabel}: ${shiftDateStr(stats.todayStr, -6)} 至 ${stats.todayStr}`;
+        } else if (currentDatePreset === 'LAST_30D') {
+          hintEl.innerText = `${basisLabel}: ${shiftDateStr(stats.todayStr, -29)} 至 ${stats.todayStr}`;
+        } else if (currentDatePreset === 'CUSTOM') {
+          hintEl.innerText = `${basisLabel}区间筛选生效`;
+        } else {
+          hintEl.innerText = `展示全库 ${stats.earliestDate} 至 ${stats.latestDate}`;
+        }
+      }
+    }
+
+    function setDatePreset(preset) {
+      currentDatePreset = preset;
+      const stats = getDateStats();
+      if (preset === 'CUSTOM') {
+        if (!customDateStart) customDateStart = stats.earliestDate;
+        if (!customDateEnd) customDateEnd = stats.todayStr;
+        const sIn = document.getElementById('dateStartInput');
+        const eIn = document.getElementById('dateEndInput');
+        if (sIn) sIn.value = customDateStart;
+        if (eIn) eIn.value = customDateEnd;
+      }
+      syncSelectedAfterFilter();
+      updateDateToolbarUI();
+      updateKpiStrip();
+      renderCurrentView();
+    }
+
+    function handleCustomDateChange() {
+      const sIn = document.getElementById('dateStartInput');
+      const eIn = document.getElementById('dateEndInput');
+      customDateStart = sIn ? sIn.value : '';
+      customDateEnd = eIn ? eIn.value : '';
+      if (customDateStart && customDateEnd && customDateStart > customDateEnd) {
+        const tmp = customDateStart;
+        customDateStart = customDateEnd;
+        customDateEnd = tmp;
+        if (sIn) sIn.value = customDateStart;
+        if (eIn) eIn.value = customDateEnd;
+      }
+      syncSelectedAfterFilter();
+      updateDateToolbarUI();
+      updateKpiStrip();
+      renderCurrentView();
+    }
+
+    function setDateBasis(basis) {
+      currentDateBasis = basis;
+      syncSelectedAfterFilter();
+      updateDateToolbarUI();
+      updateKpiStrip();
+      renderCurrentView();
+    }
+
+    // ========================================================================
+    // 初始化与远端实时数据同步
     // ========================================================================
     async function initDashboard() {
       applyTheme(currentTheme, false);
@@ -3427,7 +3708,8 @@
         } catch (err) {}
       }
 
-      selectedClusterId = appData.clusters[0] ? appData.clusters[0].item_id : '';
+      syncSelectedAfterFilter();
+      updateDateToolbarUI();
       updateEngineHeaderUI();
       renderThemeOptions();
       renderCurrentView();
@@ -3515,7 +3797,7 @@
     }
 
     // ========================================================================
-    // 筛选、搜索与快捷键支持
+    // 统一筛选管线（全局日期窗口 × 行业维度 × 早晚批次 × 全文搜索）
     // ========================================================================
     function matchesSearch(cluster, q) {
       if (!q) return true;
@@ -3537,7 +3819,9 @@
     }
 
     function getFilteredClusters() {
+      const stats = getDateStats();
       return appData.clusters.filter(c => {
+        if (!matchesDateWindow(c, stats)) return false;
         const matchDim = (currentDimFilter === 'ALL') || (c.dimension === currentDimFilter);
         const matchBatch = (currentBatchFilter === 'ALL') || (c.batch === currentBatchFilter);
         const matchKw = matchesSearch(c, currentSearchQuery);
@@ -3596,10 +3880,23 @@
       const list = getFilteredClusters();
       if (list.length > 0 && !list.some(c => c.item_id === selectedClusterId)) {
         selectedClusterId = list[0].item_id;
+      } else if (list.length === 0) {
+        selectedClusterId = '';
       }
     }
 
     function selectCluster(itemId) {
+      const inFiltered = getFilteredClusters().some(c => c.item_id === itemId);
+      if (!inFiltered && appData.clusters.some(c => c.item_id === itemId)) {
+        // 若点击跨维关联节点超出当前日期窗，自动展开至全部历史以定位目标卡片
+        currentDatePreset = 'ALL';
+        currentDimFilter = 'ALL';
+        currentBatchFilter = 'ALL';
+        document.querySelectorAll('#dimensionSegGroup .seg-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-dim') === 'ALL'));
+        document.querySelectorAll('#batchSegGroup .seg-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-batch') === 'ALL'));
+        updateDateToolbarUI();
+        updateKpiStrip();
+      }
       selectedClusterId = itemId;
       if (currentLayout !== 'LAYOUT_SPLIT') {
         switchLayout('LAYOUT_SPLIT');
@@ -3638,7 +3935,7 @@
     }
 
     // ========================================================================
-    // 顶部状态与 4 格发丝线 KPI 指标联动
+    // 顶部状态、KPI 指标与四轨巡检遥测渲染
     // ========================================================================
     function pad2(n) {
       return n < 10 ? '0' + n : String(n);
@@ -3650,9 +3947,7 @@
       const highGrade = filtered.filter(c => c.confidence_grade === 'S' || c.confidence_grade === 'A').length;
       const deepCount = filtered.filter(c => c.need_deep_research && c.deep_research_ticket).length;
 
-      const targetDate = (appData.meta && appData.meta.current_date)
-        ? appData.meta.current_date
-        : new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+      const targetDate = getTodayUtc8Str();
       let activeBlCount = 0;
       baselinesData.forEach(b => {
         if (b.always_active || (b.active_from <= targetDate && targetDate <= b.active_to)) {
@@ -3665,11 +3960,8 @@
       const totalBl = baselinesData.length || 21;
 
       const elTotal = document.getElementById('kpiTotalClusters');
-      if (elTotal) {
-        elTotal.innerText = (filtered.length === total)
-          ? pad2(total)
-          : `${pad2(filtered.length)}/${pad2(total)}`;
-      }
+      if (elTotal) elTotal.innerText = `${pad2(filtered.length)}/${pad2(total)}`;
+
       const elHigh = document.getElementById('kpiHighGrade');
       if (elHigh) elHigh.innerText = pad2(highGrade);
 
@@ -3680,6 +3972,46 @@
       if (elBl) elBl.innerText = `${pad2(activeBlCount)}/${pad2(totalBl)}`;
     }
 
+    function renderPatrolTelemetry() {
+      const grid = document.getElementById('patrolTelemetryGrid');
+      const noteEl = document.getElementById('patrolTelemetryNote');
+      const modeEl = document.getElementById('telemetryModeBadge');
+      if (!grid) return;
+
+      const ps = (appData.meta && appData.meta.last_patrol_status) || {};
+      if (modeEl) modeEl.innerText = ps.mode || 'READY';
+
+      grid.innerHTML = `
+        <div class="telemetry-cell">
+          <div class="telemetry-k">最近批次时间</div>
+          <div class="telemetry-v">${escapeHtml(ps.run_time_utc8 || appData.meta.last_updated_utc8 || '-')}</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-k">四轨检索状态</div>
+          <div class="telemetry-v">${escapeHtml(ps.tracks_succeeded || '4/4')} · 新增 ${ps.added_clusters_count != null ? ps.added_clusters_count : 0} 条</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-k">直连 RSS/官网探测</div>
+          <div class="telemetry-v">${ps.direct_sources_probed != null ? ps.direct_sources_probed : 17} 源 / ${ps.direct_items_fetched != null ? ps.direct_items_fetched : 0} 条指纹</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-k">反向唤醒休眠基线</div>
+          <div class="telemetry-v">${ps.retro_woken_baselines != null ? ps.retro_woken_baselines : 0} 项</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-k">Tier-1 命中模型</div>
+          <div class="telemetry-v">${escapeHtml(ps.tier1_model_used || 'gemini-4-neon')}</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-k">Tier-2 终审模型</div>
+          <div class="telemetry-v">${escapeHtml(ps.tier2_model_used || 'gemini-4-neon')}</div>
+        </div>
+      `;
+      if (noteEl) {
+        noteEl.innerText = ps.note || '四轨全景巡检引擎正常运行中。';
+      }
+    }
+
     function updateEngineHeaderUI() {
       const isPlanA = Boolean(appData.meta && appData.meta.plan_a_enabled);
       const btnA = document.getElementById('btnPlanAToggle');
@@ -3688,8 +4020,8 @@
       const bandShort = document.getElementById('bandPlanAShort');
 
       if (isPlanA) {
-        if (btnA) btnA.innerText = '● 方案A 自动巡检 (08:00/17:00): 开启';
-        if (statusA) statusA.innerText = '方案A 云端定时巡检已开启';
+        if (btnA) btnA.innerText = '● 方案A 四轨自动巡检 (08:00/17:00): 开启';
+        if (statusA) statusA.innerText = '方案A 四轨全景巡检开启';
         if (bandDot) bandDot.classList.remove('paused');
         if (bandShort) bandShort.innerText = 'PLAN-A ON';
       } else {
@@ -3701,7 +4033,7 @@
 
       const batchDateEl = document.getElementById('currentBatchDate');
       if (batchDateEl && appData.meta) {
-        batchDateEl.innerText = `${appData.meta.last_updated_utc8 || appData.meta.current_date} · 共 ${appData.clusters.length} 条情报簇`;
+        batchDateEl.innerText = `${appData.meta.last_updated_utc8 || appData.meta.current_date} · 库内累计 ${appData.clusters.length} 条`;
       }
 
       const btnBl = document.getElementById('btnBaselinesModal');
@@ -3712,7 +4044,7 @@
       const statusKey = document.getElementById('statusKeyText');
       if (statusKey) {
         if (appData.meta.api_key_status === 'ACTIVE_KEY_CONFIGURED') {
-          statusKey.innerText = 'Gemini 4 Neon (Medium/High) 已就绪';
+          statusKey.innerText = 'Gemini 4 Neon (含实盘兜底链) 已就绪';
         } else {
           statusKey.innerText = 'API Key 待填入 (Dry-Run 安全预演)';
         }
@@ -3722,7 +4054,7 @@
       if (previewEl) {
         const stateObj = {
           github_repo: 'mrenduring-TSC/semi-intel-hub',
-          version: '3.2.0-Gemini4-Production',
+          version: '4.1.0-Gemini4-FullSpectrum',
           plan_a_enabled: appData.meta.plan_a_enabled,
           plan_b_paste_enabled: true,
           api_key_config: {
@@ -3738,7 +4070,9 @@
         previewEl.innerText = JSON.stringify(stateObj, null, 2);
       }
 
+      updateDateToolbarUI();
       updateKpiStrip();
+      renderPatrolTelemetry();
     }
 
     // ========================================================================
@@ -3761,9 +4095,12 @@
       if (clusters.length === 0) {
         container.innerHTML = `
           <div style="padding:56px 20px;text-align:center;border-bottom:1px solid var(--ink);">
-            <div class="mono" style="font-size:12px;color:var(--ink-3);margin-bottom:8px;">NO MATCHING RECORDS</div>
-            <div style="font-size:16px;font-weight:500;margin-bottom:14px;">当前维度、批次或检索词下暂无匹配情报簇。</div>
-            <button class="ed-btn" onclick="filterDimension('ALL');setBatchFilter('ALL');clearSearchInput();">重置全部筛选条件</button>
+            <div class="mono" style="font-size:12px;color:var(--ink-3);margin-bottom:8px;">NO MATCHING RECORDS IN SELECTED WINDOW</div>
+            <div style="font-size:16px;font-weight:500;margin-bottom:14px;">所选日期范围、行业维度或关键词下暂无匹配情报簇。</div>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+              <button class="ed-btn ed-btn--solid" onclick="setDatePreset('ALL')">展开查看全部历史情报 (${appData.clusters.length})</button>
+              <button class="ed-btn" onclick="setDatePreset('TODAY');filterDimension('ALL');setBatchFilter('ALL');clearSearchInput();">重置全部筛选条件</button>
+            </div>
           </div>
         `;
         return;
@@ -3784,21 +4121,26 @@
     function renderSplitView(container, clusters) {
       const currentItem = clusters.find(c => c.item_id === selectedClusterId) || clusters[0];
       selectedClusterId = currentItem.item_id;
+      const todayStr = getTodayUtc8Str();
 
       const leftItemsHtml = clusters.map((c, idx) => {
         const isActive = (c.item_id === currentItem.item_id) ? 'active' : '';
+        const capDate = resolveCapturedDate(c);
+        const discDate = resolveDisclosureDate(c);
+        const isTodayNew = (capDate === todayStr);
+        const newTag = isTodayNew ? '<span class="meta-tag meta-tag--new">今日新抓</span>' : '';
         const deepTag = c.need_deep_research ? '<span class="meta-tag meta-tag--deep">深研</span>' : '';
-        const f15 = c.legacy_15_fields || {};
         return `
           <article class="index-item ${isActive}" onclick="selectCluster('${escapeHtml(c.item_id)}')">
             <div class="index-item-meta">
               <div class="index-item-tags">
                 <span class="index-folio-no">${pad2(idx + 1)}</span>
+                ${newTag}
                 <span class="meta-tag meta-tag--grade-${escapeHtml(c.confidence_grade)}">${escapeHtml(c.confidence_grade)}级</span>
                 <span class="meta-tag">${escapeHtml(c.dimension_label)}</span>
                 ${deepTag}
               </div>
-              <span class="index-item-date">${escapeHtml(f15.disclosure_date || '')} · ${escapeHtml(c.batch)}</span>
+              <span class="index-item-date">抓取 ${escapeHtml(capDate)} · ${escapeHtml(c.batch)}</span>
             </div>
             <h3 class="index-item-title">${escapeHtml(c.title)}</h3>
             <p class="index-item-excerpt">${escapeHtml(c.chief_insight)}</p>
@@ -3897,6 +4239,8 @@
       const dv = currentItem.document_vault || {};
       const f15 = currentItem.legacy_15_fields || {};
       const delta = currentItem.delta_vs_baseline || {};
+      const curCapDate = resolveCapturedDate(currentItem);
+      const curDiscDate = resolveDisclosureDate(currentItem);
 
       let vaultActionHtml = '';
       if (dv.should_download) {
@@ -3913,8 +4257,8 @@
         <div class="editorial-spread">
           <aside class="index-pane" aria-label="当期情报目录">
             <div class="index-pane-header">
-              <span>INDEX · 显示 ${clusters.length} / ${appData.clusters.length} 条</span>
-              <span>↑/↓ 键快速翻阅</span>
+              <span>INDEX · 当前窗口 ${clusters.length} 条 (总库 ${appData.clusters.length} 条)</span>
+              <span>↑/↓ 键翻阅</span>
             </div>
             <div>${leftItemsHtml}</div>
           </aside>
@@ -3923,13 +4267,14 @@
             <div class="article-inner">
               <div class="article-kicker-row">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  ${curCapDate === todayStr ? '<span class="meta-tag meta-tag--new">今日新抓</span>' : ''}
                   <span class="meta-tag meta-tag--grade-${escapeHtml(currentItem.confidence_grade)}">${escapeHtml(currentItem.confidence_grade)}级置信度</span>
                   <span class="meta-tag">${escapeHtml(currentItem.dimension_label)}</span>
                   <span class="meta-tag">${escapeHtml((currentItem.lifecycle_label || '').replace(/^[^\w\u4e00-\u9fa5]+/, ''))}</span>
                   ${currentItem.need_deep_research ? '<span class="meta-tag meta-tag--deep">需深入研究</span>' : ''}
                 </div>
                 <span class="mono" style="font-size:11.5px;color:var(--ink-3);">
-                  ${escapeHtml(currentItem.storyline_cluster_id)} · 披露 ${escapeHtml(f15.disclosure_date || '')}
+                  抓取 ${escapeHtml(curCapDate)} (${escapeHtml(currentItem.batch)}) · 披露 ${escapeHtml(curDiscDate)} · ${escapeHtml(currentItem.storyline_cluster_id)}
                 </span>
               </div>
 
@@ -3938,7 +4283,7 @@
               <section class="insight-lede-block">
                 <div class="section-kicker">
                   <span>CHIEF INSIGHT · 首席投研洞察判断</span>
-                  <span>BATCH ${escapeHtml(currentItem.batch)}</span>
+                  <span>CAPTURED ${escapeHtml(curCapDate)}</span>
                 </div>
                 <p class="insight-lede-text">${escapeHtml(currentItem.chief_insight)}</p>
               </section>
@@ -4016,8 +4361,8 @@
                   <div class="spec-cell"><span class="spec-key">03 信息类型</span><span>${escapeHtml(f15.info_type)}</span></div>
                   <div class="spec-cell"><span class="spec-key">04 核心主体</span><span>${escapeHtml((f15.core_entities || []).join('、'))}</span></div>
                   <div class="spec-cell"><span class="spec-key">05 关联方</span><span>${escapeHtml((f15.related_parties || []).join('、'))}</span></div>
-                  <div class="spec-cell"><span class="spec-key">06 披露日期</span><span class="mono">${escapeHtml(f15.disclosure_date)}</span></div>
-                  <div class="spec-cell"><span class="spec-key">07 发生时间</span><span class="mono">${escapeHtml(f15.occurrence_time)}</span></div>
+                  <div class="spec-cell"><span class="spec-key">06 抓取入库</span><span class="mono">${escapeHtml(curCapDate)} (${escapeHtml(currentItem.batch)})</span></div>
+                  <div class="spec-cell"><span class="spec-key">07 披露日期</span><span class="mono">${escapeHtml(f15.disclosure_date)} (发生: ${escapeHtml(f15.occurrence_time)})</span></div>
                   <div class="spec-cell"><span class="spec-key">08 来源机构</span><span>${escapeHtml(f15.source)}</span></div>
                   <div class="spec-cell"><span class="spec-key">09 信源属性</span><span>${escapeHtml(f15.source_attribute)}</span></div>
                   <div class="spec-cell"><span class="spec-key">10 报价规格</span><span class="mono">${escapeHtml(f15.quote_spec)}</span></div>
@@ -4112,6 +4457,7 @@
 
       const cardsHtml = deepItems.map(c => {
         const tk = c.deep_research_ticket;
+        const capDate = resolveCapturedDate(c);
         const chkHtml = (tk.checklist || []).map(i => `
           <li><span class="ticket-box-glyph">[ ]</span><span>${escapeHtml(i)}</span></li>
         `).join('');
@@ -4125,7 +4471,7 @@
                   <span class="meta-tag meta-tag--grade-${escapeHtml(c.confidence_grade)}">${escapeHtml(c.confidence_grade)}级基线</span>
                   <span class="meta-tag">${escapeHtml(c.dimension_label)}</span>
                 </div>
-                <span class="mono" style="font-size:11.5px;color:var(--ink-3);">窗口: ${escapeHtml(tk.next_review_window)}</span>
+                <span class="mono" style="font-size:11px;color:var(--ink-3);">抓取 ${escapeHtml(capDate)} · 复核窗: ${escapeHtml(tk.next_review_window)}</span>
               </div>
 
               <h3 style="font-size:17.5px;font-weight:600;line-height:1.38;margin-bottom:10px;">${escapeHtml(c.title)}</h3>
@@ -4156,20 +4502,20 @@
           <div class="view-intro-bar">
             <div>
               <div class="mono" style="font-size:11px;color:var(--ink-3);letter-spacing:0.06em;">SECTION 03 · DEEP RESEARCH WAR ROOM</div>
-              <h2 class="view-h2">需深入研究专项工单（共 ${deepItems.length} 项待核悬念）</h2>
+              <h2 class="view-h2">需深入研究专项工单（当前日期窗内共 ${deepItems.length} 项）</h2>
               <p class="view-desc">集中追踪高管口头指引与法定年报存在分歧、顶会议程待全文揭晓物理端点、或交易所公告处于定点核验窗的硬核议题。</p>
             </div>
           </div>
           ${deepItems.length > 0
             ? `<div class="warroom-grid">${cardsHtml}</div>`
-            : `<div style="padding:40px;text-align:center;color:var(--ink-3);">当前筛选条件下暂无专项深研工单。</div>`
+            : `<div style="padding:40px;text-align:center;color:var(--ink-3);">当前日期窗口与筛选条件下暂无专项深研工单。</div>`
           }
         </section>
       `;
     }
 
     // ========================================================================
-    // VIEW 04: 五层供应链跨维因果沙盘 (LAYOUT_SWIMLANE — FOLIO CROSSHAIR DIMMING)
+    // VIEW 04: 五层供应链跨维因果沙盘 (LAYOUT_SWIMLANE)
     // ========================================================================
     function renderSwimlaneView(container, clusters) {
       const lanes = [
@@ -4180,7 +4526,6 @@
         { key: 'DEMAND_HR_POLICY', code: '05', title: '算力传导 / 人事 / 政策' }
       ];
 
-      // 计算与当前高亮卡片存在双向印证关系的节点集合
       const activeSet = new Set();
       if (highlightedSwimlaneId) {
         activeSet.add(highlightedSwimlaneId);
@@ -4211,7 +4556,7 @@
             <article class="swim-node ${stateCls}" onclick="highlightSwimlaneChain('${escapeHtml(c.item_id)}')">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:6px;">
                 <span class="meta-tag meta-tag--grade-${escapeHtml(c.confidence_grade)}">${escapeHtml(c.confidence_grade)}级</span>
-                <span class="mono" style="font-size:11px;color:var(--ink-3);">${escapeHtml(c.batch)}</span>
+                <span class="mono" style="font-size:11px;color:var(--ink-3);">${escapeHtml(resolveCapturedDate(c))}</span>
               </div>
               <h4 style="font-size:14px;font-weight:600;line-height:1.42;color:var(--ink);margin-bottom:6px;">${escapeHtml(c.title)}</h4>
               <p style="font-size:12.5px;line-height:1.52;color:var(--ink-3);margin-bottom:10px;">${escapeHtml(c.chief_insight)}</p>
@@ -4230,7 +4575,7 @@
               <span>(${laneItems.length})</span>
             </div>
             <div class="swimlane-col-body">
-              ${cards || '<div class="mono" style="font-size:11.5px;color:var(--ink-3);padding:18px 4px;text-align:center;">暂无对应条目</div>'}
+              ${cards || '<div class="mono" style="font-size:11.5px;color:var(--ink-3);padding:18px 4px;text-align:center;">当前窗口无条目</div>'}
             </div>
           </div>
         `;
@@ -4257,7 +4602,7 @@
     }
 
     // ========================================================================
-    // VIEW 05: 21 项高内聚动态基线全表检索 (LAYOUT_BASELINES — FOLIO DATA INDEX)
+    // VIEW 05: 21 项高内聚动态基线全表检索 (LAYOUT_BASELINES)
     // ========================================================================
     function setBaselineStatusFilter(status) {
       currentBaselineStatusFilter = status;
@@ -4265,9 +4610,7 @@
     }
 
     function renderBaselinesIndexView(container) {
-      const targetDate = (appData.meta && appData.meta.current_date)
-        ? appData.meta.current_date
-        : new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+      const targetDate = getTodayUtc8Str();
 
       const enriched = baselinesData.map(b => {
         const isActive = Boolean(b.always_active || (b.active_from <= targetDate && targetDate <= b.active_to));
@@ -4324,7 +4667,7 @@
               <div class="mono" style="font-size:11px;color:var(--ink-3);letter-spacing:0.06em;">SECTION 05 · STATEFUL WATCHLIST DATABASE</div>
               <h2 class="view-h2">动态基线状态机总表（基准日 ${escapeHtml(targetDate)}）</h2>
               <p class="view-desc">
-                共 ${enriched.length} 个高内聚定点复核簇：当前自动唤醒 <strong>${activeTotal} 项</strong> 注入上下文，其余 <strong>${dormantTotal} 项</strong> 处于零 Token 休眠等待态（节省 ${savedPct}% 背景上下文）。支持使用上方维度栏与搜索框联合过滤。
+                共 ${enriched.length} 个高内聚定点复核簇：当前自动唤醒 <strong>${activeTotal} 项</strong>，其余 <strong>${dormantTotal} 项</strong> 处于休眠等待态（节省 ${savedPct}% 背景上下文，且云端已开启初筛命中反向自动唤醒）。
               </p>
             </div>
             <div class="seg-group">
@@ -4373,7 +4716,7 @@
       safeSetItem('semi_plan_a_enabled', String(appData.meta.plan_a_enabled));
       updateEngineHeaderUI();
       if (appData.meta.plan_a_enabled) {
-        showToast('已开启方案 A 云端自动巡检 (08:00 / 17:00)');
+        showToast('已开启方案 A 四轨自动巡检 (08:00 / 17:00)');
       } else {
         showToast('已手动关闭方案 A 自动巡检 (云端 0.1s 早退 / 0-Token 物理熔断)');
       }
@@ -4411,7 +4754,7 @@
     function downloadEngineStateJson() {
       const stateObj = {
         system_name: '算存一体 · 全球半导体与存储高价值情报联动监控中枢',
-        version: '3.2.0-Gemini4-Production',
+        version: '4.1.0-Gemini4-FullSpectrum',
         github_owner: 'mrenduring-TSC',
         github_repo: 'semi-intel-hub',
         github_pages_url: 'https://mrenduring-tsc.github.io/semi-intel-hub/',
@@ -4438,10 +4781,14 @@
     }
 
     function loadMockScheduledJson() {
+      const todayStr = getTodayUtc8Str();
+      const compactToday = todayStr.replace(/-/g, '');
       const mockNewCluster = [
         {
-          "item_id": "INTEL-20261203-PM-NEW01",
+          "item_id": `INTEL-${compactToday}-PM-NEW01`,
           "storyline_cluster_id": "CLUSTER-2026-POLICY-JEDEC",
+          "captured_date": todayStr,
+          "captured_at_utc8": `${todayStr} 17:00`,
           "batch": "17:00",
           "dimension": "POLICY",
           "dimension_label": "标准演进与贸易价格合规",
@@ -4449,25 +4796,25 @@
           "lifecycle_label": "方案B热导入 · 标准分层核验",
           "confidence_grade": "S",
           "need_deep_research": false,
-          "title": "【方案B热刷新实测】JEDEC HBM4标准体系四件套独立发布核验 (JESD270-4A / JESD271-4 / MO-362B / SPHBM4)",
+          "title": "JEDEC HBM4标准体系四件套独立发布核验 (JESD270-4A / JESD271-4 / MO-362B / SPHBM4)",
           "chief_insight": "JEDEC已将HBM4正文规范（JESD270-4A）、标准Bump Matrix（JESD271-4）、封装外形（MO-362B）及SPHBM4（JESD330-4-1）拆分为独立标准文件发布；标准定稿仅确立互操作物理边界，绝不等于商业量产，且OCP推进的HBF工作组草案严禁混同为JEDEC定稿。",
           "verified_facts": [
             "JEDEC官方RSS目录核实：HBM4正文标准JESD270-4A、标准HBM4 Bump Matrix JESD271-4、封装外形MO-362B与SPHBM4标准JESD330-4-1系分别独立发布。",
-            "JC-42.6委员会下的LPDDR持久内存（Persistent Memory）工作组目前仅处于探索基线阶段；High Bandwidth Flash (HBF) 则在OCP下属Semi-Private Workstream推进。"
+            "JC-42.6委员会下的LPDDR持久内存工作组目前仅处于探索基线阶段；High Bandwidth Flash (HBF) 则在OCP下属Semi-Private Workstream推进。"
           ],
           "planned_guidance": [
             "各存储原厂基于JESD270-4A标准的HBM4 12Hi/16Hi工程样片与客户定制Base Die联合认证将贯穿2026Q4至2027H1。"
           ],
           "delta_vs_baseline": {
             "previous_baseline": "市场传闻常将OCP HBF贡献草案或ONFI接口更新误传为JEDEC正式定稿标准，或将JEDEC发布新闻稿预览等同于全套配套文件齐备及产品量产。",
-            "what_changed": "通过方案B Scheduled任务定向核对JEDEC RSS与OCP工作组目录，完成四份HBM4独立编号文件与OCP HBF草案的严格分层。",
+            "what_changed": "通过Scheduled任务定向核对JEDEC RSS与OCP工作组目录，完成四份HBM4独立编号文件与OCP HBF草案的严格分层。",
             "guardrail_redline": "【铁律红线】1. 严格区分JEDEC正文与配套Bump Matrix/外形文件分别发布的情况；2. ONFI不归作JEDEC，OCP贡献草案不是JEDEC定稿；3. 标准定稿不等于产品量产。"
           },
           "discrepancy_matrix": [],
           "deep_research_ticket": null,
           "lifecycle_timeline": [
             {"stage": "出现", "date": "2026-07-15", "event": "JEDEC首次发布HBM4 JESD270-4主规范发布公告"},
-            {"stage": "落地", "date": "2026-12-03", "event": "方案B热导入核验：确认JESD270-4A、JESD271-4、MO-362B与JESD330-4-1独立分层基线"}
+            {"stage": "落地", "date": todayStr, "event": "热导入核验：确认JESD270-4A、JESD271-4、MO-362B与JESD330-4-1独立分层基线"}
           ],
           "cross_domain_links": [
             {"target_id": "INTEL-20261202-AM-001", "target_title": "华为定制HBM与ISSCC 2027 22.6核验", "relation": "标准对照：JEDEC标准HBM4 (2048-DQ) 与定制W2W HBM (4096-DQ) 形成标准品与定制化双轨演进"}
@@ -4487,8 +4834,8 @@
             "info_type": "标准发布与分层",
             "core_entities": ["JEDEC", "OCP"],
             "related_parties": ["SK海力士", "三星电子", "美光", "闪迪"],
-            "disclosure_date": "2026-12-03",
-            "occurrence_time": "2026-12",
+            "disclosure_date": todayStr,
+            "occurrence_time": todayStr.slice(0, 7),
             "source": "JEDEC / OCP",
             "source_attribute": "一手官方",
             "url": "https://www.jedec.org/feeds/rss.xml",
@@ -4500,18 +4847,19 @@
         }
       ];
       document.getElementById('planBJsonInput').value = JSON.stringify(mockNewCluster, null, 2);
-      document.getElementById('planBStatusMsg').innerText = '已载入 1 条模拟 Scheduled 17:00 情报 JSON，点击『立即合并去重并热刷新』即可生效。';
+      document.getElementById('planBStatusMsg').innerText = `已载入 1 条今日 (${todayStr}) 模拟情报 JSON，点击『立即合并去重并热刷新』即可验证『★ 今日新增』锁定效果。`;
     }
 
     function mergeAndRefreshPlanB() {
       const raw = document.getElementById('planBJsonInput').value.trim();
       if (!raw) {
-        alert('请先粘贴 JSON 或点击『载入模拟 17:00 新增情报 JSON』');
+        alert('请先粘贴 JSON 或点击『载入模拟今日 17:00 新增情报 JSON』');
         return;
       }
       try {
         const parsed = JSON.parse(raw);
         const items = Array.isArray(parsed) ? parsed : (parsed.clusters || [parsed]);
+        const todayStr = getTodayUtc8Str();
         let addedCount = 0;
         let dupCount = 0;
 
@@ -4519,6 +4867,8 @@
 
         items.forEach(item => {
           if (!item.item_id || !item.title) return;
+          if (!item.captured_date) item.captured_date = todayStr;
+          if (!item.captured_at_utc8) item.captured_at_utc8 = `${item.captured_date} ${item.batch || '17:00'}`;
           const exists = appData.clusters.some(c => c.item_id === item.item_id || c.title === item.title);
           if (!exists) {
             appData.clusters.unshift(item);
@@ -4530,14 +4880,13 @@
         });
 
         safeSetItem('semi_plan_b_custom_clusters', JSON.stringify(savedCustom));
-        if (appData.clusters.length > 0) {
-          selectedClusterId = appData.clusters[0].item_id;
-        }
+        currentDatePreset = 'TODAY';
+        syncSelectedAfterFilter();
         updateEngineHeaderUI();
         renderCurrentView();
         document.getElementById('planBStatusMsg').style.color = 'var(--ok)';
-        document.getElementById('planBStatusMsg').innerText = `合并完成：新增 ${addedCount} 条独立情报簇，拦截重复 ${dupCount} 条。`;
-        showToast(`方案 B 热刷新成功：新增 ${addedCount} 条情报簇`);
+        document.getElementById('planBStatusMsg').innerText = `合并完成：今日新增 ${addedCount} 条独立情报簇，拦截重复 ${dupCount} 条。`;
+        showToast(`方案 B 热刷新成功：今日新增 ${addedCount} 条情报簇`);
         setTimeout(() => closeModal('modalPlanB'), 800);
       } catch (e) {
         alert('JSON 格式解析失败，请检查括号完整性：' + e.message);
@@ -4547,7 +4896,8 @@
     function resetToDefaultData() {
       safeRemoveItem('semi_plan_b_custom_clusters');
       appData = JSON.parse(JSON.stringify(FALLBACK_DASHBOARD_DATA));
-      selectedClusterId = appData.clusters[0] ? appData.clusters[0].item_id : '';
+      currentDatePreset = 'TODAY';
+      syncSelectedAfterFilter();
       updateEngineHeaderUI();
       renderCurrentView();
       document.getElementById('planBStatusMsg').innerText = '已恢复至默认核验基线数据。';
@@ -4556,10 +4906,11 @@
 
     function export15FieldsMarkdown() {
       const clusters = getFilteredClusters();
-      let md = `# 算存一体 · 全球半导体与存储高价值情报简报 (${appData.meta.current_date})\n\n`;
+      let md = `# 算存一体 · 全球半导体与存储高价值情报简报 (导出窗口: ${currentDatePreset} | 条目: ${clusters.length})\n\n`;
       clusters.forEach((c, idx) => {
         const f = c.legacy_15_fields || {};
         md += `### ${idx + 1}. ${c.title}\n`;
+        md += `- 抓取入库日：${resolveCapturedDate(c)} (${c.batch})\n`;
         md += `- 子类别：${f.subcategory || ''}\n`;
         md += `- 信息形式：${f.info_form || ''}\n`;
         md += `- 信息类型：${f.info_type || ''}\n`;
@@ -4581,19 +4932,20 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `半导体情报简报_15字段标准版_${appData.meta.current_date}.md`;
+      a.download = `半导体情报简报_${currentDatePreset}_${getTodayUtc8Str()}.md`;
       a.click();
     }
 
     function exportClustersCsv() {
       const clusters = getFilteredClusters();
-      const headers = ['item_id', 'disclosure_date', 'batch', 'dimension_label', 'confidence_grade', 'need_deep_research', 'core_entities', 'title', 'chief_insight', 'url'];
+      const headers = ['item_id', 'captured_date', 'disclosure_date', 'batch', 'dimension_label', 'confidence_grade', 'need_deep_research', 'core_entities', 'title', 'chief_insight', 'url'];
       const escCsv = val => '"' + String(val == null ? '' : val).replace(/"/g, '""') + '"';
       const rows = [headers.join(',')];
       clusters.forEach(c => {
         const f = c.legacy_15_fields || {};
         rows.push([
           escCsv(c.item_id),
+          escCsv(resolveCapturedDate(c)),
           escCsv(f.disclosure_date),
           escCsv(c.batch),
           escCsv(c.dimension_label),
@@ -4609,7 +4961,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `semi_intel_index_${appData.meta.current_date}.csv`;
+      a.download = `semi_intel_${currentDatePreset}_${getTodayUtc8Str()}.csv`;
       a.click();
     }
 

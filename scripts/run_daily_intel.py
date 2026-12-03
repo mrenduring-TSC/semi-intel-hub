@@ -1,24 +1,30 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-算存一体 · 全球半导体与存储高价值情报联动监控中枢 (V3.2 生产加固版)
+算存一体 · 全球半导体与存储高价值情报联动监控中枢 (V4.1 四轨全景深搜加固版)
 绑定仓库: mrenduring-TSC/semi-intel-hub
-核心升级:
-  1. 默认基准日期自动绑定当前真实北京时间 (UTC+8)，无需手工传参
-  2. Tier-2 终审 Prompt 注入完整卡片 JSON Schema 模板，结合 Python 字段自动补齐器
-     (normalize_cluster_item)，确保每次大模型产出的新情报 100% 合规落盘并置顶展示
-  3. 每次巡检同步更新 data/dashboard_data.json 与 data/latest_15fields_briefing.md
+核心能力:
+  1. 默认基准日期绑定当前北京时间 (UTC+8)，每条入库卡片显式写入 captured_date 与 captured_at_utc8
+  2. Stage 0: 权威一手信源直连预抓 (JEDEC RSS / 全球半导体新闻流 / 当期基线 check_urls，0 Token 消除索引滞后)
+  3. Stage 1: 四轨并行分域深度检索 (供给报价 / BaseDie封测器件 / 算力传导设备招标 / 激活基线全词与人事政策)
+  4. Stage 2: 休眠基线反向二次唤醒 + 采编宪法全量注入 + 0~10 条弹性配额终审 + URL/标题双重去重
+  5. 公网实盘模型极速兜底链 (保留 gemini-4-neon 第一顺位，404 时毫秒级平滑回退至实盘可用旗舰模型)
+  6. 每次运行输出完整遥测诊断 meta.last_patrol_status，前端控制台实时透明可查
 """
 
 import os
 import re
 import sys
+import html
 import json
 import time
+import threading
 import argparse
 import urllib.request
 import urllib.error
-from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
+import xml.etree.ElementTree as ET
+from urllib.parse import urlparse, urlunparse
+from concurrent.futures import ThreadPoolExecutor, as_completed, TimeoutError as FuturesTimeoutError
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -35,6 +41,26 @@ BRIEFING_MD_PATH = PROJECT_ROOT / "data" / "latest_15fields_briefing.md"
 
 UTC8 = timezone(timedelta(hours=8))
 
+CURATED_RSS_FEEDS = [
+    ("JEDEC Official RSS", "https://www.jedec.org/feeds/rss.xml"),
+    (
+        "Global Memory & HBM 24h",
+        "https://news.google.com/rss/search?q=(HBM4+OR+DRAM+OR+NAND+OR+%22SK+hynix%22+OR+Micron+OR+Kioxia+OR+SanDisk+OR+CoWoS+OR+HBF)+when:1d&hl=en-US&gl=US&ceid=US:en"
+    ),
+    (
+        "KR/TW/CN Semi Supply Chain 24h",
+        "https://news.google.com/rss/search?q=(CXMT+OR+YMTC+OR+Hanmi+OR+Besi+OR+Winbond+OR+Nanya+OR+Phison+OR+TrendForce+OR+ASML)+when:1d&hl=en-US&gl=US&ceid=US:en"
+    ),
+    (
+        "CN Storage & Fab Equipment 24h",
+        "https://news.google.com/rss/search?q=(%E9%95%BF%E9%91%AB+OR+%E9%95%BF%E6%B1%9F%E5%AD%98%E5%82%A8+OR+HBM+OR+%E5%85%86%E6%98%93%E5%88%9B%E6%96%B0+OR+%E6%BE%9C%E8%B5%B7+OR+%E9%80%9A%E5%AF%8C%E5%BE%AE%E7%94%B5+OR+%E5%8C%97%E6%96%B9%E5%8D%8E%E5%88%9B+OR+%E6%8B%93%E8%8D%86)+when:1d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+    ),
+    ("Blocks & Files Storage", "https://blocksandfiles.com/feed/")
+]
+
+_MODEL_CACHE_LOCK = threading.Lock()
+_RESOLVED_TIER_MODEL = {}
+
 
 def load_engine_state(override_plan_a: str = None) -> dict:
     if not CONFIG_PATH.exists():
@@ -49,6 +75,15 @@ def load_engine_state(override_plan_a: str = None) -> dict:
         state["plan_a_enabled"] = (env_plan_a == "true")
 
     return state
+
+
+def load_constitution_text() -> str:
+    if CONSTITUTION_PATH.exists():
+        try:
+            return CONSTITUTION_PATH.read_text(encoding="utf-8").strip()
+        except Exception:
+            pass
+    return ""
 
 
 def check_plan_a_circuit_breaker(state: dict) -> bool:
@@ -68,6 +103,32 @@ def resolve_gemini_api_key(state: dict) -> str:
     if not key:
         key = api_cfg.get("local_key_placeholder", "").strip()
     return key
+
+
+def infer_captured_date(item: dict, fallback_date: str) -> str:
+    existing = str(item.get("captured_date") or "").strip()
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", existing):
+        return existing
+
+    item_id = str(item.get("item_id") or "")
+    m = re.search(r"INTEL-(\d{4})(\d{2})(\d{2})-", item_id)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+
+    disc = str((item.get("legacy_15_fields") or {}).get("disclosure_date") or "").strip()
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", disc):
+        return disc
+
+    return fallback_date
+
+
+def ensure_clusters_capture_metadata(clusters: list, fallback_date: str) -> None:
+    for c in clusters:
+        c_date = infer_captured_date(c, fallback_date)
+        c["captured_date"] = c_date
+        if not c.get("captured_at_utc8"):
+            batch_val = c.get("batch") if c.get("batch") in ("08:00", "17:00") else "08:00"
+            c["captured_at_utc8"] = f"{c_date} {batch_val}"
 
 
 def wakeup_active_baselines(target_date_str: str, hit_keywords: list = None) -> tuple:
@@ -97,6 +158,173 @@ def wakeup_active_baselines(target_date_str: str, hit_keywords: list = None) -> 
             dormant_list.append(bl)
 
     return active_list, dormant_list
+
+
+def retro_wakeup_dormant_baselines(dormant_baselines: list, clue_corpus: str) -> tuple:
+    """
+    二次反向唤醒机制：扫描 Stage 0 与 Stage 1 检索到的全量线索，
+    若命中休眠基线中的特定主体或专有关键词，立即唤醒其历史基线与防错红线参与 Tier-2 终审。
+    """
+    if not clue_corpus or not dormant_baselines:
+        return [], dormant_baselines
+
+    corpus_low = clue_corpus.lower()
+    generic_ignore = {
+        "三星电子", "sk海力士", "美光", "micron", "台积电", "铠侠", "kioxia",
+        "amd", "nvidia", "google", "aws", "华为", "dram", "nand", "hbm"
+    }
+
+    newly_woken = []
+    still_dormant = []
+
+    for bl in dormant_baselines:
+        specific_terms = []
+        for kw in bl.get("keywords", []) + bl.get("entities", []):
+            kw_clean = kw.strip()
+            if len(kw_clean) >= 3 and kw_clean.lower() not in generic_ignore:
+                specific_terms.append(kw_clean.lower())
+
+        if any(term in corpus_low for term in specific_terms):
+            newly_woken.append(bl)
+        else:
+            still_dormant.append(bl)
+
+    return newly_woken, still_dormant
+
+
+# ============================================================================
+# Stage 0: 权威一手信源直连预抓器 (RSS + 激活基线 check_urls，0 LLM Token)
+# ============================================================================
+def _http_get_text(url: str, timeout_sec: int = 8, max_bytes: int = 180_000) -> tuple:
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) SemiIntelHub/4.1 (+https://github.com/mrenduring-TSC/semi-intel-hub)",
+        "Accept": "application/rss+xml, application/xml, text/xml, text/html, */*;q=0.8"
+    }
+    try:
+        import requests
+        resp = requests.get(url, headers=headers, timeout=timeout_sec)
+        resp.raise_for_status()
+        resp.encoding = resp.apparent_encoding or "utf-8"
+        return resp.text[:max_bytes], dict(resp.headers)
+    except ImportError:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=timeout_sec) as r:
+            raw = r.read(max_bytes)
+            hdrs = dict(r.headers.items())
+            text = raw.decode("utf-8", errors="replace")
+            return text, hdrs
+
+
+def _parse_rss_items(xml_text: str, max_items: int = 6) -> list:
+    try:
+        import feedparser
+        parsed = feedparser.parse(xml_text)
+        if parsed and getattr(parsed, "entries", None):
+            items = []
+            for entry in parsed.entries[:max_items]:
+                title = html.unescape(str(entry.get("title", "")).strip())
+                link = str(entry.get("link", "")).strip()
+                pub = str(entry.get("published") or entry.get("updated") or "").strip()
+                if title:
+                    items.append({"title": title, "link": link, "pub": pub})
+            if items:
+                return items
+    except ImportError:
+        pass
+    except Exception:
+        pass
+
+    items = []
+    try:
+        root = ET.fromstring(xml_text)
+        for elem in root.iter():
+            tag_low = elem.tag.lower()
+            if tag_low.endswith("item") or tag_low.endswith("entry"):
+                title, link, pub = "", "", ""
+                for child in elem:
+                    ctag = child.tag.lower()
+                    if ctag.endswith("title") and child.text:
+                        title = html.unescape(child.text.strip())
+                    elif ctag.endswith("link"):
+                        link = (child.text or child.attrib.get("href") or "").strip()
+                    elif (ctag.endswith("pubdate") or ctag.endswith("published") or ctag.endswith("updated")) and child.text:
+                        pub = child.text.strip()
+                if title:
+                    items.append({"title": title, "link": link, "pub": pub})
+                if len(items) >= max_items:
+                    break
+    except Exception:
+        pass
+    return items
+
+
+def probe_direct_sources(active_baselines: list, timeout_sec: int = 8) -> tuple:
+    """
+    并发预抓取权威 RSS 与激活基线非 PDF 网页摘要，返回 (汇总文本, 探测源数, 获取条目数)。
+    """
+    rss_tasks = list(CURATED_RSS_FEEDS)
+
+    check_url_tasks = []
+    seen_urls = {u for _, u in rss_tasks}
+    for bl in active_baselines:
+        for u in bl.get("check_urls", []):
+            clean_u = u.split("#", 1)[0]
+            if clean_u in seen_urls or clean_u.lower().endswith(".pdf"):
+                continue
+            seen_urls.add(clean_u)
+            check_url_tasks.append((bl["baseline_id"], clean_u))
+            if len(check_url_tasks) >= 12:
+                break
+        if len(check_url_tasks) >= 12:
+            break
+
+    digest_lines = []
+    probed_count = 0
+    fetched_items = 0
+
+    def _fetch_rss(label_url):
+        label, url = label_url
+        xml_txt, _ = _http_get_text(url, timeout_sec=timeout_sec)
+        entries = _parse_rss_items(xml_txt, max_items=6)
+        return ("RSS", label, url, entries)
+
+    def _fetch_page(bl_url):
+        bl_id, url = bl_url
+        page_txt, hdrs = _http_get_text(url, timeout_sec=timeout_sec, max_bytes=60_000)
+        t_match = re.search(r"<title[^>]*>([\s\S]*?)</title>", page_txt, re.IGNORECASE)
+        page_title = html.unescape(re.sub(r"\s+", " ", t_match.group(1)).strip()) if t_match else ""
+        last_mod = hdrs.get("Last-Modified") or hdrs.get("last-modified") or ""
+        return ("PAGE", bl_id, url, page_title[:120], last_mod)
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = []
+        for rt in rss_tasks:
+            futures.append(pool.submit(_fetch_rss, rt))
+        for ct in check_url_tasks:
+            futures.append(pool.submit(_fetch_page, ct))
+
+        for fut in as_completed(futures):
+            probed_count += 1
+            try:
+                res = fut.result()
+                if res[0] == "RSS":
+                    _, label, _, entries = res
+                    if entries:
+                        fetched_items += len(entries)
+                        digest_lines.append(f"【直连RSS · {label}】")
+                        for e in entries:
+                            pub_str = f" ({e['pub'][:25]})" if e["pub"] else ""
+                            digest_lines.append(f"  - {e['title']}{pub_str} | {e['link']}")
+                elif res[0] == "PAGE":
+                    _, bl_id, url, p_title, last_mod = res
+                    if p_title:
+                        fetched_items += 1
+                        mod_str = f" [Last-Modified: {last_mod}]" if last_mod else ""
+                        digest_lines.append(f"【直连监测页 · {bl_id}】{p_title}{mod_str} | {url}")
+            except Exception:
+                continue
+
+    return "\n".join(digest_lines), probed_count, fetched_items
 
 
 class SmartDocumentVaultFilter:
@@ -231,10 +459,26 @@ class SmartDocumentVaultFilter:
         }
 
 
+def normalize_url_for_dedup(url: str) -> str:
+    if not url:
+        return ""
+    u = url.strip()
+    if "jedec.org/feeds/rss" in u.lower():
+        return ""
+    try:
+        p = urlparse(u)
+        clean_path = p.path.rstrip("/")
+        return urlunparse((p.scheme.lower(), p.netloc.lower(), clean_path, "", p.query, ""))
+    except Exception:
+        return u.lower().rstrip("/")
+
+
+def normalize_title_fingerprint(title: str) -> str:
+    t = re.sub(r"^【[^】]+】", "", str(title or "")).strip().lower()
+    return re.sub(r"[\s\W_]+", "", t)
+
+
 def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, idx: int, vault_filter: SmartDocumentVaultFilter) -> dict:
-    """
-    Python 侧结构化字段自动补齐器：确保 LLM 输出的新增情报簇 100% 满足前端渲染所需的全部嵌套字段。
-    """
     dim_map = {
         "SUPPLY": "存储原厂供给与商业基本面",
         "BASEDIE": "逻辑底座与先进封测",
@@ -244,12 +488,13 @@ def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, id
         "HR": "关键人事与组织治理",
         "POLICY": "标准演进与贸易价格合规"
     }
-    dim = raw_item.get("dimension", "SUPPLY")
+    dim = str(raw_item.get("dimension") or "SUPPLY").upper().strip()
     if dim not in dim_map:
         dim = "SUPPLY"
 
+    norm_batch = batch_slot if batch_slot in ("08:00", "17:00") else "08:00"
     date_compact = target_date.replace("-", "")
-    batch_tag = "AM" if batch_slot == "08:00" else "PM"
+    batch_tag = "AM" if norm_batch == "08:00" else "PM"
     item_id = raw_item.get("item_id") or f"INTEL-{date_compact}-{batch_tag}-{idx:03d}"
     title = raw_item.get("title") or f"{target_date} 半导体与存储定点核验动态 #{idx}"
 
@@ -262,7 +507,7 @@ def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, id
         related_parties = [related_parties]
 
     url = f15.get("url") or raw_item.get("url") or "https://www.jedec.org/feeds/rss.xml"
-    disclosure_date = f15.get("disclosure_date") or target_date
+    disclosure_date = str(f15.get("disclosure_date") or target_date).strip()
 
     legacy_15 = {
         "subcategory": f15.get("subcategory", "DRAM / NAND / 算存一体"),
@@ -271,7 +516,7 @@ def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, id
         "core_entities": core_entities,
         "related_parties": related_parties,
         "disclosure_date": disclosure_date,
-        "occurrence_time": f15.get("occurrence_time", target_date[:7]),
+        "occurrence_time": f15.get("occurrence_time", disclosure_date[:7]),
         "source": f15.get("source", "官方披露与多源巡检"),
         "source_attribute": f15.get("source_attribute", "一手官方 / 权威研调"),
         "url": url,
@@ -284,7 +529,7 @@ def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, id
     delta = raw_item.get("delta_vs_baseline") or {}
     delta_normalized = {
         "previous_baseline": delta.get("previous_baseline", "既有动态基线库已核实口径"),
-        "what_changed": delta.get("what_changed", f"{target_date} {batch_slot} 批次最新巡检增量与状态确认"),
+        "what_changed": delta.get("what_changed", f"{target_date} {norm_batch} 批次最新巡检增量与状态确认"),
         "guardrail_redline": delta.get("guardrail_redline", "【铁律红线】严格区分已证实实绩与规划指引，严禁跨口径外推。")
     }
 
@@ -306,7 +551,7 @@ def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, id
         known_size_kb=known_size_kb
     )
 
-    verified_facts = raw_item.get("verified_facts") or [f"{target_date} {batch_slot} 批次核实动态：{title}"]
+    verified_facts = raw_item.get("verified_facts") or [f"{target_date} {norm_batch} 批次核实动态：{title}"]
     if isinstance(verified_facts, str):
         verified_facts = [verified_facts]
 
@@ -324,25 +569,31 @@ def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, id
             "next_review_window": f"{target_date} 起常态激活窗口"
         }
 
+    grade = str(raw_item.get("confidence_grade") or "A").upper().strip()
+    if grade not in ("S", "A", "B", "C"):
+        grade = "A"
+
     return {
         "item_id": item_id,
         "storyline_cluster_id": raw_item.get("storyline_cluster_id") or f"CLUSTER-{date_compact}-{idx:02d}",
-        "batch": batch_slot if batch_slot in ("08:00", "17:00") else "08:00",
+        "captured_date": target_date,
+        "captured_at_utc8": f"{target_date} {norm_batch}",
+        "batch": norm_batch,
         "dimension": dim,
         "dimension_label": dim_map[dim],
         "lifecycle_stage": raw_item.get("lifecycle_stage", "VERIFYING"),
-        "lifecycle_label": raw_item.get("lifecycle_label", f"🆕 {target_date} {batch_slot} 巡检更新"),
-        "confidence_grade": raw_item.get("confidence_grade", "A"),
+        "lifecycle_label": raw_item.get("lifecycle_label", f"{target_date} {norm_batch} 巡检更新"),
+        "confidence_grade": grade,
         "need_deep_research": need_deep,
         "title": title,
-        "chief_insight": raw_item.get("chief_insight") or f"{target_date} {batch_slot} 批次核心研判：{title}",
+        "chief_insight": raw_item.get("chief_insight") or f"{target_date} {norm_batch} 批次核心研判：{title}",
         "verified_facts": verified_facts,
         "planned_guidance": planned_guidance,
         "delta_vs_baseline": delta_normalized,
         "discrepancy_matrix": raw_item.get("discrepancy_matrix") if isinstance(raw_item.get("discrepancy_matrix"), list) else [],
         "deep_research_ticket": deep_ticket if need_deep else None,
         "lifecycle_timeline": raw_item.get("lifecycle_timeline") or [
-            {"stage": "⚖️ 巡检", "date": target_date, "event": title}
+            {"stage": "巡检", "date": target_date, "event": title}
         ],
         "cross_domain_links": raw_item.get("cross_domain_links") or [],
         "document_vault": dv,
@@ -351,9 +602,6 @@ def normalize_cluster_item(raw_item: dict, target_date: str, batch_slot: str, id
 
 
 def extract_json_payload(raw_text: str):
-    """
-    容错 JSON 提取器：自动剥离 Markdown 代码块围栏及前后多余解释文本，确保稳定解析 JSON 数组/对象。
-    """
     text = (raw_text or "").strip()
     if not text:
         return []
@@ -383,7 +631,7 @@ def extract_json_payload(raw_text: str):
 def build_gen_config(types_module, thinking_level: str, use_search: bool = False, json_output: bool = False):
     kwargs = {
         "temperature": 0.1,
-        "max_output_tokens": 4096 if use_search else 8192
+        "max_output_tokens": 4096 if use_search else 16384
     }
     if use_search:
         kwargs["tools"] = [types_module.Tool(google_search=types_module.GoogleSearch())]
@@ -403,26 +651,41 @@ def build_gen_config(types_module, thinking_level: str, use_search: bool = False
 def call_gemini_with_timeout(
     client,
     types_module,
+    tier_key: str,
     primary_model: str,
     thinking_level: str,
     contents: str,
     use_search: bool = False,
     json_output: bool = False,
     timeout_sec: int = 85
-):
-    candidate_chain = [primary_model]
-    for backup in ["gemini-3.8-flash", "gemini-3.5-flash-lite"]:
-        if backup not in candidate_chain:
-            candidate_chain.append(backup)
+) -> tuple:
+    """
+    返回 (response, actual_model_used)。
+    优先调用 primary_model (如 gemini-4-neon)，若公网端点返回 404/不可用，立即毫秒级回退至实盘可用旗舰模型并缓存，避免四轨重复报错。
+    """
+    if use_search:
+        backups = ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-2.0-flash"]
+    else:
+        backups = ["gemini-2.5-pro", "gemini-3.8-flash", "gemini-2.5-flash"]
+
+    with _MODEL_CACHE_LOCK:
+        cached_model = _RESOLVED_TIER_MODEL.get(tier_key)
+
+    candidate_chain = []
+    if cached_model:
+        candidate_chain.append(cached_model)
+    if primary_model not in candidate_chain:
+        candidate_chain.append(primary_model)
+    for b in backups:
+        if b not in candidate_chain:
+            candidate_chain.append(b)
 
     last_err = None
     for idx, m_name in enumerate(candidate_chain):
-        if idx > 0:
-            print(f"   🔄 主模型未响应或不可用，自动切换至备用模型 [{m_name}] 重试...", flush=True)
-
+        use_level = thinking_level if m_name == primary_model else None
         cfg = build_gen_config(
             types_module,
-            thinking_level=thinking_level if idx == 0 else None,
+            thinking_level=use_level,
             use_search=use_search,
             json_output=json_output
         )
@@ -438,28 +701,98 @@ def call_gemini_with_timeout(
         try:
             resp = future.result(timeout=timeout_sec)
             executor.shutdown(wait=False)
-            level_tag = f" | 强度:{thinking_level}" if idx == 0 else ""
-            print(f"   ✓ 模型 [{m_name}{level_tag}] 响应成功 (耗时 {time.time() - t_start:.1f}s)", flush=True)
-            return resp
+            with _MODEL_CACHE_LOCK:
+                _RESOLVED_TIER_MODEL[tier_key] = m_name
+            level_tag = f" | 强度:{use_level}" if use_level else ""
+            print(f"   ✓ [{tier_key}] 模型 [{m_name}{level_tag}] 响应成功 (耗时 {time.time() - t_start:.1f}s)", flush=True)
+            return resp, m_name
         except FuturesTimeoutError:
             executor.shutdown(wait=False, cancel_futures=True)
-            last_err = TimeoutError(f"模型 [{m_name}] 超过 {timeout_sec}s 未响应，已触发防卡死熔断")
-            print(f"   ⚠️ {last_err}", flush=True)
+            last_err = TimeoutError(f"模型 [{m_name}] 超过 {timeout_sec}s 未响应")
+            print(f"   ⚠️ [{tier_key}] {last_err}，尝试下一顺位模型...", flush=True)
         except Exception as e:
             executor.shutdown(wait=False)
             last_err = e
-            print(f"   ⚠️ 模型 [{m_name}] 调用提示: {e}", flush=True)
+            err_short = str(e).splitlines()[0][:120]
+            print(f"   ⚠️ [{tier_key}] 模型 [{m_name}] 不可用 ({err_short})，自动切换备用链...", flush=True)
 
     raise last_err
 
 
-def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, target_date: str, batch_slot: str, vault_filter: SmartDocumentVaultFilter) -> dict:
+def build_four_search_tracks(target_date: str, batch_slot: str, active_baselines: list) -> list:
+    full_bl_lines = []
+    for b in active_baselines:
+        kws = ", ".join(b.get("keywords", []))
+        urls = ", ".join(b.get("check_urls", [])[:2])
+        full_bl_lines.append(
+            f"- [{b['baseline_id']}] {b['title']} | 窗口:{b['active_from']}~{b['active_to']} | 关键词:{kws} | 核查源:{urls}"
+        )
+    active_bl_text = "\n".join(full_bl_lines)
+
+    return [
+        (
+            "Track-A 原厂供给/扩产/报价/长约",
+            f"当前北京时间批次: {target_date} {batch_slot} (UTC+8)。\n"
+            f"请使用 Google Search 深度检索过去 24~36 小时内全球【存储原厂供给、晶圆厂扩产8阶段、合约/现货报价与长约】最新一手动态：\n"
+            f"1. 国际原厂：Samsung (三星平泽/西安/Taylor)、SK hynix (利川/清州M15X/龙仁/印州/Solidigm)、Micron (广岛/爱达荷/新加坡/Manassas)、Kioxia (四日市/北上/IPO或股权)、SanDisk/WD。\n"
+            f"2. 中韩台主力：长鑫存储 (CXMT)、长江存储 (YMTC)、南亚科 (Nanya)、华邦 (Winbond)、旺宏 (Macronix)、力积电 (PSMC)、兆易创新、佰维存储、江波龙、德明利（台股MOPS月度营收/法说会、韩国MOTIE半导体出口额、DART/KRX公告）。\n"
+            f"3. 价格与长约：TrendForce / DRAMeXchange / CFM闪存市场 / WSTS 最新 DRAM/HBM3E/HBM4/NAND/eSSD 合约价与现货价变动、LTA/SCA长约、CapEx指引。\n"
+            f"请逐条列出检索到的所有实质新增事件，保留关键数字、披露日期、机构名与原始 URL（无新增则如实写无）。"
+        ),
+        (
+            "Track-B BaseDie/先进封测/前沿器件/标准",
+            f"当前北京时间批次: {target_date} {batch_slot} (UTC+8)。\n"
+            f"请使用 Google Search 深度检索过去 24~36 小时内全球【逻辑底座 Base Die、先进封测、前沿存储器件与标准组织】最新动态：\n"
+            f"1. Base Die与封测：HBM4 / HBM4E / 定制HBM 逻辑底座 (4nm/3nm/2nm)、UCIe.mem / 2048-DQ / 4096-DQ、台积电 (CoWoS-L/R/SoIC-X)、日月光/矽品 (ASE/SPIL)、力成 (PTI FOPLP)、长电科技、通富微电、深科技沛顿、盛合晶微、创意电子 (GUC)。\n"
+            f"2. 前沿器件与近存/池化：High Bandwidth Flash (HBF)、CXL CMM-D/内存池化/MRDIMM (澜起科技 Montage、Marvell、Astera Labs)、4F² VCT、3D DRAM、晶圆混合键合 (W2W Hybrid Bonding)、IGZO 2T0C、高堆叠 QLC/PLC NAND、PIM/CIM、eMRAM/ReRAM/PCM。\n"
+            f"3. 顶会与标准：JEDEC 最新标准发布 (JESD270-4A/MO-362B/SPHBM4/LPDDR6/GDDR7)、OCP 工作组、IEEE IEDM / ISSCC / VLSI / FMS 最新论文或技术披露。\n"
+            f"请逐条列出检索到的所有实质新增事件，保留技术规格、披露日期与原始 URL。"
+        ),
+        (
+            "Track-C AI算力存力传导/设备交机/招标",
+            f"当前北京时间批次: {target_date} {batch_slot} (UTC+8)。\n"
+            f"请使用 Google Search 深度检索过去 24~36 小时内全球【AI算力芯片存力配置传导、核心半导体设备交机订单与国内晶圆厂招标】最新动态：\n"
+            f"1. 算力存力传导：NVIDIA (Rubin/Blackwell Ultra/NVL72)、AMD (MI355X/MI400)、AWS (Trainium3/4/re:Invent)、Google (TPU v7/8i)、Meta/Microsoft/OpenAI 自研ASIC、华为昇腾 (Ascend 950/960) 披露的 HBM 代际、容量、带宽、供应商分配与企业级 eSSD 配比。\n"
+            f"2. 国际核心设备与材料：ASML、AMAT、Lam Research、TEL、KLA、Hanmi (韩美半导体 TC Bonder)、Besi (混合键合)、韩华精密、ASMPT、Advantest、Teradyne、Techwing、MUF/NCF/玻璃基板。\n"
+            f"3. 国产设备与招标验证：北方华创、中微公司、拓荆科技、华海清科、盛美上海、精测电子、芯源微的最新订单、验证通过公告及国内存储/逻辑晶圆厂最新设备中标公示。\n"
+            f"请逐条列出检索到的所有实质新增事件，保留订单金额/台数/规格参数、披露日期与原始 URL。"
+        ),
+        (
+            "Track-D 激活基线定点复核/人事/贸易政策",
+            f"当前北京时间批次: {target_date} {batch_slot} (UTC+8)。\n"
+            f"请使用 Google Search 重点复核今日（{target_date}）处于激活窗口的以下全部专项基线（全关键词无截断），并检索关键高管人事与贸易关税政策：\n"
+            f"{active_bl_text}\n\n"
+            f"同时检索：\n"
+            f"- 关键人事与组织架构：全球存储原厂、代工厂、AI芯片厂 CEO/存储主管/CTO/Custom HBM与逻辑团队最新任免或关键高阶招聘信号。\n"
+            f"- 贸易与监管合规：美国 BIS 出口管制、实体清单、USTR §301/§232 关税听证或排除清单（精确到8位税号）、美日韩台欧中半导体补贴与反垄断审查。\n"
+            f"请逐条列出核查到的实质增量进展或状态确认，附准确来源与原始 URL。"
+        )
+    ]
+
+
+def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, dormant_baselines: list, target_date: str, batch_slot: str, vault_filter: SmartDocumentVaultFilter) -> dict:
     with open(DASHBOARD_DATA_PATH, "r", encoding="utf-8") as f:
         current_dashboard = json.load(f)
+
+    ensure_clusters_capture_metadata(current_dashboard.get("clusters", []), fallback_date="2026-12-02")
+
+    patrol_diag = {
+        "run_time_utc8": f"{target_date} {batch_slot} (UTC+8)",
+        "mode": "DRY_RUN",
+        "direct_sources_probed": 0,
+        "direct_items_fetched": 0,
+        "tracks_succeeded": "0/4",
+        "tier1_model_used": "N/A",
+        "tier2_model_used": "N/A",
+        "retro_woken_baselines": 0,
+        "added_clusters_count": 0,
+        "note": "Dry-Run 0-Token 安全预演（未检测到 GEMINI_API_KEY）"
+    }
 
     if not api_key:
         print("🟡 [Dry-Run 安全预演模式] 当前未检测到 GEMINI_API_KEY (预留接口待填入)。", flush=True)
         current_dashboard["meta"]["api_key_status"] = "DRY_RUN_PLACEHOLDER"
+        current_dashboard["meta"]["last_patrol_status"] = patrol_diag
         return current_dashboard
 
     try:
@@ -475,38 +808,84 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, t
         tier2_level = api_cfg.get("tier2_thinking_level", "high")
 
         print(
-            f"🟢 [API Key 已激活] 正在启动 Gemini 4 双层引擎: "
-            f"Tier-1 ({tier1_model} | 强度:{tier1_level}) -> Tier-2 ({tier2_model} | 强度:{tier2_level})...",
+            f"🟢 [API Key 已激活] 启动 V4.1 四轨全景采集引擎: "
+            f"Stage-0 直连预抓 -> Stage-1 四轨并发 ({tier1_model}|{tier1_level}) -> Stage-2 宪法终审 ({tier2_model}|{tier2_level})",
             flush=True
         )
 
-        compact_topics = [
-            f"- [{b['baseline_id']}] {b['title']} (窗口: {b['active_from']}~{b['active_to']}, 核心词: {', '.join(b['keywords'][:5])})"
-            for b in active_baselines
-        ]
-        topics_text = "\n".join(compact_topics)
+        # Stage 0: 权威一手源直连预抓
+        print("   ▶ [Stage 0] 正在并发直连预抓 JEDEC RSS、全球半导体实时流与激活基线监测页...", flush=True)
+        direct_digest, probed_cnt, fetched_cnt = probe_direct_sources(active_baselines, timeout_sec=8)
+        patrol_diag["direct_sources_probed"] = probed_cnt
+        patrol_diag["direct_items_fetched"] = fetched_cnt
+        print(f"   ✓ [Stage 0] 已探测 {probed_cnt} 个权威源，提取 {fetched_cnt} 条实时一手标题/时间指纹", flush=True)
 
-        search_prompt = (
-            f"当前北京时间批次: {target_date} {batch_slot} (UTC+8)。\n"
-            f"请使用 Google Search 检索过去 24 小时内全球半导体与存储行业（DRAM/HBM4/NAND/新型存储、Base Die/CoWoS/混合键合、"
-            f"AI算力芯片存力配置、Hanmi/Besi/ASML设备订单、高管人事及JEDEC/OCP/USTR政策）的最新动态，"
-            f"并重点巡检今日（{target_date}）处于激活窗口的以下专题（例如闪迪 SanDisk UBS 大会 HBF 核验、韩美第7工厂 KRX 披露、AWS re:Invent Trainium 动态等）：\n"
-            f"{topics_text}\n"
-            f"请列出 2~4 条最具投研价值的最新情报或当期定点核验进展（附具体信息来源与URL）。"
-        )
+        # Stage 1: 四轨并行分域深度检索
+        tracks = build_four_search_tracks(target_date, batch_slot, active_baselines)
+        print(f"   ▶ [Stage 1] 正在并发执行 4 条专业检索轨道 (单轨限时 85s)...", flush=True)
 
-        print(f"   ▶ [Step 4.1] 正在执行 Tier-1 ({tier1_model} | {tier1_level}) 全网增量线索初筛 (限时 85s)...", flush=True)
-        tier1_resp = call_gemini_with_timeout(
-            client=client,
-            types_module=types,
-            primary_model=tier1_model,
-            thinking_level=tier1_level,
-            contents=search_prompt,
-            use_search=True,
-            json_output=False,
-            timeout_sec=85
-        )
+        track_outputs = []
+        tracks_ok = 0
+        used_t1_models = set()
 
+        def _exec_track(t_tuple):
+            t_name, t_prompt = t_tuple
+            resp, m_used = call_gemini_with_timeout(
+                client=client,
+                types_module=types,
+                tier_key="Tier-1",
+                primary_model=tier1_model,
+                thinking_level=tier1_level,
+                contents=t_prompt,
+                use_search=True,
+                json_output=False,
+                timeout_sec=85
+            )
+            return t_name, (resp.text or "").strip(), m_used
+
+        # 先跑第 1 轨探测最佳可用模型并写入缓存，随后其余 3 轨全速并发（避免 4 轨同时在不可用模型上重复等待）
+        try:
+            first_name, first_txt, first_m = _exec_track(tracks[0])
+            if first_txt:
+                track_outputs.append(f"### 【{first_name}】\n{first_txt}")
+                tracks_ok += 1
+                used_t1_models.add(first_m)
+        except Exception as e1:
+            print(f"   ⚠️ [{tracks[0][0]}] 检索异常: {e1}", flush=True)
+
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            futs = {pool.submit(_exec_track, tr): tr[0] for tr in tracks[1:]}
+            for fut in as_completed(futs):
+                tr_label = futs[fut]
+                try:
+                    t_name, t_txt, m_used = fut.result()
+                    if t_txt:
+                        track_outputs.append(f"### 【{t_name}】\n{t_txt}")
+                        tracks_ok += 1
+                        used_t1_models.add(m_used)
+                except Exception as te:
+                    print(f"   ⚠️ [{tr_label}] 检索异常: {te}", flush=True)
+
+        patrol_diag["tracks_succeeded"] = f"{tracks_ok}/4"
+        patrol_diag["tier1_model_used"] = ", ".join(sorted(used_t1_models)) if used_t1_models else "FAILED"
+
+        combined_clues = ""
+        if direct_digest:
+            combined_clues += f"## 【Stage 0 权威信源直连实时抓取摘要】\n{direct_digest}\n\n"
+        if track_outputs:
+            combined_clues += "## 【Stage 1 四轨全网深度检索汇总】\n" + "\n\n".join(track_outputs)
+
+        if not combined_clues.strip():
+            raise RuntimeError("Stage 0 与 Stage 1 均未获取到有效线索")
+
+        # Stage 2.1: 休眠基线反向二次唤醒
+        retro_woken, _ = retro_wakeup_dormant_baselines(dormant_baselines, combined_clues)
+        patrol_diag["retro_woken_baselines"] = len(retro_woken)
+        if retro_woken:
+            woken_ids = ", ".join(b["baseline_id"] for b in retro_woken)
+            print(f"   ⚡ [反向唤醒] 初筛线索命中 {len(retro_woken)} 项休眠基线 ({woken_ids})，已自动补齐防错红线！", flush=True)
+
+        effective_baselines = active_baselines + retro_woken
         compact_guardrails = [
             {
                 "baseline_id": b["baseline_id"],
@@ -514,23 +893,36 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, t
                 "verified_baseline": b["verified_baseline"],
                 "guardrails": b["guardrails"]
             }
-            for b in active_baselines
+            for b in effective_baselines
         ]
-        existing_titles = [c["title"] for c in current_dashboard.get("clusters", [])[:10]]
+
+        existing_recent = [
+            {"title": c["title"], "url": (c.get("legacy_15_fields") or {}).get("url", ""), "captured_date": c.get("captured_date", "")}
+            for c in current_dashboard.get("clusters", [])[:25]
+        ]
+
+        constitution_md = load_constitution_text()
 
         schema_example = [
             {
-                "dimension": "TECH | SUPPLY | BASEDIE | DEMAND | EQUIP | HR | POLICY",
+                "dimension": "SUPPLY | BASEDIE | TECH | DEMAND | EQUIP | HR | POLICY",
                 "confidence_grade": "S | A | B",
                 "need_deep_research": True,
-                "title": f"【{target_date} {batch_slot}批】核心主体 + 核心事实与关键数字（32字内）",
-                "chief_insight": "一句话首席投研洞察判断：变了什么、影响谁的路线或份额",
-                "verified_facts": ["已证实事实1（附原文锚点与时间）", "已证实事实2"],
-                "planned_guidance": ["原厂规划或高管指引（与已装机实绩严格隔离）"],
+                "title": "核心主体 + 核心事实与关键数字（36字以内，无需加批次前缀）",
+                "chief_insight": "一句话首席投研洞察判断：相比既有基线变了什么、影响谁的成本/份额/技术路线",
+                "verified_facts": ["已证实事实1（外文结论末附原文锚点与时间）", "已证实事实2"],
+                "planned_guidance": ["原厂规划、高管口头指引或战略推演（与已装机实绩严格物理隔离）"],
                 "delta_vs_baseline": {
-                    "previous_baseline": "此前已核实的历史基线",
-                    "what_changed": f"{target_date} {batch_slot} 批次最新进展或定点核验状态",
-                    "guardrail_redline": "【铁律红线】防错边界说明"
+                    "previous_baseline": "此前已核实的历史基线或市场预期口径",
+                    "what_changed": f"{target_date} {batch_slot} 批次最新实质增量或定点核验结论",
+                    "guardrail_redline": "【铁律红线】防错边界与严禁跨口径外推说明"
+                },
+                "discrepancy_matrix": [],
+                "deep_research_ticket": {
+                    "ticket_id": f"DR-{target_date.replace('-', '')}-01",
+                    "core_question": "若 need_deep_research 为 true 填写核心悬念，否则设为 null",
+                    "checklist": ["待核查事项1", "待核查事项2"],
+                    "next_review_window": "后续复核时间窗"
                 },
                 "document_vault": {
                     "should_download": False,
@@ -538,22 +930,22 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, t
                     "file_size_kb": 0,
                     "page_anchor": "",
                     "saved_filename": "",
-                    "download_url": "https://原始链接",
+                    "download_url": "https://完整原始链接",
                     "filter_reason": "原件完备性校验说明"
                 },
                 "legacy_15_fields": {
-                    "subcategory": "DRAM / NAND / AI ASIC / 设备",
-                    "info_form": "事件进展",
-                    "info_type": "技术产品 | 产能扩产 | 价格行情",
+                    "subcategory": "DRAM / HBM / NAND / 逻辑与封测 / AI算力 / 设备与材料",
+                    "info_form": "事件进展 | 行情报价 | 财报经营 | 标准核验",
+                    "info_type": "产能扩产 | 技术产品 | 价格行情 | 客户订单 | 政策贸易 | 人事治理",
                     "core_entities": ["核心主体"],
                     "related_parties": ["关联方"],
                     "disclosure_date": target_date,
                     "occurrence_time": target_date,
-                    "source": "标准机构或媒体名",
-                    "source_attribute": "一手官方 | 权威研调",
-                    "url": "https://原始链接",
-                    "quote_spec": "关键规格或报价",
-                    "future_milestones": "后续复核节点",
+                    "source": "干净标准机构或媒体名",
+                    "source_attribute": "一手官方 | 权威研调 | 具名报道",
+                    "url": "https://完整原始链接",
+                    "quote_spec": "关键报价或技术规格参数",
+                    "future_milestones": "后续关键复核节点",
                     "confidence_level": "高",
                     "confidence_basis": "信源评级依据"
                 }
@@ -561,26 +953,35 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, t
         ]
 
         verify_prompt = (
-            f"你是半导体首席情报核验官。当前批次为北京时间 {target_date} {batch_slot}。\n"
-            f"已收录历史标题：{json.dumps(existing_titles, ensure_ascii=False)}\n\n"
-            f"当期激活的核查基线与防错红线：\n{json.dumps(compact_guardrails, ensure_ascii=False)}\n\n"
-            f"Tier-1 刚刚检索到的今日最新线索：\n{tier1_resp.text}\n\n"
-            f"请结合上述线索与防错红线，为今日（{target_date} {batch_slot}）生成 1~3 条高价值情报或当期定点核验进展卡片（如今日新唤醒的闪迪 UBS HBF 定点核验、AWS re:Invent 存力追踪或韩美 KRX 核验等）。\n"
-            f"严格按以下 JSON 数组格式输出（不要输出任何 Markdown 代码块标记以外的多余解释）：\n"
+            f"你是顶尖半导体、存储与 AI 算力基础设施首席情报核验官。当前巡检批次为北京时间 {target_date} {batch_slot} (UTC+8)。\n\n"
+            f"=== 采编宪法核心准则 ===\n{constitution_md}\n\n"
+            f"=== 已入库近期情报（严禁重复收录相同旧闻或同一URL无实质变化的报道） ===\n"
+            f"{json.dumps(existing_recent, ensure_ascii=False)}\n\n"
+            f"=== 当期激活及反向唤醒的核查基线与防错红线 ===\n"
+            f"{json.dumps(compact_guardrails, ensure_ascii=False)}\n\n"
+            f"=== 本批次直连预抓与四轨全网深度检索原始线索 ===\n"
+            f"{combined_clues}\n\n"
+            f"=== 终审入库铁律（弹性配额 0~10 条，全面覆盖、独立拆条、宁缺毋滥） ===\n"
+            f"1. **全面性与独立拆条**：请通盘审视全部四轨线索，凡属过去 24~36 小时内新披露或相比既有基线有实质增量进展的高价值情报（覆盖供给报价、BaseDie封测、前沿器件、算力存力传导、设备订单招标、关键人事、标准关税及激活窗口专题），必须**全部独立成卡收录（弹性产出 0~10 条，严禁把多件独立大事压缩丢弃，也严禁将不同公司/不同突破混塞进同一张卡片）**。\n"
+            f"2. **拒绝凑数**：若所有线索均为已收录历史旧闻的二手重复转述且无任何新数字/新状态，允许输出空数组 `[]`。\n"
+            f"3. **事实隔离与存力传导**：算力芯片动态必须注明存力参数（未披露须在事实末句写明原件未披露对应存储明细）；规划指引与已装机实绩严格分离。\n"
+            f"4. **严格输出纯 JSON 数组**（格式如下，勿输出多余解释文本）：\n"
             f"{json.dumps(schema_example, ensure_ascii=False, indent=2)}"
         )
 
-        print(f"   ▶ [Step 4.2] 正在执行 Tier-2 ({tier2_model} | {tier2_level}) 基线增量比对与卡片生成 (限时 85s)...", flush=True)
-        tier2_resp = call_gemini_with_timeout(
+        print(f"   ▶ [Stage 2] 正在执行 Tier-2 ({tier2_model} | {tier2_level}) 采编宪法终审与多维拆条生成 (限时 110s)...", flush=True)
+        tier2_resp, t2_used = call_gemini_with_timeout(
             client=client,
             types_module=types,
+            tier_key="Tier-2",
             primary_model=tier2_model,
             thinking_level=tier2_level,
             contents=verify_prompt,
             use_search=False,
             json_output=True,
-            timeout_sec=85
+            timeout_sec=110
         )
+        patrol_diag["tier2_model_used"] = t2_used
 
         raw_json_text = (tier2_resp.text or "[]").strip()
         parsed_data = extract_json_payload(raw_json_text)
@@ -591,24 +992,47 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, t
         else:
             new_items = []
 
-        existing_titles_set = {c["title"] for c in current_dashboard["clusters"]}
+        existing_title_fps = {normalize_title_fingerprint(c["title"]) for c in current_dashboard["clusters"]}
+        existing_urls = {
+            normalize_url_for_dedup((c.get("legacy_15_fields") or {}).get("url", ""))
+            for c in current_dashboard["clusters"]
+        }
+        existing_urls.discard("")
         existing_ids_set = {c["item_id"] for c in current_dashboard["clusters"]}
+
         added = 0
         for idx, item in enumerate(reversed(new_items), start=1):
             if isinstance(item, dict) and item.get("title"):
                 norm_item = normalize_cluster_item(item, target_date, batch_slot, idx, vault_filter)
-                if norm_item["title"] not in existing_titles_set:
-                    while norm_item["item_id"] in existing_ids_set:
-                        norm_item["item_id"] = f"{norm_item['item_id']}-{added + 1}"
-                    current_dashboard["clusters"].insert(0, norm_item)
-                    existing_titles_set.add(norm_item["title"])
-                    existing_ids_set.add(norm_item["item_id"])
-                    added += 1
+                t_fp = normalize_title_fingerprint(norm_item["title"])
+                u_fp = normalize_url_for_dedup(norm_item["legacy_15_fields"]["url"])
 
-        print(f"✅ [LLM 终审完成] 本批次 ({target_date} {batch_slot}) 新增置顶入库 {added} 条核验情报簇！", flush=True)
+                if t_fp in existing_title_fps:
+                    continue
+                if u_fp and u_fp in existing_urls:
+                    continue
+
+                while norm_item["item_id"] in existing_ids_set:
+                    norm_item["item_id"] = f"{norm_item['item_id']}-{added + 1}"
+
+                current_dashboard["clusters"].insert(0, norm_item)
+                existing_title_fps.add(t_fp)
+                if u_fp:
+                    existing_urls.add(u_fp)
+                existing_ids_set.add(norm_item["item_id"])
+                added += 1
+
+        patrol_diag["mode"] = "ACTIVE_4TRACK_PATROL"
+        patrol_diag["added_clusters_count"] = added
+        patrol_diag["note"] = f"四轨全景巡检完成，新增入库 {added} 条独立情报簇"
+        print(f"✅ [LLM 四轨终审完成] 本批次 ({target_date} {batch_slot}) 新增置顶入库 {added} 条核验情报簇！", flush=True)
         current_dashboard["meta"]["api_key_status"] = "ACTIVE_KEY_CONFIGURED"
+        current_dashboard["meta"]["last_patrol_status"] = patrol_diag
     except Exception as e:
-        print(f"⚠️ [LLM 调用异常安全回退] {e}，已自动回退至既有核验基线数据。", flush=True)
+        patrol_diag["mode"] = "ERROR_FALLBACK"
+        patrol_diag["note"] = f"调用异常安全回退: {str(e)[:160]}"
+        current_dashboard["meta"]["last_patrol_status"] = patrol_diag
+        print(f"⚠️ [LLM 调用异常安全回退] {e}，已自动保留既有核验基线数据。", flush=True)
 
     return current_dashboard
 
@@ -616,12 +1040,13 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, t
 def export_15_fields_markdown(dashboard_data: dict, target_date: str, batch_slot: str) -> Path:
     clusters = dashboard_data.get("clusters", [])
     lines = [
-        f"<!-- 采集窗口：{target_date} {batch_slot} (北京时间) | 活跃基线：{dashboard_data['meta']['token_stats']['active_baselines_count']}项 | 条目数：{len(clusters)} -->",
+        f"<!-- 采集窗口：{target_date} {batch_slot} (北京时间) | 活跃基线：{dashboard_data['meta']['token_stats']['active_baselines_count']}项 | 累计条目数：{len(clusters)} -->",
         ""
     ]
     for c in clusters:
         f15 = c["legacy_15_fields"]
         lines.append(f"## 标题：{c['title']}")
+        lines.append(f"- 抓取入库日：{c.get('captured_date', f15['disclosure_date'])}")
         lines.append(f"- 小类：{f15['subcategory']}")
         lines.append(f"- 信息形态：{f15['info_form']}")
         lines.append(f"- 信息类型：{f15['info_type']}")
@@ -652,7 +1077,7 @@ def export_15_fields_markdown(dashboard_data: dict, target_date: str, batch_slot
 
 def main():
     default_date_utc8 = datetime.now(UTC8).strftime("%Y-%m-%d")
-    parser = argparse.ArgumentParser(description="算存一体·半导体情报监控中枢 每日定时巡检引擎")
+    parser = argparse.ArgumentParser(description="算存一体·半导体情报监控中枢 每日四轨全景巡检引擎")
     parser.add_argument("--date", type=str, default=default_date_utc8, help="巡检基准日期 YYYY-MM-DD (默认当前北京时间)")
     parser.add_argument("--batch", type=str, default="08:00", choices=["08:00", "17:00", "ALL"], help="巡检批次")
     parser.add_argument("--override-plan-a", type=str, default=None, help="临时覆盖 plan_a_enabled (true/false)")
@@ -669,17 +1094,25 @@ def main():
     saved_ratio = f"{(len(dormant_bls) / max(1, len(active_bls) + len(dormant_bls))) * 100:.1f}%"
 
     print("=" * 78, flush=True)
-    print(f"🚀 【算存一体·云端巡检引擎启动】批次: {args.date} {args.batch} (北京时间 UTC+8)", flush=True)
+    print(f"🚀 【算存一体·四轨全景巡检引擎启动】批次: {args.date} {args.batch} (北京时间 UTC+8)", flush=True)
     print(f"🔗 目标仓库: {state['github_owner']}/{state['github_repo']}", flush=True)
     print(f"🟢 方案A总开关: 开启 (plan_a_enabled = True)", flush=True)
-    print(f"🔑 API Key 状态: {'已配置 (正式调用 Gemini 4 引擎)' if api_key else '未填入 (自动启用 Dry-Run 0-Token 安全预演)'}", flush=True)
-    print(f"🎯 动态基线唤醒: 🟢 激活 {len(active_bls)} 项 | ⚪ 休眠 {len(dormant_bls)} 项 (节省背景上下文 {saved_ratio})", flush=True)
+    print(f"🔑 API Key 状态: {'已配置 (启动直连预抓 + 四轨并发深搜)' if api_key else '未填入 (自动启用 Dry-Run 0-Token 安全预演)'}", flush=True)
+    print(f"🎯 动态基线初筛唤醒: 🟢 激活 {len(active_bls)} 项 | ⚪ 休眠 {len(dormant_bls)} 项 (节省背景上下文 {saved_ratio})", flush=True)
     print("-" * 78, flush=True)
 
     vault_filter = SmartDocumentVaultFilter(state.get("document_vault_policy", {}))
-    dashboard_data = run_llm_tiered_pipeline(api_key, state, active_bls, args.date, args.batch, vault_filter)
+    dashboard_data = run_llm_tiered_pipeline(
+        api_key=api_key,
+        state=state,
+        active_baselines=active_bls,
+        dormant_baselines=dormant_bls,
+        target_date=args.date,
+        batch_slot=args.batch,
+        vault_filter=vault_filter
+    )
 
-    dashboard_data["meta"]["version"] = state.get("version", "3.2.0-Gemini4-Production")
+    dashboard_data["meta"]["version"] = "4.1.0-Gemini4-FullSpectrum"
     dashboard_data["meta"]["current_date"] = args.date
     dashboard_data["meta"]["last_updated_utc8"] = f"{args.date} {args.batch} (UTC+8)"
     dashboard_data["meta"]["token_stats"]["active_baselines_count"] = len(active_bls)

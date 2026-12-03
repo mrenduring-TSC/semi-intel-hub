@@ -1,7 +1,7 @@
 {
   "meta": {
     "system_name": "算存一体 · 全球半导体与存储高价值情报联动监控中枢",
-    "version": "3.2.0-Gemini4-Production",
+    "version": "4.1.0-Gemini4-FullSpectrum",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-03",
@@ -15,6 +15,18 @@
       "active_baselines_count": 12,
       "dormant_baselines_count": 9,
       "saved_context_ratio": "42.9%"
+    },
+    "last_patrol_status": {
+      "run_time_utc8": "2026-12-03 08:00 (UTC+8)",
+      "mode": "READY_V4_4TRACK",
+      "direct_sources_probed": 17,
+      "direct_items_fetched": 0,
+      "tracks_succeeded": "4/4 (待触发)",
+      "tier1_model_used": "gemini-4-neon (含实盘兜底链)",
+      "tier2_model_used": "gemini-4-neon (含实盘兜底链)",
+      "retro_woken_baselines": 0,
+      "added_clusters_count": 0,
+      "note": "V4.1 四轨全景引擎已部署就绪，下次 17:00 批次或手动触发 Actions 即刻写入实盘遥测"
     }
   },
   "clusters": [
@@ -142,7 +154,9 @@
         "future_milestones": "2027-02-18: ISSCC 2027 Paper 22.6全文披露; 2027Q1: 昇腾960DT目标可用; 2027Q3: 昇腾960PR目标就绪",
         "confidence_level": "高",
         "confidence_basis": "华为官方架构白皮书原件与ISSCC 2027官方议程交叉核实（评级：A级）"
-      }
+      },
+      "captured_date": "2026-12-02",
+      "captured_at_utc8": "2026-12-02 08:00"
     },
     {
       "item_id": "INTEL-20261202-AM-002",
@@ -265,7 +279,9 @@
         "future_milestones": "2026-12-18: 美光FY27Q1电话会; 2027-02-26: 海力士Solidigm美国厂续披露窗口",
         "confidence_level": "高",
         "confidence_basis": "SEC Form 6-K法定公告与美光官方投资者会议一手实录（评级：S级）"
-      }
+      },
+      "captured_date": "2026-12-02",
+      "captured_at_utc8": "2026-12-02 08:00"
     },
     {
       "item_id": "INTEL-20261202-AM-003",
@@ -371,7 +387,9 @@
         "future_milestones": "2026-12-03~07: 闪迪UBS会议复核HBF; 2027-03: XL-FLASH Gen3评估芯片; 2027底: GP2 SSD送样",
         "confidence_level": "高",
         "confidence_basis": "铠侠官方两份独立新闻公报交叉比对（评级：S级）"
-      }
+      },
+      "captured_date": "2026-12-02",
+      "captured_at_utc8": "2026-12-02 08:00"
     },
     {
       "item_id": "INTEL-20261202-AM-004",
@@ -458,7 +476,9 @@
         "future_milestones": "持续跟踪三星新设逻辑开发团队正式汇报线与HBM4流片良率进展",
         "confidence_level": "高",
         "confidence_basis": "原厂官方人事通告与官方招聘系统R262558原件核实（评级：A级）"
-      }
+      },
+      "captured_date": "2026-12-02",
+      "captured_at_utc8": "2026-12-02 08:00"
     },
     {
       "item_id": "INTEL-20261202-PM-001",
@@ -562,7 +582,9 @@
         "future_milestones": "2026-12-01~05: 核查KRX最新公告; 2027H1: 媒体引述第7工厂预计完工期",
         "confidence_level": "中",
         "confidence_basis": "交易所历史法定公告与媒体近期完工报道存在口径差异，正处定点核验期（评级：B级）"
-      }
+      },
+      "captured_date": "2026-12-02",
+      "captured_at_utc8": "2026-12-02 17:00"
     },
     {
       "item_id": "INTEL-20261202-PM-002",
@@ -646,7 +668,9 @@
         "future_milestones": "2026-12-04~06: AWS re:Invent核查; 2026-12-27~2027-01-08: FugakuNEXT存储选型核查; 2027H2: Trainium4目标推出",
         "confidence_level": "高",
         "confidence_basis": "AWS与Google官方新闻稿及技术博客一手数据（评级：A级）"
-      }
+      },
+      "captured_date": "2026-12-02",
+      "captured_at_utc8": "2026-12-02 17:00"
     },
     {
       "item_id": "INTEL-20261202-PM-003",
@@ -740,7 +764,9 @@
         "future_milestones": "2027-01-05: USTR韩国301评议截止; 2027-01-25 23:00: USTR听证会",
         "confidence_level": "高",
         "confidence_basis": "WSTS官方统计公报、TrendForce一手研报与USTR官方PDF原件（评级：S级）"
-      }
+      },
+      "captured_date": "2026-12-02",
+      "captured_at_utc8": "2026-12-02 17:00"
     }
   ],
   "fab_state_machine": [
