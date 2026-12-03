@@ -1,64 +1,133 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="newsprint">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>算存一体 · 全球半导体与存储高价值情报联动监控中枢 V3.2</title>
+  <title>算存一体 · 全球半导体与存储高价值情报联动监控中枢</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-primary: #f6f5f1;
-      --bg-card: #ffffff;
-      --bg-subtle: #efede6;
-      --text-fact: #141413;
-      --text-secondary: #4a4843;
-      --text-muted: #78756e;
-      --border-color: #dcd8ce;
-      --color-plan-bg: #eef4fc;
-      --color-plan-text: #154580;
-      --color-plan-border: #b8d0f2;
-      --color-insight-bg: #f4effc;
-      --color-insight-text: #4b1d8f;
-      --color-insight-border: #cbb5f0;
-      --color-deep-bg: #fff3ef;
-      --color-deep-text: #9e2a0e;
-      --color-deep-border: #f2b7a5;
-      --color-ok-bg: #eaf7ef;
-      --color-ok-text: #136535;
-      --color-ok-border: #a3dfb9;
-      --color-warn-bg: #fef7e6;
-      --color-warn-text: #8f5600;
-      --color-warn-border: #f5d487;
-      --accent-primary: #1a365d;
-      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
-      --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    /* ==========================================================================
+       1. EDITORIAL DESIGN TOKENS & 5 PAPER THEMES (FOLIO-INSPIRED SWISS SYSTEM)
+       ========================================================================== */
+    :root,
+    [data-theme="newsprint"] {
+      --paper: #f2efe9;
+      --paper-raised: #faf8f4;
+      --paper-sunken: #e7e2d8;
+      --ink: #161514;
+      --ink-2: #36332e;
+      --ink-3: #6e6960;
+      --rule: #cfc9bc;
+      --band: #161514;
+      --band-ink: #faf8f4;
+      --band-muted: rgba(250, 248, 244, 0.62);
+      --band-rule: rgba(250, 248, 244, 0.24);
+      --accent: #1f4b8f;
+      --accent-soft: rgba(31, 75, 143, 0.08);
+      --signal: #b8321a;
+      --signal-soft: rgba(184, 50, 26, 0.07);
+      --ok: #19613b;
+      --ok-soft: rgba(25, 97, 59, 0.08);
+      --hatch-line: rgba(22, 21, 20, 0.09);
+      --accent-hatch: rgba(31, 75, 143, 0.14);
     }
 
-    body.dark-mode {
-      --bg-primary: #0d1117;
-      --bg-card: #161b22;
-      --bg-subtle: #21262d;
-      --text-fact: #e6edf3;
-      --text-secondary: #b1bac4;
-      --text-muted: #8b949e;
-      --border-color: #30363d;
-      --color-plan-bg: #112239;
-      --color-plan-text: #79c0ff;
-      --color-plan-border: #1f477a;
-      --color-insight-bg: #231836;
-      --color-insight-text: #d2a8ff;
-      --color-insight-border: #4e3178;
-      --color-deep-bg: #331814;
-      --color-deep-text: #ffa198;
-      --color-deep-border: #7a2d23;
-      --color-ok-bg: #0f291a;
-      --color-ok-text: #56d364;
-      --color-ok-border: #235c36;
-      --color-warn-bg: #2e2109;
-      --color-warn-text: #e3b341;
-      --color-warn-border: #6e4e10;
-      --accent-primary: #58a6ff;
-      --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
-      --shadow-md: 0 4px 14px rgba(0,0,0,0.6);
+    [data-theme="lavender"] {
+      --paper: #e8e6ef;
+      --paper-raised: #f5f4fa;
+      --paper-sunken: #dddbe7;
+      --ink: #121116;
+      --ink-2: #32303d;
+      --ink-3: #686478;
+      --rule: #beb9cc;
+      --band: #5f43f2;
+      --band-ink: #ffffff;
+      --band-muted: rgba(255, 255, 255, 0.72);
+      --band-rule: rgba(255, 255, 255, 0.28);
+      --accent: #5236e5;
+      --accent-soft: rgba(82, 54, 229, 0.08);
+      --signal: #d93d20;
+      --signal-soft: rgba(217, 61, 32, 0.08);
+      --ok: #17663e;
+      --ok-soft: rgba(23, 102, 62, 0.08);
+      --hatch-line: rgba(18, 17, 22, 0.09);
+      --accent-hatch: rgba(82, 54, 229, 0.15);
+    }
+
+    [data-theme="swiss"] {
+      --paper: #f3f3f1;
+      --paper-raised: #ffffff;
+      --paper-sunken: #e6e6e3;
+      --ink: #101010;
+      --ink-2: #2d2d2d;
+      --ink-3: #696969;
+      --rule: #cfcfcc;
+      --band: #c8191e;
+      --band-ink: #ffffff;
+      --band-muted: rgba(255, 255, 255, 0.75);
+      --band-rule: rgba(255, 255, 255, 0.3);
+      --accent: #1746c7;
+      --accent-soft: rgba(23, 70, 199, 0.07);
+      --signal: #c8191e;
+      --signal-soft: rgba(200, 25, 30, 0.07);
+      --ok: #146138;
+      --ok-soft: rgba(20, 97, 56, 0.07);
+      --hatch-line: rgba(16, 16, 16, 0.08);
+      --accent-hatch: rgba(23, 70, 199, 0.14);
+    }
+
+    [data-theme="forest"] {
+      --paper: #eae6d7;
+      --paper-raised: #f5f2e7;
+      --paper-sunken: #ded9c8;
+      --ink: #161f18;
+      --ink-2: #313c34;
+      --ink-3: #646f67;
+      --rule: #c2beb0;
+      --band: #203c2a;
+      --band-ink: #f5f2e7;
+      --band-muted: rgba(245, 242, 231, 0.68);
+      --band-rule: rgba(245, 242, 231, 0.25);
+      --accent: #265d3a;
+      --accent-soft: rgba(38, 93, 58, 0.09);
+      --signal: #9e4314;
+      --signal-soft: rgba(158, 67, 20, 0.08);
+      --ok: #1f5c35;
+      --ok-soft: rgba(31, 92, 53, 0.09);
+      --hatch-line: rgba(22, 31, 24, 0.09);
+      --accent-hatch: rgba(38, 93, 58, 0.15);
+    }
+
+    [data-theme="night"] {
+      --paper: #121317;
+      --paper-raised: #1a1c23;
+      --paper-sunken: #22252f;
+      --ink: #eceaf2;
+      --ink-2: #c5c3cf;
+      --ink-3: #888696;
+      --rule: #323542;
+      --band: #ebb444;
+      --band-ink: #121317;
+      --band-muted: rgba(18, 19, 23, 0.68);
+      --band-rule: rgba(18, 19, 23, 0.25);
+      --accent: #8ca6ff;
+      --accent-soft: rgba(140, 166, 255, 0.11);
+      --signal: #ff7a5c;
+      --signal-soft: rgba(255, 122, 92, 0.11);
+      --ok: #55cb7e;
+      --ok-soft: rgba(85, 203, 126, 0.11);
+      --hatch-line: rgba(236, 234, 242, 0.08);
+      --accent-hatch: rgba(140, 166, 255, 0.18);
+    }
+
+    :root {
+      --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC", "Noto Sans CJK SC", "Microsoft YaHei UI", sans-serif;
+      --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --band-h: 42px;
+      --container-max: 1640px;
+      --outer-pad: clamp(16px, 2.4vw, 40px);
     }
 
     * {
@@ -67,717 +136,1627 @@
       padding: 0;
     }
 
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
     body {
-      font-family: 'Times New Roman', Times, 'KaiTi', 'STKaiti', '楷体', 'BiauKai', serif;
-      background-color: var(--bg-primary);
-      color: var(--text-fact);
+      font-family: var(--font-sans);
+      background-color: var(--paper);
+      color: var(--ink);
       line-height: 1.65;
-      font-size: 15.5px;
+      padding-top: var(--band-h);
+      min-height: 100vh;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
 
-    .top-header {
-      background: var(--bg-card);
-      border-bottom: 2px solid var(--border-color);
-      padding: 12px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: var(--shadow-sm);
+    .mono,
+    .num,
+    code,
+    pre,
+    .kpi-num,
+    .band-folio,
+    .pager-btn,
+    .meta-tag {
+      font-family: var(--font-mono);
+      font-variant-numeric: lining-nums tabular-nums;
     }
 
-    .header-row-1 {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .brand-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-title h1 {
-      font-size: 20px;
-      font-weight: bold;
-      letter-spacing: 0.5px;
-    }
-
-    .repo-badge {
-      font-size: 12.5px;
-      padding: 2px 8px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 4px;
-      color: var(--text-secondary);
+    a {
+      color: inherit;
       text-decoration: none;
     }
 
-    .engine-controls {
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+      border-radius: 0;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--rule);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--ink-3);
+    }
+
+    /* ==========================================================================
+       2. FIXED 42PX TOP MASTHEAD BAND (ZERO CLUTTER)
+       ========================================================================== */
+    .masthead-band {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--band-h);
+      background: var(--band);
+      color: var(--band-ink);
+      z-index: 300;
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 0 var(--outer-pad);
+      gap: 12px;
+      border-bottom: 1px solid var(--band-rule);
+    }
+
+    .band-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .band-folio {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
     }
 
-    .btn {
-      font-family: inherit;
-      font-size: 13.5px;
-      padding: 5px 11px;
-      border-radius: 6px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-fact);
+    .band-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--band-rule);
+      flex-shrink: 0;
+    }
+
+    .band-brand {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .band-repo-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--band-muted);
+      border-bottom: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .band-repo-link:hover {
+      color: var(--band-ink);
+      border-bottom-color: var(--band-ink);
+    }
+
+    .band-nav {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .band-section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--band-muted);
+      margin-right: 6px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .pager-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--band-muted);
+      height: 28px;
+      padding: 0 9px;
+      font-size: 12px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .pager-btn:hover {
+      color: var(--band-ink);
+      border-color: var(--band-rule);
+    }
+
+    .pager-btn .pager-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+
+    .pager-btn.active {
+      color: var(--band-ink);
+      font-weight: 600;
+    }
+
+    .pager-btn.active .pager-num {
+      background: var(--band-ink);
+      color: var(--band);
+    }
+
+    .band-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .band-status-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--band-muted);
+      display: inline-flex;
+      align-items: center;
       gap: 5px;
-      transition: all 0.15s ease;
-      font-weight: bold;
-      user-select: none;
+      cursor: pointer;
+      padding: 2px 6px;
+      border: 1px solid transparent;
+      background: transparent;
+    }
+    .band-status-pill:hover {
+      color: var(--band-ink);
+      border-color: var(--band-rule);
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-sm);
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4cd97b;
+      display: inline-block;
+    }
+    .status-dot.paused {
+      background: #ff6b57;
     }
 
-    .btn:active {
-      transform: translateY(0);
+    .band-btn {
+      height: 28px;
+      padding: 0 11px;
+      background: transparent;
+      color: var(--band-ink);
+      border: 1px solid var(--band-rule);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+      white-space: nowrap;
     }
 
-    .btn-plan-a-on {
-      background: var(--color-ok-bg);
-      color: var(--color-ok-text);
-      border-color: var(--color-ok-border);
+    .band-btn:hover,
+    .band-btn.is-open {
+      background: var(--band-ink);
+      color: var(--band);
+      border-color: var(--band-ink);
     }
 
-    .btn-plan-a-off {
-      background: var(--color-deep-bg);
-      color: var(--color-deep-text);
-      border-color: var(--color-deep-border);
+    @media (max-width: 1180px) {
+      .band-repo-link,
+      .band-section-label,
+      .band-status-pill {
+        display: none;
+      }
+      .pager-btn .pager-text {
+        display: none;
+      }
+      .pager-btn {
+        padding: 0 4px;
+      }
     }
 
-    .btn-api-dry {
-      background: var(--color-warn-bg);
-      color: var(--color-warn-text);
-      border-color: var(--color-warn-border);
+    @media (max-width: 680px) {
+      .band-brand {
+        display: none;
+      }
     }
 
-    .btn-api-ready {
-      background: var(--color-ok-bg);
-      color: var(--color-ok-text);
-      border-color: var(--color-ok-border);
+    /* ==========================================================================
+       3. EDITORIAL PUBLICATION HEADER & SEGMENTED FILTER BAR
+       ========================================================================== */
+    .shell-container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--outer-pad);
     }
 
-    .btn-plan-b {
-      background: var(--color-insight-bg);
-      color: var(--color-insight-text);
-      border-color: var(--color-insight-border);
+    .pub-masthead {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: end;
+      padding: 18px 0 14px;
+      border-bottom: 1px solid var(--ink);
     }
 
-    .btn-primary {
-      background: var(--color-plan-bg);
-      color: var(--color-plan-text);
-      border-color: var(--color-plan-border);
+    @media (max-width: 1024px) {
+      .pub-masthead {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
     }
 
-    .header-row-2 {
+    .pub-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pub-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .pub-title {
+      font-size: clamp(20px, 2vw, 26px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .pub-batch-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-left: 1px solid var(--rule);
+    }
+
+    .kpi-cell {
+      padding: 2px 14px;
+      border-right: 1px solid var(--rule);
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .kpi-cell:last-child {
+      border-right: none;
+    }
+    .kpi-cell:hover {
+      background: var(--paper-raised);
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .kpi-num {
+      font-size: clamp(22px, 2vw, 30px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .kpi-num.signal {
+      color: var(--signal);
+    }
+    .kpi-num.accent {
+      color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+        border-left: none;
+        border-top: 1px solid var(--rule);
+      }
+      .kpi-cell {
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--rule);
+      }
+    }
+
+    /* Filter Bar (Folio .seg-group shared 1px borders + solid inversion) */
+    .filter-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border-color);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
     }
 
-    .layout-switcher, .dimension-filters, .batch-switcher {
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      height: 30px;
+      padding: 0 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      background: transparent;
+      color: var(--ink-2);
+      border: 1px solid var(--ink);
+      margin: -1px 0 0 -1px;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+      white-space: nowrap;
+    }
+    .seg-btn:hover {
+      background: var(--paper-raised);
+      color: var(--ink);
+    }
+    .seg-btn.active {
+      background: var(--ink);
+      color: var(--paper-raised);
+      z-index: 2;
+    }
+
+    .filter-controls-right {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 10px;
     }
 
-    .tab-pill {
-      font-family: inherit;
+    .search-box-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .search-input {
+      height: 30px;
+      width: 220px;
+      padding: 0 26px 0 10px;
+      font-size: 12.5px;
+      background: var(--paper-raised);
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      outline: none;
+    }
+    .search-input::placeholder {
+      color: var(--ink-3);
+    }
+    .search-input:focus {
+      background: var(--paper-raised);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 6px;
+      background: none;
+      border: none;
+      font-family: var(--font-mono);
       font-size: 13px;
-      padding: 4px 10px;
-      border-radius: 5px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
+      color: var(--ink-3);
       cursor: pointer;
+      display: none;
+      padding: 2px;
+    }
+    .search-clear-btn.visible {
+      display: block;
     }
 
-    .tab-pill.active {
-      background: var(--text-fact);
-      color: var(--bg-card);
-      border-color: var(--text-fact);
-      font-weight: bold;
+    /* ==========================================================================
+       4. REUSABLE EDITORIAL BUTTONS, TAGS & TABLES
+       ========================================================================== */
+    .ed-btn {
+      height: 30px;
+      padding: 0 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      background: var(--paper-raised);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s ease, color 0.12s ease;
+      white-space: nowrap;
+    }
+    .ed-btn:hover {
+      background: var(--ink);
+      color: var(--paper-raised);
     }
 
-    .engine-banner {
-      margin: 12px 20px 0;
+    .ed-btn--solid {
+      background: var(--ink);
+      color: var(--paper-raised);
+    }
+    .ed-btn--solid:hover {
+      opacity: 0.86;
+    }
+
+    .ed-btn--accent {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .ed-btn--accent:hover {
+      background: var(--accent);
+      color: var(--paper-raised);
+    }
+
+    .ed-btn--signal {
+      border-color: var(--signal);
+      color: var(--signal);
+    }
+    .ed-btn--signal:hover {
+      background: var(--signal);
+      color: var(--paper-raised);
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 6px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      border: 1px solid var(--rule);
+      color: var(--ink-2);
+      background: transparent;
+      white-space: nowrap;
+    }
+
+    .meta-tag--grade-S {
+      border-color: var(--ok);
+      color: var(--ok);
+      background: var(--ok-soft);
+      font-weight: 600;
+    }
+    .meta-tag--grade-A {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    .meta-tag--grade-B {
+      border-color: var(--ink-3);
+      color: var(--ink-2);
+    }
+    .meta-tag--deep {
+      border-color: var(--signal);
+      color: var(--signal);
+      background: var(--signal-soft);
+      font-weight: 600;
+    }
+
+    /* Swiss Three-Line Editorial Table */
+    .swiss-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .swiss-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      font-size: 13.8px;
+    }
+
+    .swiss-table th {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--ink);
+      background: var(--paper);
+      white-space: nowrap;
+    }
+
+    .swiss-table td {
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+      line-height: 1.62;
+      color: var(--ink-2);
+    }
+
+    .swiss-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .swiss-table tbody tr:hover td {
+      background: var(--paper-raised);
+    }
+
+    /* ==========================================================================
+       5. VIEW 01: SPINED MASTER-DETAIL EDITORIAL READER (LAYOUT_SPLIT)
+       ========================================================================== */
+    .editorial-spread {
+      display: grid;
+      grid-template-columns: 37% 63%;
+      border-bottom: 1px solid var(--ink);
+      min-height: calc(100vh - 188px);
+    }
+
+    @media (max-width: 1040px) {
+      .editorial-spread {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+    }
+
+    .index-pane {
+      border-right: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 188px);
+      overflow-y: auto;
+    }
+
+    @media (max-width: 1040px) {
+      .index-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--ink);
+        max-height: 390px;
+      }
+    }
+
+    .index-pane-header {
       padding: 9px 14px;
-      border-radius: 6px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .index-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--rule);
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .index-item:hover {
+      background: var(--paper-raised);
+    }
+
+    .index-item.active {
+      background: var(--paper-raised);
+      border-left-color: var(--ink);
+    }
+
+    .index-item-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+
+    .index-item-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .index-folio-no {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin-right: 2px;
+    }
+    .index-item.active .index-folio-no {
+      color: var(--ink);
+    }
+
+    .index-item-date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+
+    .index-item-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .index-item-excerpt {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-3);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Right Reading Sheet */
+    .article-pane {
+      background: var(--paper-raised);
+      padding: 28px clamp(20px, 3vw, 44px) 44px;
+      max-height: calc(100vh - 188px);
+      overflow-y: auto;
+    }
+
+    @media (max-width: 1040px) {
+      .article-pane {
+        max-height: none;
+      }
+    }
+
+    .article-inner {
+      max-width: 920px;
+    }
+
+    .article-kicker-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      font-size: 13.5px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 16px;
     }
 
-    .legend-bar {
+    .article-title {
+      font-size: clamp(21px, 2vw, 27px);
+      font-weight: 600;
+      line-height: 1.34;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    /* Chief Insight Lede (Editorial Pull-Block) */
+    .insight-lede-block {
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: 15px 0 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13px;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .legend-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 1px 7px;
-      border-radius: 4px;
-      font-weight: bold;
+    .insight-lede-text {
+      font-size: 16.5px;
+      font-weight: 500;
+      line-height: 1.68;
+      color: var(--ink);
     }
 
-    .main-container {
-      padding: 14px 20px 40px;
-      max-width: 1680px;
-      margin: 0 auto;
+    /* Fact vs Guidance Sections */
+    .editorial-section {
+      margin-bottom: 26px;
     }
 
-    .split-layout {
+    .numbered-list {
+      list-style: none;
+      border-top: 1px solid var(--rule);
+    }
+
+    .numbered-list li {
       display: grid;
-      grid-template-columns: 37% 63%;
-      gap: 16px;
-      align-items: start;
+      grid-template-columns: 32px 1fr;
+      gap: 8px;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 15px;
+      line-height: 1.74;
+      color: var(--ink-2);
     }
 
-    @media (max-width: 1100px) {
-      .split-layout {
+    .numbered-list .item-no {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+      padding-top: 3px;
+    }
+
+    /* Guardrail Redline Strip */
+    .guardrail-strip {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--signal);
+      background: var(--signal-soft);
+    }
+
+    .guardrail-strip .section-kicker {
+      color: var(--signal);
+      margin-bottom: 4px;
+    }
+
+    .guardrail-text {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Planned / Guidance Block with Folio Diagonal Hatch Header */
+    .guidance-block {
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--accent);
+      background: var(--paper);
+      padding: 14px 18px;
+      margin-bottom: 26px;
+    }
+
+    .guidance-hatch-bar {
+      height: 6px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--accent-hatch),
+        var(--accent-hatch) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+      margin-bottom: 10px;
+    }
+
+    .guidance-block .section-kicker {
+      color: var(--accent);
+    }
+
+    /* Deep Research Ticket Inline Frame */
+    .ticket-frame {
+      border: 1px solid var(--signal);
+      background: var(--paper);
+      padding: 16px 18px;
+      margin-bottom: 26px;
+    }
+
+    .ticket-frame .section-kicker {
+      color: var(--signal);
+    }
+
+    .ticket-question {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.55;
+    }
+
+    .ticket-checklist {
+      list-style: none;
+      margin-bottom: 12px;
+    }
+
+    .ticket-checklist li {
+      font-size: 14px;
+      color: var(--ink-2);
+      padding: 4px 0;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .ticket-box-glyph {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--signal);
+      flex-shrink: 0;
+    }
+
+    /* Delta Comparison Grid + Lifecycle Track */
+    .delta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .delta-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .left-nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: calc(100vh - 165px);
-      overflow-y: auto;
-      padding-right: 4px;
+    .delta-col {
+      padding: 12px 14px 12px 0;
     }
-
-    .nav-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-color);
-      border-radius: 8px;
-      padding: 12px 14px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+    .delta-col + .delta-col {
+      border-left: 1px solid var(--rule);
+      padding-left: 16px;
+      padding-right: 0;
     }
-
-    .nav-card:hover {
-      border-color: var(--accent-primary);
-    }
-
-    .nav-card.active {
-      border: 2px solid var(--accent-primary);
-      box-shadow: var(--shadow-md);
-      background: var(--color-plan-bg);
-    }
-
-    .card-meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 6px;
-      font-size: 12.5px;
-    }
-
-    .badge {
-      padding: 1px 7px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: bold;
-      border: 1px solid transparent;
-    }
-
-    .badge-grade-S { background: #136535; color: #fff; }
-    .badge-grade-A { background: #154580; color: #fff; }
-    .badge-grade-B { background: #8f5600; color: #fff; }
-    .badge-dim { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border-color); }
-    .badge-deep { background: var(--color-deep-bg); color: var(--color-deep-text); border-color: var(--color-deep-border); }
-
-    .nav-card-title {
-      font-size: 15.5px;
-      font-weight: bold;
-      margin-bottom: 6px;
-      color: var(--text-fact);
-    }
-
-    .nav-card-insight {
-      font-size: 13.5px;
-      padding: 6px 9px;
-      border-radius: 5px;
-      background: var(--color-insight-bg);
-      color: var(--color-insight-text);
-      border-left: 3px solid var(--color-insight-border);
-    }
-
-    .right-detail-pane {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-color);
-      border-radius: 8px;
-      padding: 18px 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .detail-header {
-      border-bottom: 1.5px solid var(--border-color);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-
-    .detail-title {
-      font-size: 20px;
-      font-weight: bold;
-      margin: 8px 0;
-    }
-
-    .insight-hero-box {
-      background: var(--color-insight-bg);
-      color: var(--color-insight-text);
-      border: 1.5px solid var(--color-insight-border);
-      border-left: 5px solid #6b2bd9;
-      padding: 12px 15px;
-      border-radius: 6px;
-      margin-bottom: 16px;
-    }
-
-    .section-block {
-      margin-bottom: 16px;
-      padding: 12px 15px;
-      border-radius: 6px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-    }
-
-    .section-block h3 {
-      font-size: 15.5px;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .fact-list, .plan-list {
-      padding-left: 18px;
-    }
-
-    .fact-list li {
-      color: var(--text-fact);
-      margin-bottom: 6px;
-    }
-
-    .plan-block {
-      background: var(--color-plan-bg);
-      border-color: var(--color-plan-border);
-      color: var(--color-plan-text);
-    }
-
-    .plan-list li {
-      color: var(--color-plan-text);
-      margin-bottom: 6px;
-    }
-
-    .deep-block {
-      background: var(--color-deep-bg);
-      border: 1.5px solid var(--color-deep-border);
-      color: var(--color-deep-text);
-    }
-
-    .guardrail-box {
-      background: var(--color-warn-bg);
-      border: 1px solid var(--color-warn-border);
-      color: var(--color-warn-text);
-      padding: 9px 12px;
-      border-radius: 5px;
-      margin-top: 8px;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    .matrix-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 13.8px;
-    }
-
-    .matrix-table th, .matrix-table td {
-      border: 1px solid var(--border-color);
-      padding: 8px 10px;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    .matrix-table th {
-      background: var(--bg-subtle);
-      font-weight: bold;
-    }
-
-    .timeline-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .timeline-node {
-      flex: 1;
-      min-width: 170px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-size: 13px;
-    }
-
-    .vault-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 6px;
-      border: 1.5px solid var(--border-color);
-      background: var(--bg-subtle);
-      margin-top: 12px;
-    }
-
-    .swimlane-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
-    }
-
-    @media (max-width: 1200px) {
-      .swimlane-grid {
-        grid-template-columns: repeat(2, 1fr);
+    @media (max-width: 720px) {
+      .delta-col + .delta-col {
+        border-left: none;
+        border-top: 1px solid var(--rule);
+        padding-left: 0;
       }
     }
 
-    .swimlane-col {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 10px;
-    }
-
-    .swimlane-col h3 {
-      font-size: 15px;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-      border-bottom: 2px solid var(--border-color);
-      text-align: center;
-    }
-
-    .lane-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-color);
-      border-radius: 6px;
-      padding: 10px;
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
-
-    .lane-card.highlighted {
-      border: 2px solid #9e2a0e;
-      box-shadow: 0 0 0 3px rgba(158,42,14,0.18);
-    }
-
-    .stage-track {
+    .timeline-strip {
       display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 4px;
-      margin: 8px 0;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      border: 1px solid var(--rule);
+      background: var(--paper);
     }
 
-    .stage-cell {
-      padding: 4px 6px;
+    .timeline-step {
+      padding: 10px 12px;
+      border-right: 1px solid var(--rule);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .timeline-step:last-child {
+      border-right: none;
+    }
+
+    .timeline-step-head {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    /* Cross-domain links & Vault Bar */
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 14px;
+    }
+
+    .vault-strip {
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .spec-15-grid {
+      display: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      margin-top: 12px;
+      font-size: 13.2px;
+    }
+    .spec-15-grid.open {
+      display: grid;
+    }
+    @media (max-width: 680px) {
+      .spec-15-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .spec-cell {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      gap: 8px;
+    }
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-3);
+      min-width: 82px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. VIEW 02 (FAB MATRIX), VIEW 03 (WAR ROOM), VIEW 04 (SWIMLANE), VIEW 05 (BASELINES)
+       ========================================================================== */
+    .full-view-section {
+      padding: 22px 0 56px;
+    }
+
+    .view-intro-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .view-h2 {
+      font-size: clamp(20px, 2vw, 26px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .view-desc {
+      font-size: 14px;
+      color: var(--ink-3);
+      max-width: 78ch;
+      margin-top: 4px;
+    }
+
+    /* View 02: Fab 8-Stage Geometric State Machine */
+    .fab-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      vertical-align: -1px;
+      margin-right: 5px;
+      border: 1px solid var(--ink);
+    }
+    .legend-swatch.reached {
+      background: var(--ink);
+    }
+    .legend-swatch.current {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .legend-swatch.planned {
+      background: repeating-linear-gradient(-45deg, var(--hatch-line), var(--hatch-line) 2px, transparent 2px, transparent 5px);
+    }
+    .legend-swatch.falsified {
+      background: var(--signal);
+      border-color: var(--signal);
+    }
+
+    .fab-row-card {
+      border-bottom: 1px solid var(--ink);
+      padding: 18px 0;
+    }
+
+    .fab-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .fab-stage-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      border: 1px solid var(--ink);
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .fab-stage-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .fab-stage-cell {
+      padding: 8px 8px;
+      border-right: 1px solid var(--rule);
+      font-family: var(--font-mono);
       font-size: 11.5px;
       text-align: center;
-      border-radius: 3px;
-      background: var(--bg-subtle);
-      color: var(--text-muted);
-      border: 1px solid var(--border-color);
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--hatch-line),
+        var(--hatch-line) 3px,
+        transparent 3px,
+        transparent 7px
+      );
+      color: var(--ink-3);
+    }
+    .fab-stage-cell:last-child {
+      border-right: none;
     }
 
-    .stage-cell.reached {
-      background: var(--color-ok-bg);
-      color: var(--color-ok-text);
-      border-color: var(--color-ok-border);
-      font-weight: bold;
+    .fab-stage-cell.is-reached {
+      background: var(--ink);
+      color: var(--paper-raised);
+      border-right-color: var(--paper-sunken);
+      font-weight: 500;
     }
 
-    .stage-cell.current {
-      background: var(--color-plan-bg);
-      color: var(--color-plan-text);
-      border: 1.5px solid var(--color-plan-text);
-      font-weight: bold;
+    .fab-stage-cell.is-current {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
     }
 
-    .stage-cell.falsified {
-      background: var(--color-deep-bg);
-      color: var(--color-deep-text);
-      border-color: var(--color-deep-border);
-      font-weight: bold;
+    .fab-stage-cell.is-falsified {
+      background: var(--signal);
+      color: #ffffff;
+      font-weight: 600;
     }
 
+    /* View 03: Deep Research War Room Grid */
+    .warroom-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 980px) {
+      .warroom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .warroom-card {
+      background: var(--paper-raised);
+      border: 1px solid var(--ink);
+      border-top: 3px solid var(--signal);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* View 04: 5-Column Architectural Swimlane */
+    .swimlane-board {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid var(--ink);
+      border-left: 1px solid var(--ink);
+    }
+
+    @media (max-width: 1200px) {
+      .swimlane-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 680px) {
+      .swimlane-board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .swimlane-column {
+      border-right: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .swimlane-col-head {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--ink);
+      background: var(--paper-sunken);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .swimlane-col-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .swim-node {
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+      padding: 12px 13px;
+      cursor: pointer;
+      transition: opacity 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+    .swim-node:hover {
+      border-color: var(--ink);
+    }
+    .swim-node.is-linked {
+      border: 2px solid var(--signal);
+      background: var(--paper-raised);
+    }
+    .swim-node.is-dim {
+      opacity: 0.36;
+    }
+
+    /* ==========================================================================
+       7. SLIDE-OVER RIGHT CONTROL DRAWER (420PX FOLIO CONTROL PANEL) & PLAN-B MODAL
+       ========================================================================== */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 12, 14, 0.42);
+      z-index: 350;
+    }
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .control-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(430px, 100vw);
+      background: var(--paper-raised);
+      color: var(--ink);
+      border-left: 1px solid var(--ink);
+      z-index: 400;
+      transform: translateX(100%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+    .control-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-band {
+      height: var(--band-h);
+      background: var(--band);
+      color: var(--band-ink);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .drawer-body {
+      padding: 18px 20px 28px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .drawer-section {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .drawer-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    /* Theme Radio Cards with Mini Wireframe SVG */
+    .theme-option {
+      display: grid;
+      grid-template-columns: 64px 1fr 18px;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--rule);
+      cursor: pointer;
+    }
+    .theme-option:last-child {
+      border-bottom: none;
+    }
+
+    .theme-swatch-svg {
+      width: 64px;
+      height: 42px;
+      border: 1px solid var(--ink);
+      display: block;
+    }
+
+    .theme-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .theme-desc {
+      font-size: 12px;
+      color: var(--ink-3);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .theme-check {
+      width: 13px;
+      height: 13px;
+      border: 1px solid var(--ink);
+      display: inline-block;
+    }
+    .theme-option.active .theme-check {
+      background: var(--ink);
+    }
+
+    /* Plan B Wide Modal */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 200;
+      background: rgba(12, 12, 14, 0.55);
+      z-index: 450;
       justify-content: center;
       align-items: center;
       padding: 20px;
     }
-
     .modal-backdrop.open {
       display: flex;
     }
 
-    .modal-box {
-      background: var(--bg-card);
-      color: var(--text-fact);
-      border: 1.5px solid var(--border-color);
-      border-radius: 10px;
+    .modal-sheet {
+      background: var(--paper-raised);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
       max-width: 820px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 20px 24px;
-      box-shadow: var(--shadow-md);
+      padding: 22px 26px;
     }
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-    }
-
-    textarea.code-input, input.text-input {
+    .field-input,
+    .code-textarea {
       width: 100%;
-      font-family: 'Times New Roman', monospace;
-      font-size: 13.5px;
-      padding: 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-subtle);
-      color: var(--text-fact);
-      margin: 8px 0;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      padding: 9px 11px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      outline: none;
     }
 
-    /* 状态切换浮动提示 Toast */
+    /* Toast Notice */
     .toast-notice {
       position: fixed;
-      bottom: 24px;
-      right: 24px;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
       z-index: 999;
-      padding: 10px 16px;
-      border-radius: 8px;
-      background: var(--text-fact);
-      color: var(--bg-card);
-      font-weight: bold;
-      font-size: 14px;
-      box-shadow: var(--shadow-md);
+      padding: 9px 18px;
+      background: var(--ink);
+      color: var(--paper-raised);
+      border: 1px solid var(--paper-raised);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
-
     .toast-notice.show {
       opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
 
-  <!-- 顶部总控导航栏 -->
-  <header class="top-header">
-    <div class="header-row-1">
-      <div class="brand-title">
-        <h1>算存一体 · 全球半导体与存储高价值情报监控中枢</h1>
-        <a class="repo-badge" href="https://github.com/mrenduring-TSC/semi-intel-hub" target="_blank">🔗 mrenduring-TSC/semi-intel-hub</a>
-      </div>
-
-      <!-- 方案 A + 方案 B 双擎混合控制台 -->
-      <div class="engine-controls">
-        <button id="btnPlanAToggle" class="btn btn-plan-a-on" onclick="togglePlanA()">
-          🟢 方案A 自动巡检 (08:00/17:00): 开启
-        </button>
-        <button id="btnApiKeyModal" class="btn btn-api-dry" onclick="openModal('modalApiKey')">
-          🔑 API Key 预留接口: 待填入 (Dry-Run)
-        </button>
-        <button class="btn btn-plan-b" onclick="openModal('modalPlanB')">
-          ⚡ 粘贴/导入 Scheduled JSON (方案B)
-        </button>
-        <button id="btnBaselinesModal" class="btn btn-primary" onclick="openModal('modalBaselines')">
-          🎯 动态基线库 (11唤醒 / 10休眠)
-        </button>
-        <button class="btn" onclick="export15FieldsMarkdown()">
-          📋 导出15字段MD
-        </button>
-        <button class="btn" onclick="toggleDarkMode()" id="btnTheme">
-          🌙 深色模式
-        </button>
-      </div>
+  <!-- ========================================================================
+       1. FIXED 42PX MASTHEAD BAND
+       ======================================================================== -->
+  <header class="masthead-band">
+    <div class="band-left">
+      <span class="band-folio" id="bandFolioLabel">01 / EDITORIAL BRIEF</span>
+      <span class="band-sep"></span>
+      <span class="band-brand">算存一体 · SEMI-INTEL HUB</span>
+      <a class="band-repo-link" href="https://github.com/mrenduring-TSC/semi-intel-hub" target="_blank" rel="noopener">mrenduring-TSC/semi-intel-hub ↗</a>
     </div>
 
-    <div class="header-row-2">
-      <!-- 四大视图切换器（默认样式一） -->
-      <div class="layout-switcher">
-        <span style="font-size:13px;font-weight:bold;color:var(--text-secondary);">视图范式：</span>
-        <button class="tab-pill active" id="tab-LAYOUT_SPLIT" onclick="switchLayout('LAYOUT_SPLIT')">样式一：投研晨会双栏穿透 (默认主页)</button>
-        <button class="tab-pill" id="tab-LAYOUT_SWIMLANE" onclick="switchLayout('LAYOUT_SWIMLANE')">样式二：五层泳道因果联动</button>
-        <button class="tab-pill" id="tab-LAYOUT_VISUAL" onclick="switchLayout('LAYOUT_VISUAL')">样式三：8阶段产能状态机 & 口径天平</button>
-        <button class="tab-pill" id="tab-LAYOUT_DEEPDIVE" onclick="switchLayout('LAYOUT_DEEPDIVE')">样式四：🔬 需深入研究作战室</button>
-      </div>
+    <nav class="band-nav" aria-label="核心模块导航">
+      <span class="band-section-label">Section</span>
+      <button class="pager-btn active" id="tab-LAYOUT_SPLIT" onclick="switchLayout('LAYOUT_SPLIT')">
+        <span class="pager-num">01</span><span class="pager-text">晨会精读</span>
+      </button>
+      <button class="pager-btn" id="tab-LAYOUT_VISUAL" onclick="switchLayout('LAYOUT_VISUAL')">
+        <span class="pager-num">02</span><span class="pager-text">产能矩阵</span>
+      </button>
+      <button class="pager-btn" id="tab-LAYOUT_DEEPDIVE" onclick="switchLayout('LAYOUT_DEEPDIVE')">
+        <span class="pager-num">03</span><span class="pager-text">深研工单</span>
+      </button>
+      <button class="pager-btn" id="tab-LAYOUT_SWIMLANE" onclick="switchLayout('LAYOUT_SWIMLANE')">
+        <span class="pager-num">04</span><span class="pager-text">因果沙盘</span>
+      </button>
+      <button class="pager-btn" id="tab-LAYOUT_BASELINES" onclick="switchLayout('LAYOUT_BASELINES')">
+        <span class="pager-num">05</span><span class="pager-text">动态基线</span>
+      </button>
+    </nav>
 
-      <!-- 批次与维度筛选 -->
-      <div class="dimension-filters">
-        <select id="batchSelect" class="tab-pill" onchange="applyFilters()" style="font-weight:bold;">
-          <option value="ALL">🕒 全部批次 (08:00 + 17:00)</option>
-          <option value="08:00">🌅 08:00 早盘批 (欧美盘后/顶会/韩台早盘)</option>
-          <option value="17:00">🌇 17:00 晚盘批 (亚太盘中/报价/国内招标)</option>
-        </select>
-        <button class="tab-pill active" data-dim="ALL" onclick="filterDimension('ALL')">全部维度</button>
-        <button class="tab-pill" data-dim="SUPPLY" onclick="filterDimension('SUPPLY')">1.原厂供给</button>
-        <button class="tab-pill" data-dim="BASEDIE" onclick="filterDimension('BASEDIE')">2.Base Die与封测</button>
-        <button class="tab-pill" data-dim="TECH" onclick="filterDimension('TECH')">3.前沿器件/闪存</button>
-        <button class="tab-pill" data-dim="DEMAND" onclick="filterDimension('DEMAND')">4.算力需求传导</button>
-        <button class="tab-pill" data-dim="EQUIP" onclick="filterDimension('EQUIP')">5.设备交付验证</button>
-        <button class="tab-pill" data-dim="HR" onclick="filterDimension('HR')">6.关键人事组织</button>
-        <button class="tab-pill" data-dim="POLICY" onclick="filterDimension('POLICY')">7.标准与合规</button>
-      </div>
+    <div class="band-right">
+      <button class="band-status-pill" id="bandPlanAPill" onclick="togglePlanA()" title="点击快速切换方案 A 云端自动巡检开关">
+        <span class="status-dot" id="bandPlanADot"></span>
+        <span id="bandPlanAShort">PLAN-A ON</span>
+      </button>
+      <button class="band-btn" id="btnQuickNight" onclick="toggleQuickNight()" title="日间纸感 / 深夜琥珀模式快速切换">
+        ☾ 夜间
+      </button>
+      <button class="band-btn" id="btnControlPanel" onclick="toggleControlDrawer()">
+        ◐ 控制台
+      </button>
     </div>
   </header>
 
-  <!-- 双擎状态与四色视觉图例横幅 -->
-  <div class="engine-banner">
-    <div id="engineStatusText">
-      <strong>⚙️ 双擎运行状态：</strong>
-      <span id="statusPlanAText" style="color:var(--color-ok-text);font-weight:bold;">[方案A 云端定时巡检已开启]</span> ·
-      <span id="statusKeyText" style="color:var(--color-warn-text);font-weight:bold;">[API Key 待填入：当前处于 Dry-Run 0-Token 安全预演模式]</span> ·
-      <span>基准批次：<strong id="currentBatchDate">2026-12-02 (08:00 / 17:00)</strong></span>
-    </div>
-    <div class="legend-bar">
-      <span class="legend-dot" style="background:var(--bg-subtle);color:var(--text-fact);border:1px solid var(--border-color);">■ 黑字：已证实事实 (T0/T1)</span>
-      <span class="legend-dot" style="background:var(--color-plan-bg);color:var(--color-plan-text);border:1px solid var(--color-plan-border);">■ 蓝底：原厂规划/高管指引</span>
-      <span class="legend-dot" style="background:var(--color-insight-bg);color:var(--color-insight-text);border:1px solid var(--color-insight-border);">💡 紫底：首席洞察判断</span>
-      <span class="legend-dot" style="background:var(--color-deep-bg);color:var(--color-deep-text);border:1px solid var(--color-deep-border);">🔬 红框：需深入研究 / 口径冲突</span>
-    </div>
-  </div>
-
-  <!-- 主视图挂载区 -->
-  <main class="main-container">
-    <div id="viewContainer"></div>
-  </main>
-
-  <!-- 状态切换提示 Toast -->
-  <div id="toastNotice" class="toast-notice"></div>
-
-  <!-- 弹窗 1：API Key 预留接口与方案A状态配置 -->
-  <div class="modal-backdrop" id="modalApiKey">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2>🔑 API Key 预留接口与方案 A 手动熔断配置</h2>
-        <button class="btn" onclick="closeModal('modalApiKey')">✖ 关闭</button>
-      </div>
-      <p style="margin-bottom:10px;">
-        当前系统已为您预留好 <code>GEMINI_API_KEY</code> 安全读取插槽。在您尚未填入 API Key 或手动关闭方案 A 时，云端定时任务会在 <strong>0.1 秒内自动早退（0 Token 物理级熔断）</strong>，同时您可以随时通过右上角 <strong>[⚡ 粘贴/导入 Scheduled JSON (方案B)]</strong> 更新看板。
-      </p>
-      <div class="section-block">
-        <h3>1️⃣ 云端 GitHub Actions 生产环境配置位置（拿到 Key 后填入此处）</h3>
-        <p style="font-size:13.8px;color:var(--text-secondary);">
-          打开您的仓库 <code>mrenduring-TSC/semi-intel-hub</code> → <strong>Settings</strong> → <strong>Secrets and variables</strong> → <strong>Actions</strong> → 点击 <strong>New repository secret</strong>：<br/>
-          • Name: <code>GEMINI_API_KEY</code><br/>
-          • Secret: 粘贴您的 <code>AIzaSy...</code> 密钥（自动调用 Flash 初筛 + Pro 终审，优先抵扣每月 Ultra 赠金）。
-        </p>
-      </div>
-      <div class="section-block">
-        <h3>2️⃣ 本地浏览器预留调试插槽（仅保存在您本地浏览器）</h3>
-        <input type="password" id="inputLocalApiKey" class="text-input" placeholder="在此粘贴 AIzaSy... 密钥或点击下方『填入模拟Key测试激活』" />
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
-          <button class="btn btn-primary" onclick="saveLocalApiKey()">💾 保存至本地预留插槽</button>
-          <button class="btn btn-plan-b" onclick="fillMockUltraKey()">🧪 填入模拟 Ultra API Key 测试激活态</button>
-          <button class="btn" onclick="clearLocalApiKey()">🗑️ 清空 Key 回到 Dry-Run 模式</button>
+  <!-- ========================================================================
+       2. EDITORIAL HEADER, 4-CELL KPI STRIP & SEGMENTED FILTER BAR
+       ======================================================================== -->
+  <div class="shell-container">
+    <section class="pub-masthead">
+      <div>
+        <div class="pub-kicker">
+          <span>GLOBAL SEMICONDUCTOR &amp; MEMORY INTELLIGENCE</span>
+          <span>·</span>
+          <span id="statusPlanAText">方案A 云端巡检开启</span>
+          <span>·</span>
+          <span id="statusKeyText">Gemini 4 Neon 双层激活</span>
+        </div>
+        <div class="pub-title-row">
+          <h1 class="pub-title">全球半导体与存储高价值情报监控中枢</h1>
+          <span class="pub-batch-meta">基准批次: <strong id="currentBatchDate">2026-12-03 08:00 (UTC+8)</strong></span>
         </div>
       </div>
-      <div class="section-block">
-        <h3>3️⃣ 当前 config/engine_state.json 实时状态预览</h3>
-        <pre id="engineStatePreview" style="background:var(--bg-subtle);padding:10px;border-radius:5px;font-size:12.5px;overflow-x:auto;"></pre>
-        <button class="btn" style="margin-top:8px;" onclick="downloadEngineStateJson()">📥 下载最新 engine_state.json 配置文件</button>
+
+      <div class="kpi-strip">
+        <div class="kpi-cell" onclick="switchLayout('LAYOUT_SPLIT')" title="查看当期全部核验情报簇">
+          <div class="kpi-label">01 · 情报簇 (筛选/总计)</div>
+          <div class="kpi-num" id="kpiTotalClusters">07</div>
+        </div>
+        <div class="kpi-cell" onclick="switchLayout('LAYOUT_SPLIT')" title="S级与A级一手高置信情报数">
+          <div class="kpi-label">02 · S/A 高置信度</div>
+          <div class="kpi-num accent" id="kpiHighGrade">07</div>
+        </div>
+        <div class="kpi-cell" onclick="switchLayout('LAYOUT_DEEPDIVE')" title="点击进入 03 深研作战室">
+          <div class="kpi-label">03 · 待解深研工单</div>
+          <div class="kpi-num signal" id="kpiDeepTickets">05</div>
+        </div>
+        <div class="kpi-cell" onclick="switchLayout('LAYOUT_BASELINES')" title="点击进入 05 动态基线全表">
+          <div class="kpi-label">04 · 唤醒/总基线窗</div>
+          <div class="kpi-num" id="kpiActiveBaselines">12/21</div>
+        </div>
       </div>
+    </section>
+
+    <section class="filter-bar" aria-label="维度与批次筛选栏">
+      <div class="seg-group" id="dimensionSegGroup">
+        <button class="seg-btn active" data-dim="ALL" onclick="filterDimension('ALL')">全部维度</button>
+        <button class="seg-btn" data-dim="SUPPLY" onclick="filterDimension('SUPPLY')">1·原厂供给</button>
+        <button class="seg-btn" data-dim="BASEDIE" onclick="filterDimension('BASEDIE')">2·Base Die封测</button>
+        <button class="seg-btn" data-dim="TECH" onclick="filterDimension('TECH')">3·前沿器件</button>
+        <button class="seg-btn" data-dim="DEMAND" onclick="filterDimension('DEMAND')">4·算力传导</button>
+        <button class="seg-btn" data-dim="EQUIP" onclick="filterDimension('EQUIP')">5·设备验证</button>
+        <button class="seg-btn" data-dim="HR" onclick="filterDimension('HR')">6·关键人事</button>
+        <button class="seg-btn" data-dim="POLICY" onclick="filterDimension('POLICY')">7·标准合规</button>
+      </div>
+
+      <div class="filter-controls-right">
+        <div class="seg-group" id="batchSegGroup">
+          <button class="seg-btn active" data-batch="ALL" onclick="setBatchFilter('ALL')">全部批次</button>
+          <button class="seg-btn" data-batch="08:00" onclick="setBatchFilter('08:00')">08:00 早盘</button>
+          <button class="seg-btn" data-batch="17:00" onclick="setBatchFilter('17:00')">17:00 晚盘</button>
+        </div>
+
+        <div class="search-box-wrap">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="检索主体 / 标准号 / 规格…"
+            oninput="handleSearchInput(this.value)"
+          />
+          <button class="search-clear-btn" id="searchClearBtn" onclick="clearSearchInput()" title="清空检索词">×</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. MAIN VIEW MOUNTING CANVAS
+         ====================================================================== -->
+    <main id="viewContainer"></main>
+  </div>
+
+  <!-- ========================================================================
+       4. SLIDE-OVER RIGHT CONTROL DRAWER (FOLIO-INSPIRED CONTROL PANEL)
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeControlDrawer()"></div>
+  <aside class="control-drawer" id="controlDrawer" aria-label="系统控制台与主题面板">
+    <div class="drawer-band">
+      <span class="mono" style="font-size:12px;font-weight:600;letter-spacing:0.04em;">CP · CONTROL PANEL 控制台</span>
+      <button class="band-btn" onclick="closeControlDrawer()">关闭 ×</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Section A: Paper & Ink Themes -->
+      <div class="drawer-section">
+        <div class="section-kicker">
+          <span>COLOUR &amp; PAPER THEME · 纸张主题</span>
+          <span id="themeSavedHint">自动记忆</span>
+        </div>
+        <p style="font-size:12.5px;color:var(--ink-3);margin-bottom:8px;">
+          全局重设纸张底色、报头与语义墨色，排版结构与数据保持不变。
+        </p>
+        <div id="themeOptionsList"></div>
+      </div>
+
+      <!-- Section B: Quick Actions (Plan B & Exports) -->
+      <div class="drawer-section">
+        <div class="section-kicker"><span>DATA &amp; WORKFLOW · 数据热导入与导出</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+          <button class="ed-btn ed-btn--solid" onclick="closeControlDrawer();openModal('modalPlanB')">
+            ⚡ 粘贴 / 热导入 Scheduled JSON (方案 B)
+          </button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="ed-btn" onclick="export15FieldsMarkdown()">导出 15 字段 MD ↓</button>
+            <button class="ed-btn" onclick="exportClustersCsv()">导出 CSV 索引表 ↓</button>
+          </div>
+          <button class="ed-btn" id="btnBaselinesModal" onclick="closeControlDrawer();switchLayout('LAYOUT_BASELINES')">
+            查看动态基线库 (12唤醒 / 9休眠) →
+          </button>
+        </div>
+      </div>
+
+      <!-- Section C: Plan A & Gemini 4 Neon API Slot -->
+      <div class="drawer-section">
+        <div class="section-kicker"><span>DUAL-ENGINE · 方案 A 熔断锁与 API 接口</span></div>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:10px;">
+          <button id="btnPlanAToggle" class="ed-btn" onclick="togglePlanA()">
+            方案A 自动巡检 (08:00/17:00): 开启
+          </button>
+
+          <div style="border:1px solid var(--rule);padding:12px;background:var(--paper);">
+            <div class="mono" style="font-size:11px;color:var(--ink-3);margin-bottom:6px;">
+              LOCAL GEMINI_API_KEY SLOT (浏览器本地预留调试插槽)
+            </div>
+            <input
+              type="password"
+              id="inputLocalApiKey"
+              class="field-input"
+              placeholder="粘贴 AIzaSy... 密钥或点击下方模拟激活"
+            />
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+              <button class="ed-btn ed-btn--solid" onclick="saveLocalApiKey()">保存 Key</button>
+              <button class="ed-btn" onclick="fillMockUltraKey()">模拟激活态</button>
+              <button class="ed-btn" onclick="clearLocalApiKey()">清空回退</button>
+            </div>
+            <p style="font-size:11.8px;color:var(--ink-3);margin-top:8px;line-height:1.5;">
+              云端生产环境请配置于仓库 <code>Settings → Secrets → Actions → GEMINI_API_KEY</code>（默认锁定 <code>gemini-4-neon</code> Medium 初筛 + High 终审）。
+            </p>
+          </div>
+
+          <details style="border:1px solid var(--rule);padding:9px 12px;background:var(--paper);">
+            <summary class="mono" style="font-size:11.5px;cursor:pointer;font-weight:600;">
+              展开预览 config/engine_state.json
+            </summary>
+            <pre id="engineStatePreview" style="font-size:11.5px;overflow-x:auto;margin-top:8px;line-height:1.5;color:var(--ink-2);"></pre>
+            <button class="ed-btn" style="margin-top:8px;width:100%;" onclick="downloadEngineStateJson()">
+              下载最新 engine_state.json ↓
+            </button>
+          </details>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       5. PLAN B SCHEDULED JSON IMPORT MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalPlanB" onclick="if(event.target===this)closeModal('modalPlanB')">
+    <div class="modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1.5px solid var(--ink);margin-bottom:14px;">
+        <div>
+          <div class="mono" style="font-size:11px;color:var(--ink-3);letter-spacing:0.06em;">PLAN B · LIVE JSON INGESTION</div>
+          <h2 style="font-size:19px;font-weight:600;margin-top:2px;">粘贴 / 导入 Scheduled 定时任务 JSON 热刷新</h2>
+        </div>
+        <button class="ed-btn" onclick="closeModal('modalPlanB')">关闭 ×</button>
+      </div>
+
+      <p style="font-size:13.8px;color:var(--ink-2);margin-bottom:12px;">
+        将 Gemini 定时任务产出的 JSON 对象或数组粘贴至下方，系统将自动执行<strong>跨批次去重合并</strong>并即时刷新全部 5 个模块视图：
+      </p>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="ed-btn ed-btn--accent" onclick="loadMockScheduledJson()">载入模拟 17:00 新增情报 JSON</button>
+        <button class="ed-btn ed-btn--solid" onclick="mergeAndRefreshPlanB()">立即合并去重并热刷新 →</button>
+        <button class="ed-btn ed-btn--signal" onclick="resetToDefaultData()">恢复默认核验基线数据</button>
+      </div>
+
+      <textarea
+        id="planBJsonInput"
+        class="code-textarea"
+        rows="12"
+        placeholder="在此粘贴 Scheduled 任务输出的 JSON 对象或数组（含 item_id, title, chief_insight, verified_facts 等字段）..."
+      ></textarea>
+      <div id="planBStatusMsg" class="mono" style="font-size:12.5px;margin-top:8px;"></div>
     </div>
   </div>
 
-  <!-- 弹窗 2：方案 B 粘贴/导入 Scheduled 任务 JSON 热刷新 -->
-  <div class="modal-backdrop" id="modalPlanB">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2>⚡ 方案 B：粘贴 / 导入 Gemini Scheduled 定时任务 JSON 热刷新</h2>
-        <button class="btn" onclick="closeModal('modalPlanB')">✖ 关闭</button>
-      </div>
-      <p style="font-size:14px;margin-bottom:8px;">
-        将 Gemini 网页端 Scheduled 定时任务生成的 JSON 代码块粘贴至下方（或点击 <strong>[✨ 一键载入模拟 Scheduled 新增情报]</strong> 测试），前端将自动执行 <strong>跨批次去重合并</strong> 并即时刷新全部 4 种视图：
-      </p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-        <button class="btn btn-plan-b" onclick="loadMockScheduledJson()">✨ 一键载入模拟 Scheduled 17:00 新增情报 JSON</button>
-        <button class="btn btn-primary" onclick="mergeAndRefreshPlanB()">🚀 立即合并去重并热刷新看板</button>
-        <button class="btn" onclick="resetToDefaultData()">🔄 恢复默认基线数据</button>
-      </div>
-      <textarea id="planBJsonInput" class="code-input" rows="12" placeholder="在此粘贴 Scheduled 任务输出的 JSON 对象或数组（含 item_id, title, chief_insight, verified_facts 等字段）..."></textarea>
-      <div id="planBStatusMsg" style="font-size:13.5px;font-weight:bold;margin-top:6px;"></div>
-    </div>
-  </div>
-
-  <!-- 弹窗 3：21项高内聚动态基线状态机 (11唤醒 / 10休眠) -->
-  <div class="modal-backdrop" id="modalBaselines">
-    <div class="modal-box" style="max-width:960px;">
-      <div class="modal-header">
-        <h2>🎯 动态基线状态机 (Stateful Watchlist DB — 按当日日期自动唤醒)</h2>
-        <button class="btn" onclick="closeModal('modalBaselines')">✖ 关闭</button>
-      </div>
-      <p id="baselinesModalSummary" style="font-size:14px;margin-bottom:10px;">
-        系统已将您原有的 30+ 段定点复核指令结构化为 21 个高内聚基线簇，按当前北京时间自动唤醒处于激活窗的基线簇注入上下文，其余处于零 Token 休眠等待态：
-      </p>
-      <div id="baselinesModalList"></div>
-    </div>
-  </div>
+  <!-- Toast Notice -->
+  <div id="toastNotice" class="toast-notice"></div>
 
   <script>
-    // 兼容 file:// 协议的安全存储封装（防止部分浏览器在本地文件协议下禁用 localStorage 报错）
+    // ========================================================================
+    // 安全本地存储封装（兼容 file:// 离线双击打开与隐私沙箱）
+    // ========================================================================
     const memoryStore = {};
     function safeGetItem(key) {
       try {
@@ -799,6 +1778,15 @@
       } catch (e) {}
     }
 
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toastNotice');
       if (!el) return;
@@ -807,27 +1795,27 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         el.classList.remove('show');
-      }, 2600);
+      }, 2500);
     }
 
-    // 内嵌保底数据（确保本地双击 file:// 打开与 GitHub Pages 均 100% 即刻渲染）
+    // 内嵌保底数据总线（确保 file:// 本地双击与 GitHub Pages 均即刻可用）
     const FALLBACK_DASHBOARD_DATA = {
   "meta": {
     "system_name": "算存一体 · 全球半导体与存储高价值情报联动监控中枢",
-    "version": "3.0.0-Production",
+    "version": "3.2.0-Gemini4-Production",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-02",
+    "current_date": "2026-12-03",
     "current_batch": "ALL",
-    "last_updated_utc8": "2026-12-02 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-03 08:00 (UTC+8)",
     "plan_a_enabled": true,
-    "api_key_status": "DRY_RUN_PLACEHOLDER",
+    "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
       "today_am_tokens": 51400,
       "today_pm_tokens_est": 46200,
-      "active_baselines_count": 11,
-      "dormant_baselines_count": 10,
-      "saved_context_ratio": "76.4%"
+      "active_baselines_count": 12,
+      "dormant_baselines_count": 9,
+      "saved_context_ratio": "42.9%"
     }
   },
   "clusters": [
@@ -1639,6 +2627,7 @@
     }
   ]
 };
+
     const FALLBACK_BASELINES_DATA = [
   {
     "baseline_id": "BL-JEDEC-OCP-001",
@@ -2332,15 +3321,68 @@
   }
 ];
 
+    // ========================================================================
+    // 5 套刊物级主题定义（含迷你 SVG 缩略预览）
+    // ========================================================================
+    const EDITORIAL_THEMES = [
+      {
+        id: 'newsprint',
+        name: 'Newsprint · 报刊暖白 (默认)',
+        desc: '低眩光护眼暖纸底、纯黑报头与靛蓝/朱红墨色，最适高频长文研报阅读。',
+        band: '#161514', paper: '#f2efe9', ink: '#161514', c1: '#1f4b8f', c2: '#b8321a'
+      },
+      {
+        id: 'lavender',
+        name: 'Lavender Press · 雅紫刊物',
+        desc: '致敬 Folio 原生冷灰紫纸感、电光紫报头与朱红信号点缀。',
+        band: '#5f43f2', paper: '#e8e6ef', ink: '#121116', c1: '#5236e5', c2: '#d93d20'
+      },
+      {
+        id: 'swiss',
+        name: 'Swiss Clean · 瑞士冷白',
+        desc: '国际主义极简浅灰白纸底、瑞士红报头与高锐度黑线网格。',
+        band: '#c8191e', paper: '#f3f3f1', ink: '#101010', c1: '#1746c7', c2: '#c8191e'
+      },
+      {
+        id: 'forest',
+        name: 'Forest & Ochre · 松石羊皮',
+        desc: '田野志暖燕麦纸底、深松绿报头与赭石红防错标尺。',
+        band: '#203c2a', paper: '#eae6d7', ink: '#161f18', c1: '#265d3a', c2: '#9e4314'
+      },
+      {
+        id: 'night',
+        name: 'Night Edition · 深夜琥珀',
+        desc: '深炭黑低疲劳底色配琥珀金报头，专为夜间复盘与暗光环境调校。',
+        band: '#ebb444', paper: '#121317', ink: '#eceaf2', c1: '#8ca6ff', c2: '#ff7a5c'
+      }
+    ];
+
+    const LAYOUT_FOLIO_MAP = {
+      LAYOUT_SPLIT: '01 / EDITORIAL BRIEF',
+      LAYOUT_VISUAL: '02 / FAB 8-STAGE MATRIX',
+      LAYOUT_DEEPDIVE: '03 / DEEP RESEARCH WAR ROOM',
+      LAYOUT_SWIMLANE: '04 / CAUSAL SUPPLY LINKAGE',
+      LAYOUT_BASELINES: '05 / STATEFUL WATCHLIST DB'
+    };
+
     let appData = JSON.parse(JSON.stringify(FALLBACK_DASHBOARD_DATA));
     let baselinesData = JSON.parse(JSON.stringify(FALLBACK_BASELINES_DATA));
-    let currentLayout = "LAYOUT_SPLIT";
-    let currentDimFilter = "ALL";
-    let currentBatchFilter = "ALL";
-    let selectedClusterId = appData.clusters[0].item_id;
+    let currentLayout = 'LAYOUT_SPLIT';
+    let currentDimFilter = 'ALL';
+    let currentBatchFilter = 'ALL';
+    let currentSearchQuery = '';
+    let currentBaselineStatusFilter = 'ALL';
+    let selectedClusterId = appData.clusters[0] ? appData.clusters[0].item_id : '';
     let highlightedSwimlaneId = null;
+    let currentTheme = safeGetItem('semi_editorial_theme') || 'newsprint';
+    let lastLightTheme = safeGetItem('semi_last_light_theme') || 'newsprint';
 
+    // ========================================================================
+    // 初始化与远端实时数据同步（强制时间戳破除浏览器缓存）
+    // ========================================================================
     async function initDashboard() {
+      applyTheme(currentTheme, false);
+
       if (window.location.protocol !== 'file:') {
         try {
           const res = await fetch('./data/dashboard_data.json?t=' + Date.now(), { cache: 'no-store' });
@@ -2368,8 +3410,9 @@
       }
       const savedKey = safeGetItem('semi_local_api_key');
       if (savedKey) {
-        appData.meta.api_key_status = "ACTIVE_KEY_CONFIGURED";
-        document.getElementById('inputLocalApiKey').value = savedKey;
+        appData.meta.api_key_status = 'ACTIVE_KEY_CONFIGURED';
+        const keyInput = document.getElementById('inputLocalApiKey');
+        if (keyInput) keyInput.value = savedKey;
       }
 
       const savedPlanBItems = safeGetItem('semi_plan_b_custom_clusters');
@@ -2384,47 +3427,176 @@
         } catch (err) {}
       }
 
-      selectedClusterId = appData.clusters[0] ? appData.clusters[0].item_id : "";
+      selectedClusterId = appData.clusters[0] ? appData.clusters[0].item_id : '';
       updateEngineHeaderUI();
+      renderThemeOptions();
       renderCurrentView();
-      renderBaselinesModal();
+      setupKeyboardShortcuts();
+    }
+
+    // ========================================================================
+    // 主题切换与右侧抽屉控制
+    // ========================================================================
+    function applyTheme(themeId, notify = true) {
+      if (!EDITORIAL_THEMES.some(t => t.id === themeId)) {
+        themeId = 'newsprint';
+      }
+      currentTheme = themeId;
+      if (themeId !== 'night') {
+        lastLightTheme = themeId;
+        safeSetItem('semi_last_light_theme', themeId);
+      }
+      document.documentElement.setAttribute('data-theme', themeId);
+      safeSetItem('semi_editorial_theme', themeId);
+
+      const quickBtn = document.getElementById('btnQuickNight');
+      if (quickBtn) {
+        quickBtn.innerText = (themeId === 'night') ? '☀ 日间' : '☾ 夜间';
+      }
+      renderThemeOptions();
+      if (notify) {
+        const found = EDITORIAL_THEMES.find(t => t.id === themeId);
+        showToast('已切换纸张主题: ' + (found ? found.name : themeId));
+      }
+    }
+
+    function toggleQuickNight() {
+      if (currentTheme === 'night') {
+        applyTheme(lastLightTheme || 'newsprint', true);
+      } else {
+        applyTheme('night', true);
+      }
+    }
+
+    function renderThemeOptions() {
+      const container = document.getElementById('themeOptionsList');
+      if (!container) return;
+      container.innerHTML = EDITORIAL_THEMES.map(t => {
+        const isActive = (t.id === currentTheme) ? 'active' : '';
+        return `
+          <div class="theme-option ${isActive}" onclick="applyTheme('${t.id}', true)">
+            <svg class="theme-swatch-svg" viewBox="0 0 64 42" xmlns="http://www.w3.org/2000/svg">
+              <rect width="64" height="42" fill="${t.paper}"/>
+              <rect width="64" height="7" fill="${t.band}"/>
+              <line x1="6" y1="14" x2="34" y2="14" stroke="${t.ink}" stroke-width="2"/>
+              <line x1="6" y1="20" x2="28" y2="20" stroke="${t.ink}" stroke-opacity="0.45" stroke-width="1.2"/>
+              <line x1="6" y1="25" x2="30" y2="25" stroke="${t.ink}" stroke-opacity="0.45" stroke-width="1.2"/>
+              <line x1="38" y1="11" x2="38" y2="38" stroke="${t.ink}" stroke-opacity="0.25" stroke-width="1"/>
+              <rect x="42" y="22" width="5" height="14" fill="${t.c1}"/>
+              <rect x="49" y="16" width="5" height="20" fill="${t.c2}"/>
+              <rect x="56" y="26" width="4" height="10" fill="${t.ink}"/>
+            </svg>
+            <div>
+              <div class="theme-name">${t.name}</div>
+              <div class="theme-desc">${t.desc}</div>
+            </div>
+            <span class="theme-check" aria-hidden="true"></span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleControlDrawer() {
+      const drawer = document.getElementById('controlDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const btn = document.getElementById('btnControlPanel');
+      const willOpen = !drawer.classList.contains('open');
+      drawer.classList.toggle('open', willOpen);
+      backdrop.classList.toggle('open', willOpen);
+      if (btn) btn.classList.toggle('is-open', willOpen);
+      if (willOpen) updateEngineHeaderUI();
+    }
+
+    function closeControlDrawer() {
+      document.getElementById('controlDrawer').classList.remove('open');
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      const btn = document.getElementById('btnControlPanel');
+      if (btn) btn.classList.remove('is-open');
+    }
+
+    // ========================================================================
+    // 筛选、搜索与快捷键支持
+    // ========================================================================
+    function matchesSearch(cluster, q) {
+      if (!q) return true;
+      const kw = q.toLowerCase();
+      const f15 = cluster.legacy_15_fields || {};
+      const haystack = [
+        cluster.title,
+        cluster.chief_insight,
+        cluster.dimension_label,
+        cluster.storyline_cluster_id,
+        ...(cluster.verified_facts || []),
+        ...(cluster.planned_guidance || []),
+        ...(f15.core_entities || []),
+        ...(f15.related_parties || []),
+        f15.quote_spec,
+        f15.source
+      ].join(' ').toLowerCase();
+      return haystack.includes(kw);
     }
 
     function getFilteredClusters() {
       return appData.clusters.filter(c => {
-        const matchDim = (currentDimFilter === "ALL") || (c.dimension === currentDimFilter);
-        const matchBatch = (currentBatchFilter === "ALL") || (c.batch === currentBatchFilter);
-        return matchDim && matchBatch;
+        const matchDim = (currentDimFilter === 'ALL') || (c.dimension === currentDimFilter);
+        const matchBatch = (currentBatchFilter === 'ALL') || (c.batch === currentBatchFilter);
+        const matchKw = matchesSearch(c, currentSearchQuery);
+        return matchDim && matchBatch && matchKw;
       });
     }
 
     function switchLayout(layoutName) {
       currentLayout = layoutName;
-      document.querySelectorAll('.layout-switcher .tab-pill').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.band-nav .pager-btn').forEach(btn => btn.classList.remove('active'));
       const activeBtn = document.getElementById('tab-' + layoutName);
       if (activeBtn) activeBtn.classList.add('active');
+
+      const folioEl = document.getElementById('bandFolioLabel');
+      if (folioEl) folioEl.innerText = LAYOUT_FOLIO_MAP[layoutName] || '01 / EDITORIAL BRIEF';
+
       renderCurrentView();
     }
 
     function filterDimension(dim) {
       currentDimFilter = dim;
-      document.querySelectorAll('.dimension-filters [data-dim]').forEach(btn => {
+      document.querySelectorAll('#dimensionSegGroup .seg-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-dim') === dim);
       });
-      const list = getFilteredClusters();
-      if (list.length > 0 && !list.some(c => c.item_id === selectedClusterId)) {
-        selectedClusterId = list[0].item_id;
-      }
+      syncSelectedAfterFilter();
+      updateKpiStrip();
       renderCurrentView();
     }
 
-    function applyFilters() {
-      currentBatchFilter = document.getElementById('batchSelect').value;
+    function setBatchFilter(batchVal) {
+      currentBatchFilter = batchVal;
+      document.querySelectorAll('#batchSegGroup .seg-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-batch') === batchVal);
+      });
+      syncSelectedAfterFilter();
+      updateKpiStrip();
+      renderCurrentView();
+    }
+
+    function handleSearchInput(val) {
+      currentSearchQuery = val.trim();
+      const clearBtn = document.getElementById('searchClearBtn');
+      if (clearBtn) clearBtn.classList.toggle('visible', currentSearchQuery.length > 0);
+      syncSelectedAfterFilter();
+      updateKpiStrip();
+      renderCurrentView();
+    }
+
+    function clearSearchInput() {
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      handleSearchInput('');
+    }
+
+    function syncSelectedAfterFilter() {
       const list = getFilteredClusters();
       if (list.length > 0 && !list.some(c => c.item_id === selectedClusterId)) {
         selectedClusterId = list[0].item_id;
       }
-      renderCurrentView();
     }
 
     function selectCluster(itemId) {
@@ -2433,256 +3605,649 @@
         switchLayout('LAYOUT_SPLIT');
       } else {
         renderCurrentView();
+        const pane = document.getElementById('articleReadingPane');
+        if (pane) pane.scrollTop = 0;
       }
     }
 
+    function setupKeyboardShortcuts() {
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeControlDrawer();
+          closeModal('modalPlanB');
+          return;
+        }
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (currentLayout === 'LAYOUT_SPLIT' && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'j' || e.key === 'k')) {
+          const list = getFilteredClusters();
+          if (list.length < 2) return;
+          const idx = list.findIndex(c => c.item_id === selectedClusterId);
+          if (e.key === 'ArrowDown' || e.key === 'j') {
+            e.preventDefault();
+            const next = list[(idx + 1) % list.length];
+            selectCluster(next.item_id);
+          } else if (e.key === 'ArrowUp' || e.key === 'k') {
+            e.preventDefault();
+            const prev = list[(idx - 1 + list.length) % list.length];
+            selectCluster(prev.item_id);
+          }
+        }
+      });
+    }
+
+    // ========================================================================
+    // 顶部状态与 4 格发丝线 KPI 指标联动
+    // ========================================================================
+    function pad2(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    function updateKpiStrip() {
+      const filtered = getFilteredClusters();
+      const total = appData.clusters.length;
+      const highGrade = filtered.filter(c => c.confidence_grade === 'S' || c.confidence_grade === 'A').length;
+      const deepCount = filtered.filter(c => c.need_deep_research && c.deep_research_ticket).length;
+
+      const targetDate = (appData.meta && appData.meta.current_date)
+        ? appData.meta.current_date
+        : new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+      let activeBlCount = 0;
+      baselinesData.forEach(b => {
+        if (b.always_active || (b.active_from <= targetDate && targetDate <= b.active_to)) {
+          activeBlCount++;
+        }
+      });
+      if (appData.meta && appData.meta.token_stats && appData.meta.token_stats.active_baselines_count) {
+        activeBlCount = appData.meta.token_stats.active_baselines_count;
+      }
+      const totalBl = baselinesData.length || 21;
+
+      const elTotal = document.getElementById('kpiTotalClusters');
+      if (elTotal) {
+        elTotal.innerText = (filtered.length === total)
+          ? pad2(total)
+          : `${pad2(filtered.length)}/${pad2(total)}`;
+      }
+      const elHigh = document.getElementById('kpiHighGrade');
+      if (elHigh) elHigh.innerText = pad2(highGrade);
+
+      const elDeep = document.getElementById('kpiDeepTickets');
+      if (elDeep) elDeep.innerText = pad2(deepCount);
+
+      const elBl = document.getElementById('kpiActiveBaselines');
+      if (elBl) elBl.innerText = `${pad2(activeBlCount)}/${pad2(totalBl)}`;
+    }
+
+    function updateEngineHeaderUI() {
+      const isPlanA = Boolean(appData.meta && appData.meta.plan_a_enabled);
+      const btnA = document.getElementById('btnPlanAToggle');
+      const statusA = document.getElementById('statusPlanAText');
+      const bandDot = document.getElementById('bandPlanADot');
+      const bandShort = document.getElementById('bandPlanAShort');
+
+      if (isPlanA) {
+        if (btnA) btnA.innerText = '● 方案A 自动巡检 (08:00/17:00): 开启';
+        if (statusA) statusA.innerText = '方案A 云端定时巡检已开启';
+        if (bandDot) bandDot.classList.remove('paused');
+        if (bandShort) bandShort.innerText = 'PLAN-A ON';
+      } else {
+        if (btnA) btnA.innerText = '○ 方案A 自动巡检: 已手动熔断 (0-Token)';
+        if (statusA) statusA.innerText = '方案A 已手动熔断 (0-Token 消耗)';
+        if (bandDot) bandDot.classList.add('paused');
+        if (bandShort) bandShort.innerText = 'PLAN-A OFF';
+      }
+
+      const batchDateEl = document.getElementById('currentBatchDate');
+      if (batchDateEl && appData.meta) {
+        batchDateEl.innerText = `${appData.meta.last_updated_utc8 || appData.meta.current_date} · 共 ${appData.clusters.length} 条情报簇`;
+      }
+
+      const btnBl = document.getElementById('btnBaselinesModal');
+      if (btnBl && appData.meta && appData.meta.token_stats) {
+        btnBl.innerText = `查看动态基线库 (${appData.meta.token_stats.active_baselines_count}唤醒 / ${appData.meta.token_stats.dormant_baselines_count}休眠) →`;
+      }
+
+      const statusKey = document.getElementById('statusKeyText');
+      if (statusKey) {
+        if (appData.meta.api_key_status === 'ACTIVE_KEY_CONFIGURED') {
+          statusKey.innerText = 'Gemini 4 Neon (Medium/High) 已就绪';
+        } else {
+          statusKey.innerText = 'API Key 待填入 (Dry-Run 安全预演)';
+        }
+      }
+
+      const previewEl = document.getElementById('engineStatePreview');
+      if (previewEl) {
+        const stateObj = {
+          github_repo: 'mrenduring-TSC/semi-intel-hub',
+          version: '3.2.0-Gemini4-Production',
+          plan_a_enabled: appData.meta.plan_a_enabled,
+          plan_b_paste_enabled: true,
+          api_key_config: {
+            env_var_name: 'GEMINI_API_KEY',
+            status: appData.meta.api_key_status,
+            tier1_filter_model: 'gemini-4-neon',
+            tier1_thinking_level: 'medium',
+            tier2_verify_model: 'gemini-4-neon',
+            tier2_thinking_level: 'high',
+            dry_run_when_key_missing: true
+          }
+        };
+        previewEl.innerText = JSON.stringify(stateObj, null, 2);
+      }
+
+      updateKpiStrip();
+    }
+
+    // ========================================================================
+    // 主视图分发器
+    // ========================================================================
     function renderCurrentView() {
       const container = document.getElementById('viewContainer');
       const clusters = getFilteredClusters();
+
+      if (currentLayout === 'LAYOUT_BASELINES') {
+        renderBaselinesIndexView(container);
+        return;
+      }
+
+      if (currentLayout === 'LAYOUT_VISUAL') {
+        renderVisualView(container);
+        return;
+      }
+
       if (clusters.length === 0) {
-        container.innerHTML = '<div class="section-block" style="text-align:center;padding:40px;">当前筛选条件下暂无情报簇，请切换『全部维度』或『全部批次』。</div>';
+        container.innerHTML = `
+          <div style="padding:56px 20px;text-align:center;border-bottom:1px solid var(--ink);">
+            <div class="mono" style="font-size:12px;color:var(--ink-3);margin-bottom:8px;">NO MATCHING RECORDS</div>
+            <div style="font-size:16px;font-weight:500;margin-bottom:14px;">当前维度、批次或检索词下暂无匹配情报簇。</div>
+            <button class="ed-btn" onclick="filterDimension('ALL');setBatchFilter('ALL');clearSearchInput();">重置全部筛选条件</button>
+          </div>
+        `;
         return;
       }
 
       if (currentLayout === 'LAYOUT_SPLIT') {
         renderSplitView(container, clusters);
-      } else if (currentLayout === 'LAYOUT_SWIMLANE') {
-        renderSwimlaneView(container, clusters);
-      } else if (currentLayout === 'LAYOUT_VISUAL') {
-        renderVisualView(container, clusters);
       } else if (currentLayout === 'LAYOUT_DEEPDIVE') {
         renderDeepDiveView(container, clusters);
+      } else if (currentLayout === 'LAYOUT_SWIMLANE') {
+        renderSwimlaneView(container, clusters);
       }
     }
 
-    // 样式一：投研晨会双栏穿透布局
+    // ========================================================================
+    // VIEW 01: 晨会精读 · 瑞士中轴双栏研报阅读器 (LAYOUT_SPLIT)
+    // ========================================================================
     function renderSplitView(container, clusters) {
       const currentItem = clusters.find(c => c.item_id === selectedClusterId) || clusters[0];
       selectedClusterId = currentItem.item_id;
 
-      const leftCardsHtml = clusters.map(c => {
+      const leftItemsHtml = clusters.map((c, idx) => {
         const isActive = (c.item_id === currentItem.item_id) ? 'active' : '';
-        const deepBadge = c.need_deep_research ? '<span class="badge badge-deep">🔬 需深入研究</span>' : '';
+        const deepTag = c.need_deep_research ? '<span class="meta-tag meta-tag--deep">深研</span>' : '';
+        const f15 = c.legacy_15_fields || {};
         return `
-          <div class="nav-card ${isActive}" onclick="selectCluster('${c.item_id}')">
-            <div class="card-meta-row">
-              <div>
-                <span class="badge badge-grade-${c.confidence_grade}">${c.confidence_grade}级置信</span>
-                <span class="badge badge-dim">${c.dimension_label}</span>
-                ${deepBadge}
+          <article class="index-item ${isActive}" onclick="selectCluster('${escapeHtml(c.item_id)}')">
+            <div class="index-item-meta">
+              <div class="index-item-tags">
+                <span class="index-folio-no">${pad2(idx + 1)}</span>
+                <span class="meta-tag meta-tag--grade-${escapeHtml(c.confidence_grade)}">${escapeHtml(c.confidence_grade)}级</span>
+                <span class="meta-tag">${escapeHtml(c.dimension_label)}</span>
+                ${deepTag}
               </div>
-              <span style="color:var(--text-muted);font-weight:bold;">${c.legacy_15_fields.disclosure_date} · ${c.batch}批</span>
+              <span class="index-item-date">${escapeHtml(f15.disclosure_date || '')} · ${escapeHtml(c.batch)}</span>
             </div>
-            <div class="nav-card-title">${c.title}</div>
-            <div class="nav-card-insight">💡 <strong>洞察：</strong>${c.chief_insight}</div>
-          </div>
+            <h3 class="index-item-title">${escapeHtml(c.title)}</h3>
+            <p class="index-item-excerpt">${escapeHtml(c.chief_insight)}</p>
+          </article>
         `;
       }).join('');
 
-      const factsHtml = currentItem.verified_facts.map(f => `<li>${f}</li>`).join('');
-      const plansHtml = currentItem.planned_guidance.map(p => `<li>${p}</li>`).join('');
+      const factsHtml = (currentItem.verified_facts || []).map((f, i) => `
+        <li>
+          <span class="item-no">${pad2(i + 1)}</span>
+          <div>${escapeHtml(f)}</div>
+        </li>
+      `).join('');
+
+      const plansHtml = (currentItem.planned_guidance || []).map((p, i) => `
+        <li>
+          <span class="item-no">P${i + 1}</span>
+          <div>${escapeHtml(p)}</div>
+        </li>
+      `).join('');
+
+      let deepTicketHtml = '';
+      if (currentItem.need_deep_research && currentItem.deep_research_ticket) {
+        const tk = currentItem.deep_research_ticket;
+        const chkList = (tk.checklist || []).map(item => `
+          <li><span class="ticket-box-glyph">[ ]</span><span>${escapeHtml(item)}</span></li>
+        `).join('');
+        deepTicketHtml = `
+          <section class="ticket-frame">
+            <div class="section-kicker">
+              <span>DEEP RESEARCH TICKET · ${escapeHtml(tk.ticket_id)}</span>
+              <span>复核窗口: ${escapeHtml(tk.next_review_window)}</span>
+            </div>
+            <div class="ticket-question">${escapeHtml(tk.core_question)}</div>
+            <ul class="ticket-checklist">${chkList}</ul>
+            <button class="ed-btn ed-btn--signal" onclick="copyDeepPromptById('${escapeHtml(currentItem.item_id)}')">
+              复制专项深挖核验 Prompt ↗
+            </button>
+          </section>
+        `;
+      }
 
       let matrixHtml = '';
       if (currentItem.discrepancy_matrix && currentItem.discrepancy_matrix.length > 0) {
         const rows = currentItem.discrepancy_matrix.map(r => `
           <tr>
-            <td><strong>${r.param}</strong></td>
-            <td>${r.source_a}</td>
-            <td>${r.source_b}</td>
-            <td>${r.source_c}</td>
-            <td style="background:var(--color-warn-bg);color:var(--color-warn-text);font-weight:bold;">⚖️ ${r.ruling}</td>
+            <td style="font-weight:600;color:var(--ink);">${escapeHtml(r.param)}</td>
+            <td>${escapeHtml(r.source_a)}</td>
+            <td>${escapeHtml(r.source_b)}</td>
+            <td>${escapeHtml(r.source_c)}</td>
+            <td style="font-weight:600;color:var(--signal);">${escapeHtml(r.ruling)}</td>
           </tr>
         `).join('');
         matrixHtml = `
-          <div class="section-block">
-            <h3>⚖️ 同一事件「多源口径对齐与冲突矩阵」(Discrepancy Matrix)</h3>
-            <table class="matrix-table">
-              <thead>
-                <tr>
-                  <th style="width:16%">核验维度 / 参数</th>
-                  <th style="width:21%">信源 A (一手/基准)</th>
-                  <th style="width:21%">信源 B (顶会/高管口头)</th>
-                  <th style="width:20%">信源 C (第三方/传闻)</th>
-                  <th style="width:22%">系统底表采信裁定</th>
-                </tr>
-              </thead>
-              <tbody>${rows}</tbody>
-            </table>
-          </div>
+          <section class="editorial-section">
+            <div class="section-kicker">
+              <span>DISCREPANCY MATRIX · 多源口径对齐与冲突裁定表</span>
+              <span>SWISS THREE-LINE TABLE</span>
+            </div>
+            <div class="swiss-table-wrap">
+              <table class="swiss-table">
+                <thead>
+                  <tr>
+                    <th style="width:15%">核验参数</th>
+                    <th style="width:22%">信源 A (一手/基准)</th>
+                    <th style="width:21%">信源 B (顶会/口头)</th>
+                    <th style="width:20%">信源 C (第三方估算)</th>
+                    <th style="width:22%">系统底表采信裁定</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </section>
         `;
       }
 
-      let deepTicketHtml = '';
-      if (currentItem.need_deep_research && currentItem.deep_research_ticket) {
-        const tk = currentItem.deep_research_ticket;
-        const chkList = tk.checklist.map(item => `<li>☐ ${item}</li>`).join('');
-        deepTicketHtml = `
-          <div class="section-block deep-block">
-            <h3>🔬 需深入研究专项标注 (Deep Research Ticket: ${tk.ticket_id})</h3>
-            <p style="margin-bottom:6px;"><strong>核心待解悬念：</strong>${tk.core_question}</p>
-            <ul style="list-style:none;padding-left:6px;margin-bottom:8px;">${chkList}</ul>
-            <div style="font-size:13.5px;font-weight:bold;">⏰ 下次定点复核时间窗：${tk.next_review_window}</div>
-          </div>
-        `;
-      }
-
-      const timelineHtml = (currentItem.lifecycle_timeline || []).map(t => `
-        <div class="timeline-node">
-          <div style="font-weight:bold;color:var(--accent-primary);">${t.stage} · ${t.date}</div>
-          <div style="margin-top:4px;">${t.event}</div>
+      const timelineHtml = (currentItem.lifecycle_timeline || []).map((t, idx) => `
+        <div class="timeline-step">
+          <div class="timeline-step-head">${pad2(idx + 1)} · ${escapeHtml(t.date)} · ${escapeHtml(t.stage.replace(/^[^\w\u4e00-\u9fa5]+/, ''))}</div>
+          <div style="color:var(--ink-2);">${escapeHtml(t.event)}</div>
         </div>
       `).join('');
 
       const linksHtml = (currentItem.cross_domain_links || []).map(l => `
-        <div style="padding:7px 10px;background:var(--bg-subtle);border-radius:5px;margin-top:6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <span>🔗 <strong>${l.target_title}</strong> — ${l.relation}</span>
-          <button class="btn" onclick="selectCluster('${l.target_id}')">定位关联节点 →</button>
+        <div class="link-row">
+          <div>
+            <span class="mono" style="font-size:11.5px;color:var(--accent);margin-right:6px;">LINK</span>
+            <strong>${escapeHtml(l.target_title)}</strong>
+            <span style="color:var(--ink-3);"> — ${escapeHtml(l.relation)}</span>
+          </div>
+          <button class="ed-btn" onclick="selectCluster('${escapeHtml(l.target_id)}')">定位节点 →</button>
         </div>
       `).join('');
 
-      const dv = currentItem.document_vault;
-      let vaultActionBtn = '';
-      if (dv && dv.should_download) {
-        vaultActionBtn = `
-          <a class="btn btn-plan-a-on" href="${dv.download_url}" target="_blank" download="${dv.saved_filename}" onclick="copyStandardFilename('${dv.saved_filename}')">
-            📥 下载完整原件 (${dv.doc_type} · ${dv.file_size_kb}KB ${dv.page_anchor})
+      const dv = currentItem.document_vault || {};
+      const f15 = currentItem.legacy_15_fields || {};
+      const delta = currentItem.delta_vs_baseline || {};
+
+      let vaultActionHtml = '';
+      if (dv.should_download) {
+        vaultActionHtml = `
+          <a class="ed-btn ed-btn--solid" href="${escapeHtml(dv.download_url)}" target="_blank" rel="noopener" download="${escapeHtml(dv.saved_filename || '')}" onclick="copyStandardFilename('${escapeHtml(dv.saved_filename || '')}')">
+            下载完整原件 (${escapeHtml(dv.doc_type)} · ${escapeHtml(dv.file_size_kb)}KB) ↓
           </a>
         `;
       } else {
-        vaultActionBtn = '<span class="badge badge-deep" style="padding:5px 10px;">🛡️ 已拦截非完整原件下载 (仅保留原文链接)</span>';
+        vaultActionHtml = `<span class="meta-tag">已拦截非完整原件下载 · 仅保留信源链接</span>`;
       }
 
-      const f15 = currentItem.legacy_15_fields;
-
       container.innerHTML = `
-        <div class="split-layout">
-          <div class="left-nav-list">${leftCardsHtml}</div>
-          <div class="right-detail-pane">
-            <div class="detail-header">
-              <div class="card-meta-row">
-                <div>
-                  <span class="badge badge-grade-${currentItem.confidence_grade}">${currentItem.confidence_grade}级置信度</span>
-                  <span class="badge badge-dim">${currentItem.dimension_label}</span>
-                  <span class="badge badge-dim">${currentItem.lifecycle_label}</span>
-                  ${currentItem.need_deep_research ? '<span class="badge badge-deep">🔬 需深入研究</span>' : ''}
+        <div class="editorial-spread">
+          <aside class="index-pane" aria-label="当期情报目录">
+            <div class="index-pane-header">
+              <span>INDEX · 显示 ${clusters.length} / ${appData.clusters.length} 条</span>
+              <span>↑/↓ 键快速翻阅</span>
+            </div>
+            <div>${leftItemsHtml}</div>
+          </aside>
+
+          <article class="article-pane" id="articleReadingPane">
+            <div class="article-inner">
+              <div class="article-kicker-row">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="meta-tag meta-tag--grade-${escapeHtml(currentItem.confidence_grade)}">${escapeHtml(currentItem.confidence_grade)}级置信度</span>
+                  <span class="meta-tag">${escapeHtml(currentItem.dimension_label)}</span>
+                  <span class="meta-tag">${escapeHtml((currentItem.lifecycle_label || '').replace(/^[^\w\u4e00-\u9fa5]+/, ''))}</span>
+                  ${currentItem.need_deep_research ? '<span class="meta-tag meta-tag--deep">需深入研究</span>' : ''}
                 </div>
-                <span>事件簇 ID: <strong>${currentItem.storyline_cluster_id}</strong> | 披露日期: <strong>${f15.disclosure_date}</strong></span>
+                <span class="mono" style="font-size:11.5px;color:var(--ink-3);">
+                  ${escapeHtml(currentItem.storyline_cluster_id)} · 披露 ${escapeHtml(f15.disclosure_date || '')}
+                </span>
               </div>
-              <div class="detail-title">${currentItem.title}</div>
-            </div>
 
-            <div class="insight-hero-box">
-              <div style="font-weight:bold;font-size:16px;margin-bottom:4px;">💡 首席投研洞察判断 (Chief Insight)</div>
-              <div>${currentItem.chief_insight}</div>
-            </div>
+              <h2 class="article-title">${escapeHtml(currentItem.title)}</h2>
 
-            ${deepTicketHtml}
+              <section class="insight-lede-block">
+                <div class="section-kicker">
+                  <span>CHIEF INSIGHT · 首席投研洞察判断</span>
+                  <span>BATCH ${escapeHtml(currentItem.batch)}</span>
+                </div>
+                <p class="insight-lede-text">${escapeHtml(currentItem.chief_insight)}</p>
+              </section>
 
-            <div class="section-block">
-              <h3>✅ 已证实事实 (Verified Facts — 一手原件/法定披露/实测基线)</h3>
-              <ul class="fact-list">${factsHtml}</ul>
-              <div class="guardrail-box">🛡️ ${currentItem.delta_vs_baseline.guardrail_redline}</div>
-            </div>
+              ${deepTicketHtml}
 
-            <div class="section-block plan-block">
-              <h3>🔵 原厂规划、高管指引与战略推演 (Planned / Guidance — 与已装机实绩严格隔离)</h3>
-              <ul class="plan-list">${plansHtml}</ul>
-            </div>
+              <section class="editorial-section">
+                <div class="section-kicker">
+                  <span>VERIFIED FACTS · 已证实事实 (一手原件 / 法定披露 / 实测基线)</span>
+                  <span>T0 / T1 VERIFIED</span>
+                </div>
+                <ul class="numbered-list">${factsHtml}</ul>
 
-            ${matrixHtml}
+                <div class="guardrail-strip">
+                  <div class="section-kicker"><span>GUARDRAIL REDLINE · 防错铁律红线</span></div>
+                  <div class="guardrail-text">${escapeHtml(delta.guardrail_redline || '')}</div>
+                </div>
+              </section>
 
-            <div class="section-block">
-              <h3>📈 事件全生命周期演进脉络轴 (Lifecycle Timeline & Delta)</h3>
-              <p style="font-size:13.8px;margin-bottom:6px;">
-                <strong>[历史基线]</strong> ${currentItem.delta_vs_baseline.previous_baseline}<br/>
-                <strong>[本期实质增量 Delta]</strong> <span style="color:var(--color-ok-text);font-weight:bold;">${currentItem.delta_vs_baseline.what_changed}</span>
-              </p>
-              <div class="timeline-row">${timelineHtml}</div>
-            </div>
+              <section class="guidance-block">
+                <div class="guidance-hatch-bar" aria-hidden="true"></div>
+                <div class="section-kicker">
+                  <span>PLANNED &amp; GUIDANCE · 原厂规划与高管指引</span>
+                  <span>与已装机实绩严格物理隔离</span>
+                </div>
+                <ul class="numbered-list" style="border-top-color:var(--rule);">${plansHtml}</ul>
+              </section>
 
-            <div class="section-block">
-              <h3>🔗 「供—技—需—验—人」跨维度因果印证网</h3>
-              ${linksHtml || '<p style="font-size:13.5px;color:var(--text-muted);">当前节点暂无跨维跳转项。</p>'}
-            </div>
+              ${matrixHtml}
 
-            <div class="vault-bar">
-              <div style="flex:1;min-width:260px;">
-                <div style="font-weight:bold;font-size:14.5px;">📂 高置信度原件清洗与归档校验 (Smart Document Vault)</div>
-                <div style="font-size:13px;color:var(--text-secondary);margin-top:3px;">${dv.filter_reason}</div>
-                ${dv.saved_filename ? `<div style="font-size:12.5px;color:var(--accent-primary);margin-top:2px;">标准归档命名: <code>${dv.saved_filename}</code></div>` : ''}
+              <section class="editorial-section">
+                <div class="section-kicker">
+                  <span>LIFECYCLE &amp; DELTA · 基线增量对比与演进脉络</span>
+                </div>
+                <div class="delta-grid">
+                  <div class="delta-col">
+                    <div class="mono" style="font-size:11px;color:var(--ink-3);margin-bottom:4px;">PREVIOUS BASELINE · 既有核实基线</div>
+                    <div style="font-size:13.8px;color:var(--ink-2);">${escapeHtml(delta.previous_baseline || '')}</div>
+                  </div>
+                  <div class="delta-col">
+                    <div class="mono" style="font-size:11px;color:var(--ok);font-weight:600;margin-bottom:4px;">WHAT CHANGED · 本期实质增量</div>
+                    <div style="font-size:13.8px;color:var(--ink);font-weight:500;">${escapeHtml(delta.what_changed || '')}</div>
+                  </div>
+                </div>
+                <div class="timeline-strip">${timelineHtml}</div>
+              </section>
+
+              ${linksHtml ? `
+                <section class="editorial-section">
+                  <div class="section-kicker"><span>CROSS-DOMAIN LINKAGE · 跨维度上下游因果印证</span></div>
+                  <div style="border-top:1px solid var(--rule);">${linksHtml}</div>
+                </section>
+              ` : ''}
+
+              <div class="vault-strip">
+                <div style="flex:1;min-width:240px;">
+                  <div class="mono" style="font-size:11px;color:var(--ink-3);letter-spacing:0.05em;">SMART DOCUMENT VAULT · 原件完备性清洗归档</div>
+                  <div style="font-size:13.2px;color:var(--ink-2);margin-top:4px;">${escapeHtml((dv.filter_reason || '').replace(/^[^\w\u4e00-\u9fa5]+/, ''))}</div>
+                  ${dv.saved_filename ? `<div class="mono" style="font-size:11.5px;color:var(--accent);margin-top:4px;">归档文件名: ${escapeHtml(dv.saved_filename)}</div>` : ''}
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  ${vaultActionHtml}
+                  <a class="ed-btn" href="${escapeHtml(f15.url || '#')}" target="_blank" rel="noopener">查看原始信源 ↗</a>
+                </div>
               </div>
-              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-                ${vaultActionBtn}
-                <a class="btn" href="${f15.url}" target="_blank">🌐 查看原始信源网页 ↗</a>
+
+              <div style="margin-top:14px;">
+                <button class="ed-btn" id="btnToggle15Spec" onclick="toggle15SpecGrid()" style="width:100%;justify-content:space-between;">
+                  <span>展开 15 字段标准契约明细 (15-Field Contract)</span>
+                  <span class="mono" id="iconToggle15Spec">↓</span>
+                </button>
+                <div class="spec-15-grid" id="spec15Grid">
+                  <div class="spec-cell"><span class="spec-key">01 子类别</span><span>${escapeHtml(f15.subcategory)}</span></div>
+                  <div class="spec-cell"><span class="spec-key">02 信息形态</span><span>${escapeHtml(f15.info_form)}</span></div>
+                  <div class="spec-cell"><span class="spec-key">03 信息类型</span><span>${escapeHtml(f15.info_type)}</span></div>
+                  <div class="spec-cell"><span class="spec-key">04 核心主体</span><span>${escapeHtml((f15.core_entities || []).join('、'))}</span></div>
+                  <div class="spec-cell"><span class="spec-key">05 关联方</span><span>${escapeHtml((f15.related_parties || []).join('、'))}</span></div>
+                  <div class="spec-cell"><span class="spec-key">06 披露日期</span><span class="mono">${escapeHtml(f15.disclosure_date)}</span></div>
+                  <div class="spec-cell"><span class="spec-key">07 发生时间</span><span class="mono">${escapeHtml(f15.occurrence_time)}</span></div>
+                  <div class="spec-cell"><span class="spec-key">08 来源机构</span><span>${escapeHtml(f15.source)}</span></div>
+                  <div class="spec-cell"><span class="spec-key">09 信源属性</span><span>${escapeHtml(f15.source_attribute)}</span></div>
+                  <div class="spec-cell"><span class="spec-key">10 报价规格</span><span class="mono">${escapeHtml(f15.quote_spec)}</span></div>
+                  <div class="spec-cell"><span class="spec-key">11 未来节点</span><span>${escapeHtml(f15.future_milestones)}</span></div>
+                  <div class="spec-cell"><span class="spec-key">12 置信评级</span><span>${escapeHtml(f15.confidence_level)} (${escapeHtml(f15.confidence_basis)})</span></div>
+                </div>
               </div>
             </div>
-
-            <details style="margin-top:14px;border:1px dashed var(--border-color);padding:10px;border-radius:6px;">
-              <summary style="cursor:pointer;font-weight:bold;font-size:14px;">📋 展开查看兼容本地解析器的「15字段标准契约」明细</summary>
-              <div style="font-size:13.5px;margin-top:8px;line-height:1.7;">
-                - <strong>子类别：</strong>${f15.subcategory} | <strong>信息形式：</strong>${f15.info_form} | <strong>信息类型：</strong>${f15.info_type}<br/>
-                - <strong>核心主体：</strong>${f15.core_entities.join('、')} | <strong>关联方：</strong>${f15.related_parties.join('、')}<br/>
-                - <strong>披露日期：</strong>${f15.disclosure_date} | <strong>发生时间：</strong>${f15.occurrence_time}<br/>
-                - <strong>来源：</strong>${f15.source} | <strong>信源属性：</strong>${f15.source_attribute}<br/>
-                - <strong>报价/规格：</strong>${f15.quote_spec}<br/>
-                - <strong>未来里程碑：</strong>${f15.future_milestones}<br/>
-                - <strong>置信度：</strong>${f15.confidence_level}（依据：${f15.confidence_basis}）
-              </div>
-            </details>
-          </div>
+          </article>
         </div>
       `;
     }
 
-    // 样式二：五层泳道因果联动
+    function toggle15SpecGrid() {
+      const grid = document.getElementById('spec15Grid');
+      const icon = document.getElementById('iconToggle15Spec');
+      if (!grid) return;
+      const isOpen = grid.classList.toggle('open');
+      if (icon) icon.innerText = isOpen ? '↑' : '↓';
+    }
+
+    // ========================================================================
+    // VIEW 02: 全球晶圆厂 / 封测厂 8 阶段产能状态机 (LAYOUT_VISUAL)
+    // ========================================================================
+    function renderVisualView(container) {
+      const stages = ['01 规划', '02 环评/批复', '03 土建', '04 洁净室', '05 设备进场', '06 首批投片', '07 客户验证', '08 规模量产'];
+      const fabs = appData.fab_state_machine || [];
+
+      const fabRows = fabs.map((fab, fIdx) => {
+        const trackCells = stages.map((stName, idx) => {
+          const stNum = idx + 1;
+          let cls = '';
+          if (fab.current_stage === 0) {
+            cls = (stNum === 1) ? 'is-falsified' : '';
+          } else if (stNum < fab.current_stage) {
+            cls = 'is-reached';
+          } else if (stNum === fab.current_stage) {
+            cls = 'is-current';
+          }
+          return `<div class="fab-stage-cell ${cls}">${stName}</div>`;
+        }).join('');
+
+        const isFalsified = (fab.current_stage === 0);
+        return `
+          <article class="fab-row-card">
+            <div class="fab-row-top">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="mono" style="font-size:12px;color:var(--ink-3);">${pad2(fIdx + 1)}</span>
+                <span class="meta-tag">${escapeHtml(fab.company)}</span>
+                <span class="meta-tag">${escapeHtml(fab.category)}</span>
+                <strong style="font-size:16.5px;color:var(--ink);">${escapeHtml(fab.fab_name)}</strong>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="meta-tag ${isFalsified ? 'meta-tag--deep' : 'meta-tag--grade-A'}">${escapeHtml((fab.status_badge || '').replace(/^[^\w\u4e00-\u9fa5]+/, ''))}</span>
+                <span class="mono" style="font-size:11.5px;color:var(--ink-3);">复核窗: ${escapeHtml(fab.next_window)}</span>
+              </div>
+            </div>
+            <div class="fab-stage-grid">${trackCells}</div>
+            <div style="font-size:14px;color:var(--ink-2);border-left:2px solid var(--ink);padding-left:12px;">
+              <span class="mono" style="font-size:11px;color:var(--ink-3);margin-right:6px;">BASELINE &amp; GUARDRAIL</span>
+              ${escapeHtml(fab.verified_detail)}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <section class="full-view-section">
+          <div class="view-intro-bar">
+            <div>
+              <div class="mono" style="font-size:11px;color:var(--ink-3);letter-spacing:0.06em;">SECTION 02 · CAPACITY STATE MACHINE</div>
+              <h2 class="view-h2">全球核心晶圆厂与先进封测厂「8 阶段产能状态机」矩阵</h2>
+              <p class="view-desc">严格区分无尘室物理上限（WSPM）与已装机投片产能、区分首台设备进场与规模量产（HVM），对官方公告证伪项目执行红灯剔除。</p>
+            </div>
+            <div class="fab-legend">
+              <span><i class="legend-swatch reached"></i>已达成</span>
+              <span><i class="legend-swatch current"></i>当前所处阶段</span>
+              <span><i class="legend-swatch planned"></i>远期规划未达</span>
+              <span><i class="legend-swatch falsified"></i>官方公告证伪</span>
+            </div>
+          </div>
+          <div>${fabRows}</div>
+        </section>
+      `;
+    }
+
+    // ========================================================================
+    // VIEW 03: 需深入研究专项工单作战室 (LAYOUT_DEEPDIVE)
+    // ========================================================================
+    function renderDeepDiveView(container, clusters) {
+      const deepItems = clusters.filter(c => c.need_deep_research && c.deep_research_ticket);
+
+      const cardsHtml = deepItems.map(c => {
+        const tk = c.deep_research_ticket;
+        const chkHtml = (tk.checklist || []).map(i => `
+          <li><span class="ticket-box-glyph">[ ]</span><span>${escapeHtml(i)}</span></li>
+        `).join('');
+
+        return `
+          <article class="warroom-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:12px;">
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <span class="meta-tag meta-tag--deep">${escapeHtml(tk.ticket_id)}</span>
+                  <span class="meta-tag meta-tag--grade-${escapeHtml(c.confidence_grade)}">${escapeHtml(c.confidence_grade)}级基线</span>
+                  <span class="meta-tag">${escapeHtml(c.dimension_label)}</span>
+                </div>
+                <span class="mono" style="font-size:11.5px;color:var(--ink-3);">窗口: ${escapeHtml(tk.next_review_window)}</span>
+              </div>
+
+              <h3 style="font-size:17.5px;font-weight:600;line-height:1.38;margin-bottom:10px;">${escapeHtml(c.title)}</h3>
+              <p style="font-size:14px;color:var(--ink-2);padding-bottom:12px;border-bottom:1px solid var(--rule);margin-bottom:12px;">
+                ${escapeHtml(c.chief_insight)}
+              </p>
+
+              <div class="mono" style="font-size:11px;color:var(--signal);font-weight:600;margin-bottom:4px;">CORE QUESTION · 核心待解悬念</div>
+              <div class="ticket-question">${escapeHtml(tk.core_question)}</div>
+              <ul class="ticket-checklist">${chkHtml}</ul>
+            </div>
+
+            <div>
+              <div class="guardrail-strip" style="margin-bottom:14px;">
+                <div class="guardrail-text" style="font-size:13px;">${escapeHtml(c.delta_vs_baseline.guardrail_redline)}</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="ed-btn ed-btn--solid" onclick="copyDeepPromptById('${escapeHtml(c.item_id)}')">复制专项深挖 Prompt ↗</button>
+                <button class="ed-btn" onclick="selectCluster('${escapeHtml(c.item_id)}')">返回双栏精读完整口径表 →</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <section class="full-view-section">
+          <div class="view-intro-bar">
+            <div>
+              <div class="mono" style="font-size:11px;color:var(--ink-3);letter-spacing:0.06em;">SECTION 03 · DEEP RESEARCH WAR ROOM</div>
+              <h2 class="view-h2">需深入研究专项工单（共 ${deepItems.length} 项待核悬念）</h2>
+              <p class="view-desc">集中追踪高管口头指引与法定年报存在分歧、顶会议程待全文揭晓物理端点、或交易所公告处于定点核验窗的硬核议题。</p>
+            </div>
+          </div>
+          ${deepItems.length > 0
+            ? `<div class="warroom-grid">${cardsHtml}</div>`
+            : `<div style="padding:40px;text-align:center;color:var(--ink-3);">当前筛选条件下暂无专项深研工单。</div>`
+          }
+        </section>
+      `;
+    }
+
+    // ========================================================================
+    // VIEW 04: 五层供应链跨维因果沙盘 (LAYOUT_SWIMLANE — FOLIO CROSSHAIR DIMMING)
+    // ========================================================================
     function renderSwimlaneView(container, clusters) {
       const lanes = [
-        { key: "EQUIP", title: "① 上游设备与材料验证" },
-        { key: "BASEDIE", title: "② Base Die与先进封测" },
-        { key: "SUPPLY", title: "③ 存储原厂供给与长约" },
-        { key: "TECH", title: "④ 前沿器件与闪存架构" },
-        { key: "DEMAND_HR_POLICY", title: "⑤ 算力传导 / 人事 / 政策" }
+        { key: 'EQUIP', code: '01', title: '上游设备与材料验证' },
+        { key: 'BASEDIE', code: '02', title: 'Base Die与先进封测' },
+        { key: 'SUPPLY', code: '03', title: '存储原厂供给与长约' },
+        { key: 'TECH', code: '04', title: '前沿器件与闪存架构' },
+        { key: 'DEMAND_HR_POLICY', code: '05', title: '算力传导 / 人事 / 政策' }
       ];
+
+      // 计算与当前高亮卡片存在双向印证关系的节点集合
+      const activeSet = new Set();
+      if (highlightedSwimlaneId) {
+        activeSet.add(highlightedSwimlaneId);
+        const selNode = appData.clusters.find(x => x.item_id === highlightedSwimlaneId);
+        if (selNode && selNode.cross_domain_links) {
+          selNode.cross_domain_links.forEach(l => activeSet.add(l.target_id));
+        }
+        appData.clusters.forEach(x => {
+          if ((x.cross_domain_links || []).some(l => l.target_id === highlightedSwimlaneId)) {
+            activeSet.add(x.item_id);
+          }
+        });
+      }
 
       const colsHtml = lanes.map(lane => {
         const laneItems = clusters.filter(c => {
-          if (lane.key === "DEMAND_HR_POLICY") return ["DEMAND", "HR", "POLICY"].includes(c.dimension);
+          if (lane.key === 'DEMAND_HR_POLICY') return ['DEMAND', 'HR', 'POLICY'].includes(c.dimension);
           return c.dimension === lane.key;
         });
 
         const cards = laneItems.map(c => {
-          const isHl = (highlightedSwimlaneId === c.item_id) ||
-            (highlightedSwimlaneId && (c.cross_domain_links || []).some(l => l.target_id === highlightedSwimlaneId));
+          let stateCls = '';
+          if (highlightedSwimlaneId) {
+            stateCls = activeSet.has(c.item_id) ? 'is-linked' : 'is-dim';
+          }
+          const linkCount = (c.cross_domain_links || []).length;
           return `
-            <div class="lane-card ${isHl ? 'highlighted' : ''}" onclick="highlightSwimlaneChain('${c.item_id}')">
-              <div class="card-meta-row">
-                <span class="badge badge-grade-${c.confidence_grade}">${c.confidence_grade}级</span>
-                <span class="badge badge-dim">${c.dimension_label}</span>
-                ${c.need_deep_research ? '<span class="badge badge-deep">🔬深研</span>' : ''}
+            <article class="swim-node ${stateCls}" onclick="highlightSwimlaneChain('${escapeHtml(c.item_id)}')">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:6px;">
+                <span class="meta-tag meta-tag--grade-${escapeHtml(c.confidence_grade)}">${escapeHtml(c.confidence_grade)}级</span>
+                <span class="mono" style="font-size:11px;color:var(--ink-3);">${escapeHtml(c.batch)}</span>
               </div>
-              <div style="font-weight:bold;font-size:14.5px;margin:6px 0;">${c.title}</div>
-              <div class="nav-card-insight" style="font-size:12.8px;">💡 ${c.chief_insight}</div>
-              <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:12px;color:var(--text-muted);">关联印证: ${(c.cross_domain_links || []).length} 项</span>
-                <button class="btn" style="font-size:12px;padding:2px 7px;" onclick="event.stopPropagation();selectCluster('${c.item_id}')">穿透详情 →</button>
+              <h4 style="font-size:14px;font-weight:600;line-height:1.42;color:var(--ink);margin-bottom:6px;">${escapeHtml(c.title)}</h4>
+              <p style="font-size:12.5px;line-height:1.52;color:var(--ink-3);margin-bottom:10px;">${escapeHtml(c.chief_insight)}</p>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--rule);">
+                <span class="mono" style="font-size:11px;color:var(--ink-3);">印证链: ${linkCount}</span>
+                <button class="ed-btn" style="height:24px;padding:0 8px;font-size:11.5px;" onclick="event.stopPropagation();selectCluster('${escapeHtml(c.item_id)}')">精读 →</button>
               </div>
-            </div>
+            </article>
           `;
         }).join('');
 
         return `
-          <div class="swimlane-col">
-            <h3>${lane.title} (${laneItems.length})</h3>
-            ${cards || '<div style="font-size:13px;color:var(--text-muted);text-align:center;padding:20px;">无对应批次条目</div>'}
+          <div class="swimlane-column">
+            <div class="swimlane-col-head">
+              <span>${lane.code} · ${lane.title}</span>
+              <span>(${laneItems.length})</span>
+            </div>
+            <div class="swimlane-col-body">
+              ${cards || '<div class="mono" style="font-size:11.5px;color:var(--ink-3);padding:18px 4px;text-align:center;">暂无对应条目</div>'}
+            </div>
           </div>
         `;
       }).join('');
 
       container.innerHTML = `
-        <div class="section-block" style="margin-bottom:12px;">
-          <strong>🕸️ 五层泳道跨维因果沙盘：</strong>点击下方任意卡片，系统将自动以<strong>红框高亮</strong>与其存在「设备验产能 / 人事验路线 / 顶会验产品」因果印证关系的上下游节点；点击 <strong>[穿透详情 →]</strong> 可跳回双栏主页查看完整口径对比表。
-        </div>
-        <div class="swimlane-grid">${colsHtml}</div>
+        <section class="full-view-section">
+          <div class="view-intro-bar">
+            <div>
+              <div class="mono" style="font-size:11px;color:var(--ink-3);letter-spacing:0.06em;">SECTION 04 · FIVE-TIER CAUSAL LINKAGE</div>
+              <h2 class="view-h2">五层供应链因果印证沙盘（设备验产能 · 人事验路线 · 顶会验产品）</h2>
+              <p class="view-desc">点击任意卡片即可高亮其上下游关联印证节点并自动弱化无关项；再次点击可取消聚焦。</p>
+            </div>
+            ${highlightedSwimlaneId ? `<button class="ed-btn" onclick="highlightSwimlaneChain('${escapeHtml(highlightedSwimlaneId)}')">清除节点高亮聚焦 ×</button>` : ''}
+          </div>
+          <div class="swimlane-board">${colsHtml}</div>
+        </section>
       `;
     }
 
@@ -2691,95 +4256,107 @@
       renderCurrentView();
     }
 
-    // 样式三：8阶段产能状态机
-    function renderVisualView(container, clusters) {
-      const stages = ["1.规划", "2.环评/批复", "3.土建", "4.洁净室", "5.设备进场", "6.首批投片", "7.客户验证", "8.规模量产"];
+    // ========================================================================
+    // VIEW 05: 21 项高内聚动态基线全表检索 (LAYOUT_BASELINES — FOLIO DATA INDEX)
+    // ========================================================================
+    function setBaselineStatusFilter(status) {
+      currentBaselineStatusFilter = status;
+      renderCurrentView();
+    }
 
-      const fabRows = (appData.fab_state_machine || []).map(fab => {
-        const trackCells = stages.map((stName, idx) => {
-          const stNum = idx + 1;
-          let cls = "";
-          if (fab.current_stage === 0) {
-            cls = (stNum === 1) ? "falsified" : "";
-          } else if (stNum < fab.current_stage) {
-            cls = "reached";
-          } else if (stNum === fab.current_stage) {
-            cls = "current";
-          }
-          return `<div class="stage-cell ${cls}">${stName}</div>`;
-        }).join('');
+    function renderBaselinesIndexView(container) {
+      const targetDate = (appData.meta && appData.meta.current_date)
+        ? appData.meta.current_date
+        : new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 
-        return `
-          <div class="section-block" style="margin-bottom:10px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-              <div>
-                <span class="badge badge-dim">${fab.company}</span>
-                <span class="badge badge-dim">${fab.category}</span>
-                <strong style="font-size:16px;margin-left:6px;">${fab.fab_name}</strong>
-              </div>
-              <div>
-                <span class="badge" style="background:var(--bg-subtle);border:1px solid var(--border-color);font-size:13px;">${fab.status_badge}</span>
-                <span style="font-size:12.5px;color:var(--text-muted);margin-left:6px;">下次核验窗: ${fab.next_window}</span>
-              </div>
-            </div>
-            <div class="stage-track">${trackCells}</div>
-            <div style="font-size:13.8px;color:var(--text-secondary);">🛡️ <strong>核验基线与防错红线：</strong>${fab.verified_detail}</div>
-          </div>
-        `;
-      }).join('');
+      const enriched = baselinesData.map(b => {
+        const isActive = Boolean(b.always_active || (b.active_from <= targetDate && targetDate <= b.active_to));
+        return { ...b, isActive };
+      });
+
+      const activeTotal = enriched.filter(b => b.isActive).length;
+      const dormantTotal = enriched.length - activeTotal;
+      const savedPct = enriched.length > 0 ? ((dormantTotal / enriched.length) * 100).toFixed(1) : '0.0';
+
+      const filtered = enriched.filter(b => {
+        if (currentBaselineStatusFilter === 'ACTIVE' && !b.isActive) return false;
+        if (currentBaselineStatusFilter === 'DORMANT' && b.isActive) return false;
+        if (currentDimFilter !== 'ALL' && b.dimension !== currentDimFilter) return false;
+        if (currentSearchQuery) {
+          const kw = currentSearchQuery.toLowerCase();
+          const text = [
+            b.baseline_id,
+            b.title,
+            b.verified_baseline,
+            ...(b.entities || []),
+            ...(b.keywords || []),
+            ...(b.guardrails || [])
+          ].join(' ').toLowerCase();
+          if (!text.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      const rowsHtml = filtered.map(b => `
+        <tr>
+          <td class="mono" style="white-space:nowrap;">
+            ${b.isActive
+              ? '<span class="meta-tag meta-tag--grade-S">● 当期唤醒</span>'
+              : '<span class="meta-tag">○ 休眠等待</span>'
+            }
+          </td>
+          <td>
+            <div class="mono" style="font-size:11.5px;color:var(--ink-3);">${escapeHtml(b.baseline_id)} · ${escapeHtml(b.dimension)}</div>
+            <div style="font-weight:600;color:var(--ink);margin-top:2px;">${escapeHtml(b.title)}</div>
+          </td>
+          <td class="mono" style="font-size:12px;white-space:nowrap;color:var(--ink-2);">
+            ${escapeHtml(b.active_from)}<br/>至 ${escapeHtml(b.active_to)}
+          </td>
+          <td style="font-size:13.5px;color:var(--ink-2);">${escapeHtml(b.verified_baseline)}</td>
+          <td style="font-size:13.2px;color:var(--signal);font-weight:500;">${escapeHtml((b.guardrails || []).join(' '))}</td>
+        </tr>
+      `).join('');
 
       container.innerHTML = `
-        <div class="section-block">
-          <h3>🏭 全球核心晶圆厂 / 先进封测厂「8阶段产能状态机」全景监控矩阵</h3>
-          <p style="font-size:13.8px;color:var(--text-secondary);margin-bottom:12px;">
-            严格区分无尘室物理上限（WSPM）与已装机投片产能、区分首台设备进场（Tool Move-in）与规模量产（HVM）、并对官方 6-K 证伪项目（如海力士俄亥俄 DRAM 厂）执行红灯剔除：
-          </p>
-          ${fabRows}
-        </div>
+        <section class="full-view-section">
+          <div class="view-intro-bar">
+            <div>
+              <div class="mono" style="font-size:11px;color:var(--ink-3);letter-spacing:0.06em;">SECTION 05 · STATEFUL WATCHLIST DATABASE</div>
+              <h2 class="view-h2">动态基线状态机总表（基准日 ${escapeHtml(targetDate)}）</h2>
+              <p class="view-desc">
+                共 ${enriched.length} 个高内聚定点复核簇：当前自动唤醒 <strong>${activeTotal} 项</strong> 注入上下文，其余 <strong>${dormantTotal} 项</strong> 处于零 Token 休眠等待态（节省 ${savedPct}% 背景上下文）。支持使用上方维度栏与搜索框联合过滤。
+              </p>
+            </div>
+            <div class="seg-group">
+              <button class="seg-btn ${currentBaselineStatusFilter === 'ALL' ? 'active' : ''}" onclick="setBaselineStatusFilter('ALL')">全部 (${enriched.length})</button>
+              <button class="seg-btn ${currentBaselineStatusFilter === 'ACTIVE' ? 'active' : ''}" onclick="setBaselineStatusFilter('ACTIVE')">当期唤醒 (${activeTotal})</button>
+              <button class="seg-btn ${currentBaselineStatusFilter === 'DORMANT' ? 'active' : ''}" onclick="setBaselineStatusFilter('DORMANT')">休眠等待 (${dormantTotal})</button>
+            </div>
+          </div>
+
+          <div class="swiss-table-wrap">
+            <table class="swiss-table">
+              <thead>
+                <tr>
+                  <th style="width:10%">状态</th>
+                  <th style="width:20%">基线簇编号与专题</th>
+                  <th style="width:12%">激活窗口</th>
+                  <th style="width:34%">已核实历史基线 (Verified Baseline)</th>
+                  <th style="width:24%">防错铁律红线 (Guardrails)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml || '<tr><td colspan="5" style="text-align:center;padding:32px;color:var(--ink-3);">无匹配的动态基线条目。</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        </section>
       `;
     }
 
-    // 样式四：需深入研究作战室
-    function renderDeepDiveView(container, clusters) {
-      const deepItems = clusters.filter(c => c.need_deep_research && c.deep_research_ticket);
-      const cardsHtml = deepItems.map(c => {
-        const tk = c.deep_research_ticket;
-        const chkHtml = tk.checklist.map(i => `<li>☐ ${i}</li>`).join('');
-        return `
-          <div class="section-block deep-block" style="margin-bottom:14px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-              <div>
-                <span class="badge badge-deep">工单编号: ${tk.ticket_id}</span>
-                <span class="badge badge-grade-${c.confidence_grade}">${c.confidence_grade}级基线</span>
-                <strong style="font-size:17px;margin-left:6px;">${c.title}</strong>
-              </div>
-              <span style="font-weight:bold;font-size:13.5px;">⏰ 定点复核窗口: ${tk.next_review_window}</span>
-            </div>
-            <div class="insight-hero-box" style="margin-bottom:10px;">
-              <strong>💡 首席洞察判断：</strong>${c.chief_insight}
-            </div>
-            <p style="margin-bottom:6px;"><strong>❓ 核心待解悬念：</strong>${tk.core_question}</p>
-            <ul style="list-style:none;padding-left:8px;margin-bottom:10px;">${chkHtml}</ul>
-            <div class="guardrail-box" style="margin-bottom:10px;">${c.delta_vs_baseline.guardrail_redline}</div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <button class="btn btn-primary" onclick="copyDeepPromptById('${c.item_id}')">🤖 一键复制专项深挖 Prompt</button>
-              <button class="btn" onclick="selectCluster('${c.item_id}')">🔎 跳转至双栏主页查看完整多源口径表 →</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      container.innerHTML = `
-        <div class="section-block">
-          <h3>🔬 需深入研究专项作战室 (Deep Research War Room — 共 ${deepItems.length} 项硬核悬念工单)</h3>
-          <p style="font-size:13.8px;color:var(--text-secondary);margin-bottom:12px;">
-            集中追踪存在多源口径冲突（如高管口头 vs 10-K 书面）、顶会议程待全文揭晓（如 ISSCC 2027 22.6 4096-DQ 物理端点）、或交易所公告处于定点核验窗的高价值课题：
-          </p>
-          ${cardsHtml}
-        </div>
-      `;
-    }
-
+    // ========================================================================
+    // 方案 A 开关、API Key 调试插槽、方案 B 热导入与 Markdown/CSV 导出
+    // ========================================================================
     function copyDeepPromptById(itemId) {
       const c = appData.clusters.find(x => x.item_id === itemId);
       if (!c || !c.deep_research_ticket) return;
@@ -2788,155 +4365,95 @@
       if (navigator.clipboard) {
         navigator.clipboard.writeText(text);
       }
-      showToast("✅ 专项深挖 Prompt 已复制到剪贴板！");
+      showToast('专项深挖 Prompt 已复制到剪贴板');
     }
 
-    // 方案 A 手动启停开关 + API Key 预留配置 + 方案 B JSON 热导入逻辑
     function togglePlanA() {
       appData.meta.plan_a_enabled = !appData.meta.plan_a_enabled;
       safeSetItem('semi_plan_a_enabled', String(appData.meta.plan_a_enabled));
       updateEngineHeaderUI();
       if (appData.meta.plan_a_enabled) {
-        showToast("🟢 已开启【方案A 云端自动巡检 (08:00/17:00)】");
+        showToast('已开启方案 A 云端自动巡检 (08:00 / 17:00)');
       } else {
-        showToast("⏸️ 已手动关闭【方案A 自动巡检】（云端 0.1秒早退 / 0 Token 物理级熔断）");
-      }
-    }
-
-    function updateEngineHeaderUI() {
-      const btnA = document.getElementById('btnPlanAToggle');
-      const statusA = document.getElementById('statusPlanAText');
-      if (appData.meta.plan_a_enabled) {
-        btnA.className = "btn btn-plan-a-on";
-        btnA.innerHTML = "🟢 方案A 自动巡检 (08:00/17:00): 开启";
-        statusA.style.color = "var(--color-ok-text)";
-        statusA.innerText = "[方案A 云端定时巡检已开启]";
-      } else {
-        btnA.className = "btn btn-plan-a-off";
-        btnA.innerHTML = "⏸️ 方案A 自动巡检: 已手动关闭 (0 Token 物理熔断)";
-        statusA.style.color = "var(--color-deep-text)";
-        statusA.innerText = "[方案A 已手动关闭：云端脚本 0.1秒早退 / 0 Token 消耗，当前仅使用方案B]";
-      }
-
-      const batchDateEl = document.getElementById('currentBatchDate');
-      if (batchDateEl && appData.meta) {
-        batchDateEl.innerText = `${appData.meta.last_updated_utc8 || appData.meta.current_date} · 共 ${appData.clusters.length} 条情报簇`;
-      }
-      const btnBl = document.getElementById('btnBaselinesModal');
-      if (btnBl && appData.meta && appData.meta.token_stats) {
-        btnBl.innerHTML = `🎯 动态基线库 (${appData.meta.token_stats.active_baselines_count}唤醒 / ${appData.meta.token_stats.dormant_baselines_count}休眠)`;
-      }
-
-      const btnKey = document.getElementById('btnApiKeyModal');
-      const statusKey = document.getElementById('statusKeyText');
-      if (appData.meta.api_key_status === "ACTIVE_KEY_CONFIGURED") {
-        btnKey.className = "btn btn-api-ready";
-        btnKey.innerHTML = "🔑 API Key: 已就绪 (Gemini 4 Neon 双层激活)";
-        statusKey.style.color = "var(--color-ok-text)";
-        statusKey.innerText = "[API Key 已就绪：Gemini 4 Neon (Medium/High) 双层引擎激活]";
-      } else {
-        btnKey.className = "btn btn-api-dry";
-        btnKey.innerHTML = "🔑 API Key 预留接口: 待填入 (Dry-Run)";
-        statusKey.style.color = "var(--color-warn-text)";
-        statusKey.innerText = "[API Key 待填入：当前处于 Dry-Run 0-Token 安全预演模式]";
-      }
-
-      const previewEl = document.getElementById('engineStatePreview');
-      if (previewEl) {
-        const stateObj = {
-          github_repo: "mrenduring-TSC/semi-intel-hub",
-          version: "3.2.0-Gemini4-Production",
-          plan_a_enabled: appData.meta.plan_a_enabled,
-          plan_b_paste_enabled: true,
-          api_key_config: {
-            env_var_name: "GEMINI_API_KEY",
-            status: appData.meta.api_key_status,
-            tier1_filter_model: "gemini-4-neon",
-            tier1_thinking_level: "medium",
-            tier2_verify_model: "gemini-4-neon",
-            tier2_thinking_level: "high",
-            dry_run_when_key_missing: true
-          }
-        };
-        previewEl.innerText = JSON.stringify(stateObj, null, 2);
+        showToast('已手动关闭方案 A 自动巡检 (云端 0.1s 早退 / 0-Token 物理熔断)');
       }
     }
 
     function saveLocalApiKey() {
       const val = document.getElementById('inputLocalApiKey').value.trim();
       if (!val) {
-        alert("请输入有效的 Gemini API Key 或点击『填入模拟 Ultra API Key 测试激活态』");
+        alert('请输入有效的 Gemini API Key 或点击『模拟激活态』');
         return;
       }
       safeSetItem('semi_local_api_key', val);
-      appData.meta.api_key_status = "ACTIVE_KEY_CONFIGURED";
+      appData.meta.api_key_status = 'ACTIVE_KEY_CONFIGURED';
       updateEngineHeaderUI();
-      showToast("✅ API Key 已保存至本地预留插槽，系统已切换至激活态！");
+      showToast('API Key 已保存至本地预留插槽');
     }
 
     function fillMockUltraKey() {
-      const mockKey = "AIzaSy_ULTRA_CREDITS_MOCK_KEY_2026_READY";
+      const mockKey = 'AIzaSy_ULTRA_CREDITS_MOCK_KEY_2026_READY';
       document.getElementById('inputLocalApiKey').value = mockKey;
       safeSetItem('semi_local_api_key', mockKey);
-      appData.meta.api_key_status = "ACTIVE_KEY_CONFIGURED";
+      appData.meta.api_key_status = 'ACTIVE_KEY_CONFIGURED';
       updateEngineHeaderUI();
-      showToast("🧪 已填入模拟 Ultra API Key，高低阶分流引擎已激活！");
+      showToast('已填入模拟 API Key，Gemini 4 Neon 双层引擎已激活');
     }
 
     function clearLocalApiKey() {
       safeRemoveItem('semi_local_api_key');
-      document.getElementById('inputLocalApiKey').value = "";
-      appData.meta.api_key_status = "DRY_RUN_PLACEHOLDER";
+      document.getElementById('inputLocalApiKey').value = '';
+      appData.meta.api_key_status = 'DRY_RUN_PLACEHOLDER';
       updateEngineHeaderUI();
-      showToast("🗑️ 已清空本地 API Key，恢复 Dry-Run 0-Token 预演模式");
+      showToast('已清空本地 API Key，恢复 Dry-Run 0-Token 模式');
     }
 
     function downloadEngineStateJson() {
       const stateObj = {
-        system_name: "算存一体 · 全球半导体与存储高价值情报联动监控中枢",
-        version: "3.2.0-Gemini4-Production",
-        github_owner: "mrenduring-TSC",
-        github_repo: "semi-intel-hub",
-        github_pages_url: "https://mrenduring-tsc.github.io/semi-intel-hub/",
-        schedule_batches_utc8: ["08:00", "17:00"],
-        default_layout: "LAYOUT_SPLIT",
+        system_name: '算存一体 · 全球半导体与存储高价值情报联动监控中枢',
+        version: '3.2.0-Gemini4-Production',
+        github_owner: 'mrenduring-TSC',
+        github_repo: 'semi-intel-hub',
+        github_pages_url: 'https://mrenduring-tsc.github.io/semi-intel-hub/',
+        schedule_batches_utc8: ['08:00', '17:00'],
+        default_layout: 'LAYOUT_SPLIT',
         plan_a_enabled: appData.meta.plan_a_enabled,
         plan_b_paste_enabled: true,
         api_key_config: {
-          env_var_name: "GEMINI_API_KEY",
-          local_key_placeholder: "",
-          tier1_filter_model: "gemini-4-neon",
-          tier1_thinking_level: "medium",
-          tier2_verify_model: "gemini-4-neon",
-          tier2_thinking_level: "high",
+          env_var_name: 'GEMINI_API_KEY',
+          local_key_placeholder: '',
+          tier1_filter_model: 'gemini-4-neon',
+          tier1_thinking_level: 'medium',
+          tier2_verify_model: 'gemini-4-neon',
+          tier2_thinking_level: 'high',
           dry_run_when_key_missing: true
         }
       };
-      const blob = new Blob([JSON.stringify(stateObj, null, 2)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(stateObj, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
+      const a = document.createElement('a');
       a.href = url;
-      a.download = "engine_state.json";
+      a.download = 'engine_state.json';
       a.click();
     }
 
     function loadMockScheduledJson() {
       const mockNewCluster = [
         {
-          "item_id": "INTEL-20261202-PM-NEW01",
+          "item_id": "INTEL-20261203-PM-NEW01",
           "storyline_cluster_id": "CLUSTER-2026-POLICY-JEDEC",
           "batch": "17:00",
           "dimension": "POLICY",
           "dimension_label": "标准演进与贸易价格合规",
           "lifecycle_stage": "VERIFIED",
-          "lifecycle_label": "⚡ 方案B热导入 · 标准分层核验",
+          "lifecycle_label": "方案B热导入 · 标准分层核验",
           "confidence_grade": "S",
           "need_deep_research": false,
           "title": "【方案B热刷新实测】JEDEC HBM4标准体系四件套独立发布核验 (JESD270-4A / JESD271-4 / MO-362B / SPHBM4)",
           "chief_insight": "JEDEC已将HBM4正文规范（JESD270-4A）、标准Bump Matrix（JESD271-4）、封装外形（MO-362B）及SPHBM4（JESD330-4-1）拆分为独立标准文件发布；标准定稿仅确立互操作物理边界，绝不等于商业量产，且OCP推进的HBF工作组草案严禁混同为JEDEC定稿。",
           "verified_facts": [
             "JEDEC官方RSS目录核实：HBM4正文标准JESD270-4A、标准HBM4 Bump Matrix JESD271-4、封装外形MO-362B与SPHBM4标准JESD330-4-1系分别独立发布。",
-            "JC-42.6委员会下的LPDDR持久内存（Persistent Memory）工作组目前仅处于探索基线阶段；High Bandwidth Flash (HBF) 则在OCP（Open Compute Project）下属Semi-Private Workstream推进（原文锚点：'OCP High Bandwidth Flash workstream draft is separate from JEDEC JC-42 standards'；原文时间：2026-12-02 17:00 UTC+8）。"
+            "JC-42.6委员会下的LPDDR持久内存（Persistent Memory）工作组目前仅处于探索基线阶段；High Bandwidth Flash (HBF) 则在OCP下属Semi-Private Workstream推进。"
           ],
           "planned_guidance": [
             "各存储原厂基于JESD270-4A标准的HBM4 12Hi/16Hi工程样片与客户定制Base Die联合认证将贯穿2026Q4至2027H1。"
@@ -2949,8 +4466,8 @@
           "discrepancy_matrix": [],
           "deep_research_ticket": null,
           "lifecycle_timeline": [
-            {"stage": "🌱 出现", "date": "2026-07-15", "event": "JEDEC首次发布HBM4 JESD270-4主规范发布公告"},
-            {"stage": "⚖️ 落地", "date": "2026-12-02", "event": "方案B热导入核验：确认JESD270-4A、JESD271-4、MO-362B与JESD330-4-1独立分层基线"}
+            {"stage": "出现", "date": "2026-07-15", "event": "JEDEC首次发布HBM4 JESD270-4主规范发布公告"},
+            {"stage": "落地", "date": "2026-12-03", "event": "方案B热导入核验：确认JESD270-4A、JESD271-4、MO-362B与JESD330-4-1独立分层基线"}
           ],
           "cross_domain_links": [
             {"target_id": "INTEL-20261202-AM-001", "target_title": "华为定制HBM与ISSCC 2027 22.6核验", "relation": "标准对照：JEDEC标准HBM4 (2048-DQ) 与定制W2W HBM (4096-DQ) 形成标准品与定制化双轨演进"}
@@ -2962,7 +4479,7 @@
             "page_anchor": "",
             "saved_filename": "",
             "download_url": "https://www.jedec.org/feeds/rss.xml",
-            "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：JEDEC RSS 为 XML 标准元数据目录，系统已完成标准编号核验，不下载目录页。"
+            "filter_reason": "已按完备性规则拦截下载按钮：JEDEC RSS 为 XML 标准元数据目录，系统已完成标准编号核验，不下载目录页。"
           },
           "legacy_15_fields": {
             "subcategory": "行业标准 / HBM4",
@@ -2970,7 +4487,7 @@
             "info_type": "标准发布与分层",
             "core_entities": ["JEDEC", "OCP"],
             "related_parties": ["SK海力士", "三星电子", "美光", "闪迪"],
-            "disclosure_date": "2026-12-02",
+            "disclosure_date": "2026-12-03",
             "occurrence_time": "2026-12",
             "source": "JEDEC / OCP",
             "source_attribute": "一手官方",
@@ -2983,13 +4500,13 @@
         }
       ];
       document.getElementById('planBJsonInput').value = JSON.stringify(mockNewCluster, null, 2);
-      document.getElementById('planBStatusMsg').innerText = "✨ 已载入 1 条模拟 Scheduled 17:00 晚盘批情报 JSON，请点击『🚀 立即合并去重并热刷新看板』！";
+      document.getElementById('planBStatusMsg').innerText = '已载入 1 条模拟 Scheduled 17:00 情报 JSON，点击『立即合并去重并热刷新』即可生效。';
     }
 
     function mergeAndRefreshPlanB() {
       const raw = document.getElementById('planBJsonInput').value.trim();
       if (!raw) {
-        alert("请先粘贴 JSON 或点击『一键载入模拟 Scheduled 新增情报 JSON』");
+        alert('请先粘贴 JSON 或点击『载入模拟 17:00 新增情报 JSON』');
         return;
       }
       try {
@@ -2998,7 +4515,7 @@
         let addedCount = 0;
         let dupCount = 0;
 
-        const savedCustom = JSON.parse(safeGetItem('semi_plan_b_custom_clusters') || "[]");
+        const savedCustom = JSON.parse(safeGetItem('semi_plan_b_custom_clusters') || '[]');
 
         items.forEach(item => {
           if (!item.item_id || !item.title) return;
@@ -3018,88 +4535,81 @@
         }
         updateEngineHeaderUI();
         renderCurrentView();
-        document.getElementById('planBStatusMsg').style.color = "var(--color-ok-text)";
-        document.getElementById('planBStatusMsg').innerText = `✅ 合并完成：新增 ${addedCount} 条独立高价值情报簇，自动拦截重复旧闻 ${dupCount} 条！看板已热刷新。`;
-        showToast(`⚡ 方案B热刷新成功：新增 ${addedCount} 条情报簇`);
-        setTimeout(() => closeModal('modalPlanB'), 900);
+        document.getElementById('planBStatusMsg').style.color = 'var(--ok)';
+        document.getElementById('planBStatusMsg').innerText = `合并完成：新增 ${addedCount} 条独立情报簇，拦截重复 ${dupCount} 条。`;
+        showToast(`方案 B 热刷新成功：新增 ${addedCount} 条情报簇`);
+        setTimeout(() => closeModal('modalPlanB'), 800);
       } catch (e) {
-        alert("JSON 格式解析失败，请检查括号是否完整：" + e.message);
+        alert('JSON 格式解析失败，请检查括号完整性：' + e.message);
       }
     }
 
     function resetToDefaultData() {
       safeRemoveItem('semi_plan_b_custom_clusters');
       appData = JSON.parse(JSON.stringify(FALLBACK_DASHBOARD_DATA));
-      selectedClusterId = appData.clusters[0].item_id;
+      selectedClusterId = appData.clusters[0] ? appData.clusters[0].item_id : '';
+      updateEngineHeaderUI();
       renderCurrentView();
-      document.getElementById('planBStatusMsg').innerText = "🔄 已恢复至 2026-12-02 初始核验基线数据。";
-      showToast("🔄 已恢复默认基线数据");
-    }
-
-    function renderBaselinesModal() {
-      const targetDate = (appData.meta && appData.meta.current_date) ? appData.meta.current_date : new Date(Date.now() + 8*3600*1000).toISOString().slice(0, 10);
-      const activeList = [];
-      const dormantList = [];
-      baselinesData.forEach(b => {
-        const inWin = (b.active_from <= targetDate && targetDate <= b.active_to);
-        if (b.always_active || inWin) activeList.push(b);
-        else dormantList.push(b);
-      });
-
-      const summaryEl = document.getElementById('baselinesModalSummary');
-      if (summaryEl) {
-        const total = activeList.length + dormantList.length;
-        const savedPct = total > 0 ? ((dormantList.length / total) * 100).toFixed(1) : '0.0';
-        summaryEl.innerHTML = `系统已将您原有的 30+ 段定点复核指令结构化为 ${total} 个高内聚基线簇。当前基准日（<strong>${targetDate}</strong>）自动唤醒处于激活窗的 <strong>${activeList.length} 项</strong> 注入上下文，其余 <strong>${dormantList.length} 项</strong> 处于零 Token 休眠等待态（节省约 ${savedPct}% 背景上下文）：`;
-      }
-
-      const renderRows = (arr, isActive) => arr.map(b => `
-        <div class="section-block" style="margin-bottom:8px;padding:10px 12px;border-left:4px solid ${isActive ? '#136535' : '#8b949e'};">
-          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-            <strong>${isActive ? '🟢 [当期唤醒]' : '⚪ [休眠等待]'} [${b.baseline_id}] ${b.title}</strong>
-            <span style="font-size:12.5px;color:var(--text-muted);">激活窗口: ${b.active_from} ~ ${b.active_to} | 维度: ${b.dimension}</span>
-          </div>
-          <div style="font-size:13.2px;margin-top:4px;"><strong>已核实基线：</strong>${b.verified_baseline}</div>
-          <div style="font-size:12.8px;color:var(--color-deep-text);margin-top:3px;"><strong>防错红线：</strong>${b.guardrails.join(' ')}</div>
-        </div>
-      `).join('');
-
-      document.getElementById('baselinesModalList').innerHTML = `
-        <h3 style="margin-bottom:8px;color:var(--color-ok-text);">🟢 当期自动唤醒基线簇 (${activeList.length} 项 — 注入当次 Agent 上下文)</h3>
-        ${renderRows(activeList, true)}
-        <h3 style="margin:16px 0 8px;color:var(--text-muted);">⚪ 零 Token 休眠等待基线簇 (${dormantList.length} 项 — 未到窗口期，不占当次 Token)</h3>
-        ${renderRows(dormantList, false)}
-      `;
+      document.getElementById('planBStatusMsg').innerText = '已恢复至默认核验基线数据。';
+      showToast('已恢复默认基线数据');
     }
 
     function export15FieldsMarkdown() {
       const clusters = getFilteredClusters();
       let md = `# 算存一体 · 全球半导体与存储高价值情报简报 (${appData.meta.current_date})\n\n`;
       clusters.forEach((c, idx) => {
-        const f = c.legacy_15_fields;
+        const f = c.legacy_15_fields || {};
         md += `### ${idx + 1}. ${c.title}\n`;
-        md += `- 子类别：${f.subcategory}\n`;
-        md += `- 信息形式：${f.info_form}\n`;
-        md += `- 信息类型：${f.info_type}\n`;
-        md += `- 核心主体：${f.core_entities.join('、')}\n`;
-        md += `- 关联方：${f.related_parties.join('、')}\n`;
-        md += `- 披露日期：${f.disclosure_date}\n`;
-        md += `- 发生时间：${f.occurrence_time}\n`;
-        md += `- 来源：${f.source}\n`;
-        md += `- 信源属性：${f.source_attribute}\n`;
-        md += `- 链接：${f.url}\n`;
-        md += `- 报价/规格：${f.quote_spec}\n`;
-        md += `- 未来里程碑：${f.future_milestones}\n`;
-        md += `- 置信度：${f.confidence_level}\n`;
-        md += `- 置信度依据：${f.confidence_basis}\n`;
-        md += `- 详情与首席洞察：【首席洞察】${c.chief_insight} 【已证实事实】${c.verified_facts.join(' ')} 【规划与指引】${c.planned_guidance.join(' ')} 【防错红线】${c.delta_vs_baseline.guardrail_redline}\n\n`;
+        md += `- 子类别：${f.subcategory || ''}\n`;
+        md += `- 信息形式：${f.info_form || ''}\n`;
+        md += `- 信息类型：${f.info_type || ''}\n`;
+        md += `- 核心主体：${(f.core_entities || []).join('、')}\n`;
+        md += `- 关联方：${(f.related_parties || []).join('、')}\n`;
+        md += `- 披露日期：${f.disclosure_date || ''}\n`;
+        md += `- 发生时间：${f.occurrence_time || ''}\n`;
+        md += `- 来源：${f.source || ''}\n`;
+        md += `- 信源属性：${f.source_attribute || ''}\n`;
+        md += `- 链接：${f.url || ''}\n`;
+        md += `- 报价/规格：${f.quote_spec || ''}\n`;
+        md += `- 未来里程碑：${f.future_milestones || ''}\n`;
+        md += `- 置信度：${f.confidence_level || ''}\n`;
+        md += `- 置信度依据：${f.confidence_basis || ''}\n`;
+        md += `- 详情与首席洞察：【首席洞察】${c.chief_insight} 【已证实事实】${(c.verified_facts || []).join(' ')} 【规划与指引】${(c.planned_guidance || []).join(' ')} 【防错红线】${(c.delta_vs_baseline || {}).guardrail_redline || ''}\n\n`;
       });
 
-      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
+      const a = document.createElement('a');
       a.href = url;
       a.download = `半导体情报简报_15字段标准版_${appData.meta.current_date}.md`;
+      a.click();
+    }
+
+    function exportClustersCsv() {
+      const clusters = getFilteredClusters();
+      const headers = ['item_id', 'disclosure_date', 'batch', 'dimension_label', 'confidence_grade', 'need_deep_research', 'core_entities', 'title', 'chief_insight', 'url'];
+      const escCsv = val => '"' + String(val == null ? '' : val).replace(/"/g, '""') + '"';
+      const rows = [headers.join(',')];
+      clusters.forEach(c => {
+        const f = c.legacy_15_fields || {};
+        rows.push([
+          escCsv(c.item_id),
+          escCsv(f.disclosure_date),
+          escCsv(c.batch),
+          escCsv(c.dimension_label),
+          escCsv(c.confidence_grade),
+          escCsv(c.need_deep_research ? 'YES' : 'NO'),
+          escCsv((f.core_entities || []).join('/')),
+          escCsv(c.title),
+          escCsv(c.chief_insight),
+          escCsv(f.url)
+        ].join(','));
+      });
+      const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `semi_intel_index_${appData.meta.current_date}.csv`;
       a.click();
     }
 
@@ -3109,19 +4619,15 @@
       }
     }
 
-    function toggleDarkMode() {
-      document.body.classList.toggle('dark-mode');
-      const isDark = document.body.classList.contains('dark-mode');
-      document.getElementById('btnTheme').innerText = isDark ? "☀️ 浅色纸感" : "🌙 深色模式";
-    }
-
     function openModal(id) {
       updateEngineHeaderUI();
-      document.getElementById(id).classList.add('open');
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
     }
 
     function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
     }
 
     window.addEventListener('DOMContentLoaded', initDashboard);
