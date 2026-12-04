@@ -2027,6 +2027,82 @@
       font-weight: 500;
     }
 
+    /* V8.5 Smart Oral Rumor Intake & Live Web Grounding Preview */
+    .gemini-key-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 11px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+
+    .oral-preview-card {
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .oral-preview-card.is-unchecked {
+      opacity: 0.5;
+      border-style: dashed;
+      border-color: var(--rule);
+    }
+
+    .oral-preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 9px;
+    }
+
+    .web-grounding-box {
+      border-left: 3px solid var(--accent);
+      background: var(--paper-raised);
+      border-top: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 9px 12px;
+      margin: 9px 0;
+    }
+    .web-grounding-box.is-contradict {
+      border-left-color: var(--signal);
+      background: var(--signal-soft);
+    }
+    .web-grounding-box.is-corroborate {
+      border-left-color: var(--ok);
+      background: var(--ok-soft);
+    }
+
+    .grounding-source-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 21px;
+      padding: 0 7px;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-decoration: none;
+      margin-right: 5px;
+      margin-top: 4px;
+    }
+    .grounding-source-chip:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
     /* Slide-over Control Drawer */
     .drawer-backdrop {
       display: none;
@@ -2465,110 +2541,174 @@
   </div>
 
   <!-- ========================================================================
-       5. V7.0 OFFLINE RUMOR & HYPOTHESIS ENTRY MODAL (PUBLIC / PRIVATE SPLIT)
+       5. V8.5 SMART ORAL RUMOR INTAKE, MULTI-EVENT SPLIT & WEB GROUNDING MODAL
        ======================================================================== -->
   <div class="modal-backdrop" id="modalRumorEntry" onclick="if(event.target===this)closeModal('modalRumorEntry')">
-    <div class="modal-sheet" style="max-width:860px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:11px;border-bottom:1.5px solid var(--ink);margin-bottom:14px;">
+    <div class="modal-sheet" style="max-width:940px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:11px;border-bottom:1.5px solid var(--ink);margin-bottom:12px;flex-wrap:wrap;gap:8px;">
         <div>
-          <div class="mono" style="font-size:11px;color:var(--signal);font-weight:600;letter-spacing:0.06em;">RUMOR &amp; HYPOTHESIS RADAR · 线下初步传闻靶向求证录入</div>
-          <h2 style="font-size:18.5px;font-weight:600;margin-top:2px;">10 秒录入初步传闻 · 公私双层物理分流 · 持续追踪直至证实/证伪</h2>
+          <div class="mono" style="font-size:11px;color:var(--signal);font-weight:600;letter-spacing:0.06em;">RUMOR &amp; HYPOTHESIS RADAR · 智能口语拆单 · 实时联网初筛 · 人工卡控工作台</div>
+          <h2 style="font-size:18px;font-weight:600;margin-top:2px;">粘贴口语碎片 → 一键拆单转书面标题并联网核查 → 人工预览确认后入库追踪</h2>
         </div>
-        <button class="ed-btn" onclick="closeModal('modalRumorEntry')">关闭 ×</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="seg-group">
+            <button type="button" class="seg-btn active" id="btnRumorTabOral" onclick="switchRumorIntakeMode('ORAL')">✨ 智能口语拆单 (推荐)</button>
+            <button type="button" class="seg-btn" id="btnRumorTabManual" onclick="switchRumorIntakeMode('MANUAL')">📝 单条手动填表</button>
+          </div>
+          <button class="ed-btn" onclick="closeModal('modalRumorEntry')">关闭 ×</button>
+        </div>
       </div>
 
-      <!-- 上半区：云端公开求证区 -->
-      <div style="border:1px solid var(--ink);background:var(--paper);padding:13px 15px;margin-bottom:12px;">
-        <div class="section-kicker" style="margin-bottom:6px;">
-          <span style="color:var(--accent);">☁️ ZONE A · 云端公开求证假说（将同步至 rumor_radar.json 供每日 Track-E 靶向深挖）</span>
-          <span>请用中性产业假说表述 · 勿写人名渠道</span>
-        </div>
+      <!-- 模式 1：V8.5 智能口语拆单 + 实时 Google Search 联网核查 + 人工卡控预览 -->
+      <div id="oralIntakePanel">
+        <div id="oralGeminiKeyBar" class="gemini-key-bar"></div>
 
-        <label class="form-label" for="rumorClaimInput">一句话待求证传闻 / 产业假说 *</label>
-        <textarea
-          id="rumorClaimInput"
-          class="code-textarea"
-          rows="2"
-          style="font-family:var(--font-sans);font-size:13.8px;"
-          placeholder="例如：供应链传闻某原厂平泽产线 1c nm HBM4 良率近期突破 60%，拟于 2027Q1 送样北美头部 GPU 客户…"
-          oninput="autoFillRumorProxyIfPristine()"
-        ></textarea>
-
-        <div class="form-grid-2">
-          <div>
-            <label class="form-label" for="rumorEntitiesInput">关联公司 / 核心标的（逗号分隔）*</label>
-            <input
-              type="text"
-              id="rumorEntitiesInput"
-              class="field-input"
-              style="font-family:var(--font-sans);"
-              placeholder="如：三星电子, NVIDIA"
-              oninput="autoFillRumorProxyIfPristine()"
-            />
-          </div>
-          <div>
-            <label class="form-label" for="rumorCategorySelect">传闻求证类型（决定侧面信号模板）</label>
-            <select id="rumorCategorySelect" class="field-input" style="font-family:var(--font-sans);" onchange="regenerateRumorProxyMatrix()">
-              <option value="YIELD_QUAL">良率爬坡与大客户验证导入</option>
-              <option value="CAPACITY_FAB">晶圆厂扩产 / 产线建设与设备定标</option>
-              <option value="ORDER_LTA">价格异动 / 砍单加单与长约锁单</option>
-              <option value="ARCH_ROADMAP">下世代架构路线 / Base Die 与顶会</option>
-              <option value="POLICY_MNA">战略入股并购 / 管制与关税合规</option>
-            </select>
-          </div>
-          <div>
-            <label class="form-label" for="rumorWindowInput">预期兑现/水落石出窗口</label>
-            <input
-              type="text"
-              id="rumorWindowInput"
-              class="field-input"
-              placeholder="如：2027Q1 / 2026-12"
-            />
-          </div>
-        </div>
-
-        <details id="rumorProxyDetails" open style="margin-top:11px;border-top:1px dashed var(--rule);padding-top:9px;">
-          <summary class="mono" style="font-size:11px;font-weight:600;color:var(--ink-2);cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
-            <span>🎯 半导体侧面交叉求证矩阵（已按类型自动生成 · 可直接保存或按需微调）</span>
-            <button type="button" class="mini-seg-btn" onclick="event.preventDefault();regenerateRumorProxyMatrix()">重新自动生成 ↻</button>
-          </summary>
-          <div class="rumor-proxy-grid" style="border-bottom:none;padding-bottom:0;margin-bottom:6px;">
-            <div>
-              <label class="form-label" for="rumorVerifyInput" style="color:var(--ok);">✓ 正向证实信号（每行一条：设备/环评/封测/公告）</label>
-              <textarea id="rumorVerifyInput" class="code-textarea" rows="3" style="font-family:var(--font-sans);font-size:12.5px;" oninput="window._rumorProxyTouched=true"></textarea>
-            </div>
-            <div>
-              <label class="form-label" for="rumorFalsifyInput" style="color:var(--signal);">✗ 反向证伪红线（每行一条：澄清公告/延期/砍单）</label>
-              <textarea id="rumorFalsifyInput" class="code-textarea" rows="3" style="font-family:var(--font-sans);font-size:12.5px;" oninput="window._rumorProxyTouched=true"></textarea>
+        <div style="border:1px solid var(--ink);background:var(--paper);padding:12px 14px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <label class="form-label" for="oralRawInput" style="margin:0;">STEP 1 · 粘贴原始口语听闻 / 微信聊天 / 电话纪要（支持一段话含多件事与主观猜测）*</label>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="mini-seg-btn" onclick="fillSampleOralRumorText()">填入多事件示例体验</button>
+              <button type="button" class="mini-seg-btn" onclick="clearOralIntakeAll()">清空重置</button>
             </div>
           </div>
-          <div>
-            <label class="form-label" for="rumorKeywordsInput">Track-E 云端每日靶向检索词（逗号分隔）</label>
-            <input type="text" id="rumorKeywordsInput" class="field-input" oninput="window._rumorProxyTouched=true" />
+
+          <textarea
+            id="oralRawInput"
+            class="code-textarea"
+            rows="3"
+            style="font-family:var(--font-sans);font-size:13.6px;line-height:1.58;background:var(--paper-raised);"
+            placeholder="直接粘贴原话即可，例如：成都高真那个产线应该是被比亚迪收购了。另外今天听到个消息，说晋华在做新一轮融资，500亿：福建出1/3，深圳出1/3。当然深圳应该是华为吧，其他机构出1/3且不能含安徽相关资本…"
+          ></textarea>
+
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+            <input
+              type="text"
+              id="oralSourceContextInput"
+              class="field-input"
+              style="flex:1;min-width:240px;font-family:var(--font-sans);height:32px;"
+              placeholder="🔒 可选：记录消息来源场合/讲述人背景（将连同原始口语 100% 锁死在本机私密备忘，绝不公开）"
+            />
+            <button type="button" class="ed-btn ed-btn--solid" id="btnRunOralPreview" onclick="previewOralRumorSplit()" style="height:32px;padding:0 14px;">
+              ✨ 一键预览拆分与联网核查 →
+            </button>
           </div>
-        </details>
-      </div>
-
-      <!-- 下半区：本机私密信源备忘区（硬件级隔离） -->
-      <div class="private-memo-box" style="margin-bottom:14px;">
-        <div class="section-kicker" style="margin-bottom:5px;">
-          <span style="color:var(--ink);">🔒 ZONE B · 本机私密信源备忘（硬件级隔离：100% 锁死当前浏览器 localStorage · 绝不上传 GitHub）</span>
-          <span>PRIVATE LOCAL ONLY</span>
+          <div id="oralParseStatusMsg" class="mono" style="font-size:11.5px;color:var(--accent);margin-top:6px;"></div>
         </div>
-        <textarea
-          id="rumorPrivateNoteInput"
-          class="code-textarea"
-          rows="2"
-          style="font-family:var(--font-sans);font-size:13px;background:var(--paper-raised);"
-          placeholder="可选：记录谁告诉您的、专家背景、场合或个人主观把握度（此栏受代码级白名单硬拦截，任何云同步与公开导出均彻底剥离）…"
-        ></textarea>
+
+        <!-- STEP 2 & 3：拆分预览与人工卡控确认区 -->
+        <div id="oralPreviewWrap" style="display:none;">
+          <div class="section-kicker" style="margin-bottom:8px;">
+            <span id="oralPreviewHeaderTitle" style="color:var(--ink);font-weight:700;">STEP 2 · 人工预览卡控（可微调书面标题、取消误传勾选，或切换归并既有传闻）</span>
+            <span id="oralPreviewEngineBadge" class="mono"></span>
+          </div>
+
+          <div id="oralPreviewCardsContainer"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:10px;border-top:1.5px solid var(--ink);margin-top:6px;">
+            <span id="oralCommitSummaryHint" class="mono" style="font-size:12px;color:var(--ink);font-weight:600;"></span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="ed-btn" onclick="commitApprovedOralDrafts(false)">💾 同意通过 · 仅存本机追踪</button>
+              <button type="button" class="ed-btn ed-btn--solid" onclick="commitApprovedOralDrafts(true)">☁️ 同意通过 · 保存并上云持续求证 →</button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <span id="rumorEntryHint" class="mono" style="font-size:11.5px;color:var(--ink-3);">与 S/A/B 已证实事实库严格物理隔离</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="ed-btn" onclick="saveNewRumor(false)">💾 仅存本机追踪</button>
-          <button type="button" class="ed-btn ed-btn--solid" onclick="saveNewRumor(true)">☁️ 保存并上云持续求证 →</button>
+      <!-- 模式 2：传统单条手动填表（完整保留向后兼容） -->
+      <div id="manualIntakePanel" style="display:none;">
+        <!-- 上半区：云端公开求证区 -->
+        <div style="border:1px solid var(--ink);background:var(--paper);padding:13px 15px;margin-bottom:12px;">
+          <div class="section-kicker" style="margin-bottom:6px;">
+            <span style="color:var(--accent);">☁️ ZONE A · 云端公开求证假说（将同步至 rumor_radar.json 供每日 Track-E 靶向深挖）</span>
+            <span>请用中性产业假说表述 · 勿写人名渠道</span>
+          </div>
+
+          <label class="form-label" for="rumorClaimInput">一句话待求证传闻 / 产业假说 *</label>
+          <textarea
+            id="rumorClaimInput"
+            class="code-textarea"
+            rows="2"
+            style="font-family:var(--font-sans);font-size:13.8px;"
+            placeholder="例如：供应链传闻某原厂平泽产线 1c nm HBM4 良率近期突破 60%，拟于 2027Q1 送样北美头部 GPU 客户…"
+            oninput="autoFillRumorProxyIfPristine()"
+          ></textarea>
+
+          <div class="form-grid-2">
+            <div>
+              <label class="form-label" for="rumorEntitiesInput">关联公司 / 核心标的（逗号分隔）*</label>
+              <input
+                type="text"
+                id="rumorEntitiesInput"
+                class="field-input"
+                style="font-family:var(--font-sans);"
+                placeholder="如：三星电子, NVIDIA"
+                oninput="autoFillRumorProxyIfPristine()"
+              />
+            </div>
+            <div>
+              <label class="form-label" for="rumorCategorySelect">传闻求证类型（决定侧面信号模板）</label>
+              <select id="rumorCategorySelect" class="field-input" style="font-family:var(--font-sans);" onchange="regenerateRumorProxyMatrix()">
+                <option value="YIELD_QUAL">良率爬坡与大客户验证导入</option>
+                <option value="CAPACITY_FAB">晶圆厂扩产 / 产线建设与设备定标</option>
+                <option value="ORDER_LTA">价格异动 / 砍单加单与长约锁单</option>
+                <option value="ARCH_ROADMAP">下世代架构路线 / Base Die 与顶会</option>
+                <option value="POLICY_MNA">战略入股并购 / 管制与关税合规</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="rumorWindowInput">预期兑现/水落石出窗口</label>
+              <input
+                type="text"
+                id="rumorWindowInput"
+                class="field-input"
+                placeholder="如：2027Q1 / 2026-12"
+              />
+            </div>
+          </div>
+
+          <details id="rumorProxyDetails" open style="margin-top:11px;border-top:1px dashed var(--rule);padding-top:9px;">
+            <summary class="mono" style="font-size:11px;font-weight:600;color:var(--ink-2);cursor:pointer;display:flex;justify-content:space-between;align-items:center;">
+              <span>🎯 半导体侧面交叉求证矩阵（已按类型自动生成 · 可直接保存或按需微调）</span>
+              <button type="button" class="mini-seg-btn" onclick="event.preventDefault();regenerateRumorProxyMatrix()">重新自动生成 ↻</button>
+            </summary>
+            <div class="rumor-proxy-grid" style="border-bottom:none;padding-bottom:0;margin-bottom:6px;">
+              <div>
+                <label class="form-label" for="rumorVerifyInput" style="color:var(--ok);">✓ 正向证实信号（每行一条：设备/环评/封测/公告）</label>
+                <textarea id="rumorVerifyInput" class="code-textarea" rows="3" style="font-family:var(--font-sans);font-size:12.5px;" oninput="window._rumorProxyTouched=true"></textarea>
+              </div>
+              <div>
+                <label class="form-label" for="rumorFalsifyInput" style="color:var(--signal);">✗ 反向证伪红线（每行一条：澄清公告/延期/砍单）</label>
+                <textarea id="rumorFalsifyInput" class="code-textarea" rows="3" style="font-family:var(--font-sans);font-size:12.5px;" oninput="window._rumorProxyTouched=true"></textarea>
+              </div>
+            </div>
+            <div>
+              <label class="form-label" for="rumorKeywordsInput">Track-E 云端每日靶向检索词（逗号分隔）</label>
+              <input type="text" id="rumorKeywordsInput" class="field-input" oninput="window._rumorProxyTouched=true" />
+            </div>
+          </details>
+        </div>
+
+        <!-- 下半区：本机私密信源备忘区（硬件级隔离） -->
+        <div class="private-memo-box" style="margin-bottom:14px;">
+          <div class="section-kicker" style="margin-bottom:5px;">
+            <span style="color:var(--ink);">🔒 ZONE B · 本机私密信源备忘（硬件级隔离：100% 锁死当前浏览器 localStorage · 绝不上传 GitHub）</span>
+            <span>PRIVATE LOCAL ONLY</span>
+          </div>
+          <textarea
+            id="rumorPrivateNoteInput"
+            class="code-textarea"
+            rows="2"
+            style="font-family:var(--font-sans);font-size:13px;background:var(--paper-raised);"
+            placeholder="可选：记录谁告诉您的、专家背景、场合或个人主观把握度（此栏受代码级白名单硬拦截，任何云同步与公开导出均彻底剥离）…"
+          ></textarea>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <span id="rumorEntryHint" class="mono" style="font-size:11.5px;color:var(--ink-3);">与 S/A/B 已证实事实库严格物理隔离</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="ed-btn" onclick="saveNewRumor(false)">💾 仅存本机追踪</button>
+            <button type="button" class="ed-btn ed-btn--solid" onclick="saveNewRumor(true)">☁️ 保存并上云持续求证 →</button>
+          </div>
         </div>
       </div>
     </div>
@@ -8616,14 +8756,26 @@
         linked_storyline_id: String(r.linked_storyline_id || ''),
         resolution_summary: String(r.resolution_summary || ''),
         resolved_cluster_id: String(r.resolved_cluster_id || ''),
-        evidence_trail: Array.isArray(r.evidence_trail) ? r.evidence_trail.map(ev => ({
-          date: String(ev.date || ''),
-          direction: String(ev.direction || 'CORROBORATE'),
-          source: String(ev.source || ''),
-          url: String(ev.url || ''),
-          linked_item_id: String(ev.linked_item_id || ''),
-          summary: String(ev.summary || '')
-        })) : []
+        evidence_trail: Array.isArray(r.evidence_trail) ? r.evidence_trail.map(ev => {
+          const cleanEv = {
+            date: String(ev.date || ''),
+            direction: String(ev.direction || 'CORROBORATE'),
+            source: String(ev.source || ''),
+            url: String(ev.url || ''),
+            linked_item_id: String(ev.linked_item_id || ''),
+            summary: String(ev.summary || '')
+          };
+          if (Array.isArray(ev.sources) && ev.sources.length > 0) {
+            cleanEv.sources = ev.sources
+              .slice(0, 6)
+              .map(s => ({
+                title: String((s && s.title) || '').trim(),
+                url: String((s && s.url) || '').trim()
+              }))
+              .filter(s => s.url);
+          }
+          return cleanEv;
+        }) : []
       };
     }
 
@@ -8741,6 +8893,97 @@
       }
     }
 
+    // ========================================================================
+    // V8.5 智能口语多事件拆单 + 实时 Google Search 联网核查 + 人工预览卡控引擎
+    // ========================================================================
+    window._oralDraftItems = [];
+    window._oralCurrentMode = 'ORAL';
+    window._highlightedRumorSet = new Set();
+
+    function hasRealLocalGeminiKey() {
+      const k = String(safeGetItem('semi_local_api_key') || '').trim();
+      return Boolean(k && k.startsWith('AIza') && k !== 'AIzaSy_ULTRA_CREDITS_MOCK_KEY_2026_READY');
+    }
+
+    function renderOralGeminiKeyBar(forceEdit) {
+      const bar = document.getElementById('oralGeminiKeyBar');
+      if (!bar) return;
+      const hasReal = hasRealLocalGeminiKey();
+      if (hasReal && !forceEdit) {
+        const k = String(safeGetItem('semi_local_api_key') || '').trim();
+        const masked = k.slice(0, 8) + '••••' + k.slice(-4);
+        bar.innerHTML = `
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="status-dot"></span>
+            <span><strong>本机 Gemini 实时联网引擎已就绪</strong> <span class="mono" style="color:var(--ink-3);">(${escapeHtml(masked)} · Google Search Grounding 开启 · 原始口语不上 GitHub)</span></span>
+          </div>
+          <button type="button" class="mini-seg-btn" onclick="renderOralGeminiKeyBar(true)">更换 Key</button>
+        `;
+      } else {
+        const curVal = hasReal ? String(safeGetItem('semi_local_api_key') || '').trim() : '';
+        bar.innerHTML = `
+          <div style="flex:1;min-width:260px;">
+            <div style="font-weight:600;color:var(--ink);">🔑 配置本机 Gemini API Key 开启网页版 Gemini 级实时 Google Search 联网勘误</div>
+            <div style="font-size:11.3px;color:var(--ink-3);margin-top:2px;">密钥 100% 仅存当前浏览器 localStorage；未配置时自动降级为「本地规则拆单 + 内置半导体产线/基线库离线核查」。</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <input type="password" id="inlineOralGeminiKeyInput" class="field-input" style="width:230px;height:28px;" value="${escapeHtml(curVal)}" placeholder="粘贴 AIzaSy... 真实密钥" />
+            <button type="button" class="ed-btn ed-btn--solid" style="height:28px;padding:0 10px;" onclick="saveInlineOralGeminiKey()">保存启用</button>
+            ${hasReal ? `<button type="button" class="mini-seg-btn" onclick="renderOralGeminiKeyBar(false)">取消</button>` : ''}
+          </div>
+        `;
+      }
+    }
+
+    function saveInlineOralGeminiKey() {
+      const inp = document.getElementById('inlineOralGeminiKeyInput');
+      const val = inp ? inp.value.trim() : '';
+      if (!val || !val.startsWith('AIza')) {
+        alert('请粘贴以 AIza 开头的有效 Google Gemini API Key');
+        return;
+      }
+      safeSetItem('semi_local_api_key', val);
+      const drawerInput = document.getElementById('inputLocalApiKey');
+      if (drawerInput) drawerInput.value = val;
+      appData.meta.api_key_status = 'ACTIVE_KEY_CONFIGURED';
+      updateEngineHeaderUI();
+      renderOralGeminiKeyBar(false);
+      showToast('✓ 本机 Gemini 联网核查密钥已启用（仅存当前浏览器）');
+    }
+
+    function switchRumorIntakeMode(mode) {
+      window._oralCurrentMode = (mode === 'MANUAL') ? 'MANUAL' : 'ORAL';
+      const oralPanel = document.getElementById('oralIntakePanel');
+      const manualPanel = document.getElementById('manualIntakePanel');
+      const btnOral = document.getElementById('btnRumorTabOral');
+      const btnManual = document.getElementById('btnRumorTabManual');
+      if (oralPanel) oralPanel.style.display = (window._oralCurrentMode === 'ORAL') ? 'block' : 'none';
+      if (manualPanel) manualPanel.style.display = (window._oralCurrentMode === 'MANUAL') ? 'block' : 'none';
+      if (btnOral) btnOral.classList.toggle('active', window._oralCurrentMode === 'ORAL');
+      if (btnManual) btnManual.classList.toggle('active', window._oralCurrentMode === 'MANUAL');
+    }
+
+    function fillSampleOralRumorText() {
+      const el = document.getElementById('oralRawInput');
+      if (el) {
+        el.value = '成都高真那个产线应该是被比亚迪收购了。另外，我今天听到一个消息，说晋华在做新一轮融资，500亿：福建出1/3，深圳出1/3。当然，深圳应该是华为吧。其他投资机构出1/3。其他投资机构里边明确要求了，不能含有安徽相关的资本';
+      }
+      const msg = document.getElementById('oralParseStatusMsg');
+      if (msg) msg.innerText = '已填入多事件口语示例，点击右侧「✨ 一键预览拆分与联网核查」查看拆分、脱敏与背景勘误效果。';
+    }
+
+    function clearOralIntakeAll() {
+      window._oralDraftItems = [];
+      const el = document.getElementById('oralRawInput');
+      const ctx = document.getElementById('oralSourceContextInput');
+      const wrap = document.getElementById('oralPreviewWrap');
+      const msg = document.getElementById('oralParseStatusMsg');
+      if (el) el.value = '';
+      if (ctx) ctx.value = '';
+      if (wrap) wrap.style.display = 'none';
+      if (msg) msg.innerText = '';
+    }
+
     function openRumorModal(prefillEntity) {
       window._rumorProxyTouched = false;
       const cIn = document.getElementById('rumorClaimInput');
@@ -8752,7 +8995,882 @@
       if (wIn) wIn.value = '2027Q1';
       if (pIn) pIn.value = '';
       regenerateRumorProxyMatrix();
+
+      renderOralGeminiKeyBar(false);
+      switchRumorIntakeMode('ORAL');
+      if (prefillEntity) {
+        const oralIn = document.getElementById('oralRawInput');
+        if (oralIn && !oralIn.value.trim()) {
+          oralIn.placeholder = `直接粘贴关于【${prefillEntity}】或其他公司的口语听闻（支持多件事混写）…`;
+        }
+      }
       openModal('modalRumorEntry');
+    }
+
+    // 扫描『03 求证雷达』活跃传闻，检测新口语是否属于某条既有传闻的后续补充线索
+    function findBestExistingRumorMatch(entitiesArr, claimStr, rawSegmentStr) {
+      const activePool = (rumorsData || []).filter(r => ['UNVERIFIED', 'CORROBORATING', 'DISPUTED'].includes(r.status));
+      if (activePool.length === 0) return null;
+
+      const normEnts = (entitiesArr || []).map(e => String(e).toLowerCase().trim()).filter(Boolean);
+      const combinedText = `${claimStr || ''} ${rawSegmentStr || ''}`.toLowerCase();
+
+      let best = null;
+      let bestScore = 0;
+
+      for (const r of activePool) {
+        const rEnts = (r.entities || []).map(e => String(e).toLowerCase().trim());
+        const rText = `${r.claim || ''} ${(r.search_keywords || []).join(' ')}`.toLowerCase();
+
+        // 计算核心主体重合数
+        let sharedEnts = 0;
+        for (const ne of normEnts) {
+          if (rEnts.some(re => re === ne || (ne.length >= 2 && (re.includes(ne) || ne.includes(re))))) {
+            sharedEnts++;
+          }
+        }
+        // 也检查文本直命既有主体名
+        if (sharedEnts === 0) {
+          for (const re of rEnts) {
+            if (re.length >= 2 && combinedText.includes(re)) sharedEnts++;
+          }
+        }
+        if (sharedEnts === 0) continue;
+
+        // 提取关键主题词（金额、节点、核心动作）计算语义重合度
+        let topicHits = 0;
+        const domainTokens = ['500亿', '融资', '增资', '入股', '收购', '接盘', '1c', 'hbm4', 'hbm3e', '良率', '混合键合', 'besi', '第7工厂', '翱捷', '产线', '平泽', 'p4'];
+        for (const tk of domainTokens) {
+          if (combinedText.includes(tk) && rText.includes(tk)) topicHits += 2;
+        }
+        if (sharedEnts >= 2) topicHits += 2;
+
+        const totalScore = sharedEnts * 3 + topicHits;
+        if (totalScore >= 5 && totalScore > bestScore) {
+          bestScore = totalScore;
+          best = {
+            rumor_id: r.rumor_id,
+            claim: r.claim,
+            reason: `命中既有活跃传闻 [${r.rumor_id}]（共享主体与事件主题），建议作为新线索归并追加`
+          };
+        }
+      }
+      return best;
+    }
+
+    function findMatchingStorylineId(entitiesArr) {
+      for (const c of (appData.clusters || [])) {
+        const ce = (c.legacy_15_fields || {}).core_entities || [];
+        if ((entitiesArr || []).some(e => ce.includes(e))) {
+          return c.storyline_cluster_id || '';
+        }
+      }
+      return '';
+    }
+
+    function extractJsonFromGeminiText(rawText) {
+      const txt = String(rawText || '').trim();
+      if (!txt) throw new Error('模型返回内容为空');
+      const fence = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      const candidate = fence ? fence[1].trim() : txt;
+      try {
+        return JSON.parse(candidate);
+      } catch (e) {}
+      const objStart = candidate.indexOf('{');
+      const objEnd = candidate.lastIndexOf('}');
+      const arrStart = candidate.indexOf('[');
+      const arrEnd = candidate.lastIndexOf(']');
+      if (objStart !== -1 && objEnd > objStart && (arrStart === -1 || objStart < arrStart)) {
+        return JSON.parse(candidate.slice(objStart, objEnd + 1));
+      }
+      if (arrStart !== -1 && arrEnd > arrStart) {
+        return JSON.parse(candidate.slice(arrStart, arrEnd + 1));
+      }
+      throw new Error('无法从模型响应中解析出有效 JSON');
+    }
+
+    // 识别口语中的常见半导体主体名
+    function extractEntitiesFromSegment(seg) {
+      const dict = [
+        ['成都高真', ['成都高真', '高真', 'chjs']],
+        ['比亚迪', ['比亚迪']],
+        ['福建晋华', ['福建晋华', '晋华', 'jinhua']],
+        ['长鑫存储', ['长鑫存储', '长鑫', 'cxmt']],
+        ['长江存储', ['长江存储', '长存', 'ymtc']],
+        ['华虹集团', ['华虹', '华虹成都']],
+        ['紫光集团', ['成都紫光', '紫光存储']],
+        ['三星电子', ['三星电子', '三星', 'samsung']],
+        ['SK海力士', ['sk海力士', '海力士', 'sk hynix', 'solidigm']],
+        ['美光', ['美光', 'micron']],
+        ['铠侠', ['铠侠', 'kioxia']],
+        ['闪迪', ['闪迪', 'sandisk', '西数']],
+        ['台积电', ['台积电', 'tsmc']],
+        ['翱捷科技', ['翱捷科技', '翱捷', 'asr']],
+        ['北方华创', ['北方华创', 'naura']],
+        ['中微公司', ['中微公司', '中微', 'amec']],
+        ['拓荆科技', ['拓荆科技', '拓荆', 'piotech']],
+        ['韩美半导体', ['韩美半导体', '韩美', 'hanmi']],
+        ['Besi', ['besi']],
+        ['ASML', ['asml']],
+        ['NVIDIA', ['nvidia', '英伟达']]
+      ];
+      const low = String(seg || '').toLowerCase();
+      const found = [];
+      for (const [canon, aliases] of dict) {
+        if (aliases.some(a => low.includes(a))) {
+          found.push(canon);
+        }
+      }
+      return found;
+    }
+
+    // 本地高智商口语拆分 + 适度脱敏改写 + 内置产线/基线勘误兜底引擎（0 API Key 亦可秒级工作）
+    function localSmartSplitAndCheck(rawText, sourceContext) {
+      const cleanRaw = String(rawText || '').trim();
+      if (!cleanRaw) return [];
+
+      // 1. 话语篇章级多事件切分（遇到“另外/此外/还有/再就是/第二”或编号切分，同时保留同一事件的补充句如“当然...”“其他投资机构...”）
+      const normalized = cleanRaw.replace(/\r\n/g, '\n');
+      const rawChunks = normalized
+        .split(/(?:[。！？；\n]+\s*)(?=(?:另外|此外|还有(?:个消息|一件事|就是)?|再就是|顺便说|另一件事|第二个?消息|其二|(?:^|\s)[2-9][、.．]|②|③))|\n{2,}/g)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      // 若按连接词只切出 1 段，进一步检测是否存在句间核心半导体主体完全切换且无指代延续词的情况
+      const segments = [];
+      for (const chunk of rawChunks) {
+        const sentences = chunk.split(/(?<=[。！？；])\s*/).map(s => s.trim()).filter(Boolean);
+        let curBuf = '';
+        let curEnts = [];
+        for (const sent of sentences) {
+          const sEnts = extractEntitiesFromSegment(sent);
+          const isContinuation = /^(?:当然|其中|不过|但是|而且|并且|据说|听说里面|其他|另外其中|比例|这笔|该|里边|里面)/.test(sent);
+          const hasDisjointNewEnt = curBuf && !isContinuation && sEnts.length > 0 && curEnts.length > 0 && !sEnts.some(e => curEnts.includes(e));
+          if (hasDisjointNewEnt && /^(?:听说|今天听到|有个消息)/.test(sent)) {
+            segments.push(curBuf.trim());
+            curBuf = sent;
+            curEnts = sEnts;
+          } else {
+            curBuf = curBuf ? (curBuf + (/[。！？；]$/.test(curBuf) ? '' : '。') + sent) : sent;
+            sEnts.forEach(e => { if (!curEnts.includes(e)) curEnts.push(e); });
+          }
+        }
+        if (curBuf.trim()) segments.push(curBuf.trim());
+      }
+
+      return segments.map((seg, idx) => {
+        const sensitiveExtracts = [];
+        let working = seg;
+
+        // A. 提取主观猜测句（如“当然，深圳应该是华为吧。”）放入私密备忘，不在公开标题点名
+        working = working.replace(/(?:[。！？；，,\s]*)(?:当然[，,]?\s*)?([^。！？；]*?(?:应该是|大概率是|猜是|估计是|八成是)[^。！？；]*?(?:吧|呢|啊)?)(?=[。！？；]|$)/g, (m, g1) => {
+          const cleanGuess = String(g1 || '').trim();
+          if (cleanGuess && !/(?:收购|接盘|融资|扩产)/.test(cleanGuess)) {
+            sensitiveExtracts.push(`讲述人主观推测：${cleanGuess}`);
+            return '';
+          }
+          return m;
+        });
+
+        // B. 识别地域/派系排他敏感条款（如“其他投资机构里边明确要求了，不能含有安徽相关的资本”）做适度中性化
+        let hasRegionalExclusion = false;
+        working = working.replace(/[^。！？；，,]*?(?:明确要求了?|规定了?|要求)[，,]?\s*(?:不能|不得|禁止|排除)(?:含有?|有|引入|带)([^。！？；]+?资本)[。！？；]?/g, (m, capDesc) => {
+          sensitiveExtracts.push(`敏感排他条款原话：明确要求不能含有${String(capDesc || '').trim()}`);
+          hasRegionalExclusion = true;
+          return '';
+        });
+
+        // C. 去除口语起首赘词与语气词，转换为书面化求证标题
+        let written = working
+          .replace(/^(?:另外|此外|还有|再就是)[，,、\s]*/g, '')
+          .replace(/^(?:我今天|今天|最近|刚刚)?(?:听到一个消息|听说个事|听到消息|听说|据传)[，,：:\s]*(?:说)?/g, '')
+          .replace(/那个产线/g, '旗下产线')
+          .replace(/那个/g, '相关')
+          .replace(/应该是被(.+?)收购了?/g, '疑似由$1收购接盘')
+          .replace(/在做新一轮融资[，,：:\s]*/g, '拟推进新一轮融资，规模约 ')
+          .replace(/其他投资机构出/g, '其他社会投资机构出资 ')
+          .replace(/([^\s，,：:]+)出(\d+\/\d+|\d+%)/g, '$1方出资 $2')
+          .replace(/[。！？；\s]+$/g, '')
+          .replace(/[。]+/g, '；')
+          .trim();
+
+        if (hasRegionalExclusion) {
+          written += '（传闻对特定地域关联资本设有排他限制）';
+        }
+        if (!/^产业传闻|^供应链传闻/.test(written)) {
+          written = `产业传闻：${written}。`;
+        } else if (!/[。]$/.test(written)) {
+          written += '。';
+        }
+
+        // D. 提取公开实体（注意剔除仅出现在敏感推测里的未证实第三方如“华为”）
+        let entities = extractEntitiesFromSegment(written);
+        if (entities.length === 0) entities = extractEntitiesFromSegment(seg);
+        if (entities.length === 0) entities = ['半导体产业链'];
+
+        // E. 智能判断分类
+        let category = 'POLICY_MNA';
+        if (/良率|送样|验证|qual|流片/i.test(written)) category = 'YIELD_QUAL';
+        else if (/扩产|新建|招标|设备|产能|万片/i.test(written) && !/收购|融资|入股/.test(written)) category = 'CAPACITY_FAB';
+        else if (/涨价|跌价|长约|lta|砍单/i.test(written)) category = 'ORDER_LTA';
+        else if (/架构|路线图|iedm|isscc|jedec|base die/i.test(written)) category = 'ARCH_ROADMAP';
+
+        // F. 内置半导体产线/并购历史勘误库 + 本地情报库交叉比对
+        let initialStatus = 'UNVERIFIED';
+        let checkDirection = 'NEUTRAL_BASELINE';
+        let checkSource = '本地半导体知识基线核查';
+        let checkSummary = '当前公开库暂未检索到直接证实或证伪公告，建议建立独立条目交由每日 Track-E 靶向追踪工商变更与权威披露。';
+        let checkSources = [];
+        let verifySignals = [];
+        let falsifySignals = [];
+        let searchKeywords = [];
+
+        const segLow = seg.toLowerCase();
+        if (segLow.includes('高真') && segLow.includes('比亚迪')) {
+          initialStatus = 'DISPUTED';
+          checkDirection = 'CONTRADICT';
+          checkSource = '半导体产线并购基线勘误';
+          checkSummary = '【疑似同城项目张冠李戴】公开记录显示，比亚迪收购的并非高新西区的成都高真，而是 2022 年底成都比亚迪半导体以约 15.9 亿元受让双流区“原紫光成都存储器制造基地（一期）”土地及在建工程（另 2023 年底比亚迪电子超 140 亿元收购崇州捷普工厂）；而成都高真（CHJS）此前依托的原成都格芯（GlobalFoundries）厂房最终由华虹集团（华虹成都）接手，高真自身因涉案停摆并陷入债务清算/设备拍卖。除非特指高真破产清算剩余机台近期新流向，否则系项目混淆。';
+          if (!entities.includes('华虹集团')) entities.push('华虹集团');
+          verifySignals = [
+            '全国企业破产重整案件信息网/阿里法拍出现比亚迪关联主体竞得成都高真（CHJS）名下剩余 DRAM 设备或资产公告',
+            '成都高真科技有限公司工商股东或重整投资人正式变更为比亚迪旗下半导体主体'
+          ];
+          falsifySignals = [
+            '核实消息源实指 2022 年底比亚迪半导体受让双流“原成都紫光存储基地”或华虹成都接手“原格芯厂房”旧闻混淆',
+            '成都高真破产管理人公告资产由其他非比亚迪主体拍得'
+          ];
+          searchKeywords = ['成都高真 比亚迪', '成都高真 破产拍卖 接盘', 'CHJS 产线 收购', '成都紫光 比亚迪 华虹成都'];
+        } else if (segLow.includes('晋华') && (segLow.includes('融资') || segLow.includes('500亿'))) {
+          initialStatus = 'UNVERIFIED';
+          checkDirection = 'NEUTRAL_BASELINE';
+          checkSource = '公开工商与行业基线核查';
+          checkSummary = '暂未见公开公告证实福建晋华 500 亿元新一轮“三三分”融资（属高价值待求证线索）。公开基线：福建省晋华集成电路有限公司现由福建省电子信息集团、泉州金控等地方国资主导，2024 年美司法部刑事诉讼获判无罪后持续运营利基/特种 DRAM 产线；后续重点盯防晋华工商注册资本变更、福建/深圳国资产业基金出资备案及二期产线招标。';
+          verifySignals = [
+            '国家企业信用信息公示系统显示福建省晋华集成电路有限公司注册资本大幅增加，且股东新增深圳国资/产业投资平台及外部机构',
+            '福建省/泉州市或深圳市重大产业基金披露对晋华新一轮联合增资公告，或晋华启动百亿级新增晶圆设备招标'
+          ];
+          falsifySignals = [
+            '相关国资平台或涉事主体正式澄清否认参与福建晋华 500 亿元融资方案',
+            '工商变更落地但实际融资规模、出资方地域结构与“三方各 1/3”严重不符'
+          ];
+          searchKeywords = ['福建晋华 增资 500亿', '福建省晋华集成电路 工商变更 股东', '福建晋华 深圳 国资 融资', 'Fujian Jinhua funding'];
+        } else {
+          // 动态检索当前已入库 clusters 与 baselines 是否有关联背景
+          const relatedCluster = (appData.clusters || []).find(c => {
+            const ce = (c.legacy_15_fields || {}).core_entities || [];
+            return entities.some(e => ce.includes(e));
+          });
+          if (relatedCluster) {
+            checkSummary = `关联库内近期核验基线（${resolveCapturedDate(relatedCluster)}）：《${relatedCluster.title}》— ${relatedCluster.chief_insight.slice(0, 95)}…（配置本机 Gemini Key 可进一步执行全网实时搜索勘误）`;
+          }
+          const mx = buildProxyMatrixObject(category, entities, written);
+          verifySignals = mx.verifySignals;
+          falsifySignals = mx.falsifySignals;
+          searchKeywords = mx.keywords;
+        }
+
+        // G. 组装 100% 锁死本机的私密备忘（原始口语 + 敏感要素 + 来源备注）
+        const privLines = [`【原始口述】${seg}`];
+        if (sensitiveExtracts.length > 0) {
+          privLines.push(`【未公开敏感要素】${sensitiveExtracts.join('；')}`);
+        }
+        if (sourceContext) {
+          privLines.push(`【信源备注】${sourceContext}`);
+        }
+
+        // H. 自动检测是否与既有活跃传闻重合
+        const matchedExisting = findBestExistingRumorMatch(entities, written, seg);
+
+        return {
+          draft_id: `DRF-${idx + 1}`,
+          approved: true,
+          action_mode: matchedExisting ? 'MERGE' : 'NEW',
+          matched_existing_rumor_id: matchedExisting ? matchedExisting.rumor_id : '',
+          matched_existing_claim: matchedExisting ? matchedExisting.claim : '',
+          merge_reason: matchedExisting ? matchedExisting.reason : '',
+          public_claim: written,
+          entities,
+          category,
+          expected_window: '2026Q4–2027H1',
+          initial_status: initialStatus,
+          include_web_check: true,
+          web_check_direction: checkDirection,
+          web_check_source: checkSource,
+          web_check_summary: checkSummary,
+          web_check_sources: checkSources,
+          verify_signals: verifySignals,
+          falsify_signals: falsifySignals,
+          search_keywords: searchKeywords,
+          private_note: privLines.join('\n')
+        };
+      });
+    }
+
+    // 浏览器直连本机 Gemini API + Google Search Grounding 实时拆单与全网核查
+    async function callGeminiOralSplitAndGround(rawText, sourceContext, apiKey) {
+      const activeRumorsBrief = (rumorsData || [])
+        .filter(r => ['UNVERIFIED', 'CORROBORATING', 'DISPUTED'].includes(r.status))
+        .map(r => ({ rumor_id: r.rumor_id, entities: r.entities, claim: r.claim }));
+
+      const prompt = [
+        `你是顶尖半导体与存储产业首席情报核验官。用户刚听到一段线下口语传闻，请你完成【独立事件拆分 + 适度中性化书面标题改写 + Google Search 实时联网核查勘误 + 公私敏感信息物理分流 + 既有传闻查重】。`,
+        ``,
+        `=== 当前北京时间 ===`,
+        `${getTodayUtc8Str()}`,
+        ``,
+        `=== 当前『03 求证雷达』已在追踪的活跃传闻列表（用于查重归并判断） ===`,
+        JSON.stringify(activeRumorsBrief),
+        ``,
+        `=== 用户输入的原始口语内容 ===`,
+        rawText,
+        ``,
+        `=== 严格执行准则 ===`,
+        `1. 【多事件独立拆分】：若口语中包含多件互不隶属的事（例如先讲A产线收购，又讲“另外B公司在做融资”），必须拆分为多个独立条目；但同一件事的多句细节补充（如金额、各方出资比例、推测背景、排他条款）必须归并在同一条目内，切勿拆碎。`,
+        `2. 【适度中性化公开书面标题 public_claim】：将口语转化为严谨书面语作为求证雷达标题（如“产业传闻：…”）。保留核心公司、融资金额/比例、产线节点等可求证要素；但必须剥离第一人称与口水词，且对讲述人主观猜测的敏感巨头点名（例如“当然，深圳应该是华为吧”）或敏感地域排斥细节（例如“明确要求不能含安徽相关资本”），在 public_claim 中必须改写为客观适度中性化表述（例如写为“深圳相关产业资本”、“且传闻对特定地域关联资本设有排他限制”），绝不可在公开标题中直接裸奔敏感点名猜测！`,
+        `3. 【敏感要素与原话归入 private_sensitive_note】：将该条对应的原始口语原句，以及被剥离的主观猜测/敏感排他细节完整提取出来，供本机私密保存。`,
+        `4. 【Google Search 实时联网核查勘误】：针对拆分出的每一条，立即使用 Google Search 检索涉事公司、厂区归属、历史并购接盘方、工商股权与官方报道！特别甄别半导体行业极易发生的“同城/同类项目张冠李戴”（例如：比亚迪2022年底15.9亿接盘的是双流区原成都紫光存储基地，而高新西区原成都格芯厂房由华虹集团接手，成都高真CHJS因涉案停摆清算）。`,
+        `   - 若公开事实显示该口语大概率系历史旧案混淆或与确凿记录相悖：initial_status 设为 "DISPUTED"，web_check_direction 设为 "CONTRADICT"，并在 web_check_summary 中清晰对比各方真实归属、时间与金额（达到 Google AI Overview 深度辨析水准）；`,
+        `   - 若搜到部分公开侧面线索与传闻方向吻合但尚无官宣：initial_status 设为 "CORROBORATING"，web_check_direction 设为 "CORROBORATE"；`,
+        `   - 若属全新未公开动向（暂无证实或反证报道）：initial_status 设为 "UNVERIFIED"，web_check_direction 设为 "NEUTRAL_BASELINE"，并在 web_check_summary 中简述涉事主体当前已核实的工商/产线基线状态。`,
+        `5. 【既有传闻查重】：对照活跃传闻列表，若某条口语明显是某条已有传闻的后续补充细节，填入其 rumor_id 到 matched_existing_rumor_id（否则留空字符串 ""）。`,
+        `6. 【严格输出纯 JSON 代码块】（不要输出任何多余前言，category 仅限 YIELD_QUAL / CAPACITY_FAB / ORDER_LTA / ARCH_ROADMAP / POLICY_MNA）：`,
+        '```json',
+        JSON.stringify({
+          items: [
+            {
+              raw_segment: "切分对应的原始口语原句",
+              public_claim: "适度中性化后的专业书面求证标题",
+              private_sensitive_note: "提取出的主观猜测与未公开敏感排他细节（无则留空）",
+              entities: ["核心公司标准简称"],
+              category: "POLICY_MNA",
+              expected_window: "2026Q4–2027H1",
+              initial_status: "UNVERIFIED | CORROBORATING | DISPUTED",
+              web_check_direction: "NEUTRAL_BASELINE | CORROBORATE | CONTRADICT",
+              web_check_source: "Google Search 实时联网核查（附主要媒体/机构简称）",
+              web_check_summary: "100~220字高密度联网核查与项目辨析结论",
+              web_sources: [{ title: "媒体或机构名", url: "https://..." }],
+              verify_signals: ["具体可验证的正向信号1", "正向信号2"],
+              falsify_signals: ["具体反向证伪红线1"],
+              search_keywords: ["检索词1", "检索词2", "检索词3"],
+              matched_existing_rumor_id: ""
+            }
+          ]
+        }, null, 2),
+        '```'
+      ].join('\n');
+
+      const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-pro'];
+      let lastErr = null;
+
+      for (const modelName of models) {
+        for (const useSearchTool of [true, false]) {
+          try {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const bodyObj = {
+              contents: [{ role: 'user', parts: [{ text: prompt }] }],
+              generationConfig: {
+                temperature: 0.1,
+                maxOutputTokens: 8192
+              }
+            };
+            if (useSearchTool) {
+              bodyObj.tools = [{ google_search: {} }];
+            }
+
+            const resp = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(bodyObj)
+            });
+
+            if (!resp.ok) {
+              const errTxt = await resp.text();
+              lastErr = new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 140)}`);
+              // 若因该模型不支持 google_search tool 报 400，则自动尝试下一轮；若 401/403 Key 无效则直接抛出
+              if (resp.status === 401 || resp.status === 403) throw lastErr;
+              continue;
+            }
+
+            const data = await resp.json();
+            const cand = (data.candidates || [])[0] || {};
+            const parts = ((cand.content || {}).parts || []);
+            const textOut = parts.map(p => p.text || '').join('\n').trim();
+            const parsed = extractJsonFromGeminiText(textOut);
+            const rawArr = Array.isArray(parsed) ? parsed : (parsed.items || []);
+            if (!Array.isArray(rawArr) || rawArr.length === 0) {
+              throw new Error('模型未返回有效拆分数组');
+            }
+
+            // 提取 Google Search Grounding 真实网页引用链接
+            const groundingChunks = ((cand.groundingMetadata || {}).groundingChunks || []);
+            const groundedLinks = [];
+            groundingChunks.forEach(ch => {
+              if (ch && ch.web && ch.web.uri) {
+                groundedLinks.push({
+                  title: String(ch.web.title || '联网参考源').slice(0, 32),
+                  url: String(ch.web.uri)
+                });
+              }
+            });
+
+            const drafts = rawArr.map((it, idx) => {
+              const ents = canonicalizeInputEntities(Array.isArray(it.entities) ? it.entities.join(',') : String(it.entities || ''));
+              if (ents.length === 0) ents.push('半导体产业链');
+              const cat = RUMOR_CATEGORY_META[it.category] ? it.category : 'POLICY_MNA';
+              const rawSeg = String(it.raw_segment || rawText).trim();
+              const pubClaim = String(it.public_claim || '').trim() || `产业传闻：${rawSeg}`;
+              const sensNote = String(it.private_sensitive_note || '').trim();
+
+              const privParts = [`【原始口述】${rawSeg}`];
+              if (sensNote) privParts.push(`【未公开敏感要素】${sensNote}`);
+              if (sourceContext) privParts.push(`【信源备注】${sourceContext}`);
+
+              let matchedId = String(it.matched_existing_rumor_id || '').trim();
+              let matchedClaim = '';
+              let mergeReason = '';
+              if (matchedId) {
+                const foundR = (rumorsData || []).find(r => r.rumor_id === matchedId && ['UNVERIFIED', 'CORROBORATING', 'DISPUTED'].includes(r.status));
+                if (foundR) {
+                  matchedClaim = foundR.claim;
+                  mergeReason = `AI 识别命中既有活跃传闻 [${matchedId}]，建议归并追加新线索`;
+                } else {
+                  matchedId = '';
+                }
+              }
+              if (!matchedId) {
+                const localMatch = findBestExistingRumorMatch(ents, pubClaim, rawSeg);
+                if (localMatch) {
+                  matchedId = localMatch.rumor_id;
+                  matchedClaim = localMatch.claim;
+                  mergeReason = localMatch.reason;
+                }
+              }
+
+              // 合并模型输出的 web_sources 与 Grounding 元数据链接
+              const itemSources = [];
+              const seenU = new Set();
+              (Array.isArray(it.web_sources) ? it.web_sources : []).forEach(s => {
+                const u = String((s && s.url) || '').trim();
+                if (u && u.startsWith('http') && !seenU.has(u)) {
+                  seenU.add(u);
+                  itemSources.push({ title: String(s.title || '参考信源').slice(0, 32), url: u });
+                }
+              });
+              if (itemSources.length === 0 && groundedLinks.length > 0) {
+                groundedLinks.slice(0, 4).forEach(gl => {
+                  if (!seenU.has(gl.url)) {
+                    seenU.add(gl.url);
+                    itemSources.push(gl);
+                  }
+                });
+              }
+
+              const validSt = ['UNVERIFIED', 'CORROBORATING', 'DISPUTED'].includes(it.initial_status) ? it.initial_status : 'UNVERIFIED';
+              const validDir = ['NEUTRAL_BASELINE', 'CORROBORATE', 'CONTRADICT'].includes(it.web_check_direction)
+                ? it.web_check_direction
+                : (validSt === 'DISPUTED' ? 'CONTRADICT' : (validSt === 'CORROBORATING' ? 'CORROBORATE' : 'NEUTRAL_BASELINE'));
+
+              const fallbackMx = buildProxyMatrixObject(cat, ents, pubClaim);
+
+              return {
+                draft_id: `DRF-${idx + 1}`,
+                approved: true,
+                action_mode: matchedId ? 'MERGE' : 'NEW',
+                matched_existing_rumor_id: matchedId,
+                matched_existing_claim: matchedClaim,
+                merge_reason: mergeReason,
+                public_claim: pubClaim,
+                entities: ents,
+                category: cat,
+                expected_window: String(it.expected_window || '2026Q4–2027H1').trim(),
+                initial_status: validSt,
+                include_web_check: true,
+                web_check_direction: validDir,
+                web_check_source: String(it.web_check_source || (useSearchTool ? 'Gemini Google Search 实时核查' : 'Gemini 知识库初筛')).trim(),
+                web_check_summary: String(it.web_check_summary || '').trim(),
+                web_check_sources: itemSources,
+                verify_signals: Array.isArray(it.verify_signals) && it.verify_signals.length > 0 ? it.verify_signals : fallbackMx.verifySignals,
+                falsify_signals: Array.isArray(it.falsify_signals) && it.falsify_signals.length > 0 ? it.falsify_signals : fallbackMx.falsifySignals,
+                search_keywords: Array.isArray(it.search_keywords) && it.search_keywords.length > 0 ? it.search_keywords : fallbackMx.keywords,
+                private_note: privParts.join('\n')
+              };
+            });
+
+            return {
+              drafts,
+              engineLabel: `🌐 ${modelName}${useSearchTool ? ' + Google Search 实时联网核查' : ' 智能解析'}`
+            };
+          } catch (err) {
+            lastErr = err;
+            if (String(err.message || '').includes('HTTP 401') || String(err.message || '').includes('HTTP 403')) {
+              break;
+            }
+          }
+        }
+      }
+      throw lastErr || new Error('Gemini 接口调用失败');
+    }
+
+    async function previewOralRumorSplit() {
+      const rawEl = document.getElementById('oralRawInput');
+      const ctxEl = document.getElementById('oralSourceContextInput');
+      const statusEl = document.getElementById('oralParseStatusMsg');
+      const btn = document.getElementById('btnRunOralPreview');
+      const wrap = document.getElementById('oralPreviewWrap');
+      const badgeEl = document.getElementById('oralPreviewEngineBadge');
+
+      const rawText = rawEl ? rawEl.value.trim() : '';
+      const sourceContext = ctxEl ? ctxEl.value.trim() : '';
+      if (!rawText) {
+        alert('请先粘贴或输入您听到的口语传闻内容');
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      if (wrap) wrap.style.display = 'none';
+
+      try {
+        if (hasRealLocalGeminiKey()) {
+          const apiKey = String(safeGetItem('semi_local_api_key') || '').trim();
+          if (statusEl) statusEl.innerText = '⏳ 正在调用本机 Gemini + Google Search 拆分多事件并实时核查公开产线/工商记录（约 3–6 秒）…';
+          try {
+            const res = await callGeminiOralSplitAndGround(rawText, sourceContext, apiKey);
+            window._oralDraftItems = res.drafts;
+            if (badgeEl) badgeEl.innerText = res.engineLabel;
+            if (statusEl) statusEl.innerText = `✓ 已智能拆分为 ${res.drafts.length} 个独立事件并完成实时联网背景勘误，请在下方核对无误后点击「同意通过」。`;
+          } catch (apiErr) {
+            window._oralDraftItems = localSmartSplitAndCheck(rawText, sourceContext);
+            if (badgeEl) badgeEl.innerText = '📚 本地规则拆单与知识基线兜底';
+            if (statusEl) statusEl.innerText = `⚠️ Gemini 在线接口暂不可用（${String(apiErr.message || apiErr).slice(0, 75)}），已自动使用本地规则拆分为 ${window._oralDraftItems.length} 条供您核对。`;
+          }
+        } else {
+          window._oralDraftItems = localSmartSplitAndCheck(rawText, sourceContext);
+          if (badgeEl) badgeEl.innerText = '📚 本地规则拆单与内置基线核查（配置上方 Key 可开启 Google 实时搜索）';
+          if (statusEl) statusEl.innerText = `✓ 已将口语拆分为 ${window._oralDraftItems.length} 个独立求证条目并完成适度脱敏与本地基线比对，请在下方预览确认。`;
+        }
+
+        renderOralPreviewCards();
+        if (wrap) wrap.style.display = 'block';
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function updateOralCommitSummaryHint() {
+      const hintEl = document.getElementById('oralCommitSummaryHint');
+      if (!hintEl) return;
+      const all = window._oralDraftItems || [];
+      const approved = all.filter(d => d.approved);
+      const newCnt = approved.filter(d => d.action_mode !== 'MERGE' || !d.matched_existing_rumor_id).length;
+      const mergeCnt = approved.length - newCnt;
+      hintEl.innerText = `人工卡控确认：已勾选 ${approved.length} / ${all.length} 条（新建独立条目 ${newCnt} 条${mergeCnt > 0 ? ` · 归并追加既有传闻 ${mergeCnt} 条` : ''}）`;
+    }
+
+    function renderOralPreviewCards() {
+      const container = document.getElementById('oralPreviewCardsContainer');
+      if (!container) return;
+      const items = window._oralDraftItems || [];
+
+      container.innerHTML = items.map((d, idx) => {
+        const stMeta = RUMOR_STATUS_META[d.initial_status] || RUMOR_STATUS_META.UNVERIFIED;
+        const boxCls = d.web_check_direction === 'CONTRADICT'
+          ? 'is-contradict'
+          : (d.web_check_direction === 'CORROBORATE' ? 'is-corroborate' : '');
+        const dirLabel = d.web_check_direction === 'CONTRADICT'
+          ? '⚠️ 相悖/混淆勘误'
+          : (d.web_check_direction === 'CORROBORATE' ? '⚡ 侧面印证线索' : '🔎 公开背景基线');
+
+        const catOpts = Object.entries(RUMOR_CATEGORY_META).map(([k, v]) =>
+          `<option value="${k}" ${d.category === k ? 'selected' : ''}>${escapeHtml(v.label)}</option>`
+        ).join('');
+
+        const srcChips = (d.web_check_sources || []).map(s =>
+          `<a class="grounding-source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.title || '参考信源')} ↗</a>`
+        ).join('');
+
+        const mergeToggleHtml = d.matched_existing_rumor_id ? `
+          <div style="display:inline-flex;align-items:center;gap:4px;">
+            <div class="seg-group">
+              <button type="button" class="mini-seg-btn ${d.action_mode === 'MERGE' ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'MERGE')" title="${escapeHtml(d.matched_existing_claim)}">🔗 归并至 ${escapeHtml(d.matched_existing_rumor_id)}</button>
+              <button type="button" class="mini-seg-btn ${d.action_mode === 'NEW' ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'NEW')">➕ 仍新建独立条目</button>
+            </div>
+          </div>
+        ` : `<span class="meta-tag">➕ 新建独立条目</span>`;
+
+        return `
+          <article class="oral-preview-card ${d.approved ? '' : 'is-unchecked'}" id="oral-draft-card-${idx}">
+            <div class="oral-preview-head">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-weight:700;font-size:13px;">
+                  <input type="checkbox" ${d.approved ? 'checked' : ''} onchange="toggleOralDraftApprove(${idx}, this.checked)" />
+                  <span>同意通过 #${pad2(idx + 1)}</span>
+                </label>
+                ${mergeToggleHtml}
+                <select class="field-input" style="width:auto;height:24px;padding:0 6px;font-size:11.5px;" onchange="updateOralDraftField(${idx}, 'initial_status', this.value)">
+                  <option value="UNVERIFIED" ${d.initial_status === 'UNVERIFIED' ? 'selected' : ''}>◌ 待求证追踪中</option>
+                  <option value="CORROBORATING" ${d.initial_status === 'CORROBORATING' ? 'selected' : ''}>⚡ 侧面印证·待拍板</option>
+                  <option value="DISPUTED" ${d.initial_status === 'DISPUTED' ? 'selected' : ''}>⚠️ 疑似相悖·待拍板</option>
+                </select>
+              </div>
+              <span class="meta-tag ${stMeta.tagCls}">${stMeta.badge}</span>
+            </div>
+
+            ${d.matched_existing_rumor_id && d.action_mode === 'MERGE' ? `
+              <div style="font-size:12px;color:var(--accent);background:var(--accent-soft);padding:5px 9px;margin-bottom:8px;border-left:2px solid var(--accent);">
+                <strong>智能查重命中既有传闻：</strong>${escapeHtml(d.matched_existing_claim)}（将把本次新线索追加到该条目轨迹下，私密原话同步追加至本机备忘）
+              </div>
+            ` : ''}
+
+            <div style="margin-bottom:8px;">
+              <label class="form-label" style="margin-bottom:3px;color:var(--accent);">☁️ 求证雷达公开书面标题（已适度脱敏，可直接微调文字）*</label>
+              <textarea
+                id="oral-claim-${idx}"
+                class="code-textarea"
+                rows="2"
+                style="font-family:var(--font-sans);font-size:13.8px;font-weight:600;line-height:1.48;"
+                oninput="updateOralDraftField(${idx}, 'public_claim', this.value)"
+              >${escapeHtml(d.public_claim)}</textarea>
+            </div>
+
+            <div class="form-grid-2" style="margin-bottom:8px;">
+              <div>
+                <label class="form-label" style="margin-bottom:2px;">关联公司 / 核心标的（逗号分隔）</label>
+                <input type="text" id="oral-ents-${idx}" class="field-input" style="height:29px;font-family:var(--font-sans);" value="${escapeHtml((d.entities || []).join(', '))}" oninput="updateOralDraftField(${idx}, 'entities_str', this.value)" />
+              </div>
+              <div>
+                <label class="form-label" style="margin-bottom:2px;">求证分类</label>
+                <select class="field-input" style="height:29px;font-family:var(--font-sans);" onchange="updateOralDraftField(${idx}, 'category', this.value)">${catOpts}</select>
+              </div>
+              <div>
+                <label class="form-label" style="margin-bottom:2px;">预期兑现窗</label>
+                <input type="text" class="field-input" style="height:29px;" value="${escapeHtml(d.expected_window)}" oninput="updateOralDraftField(${idx}, 'expected_window', this.value)" />
+              </div>
+            </div>
+
+            <div class="web-grounding-box ${boxCls}">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px;">
+                <span class="mono" style="font-size:11px;font-weight:700;color:var(--ink);">
+                  ${dirLabel} · [${escapeHtml(d.web_check_source)}] · 入库后直接挂载于该条目下方『持续求证轨迹』
+                </span>
+                <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                  <input type="checkbox" ${d.include_web_check ? 'checked' : ''} onchange="updateOralDraftField(${idx}, 'include_web_check', this.checked)" />
+                  <span>附带此核查轨迹入库</span>
+                </label>
+              </div>
+              <textarea
+                id="oral-webcheck-${idx}"
+                class="code-textarea"
+                rows="3"
+                style="font-family:var(--font-sans);font-size:12.6px;line-height:1.52;background:var(--paper);"
+                oninput="updateOralDraftField(${idx}, 'web_check_summary', this.value)"
+              >${escapeHtml(d.web_check_summary)}</textarea>
+              ${srcChips ? `<div style="margin-top:4px;">${srcChips}</div>` : ''}
+            </div>
+
+            <details style="margin:7px 0;border-top:1px dashed var(--rule);padding-top:6px;">
+              <summary class="mono" style="font-size:11px;color:var(--ink-2);cursor:pointer;">🎯 展开查看/微调自动生成的证实信号、证伪红线与 Track-E 巡检词</summary>
+              <div class="rumor-proxy-grid" style="border-bottom:none;padding-bottom:0;margin-top:6px;margin-bottom:6px;">
+                <div>
+                  <label class="form-label" style="color:var(--ok);">✓ 正向证实信号（每行一条）</label>
+                  <textarea class="code-textarea" rows="2" style="font-family:var(--font-sans);font-size:12px;" oninput="updateOralDraftField(${idx}, 'verify_str', this.value)">${escapeHtml((d.verify_signals || []).join('\n'))}</textarea>
+                </div>
+                <div>
+                  <label class="form-label" style="color:var(--signal);">✗ 反向证伪红线（每行一条）</label>
+                  <textarea class="code-textarea" rows="2" style="font-family:var(--font-sans);font-size:12px;" oninput="updateOralDraftField(${idx}, 'falsify_str', this.value)">${escapeHtml((d.falsify_signals || []).join('\n'))}</textarea>
+                </div>
+              </div>
+              <div>
+                <label class="form-label">Track-E 云端检索词（逗号分隔）</label>
+                <input type="text" class="field-input" style="height:28px;" value="${escapeHtml((d.search_keywords || []).join(', '))}" oninput="updateOralDraftField(${idx}, 'keywords_str', this.value)" />
+              </div>
+            </details>
+
+            <div class="private-memo-box" style="margin-top:6px;">
+              <div class="section-kicker" style="margin-bottom:4px;">
+                <span style="color:var(--ink);">🔒 本机私密信源备忘（已自动存入原始口述与未公开敏感要素 · 绝不上传 GitHub）</span>
+                <span>LOCAL ONLY</span>
+              </div>
+              <textarea
+                id="oral-priv-${idx}"
+                class="code-textarea"
+                rows="2"
+                style="font-family:var(--font-sans);font-size:12.4px;line-height:1.48;background:var(--paper-raised);"
+                oninput="updateOralDraftField(${idx}, 'private_note', this.value)"
+              >${escapeHtml(d.private_note)}</textarea>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      updateOralCommitSummaryHint();
+    }
+
+    function toggleOralDraftApprove(idx, checked) {
+      const item = (window._oralDraftItems || [])[idx];
+      if (!item) return;
+      item.approved = Boolean(checked);
+      const card = document.getElementById('oral-draft-card-' + idx);
+      if (card) card.classList.toggle('is-unchecked', !item.approved);
+      updateOralCommitSummaryHint();
+    }
+
+    function setOralDraftActionMode(idx, mode) {
+      const item = (window._oralDraftItems || [])[idx];
+      if (!item) return;
+      item.action_mode = (mode === 'MERGE' && item.matched_existing_rumor_id) ? 'MERGE' : 'NEW';
+      renderOralPreviewCards();
+    }
+
+    function updateOralDraftField(idx, field, val) {
+      const item = (window._oralDraftItems || [])[idx];
+      if (!item) return;
+      if (field === 'entities_str') {
+        item.entities = canonicalizeInputEntities(val);
+      } else if (field === 'verify_str') {
+        item.verify_signals = String(val || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
+      } else if (field === 'falsify_str') {
+        item.falsify_signals = String(val || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
+      } else if (field === 'keywords_str') {
+        item.search_keywords = String(val || '').split(/[,，]+/).map(s => s.trim()).filter(Boolean);
+      } else {
+        item[field] = val;
+        if (field === 'initial_status') {
+          if (val === 'DISPUTED') item.web_check_direction = 'CONTRADICT';
+          else if (val === 'CORROBORATING') item.web_check_direction = 'CORROBORATE';
+          else item.web_check_direction = 'NEUTRAL_BASELINE';
+          renderOralPreviewCards();
+        }
+      }
+    }
+
+    async function commitApprovedOralDrafts(syncCloud) {
+      const approvedList = (window._oralDraftItems || []).filter(d => d.approved && String(d.public_claim || '').trim());
+      if (approvedList.length === 0) {
+        alert('请至少勾选一条「同意通过」且标题非空的传闻条目');
+        return;
+      }
+
+      const todayStr = getTodayUtc8Str();
+      const nowHm = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(11, 16);
+      const affectedIds = [];
+      let createdCnt = 0;
+      let mergedCnt = 0;
+
+      // 逆序插入新建项，使 #01 在求证雷达排在最上方
+      const ordered = approvedList.slice().reverse();
+      ordered.forEach((d, revIdx) => {
+        const isMerge = (d.action_mode === 'MERGE' && d.matched_existing_rumor_id);
+        const existingTarget = isMerge ? (rumorsData || []).find(r => r.rumor_id === d.matched_existing_rumor_id) : null;
+
+        if (existingTarget) {
+          // 追加至既有传闻轨迹 + 追加本机私密原话
+          existingTarget.evidence_trail = existingTarget.evidence_trail || [];
+          const appendSummary = d.include_web_check && String(d.web_check_summary || '').trim()
+            ? `【后续口风补充】${d.public_claim} ｜ 核查：${d.web_check_summary.trim()}`
+            : `【后续口风补充】${d.public_claim}`;
+          const evEntry = {
+            date: todayStr,
+            direction: d.web_check_direction || 'CORROBORATE',
+            source: d.web_check_source || '口语补充与联网核查',
+            url: (d.web_check_sources && d.web_check_sources[0] && d.web_check_sources[0].url) || '',
+            linked_item_id: '',
+            summary: appendSummary
+          };
+          if (Array.isArray(d.web_check_sources) && d.web_check_sources.length > 0) {
+            evEntry.sources = d.web_check_sources;
+          }
+          existingTarget.evidence_trail.push(evEntry);
+          if (existingTarget.status === 'UNVERIFIED' && (d.initial_status === 'CORROBORATING' || d.initial_status === 'DISPUTED')) {
+            existingTarget.status = d.initial_status;
+          }
+          existingTarget.updated_at_utc8 = `${todayStr} ${nowHm}`;
+
+          const oldPriv = getPrivateRumorNote(existingTarget.rumor_id);
+          const newPrivChunk = String(d.private_note || '').trim();
+          if (newPrivChunk) {
+            const combinedPriv = oldPriv
+              ? `${oldPriv}\n[${todayStr} ${nowHm} 补充] ${newPrivChunk}`
+              : newPrivChunk;
+            setPrivateRumorNote(existingTarget.rumor_id, combinedPriv);
+          }
+          affectedIds.push(existingTarget.rumor_id);
+          mergedCnt++;
+        } else {
+          // 新建独立求证雷达条目
+          const suffix = String((Date.now() + revIdx * 7) % 10000).padStart(4, '0');
+          const rid = `RMR-${todayStr.replace(/-/g, '')}-${suffix}`;
+          const ents = (d.entities && d.entities.length > 0) ? d.entities : ['半导体产业链'];
+          const catKey = RUMOR_CATEGORY_META[d.category] ? d.category : 'POLICY_MNA';
+          const catMeta = RUMOR_CATEGORY_META[catKey];
+
+          const trail = [];
+          if (d.include_web_check && String(d.web_check_summary || '').trim()) {
+            const initEv = {
+              date: todayStr,
+              direction: d.web_check_direction || 'NEUTRAL_BASELINE',
+              source: d.web_check_source || '入库初筛核查',
+              url: (d.web_check_sources && d.web_check_sources[0] && d.web_check_sources[0].url) || '',
+              linked_item_id: '',
+              summary: d.web_check_summary.trim()
+            };
+            if (Array.isArray(d.web_check_sources) && d.web_check_sources.length > 0) {
+              initEv.sources = d.web_check_sources;
+            }
+            trail.push(initEv);
+          }
+
+          const cleanPub = sanitizePublicRumor({
+            rumor_id: rid,
+            created_at_utc8: `${todayStr} ${nowHm}`,
+            updated_at_utc8: `${todayStr} ${nowHm}`,
+            status: d.initial_status || 'UNVERIFIED',
+            category: catKey,
+            category_label: catMeta.label,
+            entities: ents,
+            dimension: catMeta.dim,
+            claim: String(d.public_claim || '').trim(),
+            expected_window: String(d.expected_window || '持续追踪').trim(),
+            verify_signals: d.verify_signals || [],
+            falsify_signals: d.falsify_signals || [],
+            search_keywords: (d.search_keywords && d.search_keywords.length > 0) ? d.search_keywords : ents,
+            linked_storyline_id: findMatchingStorylineId(ents),
+            resolution_summary: '',
+            resolved_cluster_id: '',
+            evidence_trail: trail
+          });
+
+          const privTxt = String(d.private_note || '').trim();
+          if (privTxt) {
+            setPrivateRumorNote(rid, privTxt);
+          }
+
+          rumorsData.unshift(cleanPub);
+          affectedIds.push(rid);
+          createdCnt++;
+        }
+      });
+
+      persistLocalRumorsOverlay(true);
+      clearOralIntakeAll();
+      closeModal('modalRumorEntry');
+
+      window._highlightedRumorSet = new Set(affectedIds);
+      highlightedRumorId = affectedIds[affectedIds.length - 1] || '';
+      warRoomSubTab = 'COMBINED';
+      rumorStatusFilter = 'ALL';
+      switchLayout('LAYOUT_DEEPDIVE');
+
+      if (syncCloud) {
+        const pat = safeGetItem('semi_github_pat') || '';
+        if (pat) {
+          await syncRumorsToGithub();
+        } else {
+          showToast(`✓ 已入库（新建 ${createdCnt} 条${mergedCnt ? ` / 归并 ${mergedCnt} 条` : ''}）；如需同步上云请在 ◐ 控制台配置一次 GitHub Token`);
+        }
+      } else {
+        showToast(`✓ 已通过人工卡控入库（新建 ${createdCnt} 条${mergedCnt ? ` · 归并 ${mergedCnt} 条` : ''}，原始口语已锁死本机）`);
+      }
     }
 
     async function saveNewRumor(syncCloud) {
@@ -10672,7 +11790,7 @@
       const rumorCardsHtml = filteredRumors.map(r => {
         const stMeta = RUMOR_STATUS_META[r.status] || RUMOR_STATUS_META.UNVERIFIED;
         const privNote = getPrivateRumorNote(r.rumor_id);
-        const isHighlighted = (highlightedRumorId === r.rumor_id);
+        const isHighlighted = (highlightedRumorId === r.rumor_id) || (window._highlightedRumorSet instanceof Set && window._highlightedRumorSet.has(r.rumor_id));
         const entPills = (r.entities || []).map(ent =>
           `<button type="button" class="entity-jump-pill" onclick="openEntityDossier('${escapeHtml(ent)}')">${escapeHtml(ent)} ↗</button>`
         ).join('');
@@ -10683,13 +11801,18 @@
         const trailRows = (r.evidence_trail || []).map(ev => {
           let dirBadge = '<span class="meta-tag">线索</span>';
           if (ev.direction === 'CORROBORATE') dirBadge = '<span class="meta-tag meta-tag--grade-A">⚡ 侧面印证</span>';
-          else if (ev.direction === 'CONTRADICT') dirBadge = '<span class="meta-tag meta-tag--deep">⚠️ 相悖信号</span>';
+          else if (ev.direction === 'CONTRADICT') dirBadge = '<span class="meta-tag meta-tag--deep">⚠️ 相悖/勘误</span>';
+          else if (ev.direction === 'NEUTRAL_BASELINE') dirBadge = '<span class="meta-tag">🔎 联网基线</span>';
           else if (ev.direction === 'T0_VERIFIED') dirBadge = '<span class="meta-tag meta-tag--grade-S">✓ T0证实</span>';
           else if (ev.direction === 'T0_FALSIFIED') dirBadge = '<span class="meta-tag meta-tag--deep">✗ T0证伪</span>';
 
           const jumpBtn = ev.linked_item_id
             ? `<button type="button" class="mini-seg-btn" onclick="selectCluster('${escapeHtml(ev.linked_item_id)}')">查看原卡 →</button>`
             : (ev.url ? `<a class="mini-seg-btn" href="${escapeHtml(ev.url)}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;">信源 ↗</a>` : '');
+
+          const multiSourceChips = Array.isArray(ev.sources) && ev.sources.length > 0
+            ? `<div style="margin-top:4px;">${ev.sources.map(s => `<a class="grounding-source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.title || '参考信源')} ↗</a>`).join('')}</div>`
+            : '';
 
           return `
             <div class="rumor-trail-item">
@@ -10698,6 +11821,7 @@
               <div>
                 <strong style="font-size:12px;color:var(--ink);margin-right:6px;">[${escapeHtml(ev.source || '核查记录')}]</strong>
                 <span style="color:var(--ink-2);">${highlightMetricsInEscapedHtml(escapeHtml(ev.summary))}</span>
+                ${multiSourceChips}
               </div>
               <div>${jumpBtn}</div>
             </div>
@@ -10733,17 +11857,16 @@
 
             <details class="private-memo-box" ${privNote ? 'open' : ''}>
               <summary class="mono" style="font-size:10.8px;font-weight:600;color:var(--ink-2);cursor:pointer;">
-                🔒 本机私密信源备忘（仅存当前浏览器 localStorage · 绝不上传云端）${privNote ? ' · 已记录' : ' · 点击添加备忘'}
+                🔒 本机私密信源备忘（含原始口语与敏感暗线 · 仅存当前浏览器 localStorage · 绝不上传云端）${privNote ? ' · 已记录' : ' · 点击添加备忘'}
               </summary>
-              <div style="display:flex;gap:6px;margin-top:6px;align-items:center;">
-                <input
-                  type="text"
+              <div style="display:flex;gap:6px;margin-top:6px;align-items:flex-start;">
+                <textarea
                   id="priv-edit-${escapeHtml(r.rumor_id)}"
-                  class="field-input"
-                  style="font-family:var(--font-sans);background:var(--paper-raised);"
-                  value="${escapeHtml(privNote)}"
-                  placeholder="仅您本机可见：记录访谈专家/渠道出处/主观把握度…"
-                />
+                  class="code-textarea"
+                  rows="2"
+                  style="flex:1;font-family:var(--font-sans);font-size:12.6px;line-height:1.5;background:var(--paper-raised);"
+                  placeholder="仅您本机可见：原始口语、访谈出处、未公开敏感推演…"
+                >${escapeHtml(privNote)}</textarea>
                 <button type="button" class="ed-btn" onclick="saveInlinePrivateNote('${escapeHtml(r.rumor_id)}')">保存私密备忘</button>
               </div>
             </details>
