@@ -4,47 +4,64 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-03",
-    "current_batch": "ALL",
-    "last_updated_utc8": "2026-12-03 16:00 (UTC+8)",
+    "current_date": "2026-12-04",
+    "current_batch": "08:00",
+    "last_updated_utc8": "2026-12-04 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
       "today_am_tokens": 51400,
       "today_pm_tokens_est": 46200,
-      "active_baselines_count": 12,
-      "dormant_baselines_count": 9,
-      "saved_context_ratio": "42.9%"
+      "active_baselines_count": 13,
+      "dormant_baselines_count": 8,
+      "saved_context_ratio": "38.1%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-03 16:00 (UTC+8)",
-      "mode": "2W_BACKFILL_6TRACK",
+      "run_time_utc8": "2026-12-04 08:00 (UTC+8)",
+      "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 16,
-      "direct_items_fetched": 16,
-      "tracks_succeeded": "6/6 (近两周一次性补充)",
-      "tier1_model_used": "Keenable 6-Track Full-Text",
+      "direct_items_fetched": 15,
+      "sec_filings_matched": 0,
+      "tracks_succeeded": "5/5 (早盘跨时区全文溯源核验)",
+      "tier1_model_used": "Keenable 5-Track Full-Text + SEC EDGAR",
       "tier2_model_used": "Editorial Constitution Audit",
-      "retro_woken_baselines": 4,
-      "added_clusters_count": 22,
-      "note": "近两周 (11-20~12-03) 一次性补充抓取完成：新增核验入库 22 条，累计 29 条情报簇（含今日 12-03 新增 2 条）"
+      "retro_woken_baselines": 2,
+      "rumors_updated_count": 0,
+      "quant_updated_count": 3,
+      "added_clusters_count": 6,
+      "note": "2026-12-04 08:00 早盘巡检完成：新增核验入库 6 条情报簇（S级 2 条 / A级 4 条），唤醒基线 13/21 项，更新定量序列 3 项"
     },
     "executive_brief": {
-      "generated_for": "2026-12-03 20:00 (UTC+8)",
+      "generated_for": "2026-12-04 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261203-AM-001",
+          "item_id": "INTEL-20261204-AM-001",
           "grade": "S",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "闪迪 UBS 全球科技大会披露：长约底价毛利率达 80%，在手 LTA 最低营收 939 亿美元与 165 亿美元履约担保",
-          "point": "AI 基础设施正将存储商业模式从季度现货议价重塑为“带金融履约担保的多年期底价长约”；闪迪 939 亿美元底价营收与 165 亿美元现金/金融担保对冲了 2027 年消费级 NAND 回调风险，同时 AI 推理对 SLC 需求上升将从物理端压缩同等晶圆产出位元数。"
+          "dimension_label": "标准演进与贸易价格合规",
+          "headline": "美参院银行委员会放行三项涉华芯片法案捆绑国防授权法 (NDAA)；BIS 远程接入新规 FAQ 排除硬件宽限期致台系 AI 服务器出货暂冻",
+          "point": "美国涉华出口管制在立法端与行政执法端同步收紧：国会层面 MATCH 法案（150 天盟友 DUV 销售与驻厂维保对齐死线）扫清参院银行委员会最后程序障碍并挂钩年度必过法案 NDAA；行政层面 BIS 91 FR 74970 移除中国关联设计方两项晶圆厂免审自证路径并明确 90 天宽限期不含硬件运输，直接引发台系代工厂季度 30–40 亿美元 AI 服务器合规滞留及消费级手机 SoC 审查外溢。"
         },
         {
-          "item_id": "INTEL-20261203-PM-001",
+          "item_id": "INTEL-20261204-AM-003",
           "grade": "S",
-          "dimension_label": "算力与终端需求传导",
-          "headline": "长鑫存储 (CXMT) 拟出资 9 亿元战略入股翱捷科技 (ASR) 定制端侧 AI 芯片子公司 20% 股权",
-          "point": "科创板上市募资 666.1 亿元后，长鑫存储首次通过全资投资平台直接切入本土定制端侧 AI ASIC 生态；结合翱捷 Q3 ASIC 营收暴增 948% 与在手订单 28.5 亿元，国产存储龙头正加速从“纯颗粒卖方”向“端侧算存协同定义者”延伸。"
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "台积电 UBS 大会确认全球 19 座晶圆与封装厂同步在建（亚利桑那二厂 N3 设备进场）；IEDM 首发 1.4nm A14 (<0.017μm² SRAM) 与 310mm CoPoS 面板路线",
+          "point": "台积电以“全球 19 厂齐建 + 1.4nm A14 刷新全球最小 0.017μm² SRAM 单元 + 310×310mm CoPoS 面板级封装”构筑起从底层逻辑缓存、定制 Base Die 到超大光罩 AI 封装的闭环壁垒；值得高度警惕的技术细节是初版 A14 未纳入背面供电 Super Power Rail (SPR)，凸显极紫外后世代在良率稳健性与工艺复杂度间的务实取舍。"
+        },
+        {
+          "item_id": "INTEL-20261204-AM-002",
+          "grade": "A",
+          "dimension_label": "核心设备与材料交付验证",
+          "headline": "国产半导体设备能见度超 80 周（北方华创在手约 850 亿、存储占比 40%–70%+），但日美 MFC 零部件 100 周交期掣肘确收；应用材料内部备货高于 2027 WFE +30% 指引",
+          "point": "长存与长鑫扩产及 HBM 产线建设已将国产前道设备推入“存储主导（占新单 40%–80%）”的超级订单周期，锁定了 2027–2028 年大部分本土 WFE 需求；然而应用材料、ASML 等国际巨头提前锁死日本 HORIBA 等上游零部件产能至 2028 年（MFC 交期长达 100 周），导致国产设备厂面临“合同负债高企但交付确收顺延”的剪刀差。"
+        },
+        {
+          "item_id": "INTEL-20261204-AM-004",
+          "grade": "A",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "存储量价结构深度分化：Omdia 曝 SK海力士含 Solidigm NAND 均价低于行业 8.8%，长存位元出货蝉联全球第三 (+49.8% YoY)，11 月 NAND 晶圆合约转跌 4%–8%",
+          "point": "2026 年末存储基本面正从“普涨贝塔”裂变为“品类与原厂阿尔法分化”：一方面服务器 DDR5 与 eSSD 长约锁单支撑 4Q26 合约价续涨，但非数据中心 NAND 晶圆 11 月已由现货下跌传导至合约价环比下跌 4%–8%；另一方面原厂内部差距拉大——SK 海力士受 Solidigm 与 230+ 层占比偏低（仅 27.3%）拖累致 NAND 均价跑输行业 8.8%，而长江存储物理位元出货同比猛增 49.8% 稳居全球第三。"
         }
       ]
     },
@@ -55,9 +72,652 @@
       "verified": 0,
       "falsified": 1
     },
-    "quant_metrics_count": 12
+    "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261204-AM-001",
+      "storyline_cluster_id": "STORY-2026-MATCH-XTACKING",
+      "storyline_title": "美国 MATCH 法案对华设备限制与长存 Xtacking 专利授权",
+      "captured_date": "2026-12-04",
+      "captured_at_utc8": "2026-12-04 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-04",
+        "local_str": "2026-12-03 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-04 北京时间（当地时间 2026-12-03 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "参院关键放行捆绑 NDAA · BIS 排除硬件宽限期",
+      "confidence_grade": "S",
+      "need_deep_research": true,
+      "title": "美参院银行委员会放行三项涉华芯片法案捆绑国防授权法 (NDAA)；BIS 远程接入新规 FAQ 排除硬件宽限期致台系 AI 服务器出货暂冻",
+      "chief_insight": "美国涉华出口管制在立法端与行政执法端同步收紧：国会层面 MATCH 法案（150 天盟友 DUV 销售与驻厂维保对齐死线）扫清参院银行委员会最后程序障碍并挂钩年度必过法案 NDAA；行政层面 BIS 91 FR 74970 移除中国关联设计方两项晶圆厂免审自证路径并明确 90 天宽限期不含硬件运输，直接引发台系代工厂季度 30–40 亿美元 AI 服务器合规滞留及消费级手机 SoC 审查外溢。",
+      "verified_facts": [
+        "当地时间 2026-12-03（北京时间 12-04），美参议院银行委员会主席 Tim Scott 正式签字同意将《MATCH 法案》(H.R. 8170)、《AI Overwatch Act》与《Chip Security Act》三项涉华芯片提案捆绑纳入年度国防授权法案 (NDAA) 终稿（原文锚点：\"Senate Banking Committee chairman Tim Scott agreed on 3 December to add three proposed chip-export bills to the finalised US defence package\"；原文时间：2026-12-04 UTC）。",
+        "法案核心条款：MATCH 法案拟限制对华销售与驻厂维保 ASML 深紫外 (DUV) 光刻机，并要求荷兰、日本等盟友在生效后 150 天内对齐美方设备管制，否则面临单边贸易限制；Chip Security Act 要求芯片厂商追踪先进 AI 处理器物理位置并上报疑似违规转移；AI Overwatch Act 扩大国会对商务部出口规则变更的审查权。",
+        "行政执法同步收紧：美国商务部 BIS 于 2026-12-01 发布《先进半导体远程接入暂行最终规则》(91 FR 74970 / RIN 0694-AK50) 官方 FAQ，明确截至 2027-02-17 的 90 天授权宽限期仅适用于 11-19 前已提供远程算力的数据中心，严禁适用于全球先进算力硬件的物理出口、再出口或境内转移；在途硬件须满足 11-19 前已发运且不晚于 2026-12-21 完成交付方可适用豁免（原文锚点：\"90-day authorization window... in no way applies to the export, reexport, or in-country transfer of advanced computing items worldwide\"）。",
+        "受 BIS 移除中国关联设计方两项非受控自证路径（晶圆厂晶体管数量自证与获批封测厂证明）及 NVIDIA 收紧贸易合规审计影响，仁宝 (Compal)、华硕 (AsusTek) 等台湾代工厂暂停部分 AI 服务器出货以穿透核查买方资金与股权；同时小米、OPPO、vivo 等中国总部设计方的消费级智能手机先进节点芯片亦转为默认须先申请 BIS 出口许可。"
+      ],
+      "planned_guidance": [
+        "三项国会法案虽完成捆绑 NDAA 程序，但仍须经参众两院全院表决通过并由总统签署后方正式成法；荷兰保守党 (VVD) 议员已公开呼吁荷兰政府抵制针对 ASML 的对华限制。",
+        "台湾晶圆代工厂与 OSAT 的获批芯片设计商身份过渡期截至 2026-12-31，91 FR 74970 暂行最终规则公众评议期截至 2027-01-19；市场机构估算合规审查期间约有 30–40 亿美元台湾季度 AI 服务器营收暂滞工厂与仓库。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "11-27 基线记录众议院推进 MATCH 法案及荷兰初步表态抵制，但尚不确定能否赶在本届国会窗口搭车年度必过法案；市场此前亦普遍误读 BIS 远程接入新规存在 90 天硬件缓冲期。",
+        "what_changed": "12-03/04 参院最后关键否决点（银行委员会主席 Tim Scott）放行三项法案捆绑 NDAA 终稿；同时 BIS 12-01 FAQ 正式堵死硬件宽限期口径，执法范围实质波及台系 AI 服务器出货与国内手机 SoC 代工报批。",
+        "guardrail_redline": "【铁律红线】1. 捆绑 NDAA 终稿不等于已签署生效（150 天盟友对齐倒计时须待总统签署后起算）；2. BIS 对中国总部设计方智能手机芯片系“移除免审自证路径、改为许可审查”，绝非全面禁运令；3. 美众议院外委会记录显示的 879,868 颗已获批对华关联 AI 芯片停运原因官方尚未解释，严禁擅自归因为许可证吊销。"
+      },
+      "discrepancy_matrix": [
+        {
+          "metric": "BIS 91 FR 74970 新规宽限期适用边界",
+          "source_a": "部分市场渠道误读：先进算力硬件与服务器出货享有 90 天缓冲期",
+          "source_b": "BIS 2026-12-01 官方 FAQ 指引原文 (faq-12.1.2026.pdf)",
+          "ruling": "以 BIS 官方 FAQ 为准：90 天窗口（至 2027-02-17）仅限存量远程云算力服务；物理硬件仅 11-19 前已在途且 12-21 前送达者可豁免"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261204-01",
+        "core_question": "NDAA 终稿表决排期中 MATCH 法案关于 ASML 驻华维保工程师限制的最终条文措辞，以及 2026-12-31 台湾晶圆厂/OSAT 获批设计商白名单过渡细则？",
+        "checklist": [
+          "跟踪美国参众两院 NDAA 终稿合议文本公开发布，核对 H.R. 8170 第 150 天条款是否保留豁免后门",
+          "核查 12-21 在途服务器交付死线与 12-31 台湾代工/封测白名单切换对 1Q27 CoWoS/服务器提货节奏的实际影响"
+        ],
+        "next_review_window": "2026-12-15 至 2026-12-31"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "规则生效",
+          "date": "2026-11-19",
+          "event": "BIS 发布 91 FR 74970 远程接入与代工推定暂行最终规则并即日生效"
+        },
+        {
+          "stage": "法案推进",
+          "date": "2026-11-27",
+          "event": "美众议院推进 MATCH 法案点名对华 DUV 限制，荷兰议员表态抵制"
+        },
+        {
+          "stage": "FAQ收紧",
+          "date": "2026-12-01",
+          "event": "BIS 发布 FAQ 明确排除物理硬件 90 天宽限期，台系代工厂合规停运核查"
+        },
+        {
+          "stage": "捆绑NDAA",
+          "date": "2026-12-04",
+          "event": "参院银行委员会主席 Tim Scott 签字放行 MATCH 等三项法案捆绑 NDAA 终稿"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261127-AM-001",
+          "target_title": "美 MATCH 法案拟成文点名 CXMT/YMTC 并禁售对华 DUV",
+          "relation": "立法升级：三项涉华芯片与设备法案正式获准挂钩年度必过法案 NDAA"
+        },
+        {
+          "target_id": "INTEL-20261204-AM-002",
+          "target_title": "国产半导体设备在手订单逼近千亿但日美 MFC 零部件掣肘交付",
+          "relation": "供应链映射：外部 DUV 与海外零部件锁死倒逼国内存储厂加速锁定国产设备产能"
+        }
+      ],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.aiaffairs.com/government/tim-scott-chip-export-bills-china-defence-package/",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "出口管制法案 / 晶圆代工与 AI 服务器合规",
+        "info_form": "立法动态与监管指引",
+        "info_type": "贸易政策与合规执行",
+        "core_entities": [
+          "BIS",
+          "ASML",
+          "NVIDIA",
+          "台积电"
+        ],
+        "related_parties": [
+          "三星电子",
+          "仁宝",
+          "华硕",
+          "长鑫存储",
+          "长江存储"
+        ],
+        "disclosure_date": "2026-12-04",
+        "occurrence_time": "2026-12-01 至 2026-12-04",
+        "source": "AI Affairs (引述 Bloomberg) / CASRAI / VLSI.kr (核对 BIS 91 FR 74970 原文)",
+        "source_attribute": "一手监管文件核验与权威媒体交叉报道",
+        "url": "https://www.aiaffairs.com/government/tim-scott-chip-export-bills-china-defence-package/",
+        "quote_spec": "MATCH法案 150 天盟友对齐死线 / BIS 物理在途豁免截止 2026-12-21 / 12,000,000 TPP 阈值",
+        "future_milestones": "2026-12-21 物理在途交付死线、2026-12-31 台湾代工白名单过渡截止及 NDAA 两院终表决",
+        "confidence_level": "高",
+        "confidence_basis": "BIS 联邦公报 91 FR 74970 及 12-01 FAQ 原文交叉核实，叠加彭博具名国会程序报道（S级）"
+      }
+    },
+    {
+      "item_id": "INTEL-20261204-AM-002",
+      "storyline_cluster_id": "STORY-2026-ASML-EUV",
+      "storyline_title": "全球与国产晶圆设备排产长周期锁单及核心零部件瓶颈",
+      "captured_date": "2026-12-04",
+      "captured_at_utc8": "2026-12-04 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-04",
+        "local_str": "2026-12-04 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-04 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFIED",
+      "lifecycle_label": "订单能见度超 80 周 · 核心 MFC 交期卡在 100 周",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "国产半导体设备能见度超 80 周（北方华创在手约 850 亿、存储占比 40%–70%+），但日美 MFC 零部件 100 周交期掣肘确收；应用材料内部备货高于 2027 WFE +30% 指引",
+      "chief_insight": "长存与长鑫扩产及 HBM 产线建设已将国产前道设备推入“存储主导（占新单 40%–80%）”的超级订单周期，锁定了 2027–2028 年大部分本土 WFE 需求；然而应用材料、ASML 等国际巨头提前锁死日本 HORIBA 等上游零部件产能至 2028 年（MFC 交期长达 100 周），导致国产设备厂面临“合同负债高企但交付确收顺延”的剪刀差。",
+      "verified_facts": [
+        "据 TrendForce 2026-12-04 援引集微网及财报数据：国内头部设备商订单能见度已延伸至 80 周以上，北方华创 (NAURA) 在手订单约达 850 亿元人民币，盛美上海 (ACMR) 截至 3Q26 末在手订单达 170.73 亿元人民币（同比 +88.2%，前三季度新签订单同比激增 147%）（原文锚点：\"order visibility at several companies extending beyond 80 weeks... NAURA's backlog stands at approximately RMB 85 billion... ACM Research's third-quarter-end backlog reached RMB 17.073 billion\"；原文时间：2026-12-04 UTC+8）。",
+        "订单结构加速向存储与先进逻辑倾斜：北方华创订单中存储与先进逻辑各占约 40%（成熟制程降至 20%）；存储业务已占中微公司 (AMEC) 约 60%（其中 NAND 占 40%–50%、DRAM 占 20%–30%）、拓荆科技 (Piotech) 逾 60%–70%，精智达约 80% 订单来自 DRAM 客户。",
+        "上游核心零部件短缺制约交付转化：占设备成本仅约 2% 但直接决定良率的半导体级质量流量控制器 (MFC) 由日本 HORIBA（全球份额约 60%）与美国 MKS（约 20%）垄断，部分 HORIBA 型号交期已达 100 周且产能被应用材料、ASML 等海外大厂锁定至 2028 年；北方华创三季报已明确提示部分物料短缺对近期交付形成压力。",
+        "海外设备龙头同步确认超预期景气：应用材料 (Applied Materials) CEO Gary Dickerson 于当地时间 12-02 在 UBS 大会重申 2027 年全球 WFE 支出增长超 30% 的公开预测，并明确表示公司内部备货与产能规划高于该公开数字（原文锚点：\"Obviously, we're planning for a higher number than that\"），头部晶圆厂客户已提交滚动 8 个季度需求预测。"
+      ],
+      "planned_guidance": [
+        "野村证券 11 月 25–27 日实地走访六家大陆设备厂后研判：北方华创预计 2026 全年新签订单约 400 亿元（+67% YoY），中微上调全年订单增速预期至 >50%，拓荆科技 2026 年订单目标约 160 亿元（同比翻倍），华海清科约 120 亿元（较 2025 年 55 亿元翻倍），精智达预计 2027 年 HBM 相关 CP/FT 测试订单占比超 30%；受缺料影响，部分预收款订单营收确认或顺延至 2027–2028 年。",
+        "应用材料计划到 2028 年将系统制造产出较 2026Q4 翻倍；泛林 (Lam Research) 与科磊 (KLA) 初步展望 2027 年全球 WFE 市场规模将突破 2,000 亿美元。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "市场近期担忧 11 月下旬存储现货回调可能引发 2027 年晶圆厂下修资本开支，且此前对国产设备认知仍偏重成熟逻辑扩产。",
+        "what_changed": "12-03/04 海内外产业调研同步证伪设备砍单担忧：本土存储扩产与 HBM 增设数十道薄膜/CMP/CP 测试工序锁死 2027–2028 设备排期，真正瓶颈从“下游需求”切换为“上游 MFC/特种钢/传感器交期卡脖子”。",
+        "guardrail_redline": "【铁律红线】1. 在手订单（Backlog）与合同负债不等于当期已确认营业收入（受 100 周零部件交期制约，确收周期存在 8–12 个月以上拉长风险）；2. 野村对 2029 年新一轮扩产判断属券商前瞻推演，不可计入已承诺产线。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261204-02",
+        "core_question": "国产半导体级质量流量控制器 (MFC) 本土替代供应商在北方华创、中微、拓荆产线中的验证导入比例能否在 2027H1 缓解 HORIBA 100 周交期瓶颈？",
+        "checklist": [
+          "跟踪北方华创、中微公司 2026 年报及 1Q27 合同负债转营收比率（存货周转天数变化）",
+          "核查国产半导体级 MFC、射频电源及高纯阀门在存储刻蚀/CVD 机台的批量替换进度"
+        ],
+        "next_review_window": "2027-01-15 至 2027-03-31"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "三季报",
+          "date": "2026-10-30",
+          "event": "北方华创三季报提示部分上游物料短缺对近期设备交付构成压力"
+        },
+        {
+          "stage": "走访",
+          "date": "2026-11-27",
+          "event": "野村实地走访六家大陆晶圆设备商确认 2026 新单普遍增 >50%、存储占比过半"
+        },
+        {
+          "stage": "海外共振",
+          "date": "2026-12-02",
+          "event": "应用材料 UBS 大会披露内部备货规划高于 2027 年 WFE +30% 公开指引"
+        },
+        {
+          "stage": "瓶颈核实",
+          "date": "2026-12-04",
+          "event": "TrendForce/集微网确认头部设备能见度超 80 周，但 HORIBA MFC 交期达 100 周掣肘交付"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261202-PM-006",
+          "target_title": "ASML 2027–2028 年 EUV 供应确认缺口，客户提前排期锁定 2029–2030 年机台",
+          "relation": "全球排产共振：前道光刻机与沉积/刻蚀上游核心零部件产能同步被锁至 2028–2029 年"
+        }
+      ],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.trendforce.com/news/2026/12/04/news-chinese-chip-tool-makers-order-visibility-reportedly-tops-80-weeks-but-parts-shortages-stall-deliveries",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "晶圆制造设备 (WFE) / 核心零部件 MFC",
+        "info_form": "产业深度核验与投行调研",
+        "info_type": "设备订单能见度与供应链瓶颈",
+        "core_entities": [
+          "北方华创",
+          "中微公司",
+          "拓荆科技",
+          "Applied Materials"
+        ],
+        "related_parties": [
+          "盛美上海",
+          "华海清科",
+          "精智达",
+          "长江存储",
+          "长鑫存储",
+          "ASML"
+        ],
+        "disclosure_date": "2026-12-04",
+        "occurrence_time": "2026-12-02 至 2026-12-04",
+        "source": "TrendForce / 联合新闻网 (引述野村证券) / 24/7 Wall St (UBS大会)",
+        "source_attribute": "权威研调机构与上市公司高管公开发言交叉印证",
+        "url": "https://www.trendforce.com/news/2026/12/04/news-chinese-chip-tool-makers-order-visibility-reportedly-tops-80-weeks-but-parts-shortages-stall-deliveries",
+        "quote_spec": "北方华创在手订单 ~850 亿元 / 盛美在手 170.73 亿元 (+88.2%) / HORIBA MFC 交期 100 周 / AMAT 2027 WFE >+30%",
+        "future_milestones": "2027H1 观察国产零部件导入对设备收入确认滞后的缓解幅度",
+        "confidence_level": "高",
+        "confidence_basis": "盛美/北方华创财报披露数据叠加 TrendForce、野村实地调研与 AMAT UBS 公开表态（A级）"
+      }
+    },
+    {
+      "item_id": "INTEL-20261204-AM-003",
+      "storyline_cluster_id": "STORY-2026-COWOS-ECOSYSTEM",
+      "storyline_title": "台积电 CoWoS 演进上限与 OSAT 2.5D 外溢扩产",
+      "captured_date": "2026-12-04",
+      "captured_at_utc8": "2026-12-04 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-04 05:28",
+        "local_str": "2026-12-03 14:28 MST",
+        "source_timezone": "MST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-04 05:28 北京时间（当地时间 2026-12-03 14:28 MST）"
+      },
+      "batch": "08:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFIED",
+      "lifecycle_label": "全球 19 厂同建 · A14 <0.017μm² SRAM 首发",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "台积电 UBS 大会确认全球 19 座晶圆与封装厂同步在建（亚利桑那二厂 N3 设备进场）；IEDM 首发 1.4nm A14 (<0.017μm² SRAM) 与 310mm CoPoS 面板路线",
+      "chief_insight": "台积电以“全球 19 厂齐建 + 1.4nm A14 刷新全球最小 0.017μm² SRAM 单元 + 310×310mm CoPoS 面板级封装”构筑起从底层逻辑缓存、定制 Base Die 到超大光罩 AI 封装的闭环壁垒；值得高度警惕的技术细节是初版 A14 未纳入背面供电 Super Power Rail (SPR)，凸显极紫外后世代在良率稳健性与工艺复杂度间的务实取舍。",
+      "verified_facts": [
+        "台积电在 UBS 全球科技与 AI 大会披露最新建厂实况：客户订单未见异动，当前全球同步在建 19 座晶圆厂与先进封装厂（台湾本土 13 座、海外 6 座），资本密集度维持在 30% 中段区间（原文锚点：\"building 19 fabs and packaging facilities simultaneously: 13 in Taiwan and six overseas\"；原文时间：2026-12-03）。",
+        "美国亚利桑那基地各期状态核实：第一期 N4 晶圆厂已量产且良率追平台湾母厂；第二期 N3 晶圆厂已启动设备进场 (Equipment move-in)；第三、四期（采用 N2 制程）已动工建设；第五期（South Campus，白宫与台积电确认当地时间 12-04 举行奠基仪式）及首座美国先进封装厂已启动前期筹备。",
+        "台积电将在旧金山 IEDM 2026 首次公开 1.4nm `A14 CMOS NanoFlex Pro` 平台：将片上缓存 SRAM bitcell 面积缩至 `<0.017 μm²`（全球最小纪录），论文披露晶圆级测试芯片已获稳健良率进展，但未提及背面供电技术 Super Power Rail (SPR)，印证初版 A14 暂不导入 SPR；三星则以第三代 2nm DTCO（设计工艺协同优化）应对（原文锚点：\"shrinks SRAM bitcell area to below 0.017 square micrometers (μm²)... omits any mention of Super Power Rail (SPR)\"）。",
+        "超大尺寸封装光刻配套进展：ASML CTO Marco Pieters 披露其进军后端封装的大面积光刻扫描仪吞吐量达 150 片基板/小时（约为现行双机曝光流程的 3 倍），可单次曝光覆盖类似 NVIDIA Rubin Ultra 所需的 9.5 倍光罩尺寸（单场 26×33mm）中介层。"
+      ],
+      "planned_guidance": [
+        "台积电重申 2026–2028 年资本开支总额将显著高于 2023–2025 年（暂未发布 2027 单年数字）；亚利桑那二厂 N3 目标 2027Q3 进入规模量产，A14 节点计划 2028 年量产（较 N2 速度提升 10%–15%、功耗降低 25%–30%、逻辑密度提升约 20%）；亚利桑那累计规划总投资额达 2,650 亿美元（含 6 座晶圆厂、2 座先进封装厂与 1 座研发中心），德州 Brazos County 第二基地仍在评估阶段。",
+        "面板级封装切换规划：为支撑 9.5 倍光罩级超大中介层，台积电计划从 300mm 圆形晶圆 CoWoS 演进至 310×310mm 方形面板 CoPoS（预计 2028–2029 年量产）；日月光 (ASE) 310×310mm 面板产线预计最早于 2027 上半年投运。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "12-02 基线已记录台积电 CoWoS 2029 年单封装集成 24 颗 HBM 上限路线图，但亚利桑那二至五期设备/动工切面及 A14 SRAM 物理面积尚未核实。",
+        "what_changed": "12-03/04 明确全球 19 厂同步在建、亚利桑那二厂 N3 已进机台、五期 12-04 奠基，并首次拿到 A14 `<0.017 μm²` SRAM 实测论文口径及 310×310mm CoPoS 与 ASML 150 片/小时后端光刻机参数。",
+        "guardrail_redline": "【铁律红线】1. 亚利桑那 2,650 亿美元为历次宣布的长期累计投资规划总额，严禁写成已实际支出的资本开支；2. 德州第二基地仅处于税务优惠申请与评估阶段，不得计入在建 19 厂或确定产能；3. 初版 A14 不含背面供电 SPR，勿与 A16 背面供电规格混同。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "投产",
+          "date": "2024-12-01",
+          "event": "台积电亚利桑那一期 N4 晶圆厂启动规模量产"
+        },
+        {
+          "stage": "扩规",
+          "date": "2026-07-27",
+          "event": "台积电追加 1,000 亿美元美国意向，亚利桑那累计规划升至 2,650 亿美元"
+        },
+        {
+          "stage": "路线图",
+          "date": "2026-12-02",
+          "event": "CoWoS 2029 年单封装 24 颗 HBM 上限路线披露"
+        },
+        {
+          "stage": "进展与首发",
+          "date": "2026-12-04",
+          "event": "UBS 确认全球 19 厂同建与 AZ 二厂 N3 进机台；IEDM 首发 A14 <0.017μm² SRAM"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261202-AM-005",
+          "target_title": "台积电 CoWoS 路线图曝光：单封装 HBM 上限 2029 年翻倍至 24 颗",
+          "relation": "工艺闭环：310×310mm CoPoS 方形面板与 ASML 大面积光刻机为超大光罩多 HBM 合封提供物理载体"
+        }
+      ],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://en.etnews.com/20261203200005",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "先进逻辑代工 (A14/N3/N2) / CoPoS 面板级封装",
+        "info_form": "投资者大会纪要与顶会论文前瞻",
+        "info_type": "全球晶圆与封测建厂进度及底层制程发布",
+        "core_entities": [
+          "台积电",
+          "ASML"
+        ],
+        "related_parties": [
+          "三星电子",
+          "日月光投控",
+          "NVIDIA"
+        ],
+        "disclosure_date": "2026-12-04",
+        "occurrence_time": "2026-12-03 至 2026-12-04",
+        "source": "ETNews / Bits&Chips / AZFamily / UBS 大会纪要",
+        "source_attribute": "官方大会披露与 IEDM 2026 论文摘要交叉核验",
+        "url": "https://en.etnews.com/20261203200005",
+        "quote_spec": "全球 19 厂在建 / A14 SRAM <0.017 μm² / CoPoS 310×310mm / ASML 后端扫描仪 150 片/小时",
+        "future_milestones": "2026-12月中旬 IEDM 旧金山现场全文、2027H1 日月光 310mm 面板线投运、2027Q3 亚利桑那二厂 N3 量产",
+        "confidence_level": "高",
+        "confidence_basis": "台积电 UBS 官方口径、白宫/台积电奠基确认及 IEDM 终版议程参数交叉印证（S级）"
+      }
+    },
+    {
+      "item_id": "INTEL-20261204-AM-004",
+      "storyline_cluster_id": "STORY-2026-USTR-MARKET",
+      "storyline_title": "3Q26 全球存储量价核验与美国 USTR §301 关税博弈",
+      "captured_date": "2026-12-04",
+      "captured_at_utc8": "2026-12-04 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-04",
+        "local_str": "2026-12-04 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-04 北京时间（当地时间 2026-12-04 KST）"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFIED",
+      "lifecycle_label": "DRAM 续强 vs NAND 晶圆转跌 · 原厂均价/位元分化",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "存储量价结构深度分化：Omdia 曝 SK海力士含 Solidigm NAND 均价低于行业 8.8%，长存位元出货蝉联全球第三 (+49.8% YoY)，11 月 NAND 晶圆合约转跌 4%–8%",
+      "chief_insight": "2026 年末存储基本面正从“普涨贝塔”裂变为“品类与原厂阿尔法分化”：一方面服务器 DDR5 与 eSSD 长约锁单支撑 4Q26 合约价续涨，但非数据中心 NAND 晶圆 11 月已由现货下跌传导至合约价环比下跌 4%–8%；另一方面原厂内部差距拉大——SK 海力士受 Solidigm 与 230+ 层占比偏低（仅 27.3%）拖累致 NAND 均价跑输行业 8.8%，而长江存储物理位元出货同比猛增 49.8% 稳居全球第三。",
+      "verified_facts": [
+        "据《朝鲜日报》2026-12-04 援引 Omdia 报告：受子公司 Solidigm 低价拖累，SK 海力士集团 2026 上半年末合并 NAND 均价（ASP）为 `$0.2466/GB`，低于行业均值 `$0.2705/GB` 达 8.8%（海力士本部 `$0.2722/GB` vs Solidigm `$0.2044/GB`）；2Q26 其 NAND 营业利润率 70.5%（低于行业均值 72.4%），230 层及以上高堆叠产品产出占比仅 27.3%（约为行业均值 50.5% 的一半，远低于三星 62.0% 与美光 87.0%）（原文锚点：\"ASP for NAND, including sales by Solidigm, was $0.2466 per gigabyte... 8.8% below the industry average of $0.2705\"；原文时间：2026-12-04 KST）。",
+        "据 Counterpoint Research 12-03 统计：3Q26 全球 NAND 物理位元（Bit）出货同比仅增 14%（环比 +6%），营收却靠涨价同比暴增约 400%；分厂商位元同比增速依次为长江存储 (YMTC) `+49.8%`、美光 `+27.6%`、SK 海力士 `+11.5%`、闪迪 `+8.7%`、铠侠 `+4.1%`、三星 `+1.5%`——长存连续两季位居全球位元出货第三，但因偏重非服务器应用及企业级主控差距，营收份额以 13% 排第五。",
+        "据 Bernstein 12-03 价格调研数据：11 月 64GB DDR5 服务器内存模组现货价单月急跌 20.6% 至 `$39.4/GB`，但同规格合约价仍由 `$26.3/GB` 升至 `$26.8/GB`（现货仍较合约溢价约 47%，且现货交易量仅占市场约 10%）；反观面向消费与非数据中心的 NAND 晶圆合约价在 11 月已环比下跌 4%–8%。",
+        "主流原厂 2027–2028 锁单覆盖率汇总（Counterpoint 12-02 引述各厂自主披露）：铠侠 CY2027 产能已 100% 分配完毕且 CY2028 出货逾半数签定多年期协议；SK 海力士 14 家大客户长约覆盖 2027–2028 年至少 50% 产能；闪迪 8 家客户覆盖 FY2028 约 2/3 位元供给。"
+      ],
+      "planned_guidance": [
+        "Bernstein 预测 4Q26 服务器 DRAM 合约价环比上涨约 13%（领跑传统 DRAM 整体 +9.2% QoQ），NAND 综合均价靠 eSSD 带动环比涨约 10%，但研判 NAND 整体均价见顶时点将早于 DRAM；Omdia 亦预计行业 NAND ASP 环比涨幅将从 3Q26 的 +26.4% 骤降至 4Q26 的 +3.7%。",
+        "投片与资本开支预测（Omdia）：SK 海力士 2026 年含 Solidigm 的 NAND 资本开支同比增 16% 至 42 亿美元（低于行业均值 +31% 及中资企业 55 亿美元），季度晶圆投片由 1Q24 的 52.5 万片降至 1Q26 的 45 万片并预计维持至 4Q27；同期长江存储季度投片预计由 34.5 万片近翻倍至 66.6 万片，若延续该斜率或于 4Q27 在物理产出上超越海力士集团。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "12-02 基线记录了 TrendForce 3Q26 前五大品牌 NAND 营收超 862.5 亿美元 (+25.2% QoQ) 与 11 月末 TLC 现货单周下跌 8.18%，尚缺位元口径长存排名、海力士/Solidigm 拆分 ASP 及 11 月合约实盘落地数字。",
+        "what_changed": "12-03/04 补齐 Omdia、Counterpoint 与 Bernstein 三大维度拼图：证实 NAND 跌势已从现货传导至 11 月晶圆合约价（-4%~-8% MoM），并揭示长存“位元第三 vs 营收第五”及海力士 Solidigm 均价拖累的结构性真相。",
+        "guardrail_redline": "【铁律红线】1. 各原厂长约覆盖率分母不同（海力士按生产产能、铠侠按产能/出货、闪迪按位元供给），严禁直接横向加总比较；2. 64GB DDR5 模组现货月跌 20.6% 后仍比合约价高约 47%，严禁将现货去库存回调等同于云大厂服务器 DRAM 合约崩盘。"
+      },
+      "discrepancy_matrix": [
+        {
+          "metric": "长江存储 (YMTC) 3Q26 全球 NAND 市场排名",
+          "source_a": "Counterpoint 物理位元 (Bits) 出货口径：全球第 3（同比 +49.8%）",
+          "source_b": "Counterpoint 美元营收口径：全球第 5（营收份额 13%，排在铠侠与美光之后）",
+          "ruling": "双口径均成立但物理含义不同：长存靠消费/渠道位元放量稳居物理出货前三，但因缺乏高溢价北美 AI 服务器 eSSD 份额，美元均价与营收排名低于位元排名"
+        }
+      ],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "营收统计",
+          "date": "2026-12-02",
+          "event": "TrendForce 披露 3Q26 前五大上市 NAND 原厂营收超 862.5 亿美元 (+25.2% QoQ)"
+        },
+        {
+          "stage": "位元与价格",
+          "date": "2026-12-03",
+          "event": "Counterpoint 披露长存 3Q26 位元出货 +49.8% 居第三；Bernstein 确认 11 月 NAND 晶圆合约跌 4%–8%"
+        },
+        {
+          "stage": "原厂拆解",
+          "date": "2026-12-04",
+          "event": "Omdia 披露 SK 海力士含 Solidigm NAND 均价落后行业 8.8%，230+ 层占比仅 27.3%"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261202-PM-004",
+          "target_title": "TrendForce 3Q26 前五大 NAND 营收超 862.5 亿美元，铠侠重返第三",
+          "relation": "交叉补完：在美元营收榜之外补齐物理位元份额、原厂 ASP 拆解与 11 月晶圆合约价实盘拐点"
+        },
+        {
+          "target_id": "INTEL-20261203-AM-001",
+          "target_title": "闪迪 UBS 全球科技大会披露：长约底价毛利率达 80%",
+          "relation": "逻辑互证：NAND 晶圆合约早于 DRAM 转弱，进一步凸显闪迪/铠侠/海力士提前锁定多年期底价 LTA 的防御价值"
+        }
+      ],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://biz.chosun.com/en/en-it/2026/12/04/IJQDPKUPZJAN7JE5EFW5HUCEIE/",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND 量价分化与原厂竞争力拆解",
+        "info_form": "权威市场研调与华尔街策略报告",
+        "info_type": "市场份额、ASP 与合约/现货报价核验",
+        "core_entities": [
+          "SK海力士",
+          "长江存储",
+          "三星电子",
+          "美光",
+          "铠侠",
+          "闪迪"
+        ],
+        "related_parties": [
+          "Solidigm",
+          "Counterpoint",
+          "Omdia",
+          "Bernstein"
+        ],
+        "disclosure_date": "2026-12-04",
+        "occurrence_time": "2026Q3 至 2026-11",
+        "source": "ChosunBiz (Omdia) / Custer Consulting (Counterpoint) / Bernstein",
+        "source_attribute": "权威第三方研调数据交叉核验",
+        "url": "https://biz.chosun.com/en/en-it/2026/12/04/IJQDPKUPZJAN7JE5EFW5HUCEIE/",
+        "quote_spec": "海力士含Solidigm NAND ASP $0.2466/GB (-8.8%) / 长存 3Q26 Bit +49.8% YoY / 11月 NAND晶圆合约 -4%~-8% MoM",
+        "future_milestones": "跟踪清州 M15 工厂 321 层 NAND 转换进度及 1Q27 服务器 DRAM vs NAND 合约议价剪刀差",
+        "confidence_level": "高",
+        "confidence_basis": "Omdia、Counterpoint Global Memory Tracker 与 Bernstein 实盘报价调研三重印证（A级）"
+      }
+    },
+    {
+      "item_id": "INTEL-20261204-AM-005",
+      "storyline_cluster_id": "STORY-2026-SAMSUNG-500LNAND",
+      "storyline_title": "500–1000+ 层超多层 3D NAND 沟道与外围器件物理攻坚",
+      "captured_date": "2026-12-04",
+      "captured_at_utc8": "2026-12-04 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-04",
+        "local_str": "2026-12-03 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-04 北京时间（当地时间 2026-12-03 KST）"
+      },
+      "batch": "08:00",
+      "dimension": "TECH",
+      "dimension_label": "前沿存储器件与系统架构",
+      "lifecycle_stage": "VERIFIED",
+      "lifecycle_label": "IEDM 终版议程确认 · 五大原厂罕见联合试制",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "剑指 500–1000+ 层 3D NAND 物理极限：铠侠/三星/海力士/美光/闪迪携 imec 首制 >30V 外围高耐压 FinFET，海力士同步发布多晶种 MILC 沟道 (3× 单元电流)",
+      "chief_insight": "当 3D NAND 从 300 层迈向 500–1000+ 层时，行业同时撞上“垂直多晶硅沟道电流衰减”与“底部 CMOS 字线高压开关面积锁死”两大物理高墙：五大商业死敌罕见在 imec 平台联手试制 >30V 20nm 高耐压 FinFET 外围开关，叠加 SK 海力士 Paper 11-6 多晶种 MILC 大晶粒沟道（3× 电流），标志着千层时代底层器件路线进入前竞争联合攻关与沟道材料重塑并行的关键拐点。",
+      "verified_facts": [
+        "据 IEEE IEDM 2026 终版议程（Talk 33-8，定于旧金山时间 12-16 12:25 发表）与技术媒体核实：全球五大竞争性 NAND 原厂——铠侠 (Kioxia)、三星电子、SK 海力士、美光 (Micron)、闪迪 (SanDisk) 联手比利时微电子研究中心 (imec) 共同试制出用于 3D NAND 外围字线驱动电路的高耐压 FinFET 原型器件（原文锚点：\"Five competing NAND makers, including Kioxia, and the semiconductor research institute imec have jointly prototyped a high-voltage FinFET... achieved an off-state breakdown voltage above 30 V\"）。",
+        "Talk 33-8（一作 imec Sandipta Roy）实测参数：原型器件将硅鳍宽度缩至 20nm，栅极与沟道间配置 40nm 氧化硅介质并采用多晶硅栅极；优化工艺后关断击穿电压超过 30V，向衬底施加 25V 电压时阈值电压漂移减小约 2V，且在相同结条件与器件占地面积下导通电流超越传统平面晶体管，系该应用场景下高耐压 FinFET 的首次实验验证。",
+        "同届 IEDM 2026 Session 11（Paper 11-6，定于当地时间 12-15 11:35 发表）中，SK 海力士 25 人研发团队（一作 Byeongil Han）发布面向高堆叠（>176-WL）3D NAND 的多晶种金属诱导横向结晶（Multi-seed MILC）沟道集成工艺：在 176 字线堆叠上形成大晶粒硅沟道，实现单元电流提升 3 倍、亚阈值摆幅（SS）改善 30% 并提升阈值电压（Vt）均匀性（原文锚点：\"Multi-seed MILC enables large-grain silicon channels for 176 word-line (176-WL) stacks, scales to 3D NAND beyond 500 word lines (>500-WL), boosts cell current by 3x, changes SS by 30%\"）。"
+      ],
+      "planned_guidance": [
+        "五大原厂与 imec 联合研发旨在缩小超多层（500–1000+ 层）3D NAND 外围字线开关占地面积；同场 Talk 38-2 另一支 imec 团队亦同步探索垂直氧化物半导体高耐压晶体管替代路线。",
+        "SK 海力士 Paper 11-6 摘要将多晶种 MILC 沟道的目标扩展能力指向 >500 字线（>500-WL）3D NAND；具体晶圆级共享电路面积缩减比例、金属残留可靠性及热预算细节将于 12-15/12-16 IEDM 现场宣讲揭晓（衔接动态基线 `BL-IEDM-2026-017`）。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "动态基线 `BL-IEDM-2026-017` 已登记 Talk 33-8 `Si FinFET >30V` 与 Talk 38-2 议程条目，但此前未拆解五大 NAND 巨头罕见联合署名机制、20nm 鳍宽/40nm 栅氧结构参数及海力士 Paper 11-6 多晶种 MILC 3× 电流细节。",
+        "what_changed": "12-03/04 补齐 IEDM 2026 终版摘要定量器件指标与五大原厂联合署名背景，与三星 500+ 层 NAND 共同构成千层 3D NAND 沟道+外围双线突破图谱。",
+        "guardrail_redline": "【铁律红线】1. Talk 33-8 摘要未公布具体导通电流绝对值或整芯片外围面积缩减百分比，且属实验室器件级原型，严禁等同于千层 NAND 已具备商业量产条件；2. 海力士 Paper 11-6 实测载体为 >176-WL 沟道集成工艺论文（未标 TLC/QLC 容量），`>500-WL` 为扩展能力目标，不可写成已发布 500 层商业产品。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "架构铺垫",
+          "date": "2026-10-27",
+          "event": "铠侠公开 MSA-CBA 多晶圆直接铜键合堆叠（单晶圆 218 层 QLC）与共享字线开关研究"
+        },
+        {
+          "stage": "单厂突破",
+          "date": "2026-11-25",
+          "event": "三星电子宣布研发成功 500+ 层 3D NAND (1.5Tb / 42 Gb/mm²)"
+        },
+        {
+          "stage": "联合攻坚",
+          "date": "2026-12-04",
+          "event": "铠侠/三星/海力士/美光/闪迪与 imec 披露 IEDM Talk 33-8 >30V 外围 FinFET 原型，海力士同步披露 11-6 MILC 3× 电流"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261125-PM-001",
+          "target_title": "三星电子成功研发全球首款 500+ 层 3D NAND (1.5Tb / 42 Gb/mm²)",
+          "relation": "底层互补：单元堆叠冲刺 500–1000 层必须同步解决 MILC 沟道迁移率与底部 >30V 字线开关缩微瓶颈"
+        }
+      ],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.vlsi.kr/en/skhynix-milc-nand-iedm-en/",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "3D NAND 超多层外围高耐压 FinFET / MILC 沟道工艺",
+        "info_form": "IEEE 顶会论文摘要与联合研发披露",
+        "info_type": "前沿存储器件物理验证",
+        "core_entities": [
+          "铠侠",
+          "三星电子",
+          "SK海力士",
+          "美光",
+          "闪迪",
+          "imec"
+        ],
+        "related_parties": [
+          "IEDM"
+        ],
+        "disclosure_date": "2026-12-04",
+        "occurrence_time": "2026-12-02 至 2026-12-16",
+        "source": "XenoSpectrum / VLSI.kr / 21世纪经济报道 (核对 IEDM 2026 终版议程)",
+        "source_attribute": "一手顶会终版议程摘要核验",
+        "url": "https://www.vlsi.kr/en/skhynix-milc-nand-iedm-en/",
+        "quote_spec": "Talk 33-8: 20nm 鳍宽 / 40nm SiO2 / 击穿电压 >30V | Paper 11-6: >176-WL 扩展 >500-WL / 3× 单元电流 / SS 改善 30%",
+        "future_milestones": "2026-12-15 至 12-16 旧金山 IEDM Session 11 & Session 33 现场宣讲与论文集全文核验",
+        "confidence_level": "高",
+        "confidence_basis": "基于 IEEE IEDM 2026 官方终版议程摘要确认参数（A级）"
+      }
+    },
+    {
+      "item_id": "INTEL-20261204-AM-006",
+      "storyline_cluster_id": "STORY-2026-CUSTOM-BASEDIE",
+      "storyline_title": "HBM4 / C-HBM4E 3nm 定制逻辑底座与韩厂组织重塑",
+      "captured_date": "2026-12-04",
+      "captured_at_utc8": "2026-12-04 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-03",
+        "local_str": "2026-12-03 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-03 北京时间（当地时间 2026-12-03 KST）"
+      },
+      "batch": "08:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFIED",
+      "lifecycle_label": "官方招聘落地 · 首尔研发前哨设立",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "美光首次在韩国首尔设立 HBM 核心裸片与高速互连硅设计岗，将 20–40 人韩国销售子公司升级为前沿研发据点",
+      "chief_insight": "在 HBM3E 向定制逻辑底座 HBM4 跃迁的决胜窗口，美光不再局限于把韩国工程师挖往台湾/新加坡/日本工厂，而是直接将硅设计中心插进三星与 SK 海力士腹地（首尔），免除韩国资深架构师跨国搬迁障碍并直连博伊西总部，全球三大存储原厂围绕 3D 堆叠 Core-Die 与 SI/PI 高速互连的人才攻防战全面白热化。",
+      "verified_facts": [
+        "当地时间 2026-12-03，美光科技 (Micron) 在官方招聘门户正式上线驻韩国首尔的高带宽内存 (HBM) 研发与硅电路设计职位，首次将原本仅 20–40 人、专注于商业销售与现场应用工程（FAE）的韩国子公司（Micron Semiconductor Korea Co., Ltd.）扩展至核心硅设计领域（原文锚点：\"Micron Technology opened research and design recruitment for high-bandwidth memory in Seoul on Dec. 3, 2026, moving to hire experienced circuit architects directly inside South Korea\"；原文时间：2026-12-03 KST）。",
+        "官方上线三个核心技术岗位，录用人员与韩国子公司签约并直接向美国爱达荷州博伊西 (Boise) 总部中央设计架构部门汇报：（1）首席设计架构师（Principal Design Architect，要求本科 7 年或硕士 5 年以上经验，主导下一代 3D 堆叠 DRAM Core-Die 架构可行性、阵列分区、行列时序收敛与数据保持仿真）；（2）高级信号与电源完整性工程师（Senior SI/PI Engineer，负责跨垂直堆叠裸片高速传输网络建模）；（3）资深静电放电与闩锁防护工程师（Staff ESD & Latch-up Engineer）。",
+        "此前 11 月 23–29 日美光刚在首尔 COEX 举办现场招聘会（将最低工作经验要求从 8 年下调至 5 年，吸引约 1,000 名韩国工程人才应聘并派往台湾、新加坡及日本制造封测基地）；针对外资对手本土设点挖角，三星电子与 SK 海力士已收紧保密竞业条款并强化堆叠、键合及良率优化流程内部监控。"
+      ],
+      "planned_guidance": [
+        "美光计划在 2026 年 12 月内完成简历筛选并于 2027 年 1 月启动技术面试，配合 2027 年稍晚推进的下一代硅片（携手台积电纯代工定制逻辑底座的 HBM4）客户资格验证，目标夺取全球 HBM 市场 20%–25% 供应份额。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "动态基线 `BL-KR-CUSTOM-HBM-ORG-011` 已追踪三星新设逻辑开发团队与 SK 海力士招募 TSMC 3nm 经验数字前端工程师，美光此前在韩仅设小型销售/FAE 团队并通过海外派遣招揽韩籍制造人员。",
+        "what_changed": "12-03 美光首次在首尔本地设立直属博伊西总部的 HBM Core-Die 与 SI/PI 设计岗，消除韩系资深电路设计人才的海外搬迁壁垒。",
+        "guardrail_redline": "【铁律红线】官方招聘启事未披露首尔研发团队总编制人数及薪酬包金额，且岗位设立属于研发能力建设，严禁直接外推为美光 HBM4 已完成流片或特定客户验证。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "现场揽才",
+          "date": "2026-11-29",
+          "event": "美光首尔 COEX 招聘会下调年限门槛至 5 年，吸引约 1,000 人投递台/新/日制造封测岗"
+        },
+        {
+          "stage": "韩厂变阵",
+          "date": "2026-12-02",
+          "event": "三星晋升朴镇彪主导 Custom HBM 并新设逻辑团队，海力士招揽 TSMC 3nm Base Die 人才"
+        },
+        {
+          "stage": "首尔设点",
+          "date": "2026-12-03",
+          "event": "美光正式在首尔开放 HBM Core-Die 首席架构师与 SI/PI 硅设计岗，直报博伊西总部"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261202-AM-004",
+          "target_title": "三星任命黄相准执掌存储、晋升朴镇彪主导Custom HBM；SK海力士招聘锚定TSMC 3nm Base Die",
+          "relation": "人才暗战升级：美光将硅设计前哨直接推进首尔，与三星、海力士正面争夺 HBM4 核心架构与高速信号人才"
+        }
+      ],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://eastasiabrief.com/semiconductors/micron-hires-seoul-dram-engineers-expand-advanced-hbm-unit-1998",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "HBM4 硅电路设计 / 跨国核心研发人才争夺",
+        "info_form": "官方招聘公告与产业追踪",
+        "info_type": "研发组织扩张与关键人事",
+        "core_entities": [
+          "美光"
+        ],
+        "related_parties": [
+          "SK海力士",
+          "三星电子",
+          "台积电"
+        ],
+        "disclosure_date": "2026-12-03",
+        "occurrence_time": "2026-12-03",
+        "source": "East Asia Brief (核对美光官方招聘门户)",
+        "source_attribute": "一手官方招聘信息与产业报道",
+        "url": "https://eastasiabrief.com/semiconductors/micron-hires-seoul-dram-engineers-expand-advanced-hbm-unit-1998",
+        "quote_spec": "首尔新设 3 类核心硅设计岗（Principal Design Architect / Senior SI-PI / Staff ESD）直报 Boise 总部",
+        "future_milestones": "2027-01 启动首尔技术面试，衔接 2027 年下一代 HBM4 客户资格认证",
+        "confidence_level": "高",
+        "confidence_basis": "基于美光官方招聘门户公开岗位职责与任职资格核实（A级）"
+      }
+    },
     {
       "item_id": "INTEL-20261203-PM-001",
       "storyline_cluster_id": "STORY-2026-CXMT-ECOSYSTEM",
@@ -349,7 +1009,7 @@
         "is_beijing_native": false,
         "subtitle_display": "2026-12-02 北京时间（当地时间 2026-12-02 EST）"
       },
-      "storyline_title": "ASML EUV 光刻机 2027–2030 产能缺口与锁单提价"
+      "storyline_title": "全球与国产晶圆设备排产长周期锁单及核心零部件瓶颈"
     },
     {
       "item_id": "INTEL-20261202-PM-005",
@@ -2394,7 +3054,7 @@
         "is_beijing_native": false,
         "subtitle_display": "2026-11-25 北京时间（当地时间 2026-11-26 KST）"
       },
-      "storyline_title": "三星 500+ 层超高层 3D NAND 架构与成本突破"
+      "storyline_title": "500–1000+ 层超多层 3D NAND 沟道与外围器件物理攻坚"
     },
     {
       "item_id": "INTEL-20261125-AM-001",
