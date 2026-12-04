@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-04 15:10",
+    "updated_at_utc8": "2026-12-04 20:00",
     "status": "CORROBORATING",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -39,6 +39,14 @@
         "url": "https://www.koreajoongangdaily.com/business/chinese-ai-firms-build-makeshift-clusters-from-nvidia-desktop-chips/13004590",
         "linked_item_id": "INTEL-20261204-AM-007",
         "summary": "基线已收录至『01 晨会精读』[INTEL-20261204-AM-007]：外媒披露逾 1,000 万颗意向订单 vs 1–2 年 600 万颗规划产量，但 256 卡专用混插机柜目前处于暂停状态，待中美政策明朗。"
+      },
+      {
+        "date": "2026-12-04",
+        "direction": "CORROBORATE",
+        "source": "US Federal Register / BIS",
+        "url": "https://www.federalregister.gov/documents/2026/11/19/2026-25312/addressing-remote-access-to-advanced-semiconductors",
+        "linked_item_id": "",
+        "summary": "美国 BIS 正式生效针对东南亚五国及全球算力中心 1,200 万 TPP 远程访问限制的临时最终规则（IFR），侧面印证了美方对高密度算力集群出海及转运的政策封堵高压，支持了比亚迪等代工厂因政策审查不确定性暂停 256 卡 RTX PRO 5500 混插机柜项目的报道事实，但单卡禁售红线尚未触发。"
       }
     ]
   },

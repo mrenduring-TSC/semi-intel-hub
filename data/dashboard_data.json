@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-04",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-04 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-04 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,22 +17,24 @@
       "saved_context_ratio": "38.1%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-04 08:00 (UTC+8)",
+      "run_time_utc8": "2026-12-04 20:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
-      "direct_sources_probed": 16,
-      "direct_items_fetched": 15,
-      "sec_filings_matched": 0,
-      "tracks_succeeded": "5/5 (早盘跨时区全文溯源核验)",
-      "tier1_model_used": "Keenable 5-Track Full-Text + SEC EDGAR",
-      "tier2_model_used": "Editorial Constitution Audit",
-      "retro_woken_baselines": 2,
-      "rumors_updated_count": 0,
-      "quant_updated_count": 3,
-      "added_clusters_count": 7,
-      "note": "2026-12-04 巡检与快讯补录完成：今日新增核验入库 7 条情报簇（含 RTX PRO 5500 84GB GDDR7 千万颗意向订单与 256卡机柜暂停核验），活跃求证传闻 4 条"
+      "direct_sources_probed": 31,
+      "direct_items_fetched": 38,
+      "tracks_succeeded": "3/5",
+      "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
+      "tier2_model_used": "gemini-3.8-flash",
+      "retro_woken_baselines": 1,
+      "active_rumors_tracked": 4,
+      "rumors_updated_count": 1,
+      "added_clusters_count": 1,
+      "note": "多轨巡检完成：新增事实卡 1 条，更新传闻求证轨迹 1 条",
+      "sec_edgar_ciks_probed": 14,
+      "sec_edgar_filings_hit": 0,
+      "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-04 08:00 (UTC+8)",
+      "generated_for": "2026-12-04 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
@@ -75,6 +77,89 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261204-PM-002",
+      "storyline_cluster_id": "STORY-2026-HB-BONDER",
+      "storyline_title": "16Hi+ HBM 混合键合设备战局：Besi vs 韩美第7工厂",
+      "captured_date": "2026-12-04",
+      "captured_at_utc8": "2026-12-04 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-04 13:20",
+        "local_str": "2026-12-04 14:20 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-04 13:20 北京时间（当地时间 2026-12-04 14:20 KST）"
+      },
+      "batch": "20:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-04 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "韩美半导体投1300亿韩元建第8工厂，专攻HBM4超薄16Hi堆叠",
+      "chief_insight": "在Besi混合键合步步紧逼的背景下，韩美半导体大幅追加1300亿韩元资本开支扩建第8工厂，意图通过升级TC Bonder 4.5 Griffin将热压微凸块技术极限延展至16Hi甚至20层HBM4，竭力延缓混合键合在主流HBM量产线的全面渗透时间点。",
+      "verified_facts": [
+        "韩美半导体（Hanmi Semiconductor）确认追加投资1,300亿韩元（约9,140万美元）收购并改造其第8工厂，总先进封装设备生产制造面积大幅扩充至122万平方英尺（原文锚点：'Hanmi Semiconductor invests 130 billion won for Factory 8 to expand HBM bonding equipment capacity'；原文时间：2026-12-04）。",
+        "韩美半导体针对SK海力士采购的TC Bonder 4.5 Griffin展开技术演化，专用于16Hi超薄HBM4芯片微凸点键合，并推进适用于20层以上堆叠的Wide TC Bonder设备研制。"
+      ],
+      "planned_guidance": [
+        "韩美半导体管理层预期第8工厂投产后将巩固其在SK海力士HBM4前期主力机台中的份额，对冲Besi无凸点直接键合（Direct Bonding）在16Hi及以上世代的技术替代冲击。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前基线仅锁定韩美半导体仁川第7工厂投资期延至2027-06且追加投资至445.6亿韩元，用于混合键合预研产线建设。",
+        "what_changed": "本次新增确认韩美半导体出资1300亿韩元建设全新的第8工厂，将主力产能押注在超精密TC Bonder 4.5延寿路线上，呈现与第7工厂Hybrid Bonding双轨并行的设备扩产战略。",
+        "guardrail_redline": "【铁律红线】严禁将设备制造工厂的总面积或投资额折算为下游原厂（SK海力士/美光）的物理HBM晶圆增量；不得将韩美Wide TC Bonder研发机台等同于SK海力士已下达的量产大单。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261204-02",
+        "core_question": "SK海力士16Hi HBM4产线首批PO中，韩美TC Bonder 4.5与Besi混合键合设备的采购台数与工艺划分比例究竟为何？",
+        "checklist": [
+          "核查SK海力士清州M15X及利川产线最新环评及设备进场清单",
+          "追踪韩美半导体KRX正式重大投资公告及Besi季度财报对韩国客户订单的拆分披露"
+        ],
+        "next_review_window": "2026-12-15 08:00"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-04",
+          "event": "韩美半导体投1300亿韩元建第8工厂，专攻HBM4超薄16Hi堆叠"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://eastasiabrief.com/semiconductors/hanmi-semiconductor-invests-130b-won-factory-8-hbm-expansion",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "韩美半导体"
+        ],
+        "related_parties": [
+          "SK海力士",
+          "Besi"
+        ],
+        "disclosure_date": "2026-12-04",
+        "occurrence_time": "2026-12-04",
+        "source": "East Asia Brief",
+        "source_attribute": "权威研调",
+        "url": "https://eastasiabrief.com/semiconductors/hanmi-semiconductor-invests-130b-won-factory-8-hbm-expansion",
+        "quote_spec": "投资1,300亿韩元改造第8工厂，面积达122万平方英尺",
+        "future_milestones": "2027H1 第8工厂洁净室交付与设备调试",
+        "confidence_level": "高",
+        "confidence_basis": "韩国设备供应链一手调研与厂商公开通报"
+      }
+    },
     {
       "item_id": "INTEL-20261204-AM-001",
       "storyline_cluster_id": "STORY-2026-MATCH-XTACKING",
