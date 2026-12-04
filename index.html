@@ -2569,7 +2569,7 @@
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" class="mini-seg-btn" onclick="fillSampleOralRumorText()">填入口语拆单示例</button>
               <button type="button" class="mini-seg-btn" onclick="fillSampleMediaFlashText()">填入外媒快讯查重示例</button>
-              <button type="button" class="mini-seg-btn" onclick="clearOralIntakeAll()">清空重置</button>
+              <button type="button" class="mini-seg-btn" style="color:var(--signal);border-color:var(--signal);" onclick="clearOralIntakeAll(true)">🗑️ 清空内容与预览</button>
             </div>
           </div>
 
@@ -2579,6 +2579,7 @@
             rows="3"
             style="font-family:var(--font-sans);font-size:13.6px;line-height:1.58;background:var(--paper-raised);"
             placeholder="直接粘贴原话即可，例如：成都高真那个产线应该是被比亚迪收购了。另外今天听到个消息，说晋华在做新一轮融资，500亿：福建出1/3，深圳出1/3。当然深圳应该是华为吧，其他机构出1/3且不能含安徽相关资本…"
+            oninput="handleOralRawInputChange(this.value)"
           ></textarea>
 
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;">
@@ -2589,6 +2590,9 @@
               style="flex:1;min-width:240px;font-family:var(--font-sans);height:32px;"
               placeholder="🔒 可选：记录消息来源场合/讲述人背景（将连同原始口语 100% 锁死在本机私密备忘，绝不公开）"
             />
+            <button type="button" class="ed-btn" onclick="clearOralIntakeAll(true)" style="height:32px;padding:0 11px;" title="清空输入框及下方预览结果">
+              🗑️ 清空
+            </button>
             <button type="button" class="ed-btn ed-btn--solid" id="btnRunOralPreview" onclick="previewOralRumorSplit()" style="height:32px;padding:0 14px;">
               ✨ 一键预览拆分与联网核查 →
             </button>
@@ -2600,14 +2604,18 @@
         <div id="oralPreviewWrap" style="display:none;">
           <div class="section-kicker" style="margin-bottom:8px;">
             <span id="oralPreviewHeaderTitle" style="color:var(--ink);font-weight:700;">STEP 2 · 人工预览卡控（可微调书面标题、取消误传勾选，或切换归并既有传闻）</span>
-            <span id="oralPreviewEngineBadge" class="mono"></span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="oralPreviewEngineBadge" class="mono"></span>
+              <button type="button" class="mini-seg-btn" style="color:var(--signal);border-color:var(--signal);" onclick="clearOralIntakeAll(true)">🗑️ 清空重录</button>
+            </div>
           </div>
 
           <div id="oralPreviewCardsContainer"></div>
 
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:10px;border-top:1.5px solid var(--ink);margin-top:6px;">
             <span id="oralCommitSummaryHint" class="mono" style="font-size:12px;color:var(--ink);font-weight:600;"></span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div id="oralCommitButtonsBox" style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="ed-btn" onclick="clearOralIntakeAll(true)">🗑️ 清空重录</button>
               <button type="button" class="ed-btn" onclick="commitApprovedOralDrafts(false)">💾 同意通过 · 仅存本机追踪</button>
               <button type="button" class="ed-btn ed-btn--solid" onclick="commitApprovedOralDrafts(true)">☁️ 同意通过 · 保存并上云持续求证 →</button>
             </div>
@@ -9144,16 +9152,49 @@
       if (msg) msg.innerText = '已填入外媒快讯示例，点击右侧「✨ 一键预览拆分与联网核查」体验跨『01 晨会精读』自动查重拦截与未决悬念剥离。';
     }
 
-    function clearOralIntakeAll() {
+    function clearOralIntakeAll(focusInput) {
       window._oralDraftItems = [];
       const el = document.getElementById('oralRawInput');
       const ctx = document.getElementById('oralSourceContextInput');
       const wrap = document.getElementById('oralPreviewWrap');
+      const container = document.getElementById('oralPreviewCardsContainer');
       const msg = document.getElementById('oralParseStatusMsg');
-      if (el) el.value = '';
+      if (el) {
+        el.value = '';
+        if (focusInput) el.focus();
+      }
       if (ctx) ctx.value = '';
+      if (container) container.innerHTML = '';
       if (wrap) wrap.style.display = 'none';
       if (msg) msg.innerText = '';
+    }
+
+    function handleOralRawInputChange(val) {
+      const trimmed = String(val || '').trim();
+      if (!trimmed) {
+        // 当用户手动删空输入框文字时，同步自动收起旧的预览卡片与提示语，保持界面清爽
+        window._oralDraftItems = [];
+        const wrap = document.getElementById('oralPreviewWrap');
+        const container = document.getElementById('oralPreviewCardsContainer');
+        const msg = document.getElementById('oralParseStatusMsg');
+        if (container) container.innerHTML = '';
+        if (wrap) wrap.style.display = 'none';
+        if (msg) msg.innerText = '';
+      } else if ((window._oralDraftItems || []).length > 0) {
+        const msg = document.getElementById('oralParseStatusMsg');
+        if (msg) msg.innerText = '↻ 检测到上方输入文本已变更，请点击右侧「✨ 一键预览拆分与联网核查」刷新下方预览。';
+      }
+    }
+
+    function removeOralDraftItem(idx) {
+      if (!Array.isArray(window._oralDraftItems)) return;
+      window._oralDraftItems.splice(idx, 1);
+      if (window._oralDraftItems.length === 0) {
+        clearOralIntakeAll(true);
+        showToast('已清空当前预览条目，可直接粘贴下一条内容');
+      } else {
+        renderOralPreviewCards();
+      }
     }
 
     function openRumorModal(prefillEntity) {
@@ -9168,13 +9209,17 @@
       if (pIn) pIn.value = '';
       regenerateRumorProxyMatrix();
 
+      // 若上次关闭前只剩被拦截取消勾选的重复项或输入框已空，打开时自动清理干净
+      const oralIn = document.getElementById('oralRawInput');
+      const hasAnyApprovedDraft = (window._oralDraftItems || []).some(d => d.approved);
+      if (!oralIn || !oralIn.value.trim() || !hasAnyApprovedDraft) {
+        clearOralIntakeAll(false);
+      }
+
       renderOralGeminiKeyBar(false);
       switchRumorIntakeMode('ORAL');
-      if (prefillEntity) {
-        const oralIn = document.getElementById('oralRawInput');
-        if (oralIn && !oralIn.value.trim()) {
-          oralIn.placeholder = `直接粘贴关于【${prefillEntity}】或其他公司的口语听闻（支持多件事混写）…`;
-        }
+      if (prefillEntity && oralIn && !oralIn.value.trim()) {
+        oralIn.placeholder = `直接粘贴关于【${prefillEntity}】或其他公司的口语听闻（支持多件事混写）…`;
       }
       openModal('modalRumorEntry');
     }
@@ -10166,6 +10211,22 @@
       if (skippedDup > 0) parts.push(`🚫 自动拦截重复录入 ${skippedDup} 条`);
 
       hintEl.innerText = `人工卡控确认：已勾选 ${approved.length} / ${all.length} 条${parts.length ? `（${parts.join(' · ')}）` : ''}`;
+
+      const btnBox = document.getElementById('oralCommitButtonsBox');
+      if (btnBox) {
+        if (approved.length === 0) {
+          btnBox.innerHTML = `
+            <button type="button" class="ed-btn" onclick="closeModal('modalRumorEntry')">放弃并关闭弹窗</button>
+            <button type="button" class="ed-btn ed-btn--solid" onclick="clearOralIntakeAll(true)">🗑️ 已知悉拦截 · 一键清空重录下一条 →</button>
+          `;
+        } else {
+          btnBox.innerHTML = `
+            <button type="button" class="ed-btn" onclick="clearOralIntakeAll(true)">🗑️ 清空重录</button>
+            <button type="button" class="ed-btn" onclick="commitApprovedOralDrafts(false)">💾 同意通过 · 仅存本机追踪</button>
+            <button type="button" class="ed-btn ed-btn--solid" onclick="commitApprovedOralDrafts(true)">☁️ 同意通过 · 保存并上云持续求证 →</button>
+          `;
+        }
+      }
     }
 
     function renderOralPreviewCards() {
@@ -10232,13 +10293,14 @@
           `;
         }
 
+        const quickClearBtn = `<button type="button" class="mini-seg-btn" style="margin-left:6px;color:var(--ink);border-color:var(--ink);background:var(--paper);" onclick="clearOralIntakeAll(true)">🗑️ 清空重录下一条</button>`;
         let crossDbAlertHtml = '';
         if (d.matched_cluster_id) {
           const jumpLink = `<button type="button" class="mini-seg-btn" style="margin-left:6px;" onclick="jumpFromModalToCluster('${escapeHtml(d.matched_cluster_id)}')">查看原卡 ↗</button>`;
           if (d.dup_banner_type === 'BOTH_COVERED') {
             crossDbAlertHtml = `
               <div style="font-size:12.2px;color:var(--signal);background:var(--signal-soft);padding:7px 10px;margin-bottom:9px;border-left:3px solid var(--signal);">
-                <strong>🚫 跨双库查重已自动拦截：</strong>『01 晨会精读』已收录同源新闻 <strong>[${escapeHtml(d.matched_cluster_id)}]</strong>《${escapeHtml(d.matched_cluster_title)}》${jumpLink}，且『03 求证雷达』<strong>[${escapeHtml(d.matched_existing_rumor_id)}]</strong> 已在跟踪其未决悬念。已为您<strong>默认取消勾选</strong>避免重复建卡；若本次文本含有全新补充细节，可点上方按钮追加。
+                <strong>🚫 跨双库查重已自动拦截：</strong>『01 晨会精读』已收录同源新闻 <strong>[${escapeHtml(d.matched_cluster_id)}]</strong>《${escapeHtml(d.matched_cluster_title)}》${jumpLink}，且『03 求证雷达』<strong>[${escapeHtml(d.matched_existing_rumor_id)}]</strong> 已在跟踪其未决悬念。已为您<strong>默认取消勾选</strong>避免重复建卡！${quickClearBtn}
               </div>
             `;
           } else if (d.dup_banner_type === 'CLUSTER_ONLY_HAS_CLIFF') {
@@ -10250,7 +10312,7 @@
           } else {
             crossDbAlertHtml = `
               <div style="font-size:12.2px;color:var(--signal);background:var(--signal-soft);padding:7px 10px;margin-bottom:9px;border-left:3px solid var(--signal);">
-                <strong>🚫 重复录入已自动拦截：</strong>『01 晨会精读』已收录高度重合情报 <strong>[${escapeHtml(d.matched_cluster_id)}]</strong>《${escapeHtml(d.matched_cluster_title)}》${jumpLink}，已默认取消勾选避免重复入库。
+                <strong>🚫 重复录入已自动拦截：</strong>『01 晨会精读』已收录高度重合情报 <strong>[${escapeHtml(d.matched_cluster_id)}]</strong>《${escapeHtml(d.matched_cluster_title)}》${jumpLink}，已默认取消勾选避免重复入库！${quickClearBtn}
               </div>
             `;
           }
@@ -10259,7 +10321,7 @@
           const exStatusLabel = (RUMOR_STATUS_META[d.matched_existing_rumor_status] || {}).badge || d.matched_existing_rumor_status || '追踪中';
           crossDbAlertHtml = `
             <div style="font-size:12.2px;color:var(--signal);background:var(--signal-soft);padding:7px 10px;margin-bottom:9px;border-left:3px solid var(--signal);">
-              <strong>🚫 重复录入已自动拦截：</strong>『03 求证雷达』中已存在相同/高度雷同条目 <strong>[${escapeHtml(d.matched_existing_rumor_id)}]</strong>（${escapeHtml(exStatusLabel)} · 文本重合度 ${escapeHtml(String(d.matched_existing_similarity || 95))}%）：《${escapeHtml(String(d.matched_existing_claim || '').slice(0, 80))}${String(d.matched_existing_claim || '').length > 80 ? '…' : ''}》${rJumpLink}。已为您<strong>默认取消勾选</strong>避免重复入库！
+              <strong>🚫 重复录入已自动拦截：</strong>『03 求证雷达』中已存在相同/高度雷同条目 <strong>[${escapeHtml(d.matched_existing_rumor_id)}]</strong>（${escapeHtml(exStatusLabel)} · 文本重合度 ${escapeHtml(String(d.matched_existing_similarity || 95))}%）：《${escapeHtml(String(d.matched_existing_claim || '').slice(0, 80))}${String(d.matched_existing_claim || '').length > 80 ? '…' : ''}》${rJumpLink}。已为您<strong>默认取消勾选</strong>避免重复入库！${quickClearBtn}
             </div>
           `;
         } else if (d.is_media_flash) {
@@ -10299,7 +10361,10 @@
                   <option value="DISPUTED" ${d.initial_status === 'DISPUTED' ? 'selected' : ''}>⚠️ 疑似相悖·待拍板</option>
                 </select>
               </div>
-              <span class="meta-tag ${stMeta.tagCls}">${d.approved ? stMeta.badge : '⏸ 已默认跳过防重'}</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="meta-tag ${stMeta.tagCls}">${d.approved ? stMeta.badge : '⏸ 已默认跳过防重'}</span>
+                <button type="button" class="mini-seg-btn" onclick="removeOralDraftItem(${idx})" title="从本次预览列表中移除此条">移除 ×</button>
+              </div>
             </div>
 
             ${crossDbAlertHtml}
