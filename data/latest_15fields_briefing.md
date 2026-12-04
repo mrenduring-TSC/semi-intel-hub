@@ -1,4 +1,44 @@
-<!-- 采集窗口：2026-12-04 20:00 (北京时间) | 活跃基线：13项 | 累计条目数：37 -->
+<!-- 采集窗口：2026-12-05 08:00 (北京时间) | 活跃基线：13项 | 累计条目数：39 -->
+
+## 标题：SK海力士搁置超450亿美元纽约州NAND超级工厂计划
+- 发布时间：2026-12-05 05:13 北京时间（当地时间 2026-12-04 16:13 EST）
+- 抓取入库日：2026-12-05
+- 小类：NAND
+- 信息形态：事件进展
+- 信息类型：产能扩产
+- 核心主体：SK海力士, Solidigm
+- 关联方：美国商务部
+- 披露日期：2026-12-05
+- 发生时间：2026-12-05
+- 来源：路透社
+- 信源属性：具名报道
+- 链接：https://news.google.com/rss/articles/CBMixgFBVV95cUxPTHJZeEpsSFc5SUJiRmZ4aXNRTFNLbEdsV252MVhfZlp6NHFXVDU1TmE1dkNCTUVpMXo3ZzBLNHZMdlg0Yk1oWFBRaTZBNklmN2g4ZkRnNFlfN0s4ZDRiRHNuS3ltbEtqLTZCUmwzNFFJbzd6STJUME55eENPcngtUkRxc3hTei1hZG9fc0FXWnVUVm5wbUt5Qm9yTFVkXzd5ZjdOQWV3dWwxSjU3MVBrWHJlZGU4ZWVXemVfZUZLNGdNa3BhM1E?oc=5
+- 报价规格：投资额超450亿美元（>60万亿韩元）NAND超级工厂
+- 未来节点：2027-02-22至03-02原厂6-K法定更新窗口
+- 置信度：高
+- 置信依据：路透社独家产业多源引述及既有6-K基线闭环验证
+
+【💡首席洞察】SK海力士实质性踩下海外资本开支刹车，放弃在美独立新建高成本先进NAND晶圆厂，将海外先进封装与本土利川/清州高堆叠NAND产能优先级置于地缘投建之上。 【✅已证实事实】路透社援引知情人士披露，SK海力士已搁置（dropped）在美国纽约州北部投资超450亿美元（此前媒体传闻约60万亿韩元）建设先进NAND闪存晶圆超级工厂的初步计划（原文锚点："SK Hynix drops $45 billion-plus New York chip factory, sources say"；原文时间：2026-12-04 16:13 EST）。 SK海力士此前于2026年11月27日向监管机构提交的6-K文件中曾正式披露，关于旗下Solidigm在美扩产方案仍未敲定，且当时将后续进展披露节点顺延至3个月后。 【🔵规划与指引】SK海力士将持续推进位于美国印第安纳州西拉法叶的38.7亿美元先进HBM封装与研发基地（计划2028年10月洁净室就绪、2029H2量产），此前当地关于土地重划的诉讼已被驳回。 知情人士指出，地缘补贴分配不确定性及高昂的基建与运维成本是导致原厂搁置在美重资产NAND晶圆厂的主要考量。 【🛡️防错红线】【铁律红线】严禁将纽约州NAND厂搁置与印第安纳州西拉法叶先进封装项目混为一谈；在原厂正式向韩国交易所KRX或SEC提交更新公告前，保留Deep Research复核窗口。
+
+## 标题：荷兰政府正式拒绝美方就MATCH法案要求限制ASML对华出口提议
+- 发布时间：2026-12-05 04:11 北京时间（当地时间 2026-12-04 15:11 EST）
+- 抓取入库日：2026-12-05
+- 小类：设备与材料
+- 信息形态：事件进展
+- 信息类型：政策贸易
+- 核心主体：ASML, 荷兰政府
+- 关联方：美国商务部, 中国半导体厂商
+- 披露日期：2026-12-05
+- 发生时间：2026-12-05
+- 来源：彭博社
+- 信源属性：权威研调
+- 链接：https://news.google.com/rss/articles/CBMisgFBVV95cUxORTJmOFJDQkF2Qm52NGM4alZYU1Flc1Bwam9IVnVWQzN2WEdveDhZalFOVk0ybHdoYVFRTkdfSFhCSHJMaTlHd2U5Wm9IRk9NNlVlVTJxSHIzQjdCZjZwWFdMQy1FcTdpMU4zZ2QxSkpEQW9qdUhYVjVJaERTa3QtWFhBeU9PcjF6VTJBVnJqRW9pY00wN3NOcFNORmFDbnNmMkRuWmRTbGl3RWp2dUplTVNR?oc=5
+- 报价规格：MATCH Act光刻设备对华出口限制条款
+- 未来节点：美国参议院NDAA 2027终版成文投票及总统签署
+- 置信度：高
+- 置信依据：彭博社知情官员具名信源核验
+
+【💡首席洞察】荷兰明确抵制美国MATCH法案中的单边DUV制裁延伸要求，暂时守住成熟/中高端浸润式光刻设备对华合规交付通道，稳固本土存储与代工厂扩产预期。 【✅已证实事实】彭博社援引知情官员报道，荷兰政府已正式拒绝美国方面提出的关于在美《MATCH法案》框架下进一步扩大对ASML对华出口光刻设备限制的妥协要求（原文锚点："Dutch Reject US Concessions on ASML Export Curbs in Match Act"；原文时间：2026-12-04 15:11 EST）。 美方此前试图将该设备禁令方案与部分政策利益挂钩，但荷兰方面坚持维护自身半导体核心支柱产业的独立贸易审查自主权。 【🔵规划与指引】ASML维持此前与欧洲及荷兰监管部门达成的现有许可执行口径，继续向符合现行法规的中国客户交付受控范围外的浸润式DUV及售后维保服务。 【🛡️防错红线】【铁律红线】荷兰官方拒绝美方动议不等于美国国会NDAA成文不会单边启动二级长臂管辖，需严格区分双边外交磋商与美方国内立法生效节点。
 
 ## 标题：韩美半导体投1300亿韩元建第8工厂，专攻HBM4超薄16Hi堆叠
 - 发布时间：2026-12-04 13:20 北京时间（当地时间 2026-12-04 14:20 KST）

@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-04 20:00",
+    "updated_at_utc8": "2026-12-05 08:00",
     "status": "CORROBORATING",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -47,6 +47,14 @@
         "url": "https://www.federalregister.gov/documents/2026/11/19/2026-25312/addressing-remote-access-to-advanced-semiconductors",
         "linked_item_id": "",
         "summary": "美国 BIS 正式生效针对东南亚五国及全球算力中心 1,200 万 TPP 远程访问限制的临时最终规则（IFR），侧面印证了美方对高密度算力集群出海及转运的政策封堵高压，支持了比亚迪等代工厂因政策审查不确定性暂停 256 卡 RTX PRO 5500 混插机柜项目的报道事实，但单卡禁售红线尚未触发。"
+      },
+      {
+        "date": "2026-12-05",
+        "direction": "CORROBORATE",
+        "source": "港交所上市公司公告 (微盟集团)",
+        "url": "https://www1.hkexnews.com.hk/",
+        "linked_item_id": "",
+        "summary": "针对256卡RTX PRO 5500服务器机柜及千万颗意向订单交付悬念，港股上市公司微盟集团(Weimob)披露斥资4.305亿元人民币采购5,000颗NVIDIA RTX PRO 5500 Blackwell GPU，为该系列单卡级渠道合法交付提供了首个公开上市公司法定采购凭据；但256卡整机柜混插项目因监管审批未决仍处于暂停(on hold)状态，尚未重启。"
       }
     ]
   },
