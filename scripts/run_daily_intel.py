@@ -17,6 +17,7 @@ import re
 import sys
 import html
 import json
+import gzip
 import time
 import threading
 import argparse
@@ -39,6 +40,7 @@ CONSTITUTION_PATH = PROJECT_ROOT / "config" / "system_constitution.md"
 BASELINES_PATH = PROJECT_ROOT / "data" / "watchlist_baselines.json"
 DASHBOARD_DATA_PATH = PROJECT_ROOT / "data" / "dashboard_data.json"
 RUMOR_RADAR_PATH = PROJECT_ROOT / "data" / "rumor_radar.json"
+QUANT_METRICS_PATH = PROJECT_ROOT / "data" / "quant_metrics.json"
 BRIEFING_MD_PATH = PROJECT_ROOT / "data" / "latest_15fields_briefing.md"
 
 UTC8 = timezone(timedelta(hours=8))
@@ -454,6 +456,115 @@ def _parse_rss_items(xml_text: str, max_items: int = 6) -> list:
     except Exception:
         pass
     return items
+
+
+# SEC EDGAR 官方 Submissions JSON 直连监控名录 (14 家美股/ADR 核心半导体、存储与封测龙头)
+SEC_EDGAR_WATCHLIST = [
+    ("美光 (MU)", "0000723125"),
+    ("闪迪 (SNDK)", "0002023554"),
+    ("西部数据 (WDC)", "0000106040"),
+    ("台积电 (TSM)", "0001046179"),
+    ("ASML", "0000937966"),
+    ("Applied Materials (AMAT)", "0000006951"),
+    ("Lam Research (LRCX)", "0000707549"),
+    ("KLA (KLAC)", "0000319201"),
+    ("NVIDIA (NVDA)", "0001045810"),
+    ("AMD", "0000002488"),
+    ("Broadcom (AVGO)", "0001730168"),
+    ("Marvell (MRVL)", "0001058057"),
+    ("日月光投控 (ASX)", "0001122411"),
+    ("Amkor (AMKR)", "0001047127"),
+]
+
+SEC_MATERIAL_FORMS = {"8-K", "8-K/A", "6-K", "6-K/A", "10-Q", "10-K", "20-F", "SC 13D", "424B5"}
+
+
+def _fetch_sec_edgar_json(cik_10: str, timeout_sec: int = 8) -> dict:
+    url = f"https://data.sec.gov/submissions/CIK{cik_10.zfill(10)}.json"
+    # 严格遵循 SEC Fair Access Policy 规范 User-Agent
+    headers = {
+        "User-Agent": "SemiIntelHubResearch mrenduring1@gmail.com",
+        "Accept": "application/json",
+        "Accept-Encoding": "gzip, deflate",
+    }
+    try:
+        import requests
+        resp = requests.get(url, headers=headers, timeout=timeout_sec)
+        resp.raise_for_status()
+        return resp.json()
+    except ImportError:
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, timeout=timeout_sec) as r:
+            raw = r.read(1_800_000)
+            if r.headers.get("Content-Encoding", "").lower() == "gzip" or raw[:2] == b"\x1f\x8b":
+                raw = gzip.decompress(raw)
+            return json.loads(raw.decode("utf-8", errors="replace"))
+
+
+def probe_sec_edgar_submissions(target_date: str, lookback_days: int = 5, timeout_sec: int = 8) -> tuple:
+    """
+    直连 SEC EDGAR 官方 JSON 接口，毫秒级提取过去 N 天内美光、闪迪、台积电、ASML、AMAT、Lam、日月光等最新 8-K/6-K/10-Q 法定文件。
+    返回 (汇总文本, 成功探测公司数, 近期法定公告命中数)。
+    """
+    try:
+        base_dt = datetime.strptime(target_date, "%Y-%m-%d")
+    except Exception:
+        base_dt = datetime.now(UTC8).replace(tzinfo=None)
+    cutoff_str = (base_dt - timedelta(days=lookback_days)).strftime("%Y-%m-%d")
+
+    lines = []
+    probed_ok = 0
+    hit_filings = 0
+
+    def _worker(name_cik):
+        comp_name, cik_str = name_cik
+        payload = _fetch_sec_edgar_json(cik_str, timeout_sec=timeout_sec)
+        recent = ((payload.get("filings") or {}).get("recent")) or {}
+        forms = recent.get("form") or []
+        f_dates = recent.get("filingDate") or []
+        acc_dts = recent.get("acceptanceDateTime") or []
+        acc_nums = recent.get("accessionNumber") or []
+        prim_docs = recent.get("primaryDocument") or []
+        prim_descs = recent.get("primaryDocDescription") or []
+        items_arr = recent.get("items") or []
+
+        hits = []
+        cik_int = str(int(cik_str))
+        for idx, form_type in enumerate(forms[:35]):
+            f_date = f_dates[idx] if idx < len(f_dates) else ""
+            if not f_date or f_date < cutoff_str:
+                continue
+            if form_type not in SEC_MATERIAL_FORMS:
+                continue
+            acc_no = (acc_nums[idx] if idx < len(acc_nums) else "").replace("-", "")
+            p_doc = prim_docs[idx] if idx < len(prim_docs) else ""
+            doc_url = f"https://www.sec.gov/Archives/edgar/data/{cik_int}/{acc_no}/{p_doc}" if (acc_no and p_doc) else ""
+            acc_dt_raw = acc_dts[idx] if idx < len(acc_dts) else f_date
+            conv = resolve_and_convert_publish_time(str(acc_dt_raw), "EST", f_date)
+            desc = prim_descs[idx] if idx < len(prim_descs) else ""
+            item_codes = items_arr[idx] if idx < len(items_arr) else ""
+            if isinstance(item_codes, list):
+                item_codes = ",".join(str(x) for x in item_codes if x)
+            item_tag = f" (Items: {item_codes})" if item_codes else ""
+            hits.append(f"  - [{form_type}{item_tag}] {desc or 'Official Filing'} [{conv['subtitle_display']}] | {doc_url}")
+            if len(hits) >= 4:
+                break
+        return comp_name, hits
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futs = [pool.submit(_worker, nc) for nc in SEC_EDGAR_WATCHLIST]
+        for fut in as_completed(futs):
+            try:
+                comp_name, hits = fut.result()
+                probed_ok += 1
+                if hits:
+                    hit_filings += len(hits)
+                    lines.append(f"【SEC EDGAR 法定披露 · {comp_name}】")
+                    lines.extend(hits)
+            except Exception:
+                continue
+
+    return "\n".join(lines), probed_ok, hit_filings
 
 
 def probe_direct_sources(active_baselines: list, timeout_sec: int = 8) -> tuple:
@@ -1043,6 +1154,53 @@ def build_four_search_tracks(target_date: str, batch_slot: str, active_baselines
     ]
 
 
+def load_quant_metrics() -> list:
+    if not QUANT_METRICS_PATH.exists():
+        return []
+    try:
+        with open(QUANT_METRICS_PATH, "r", encoding="utf-8") as f:
+            arr = json.load(f)
+        return arr if isinstance(arr, list) else []
+    except Exception:
+        return []
+
+
+def apply_quant_updates(quant_list: list, raw_updates: list, target_date: str) -> int:
+    """将 Tier-2 提取到的新核实定量数据点追加进对应时间序列。"""
+    if not quant_list or not isinstance(raw_updates, list):
+        return 0
+    by_id = {q.get("metric_id"): q for q in quant_list if isinstance(q, dict) and q.get("metric_id")}
+    updated = 0
+    for upd in raw_updates:
+        if not isinstance(upd, dict):
+            continue
+        mid = str(upd.get("metric_id") or "").strip()
+        period = str(upd.get("period") or "").strip()
+        val = upd.get("value")
+        if not mid or mid not in by_id or not period or not isinstance(val, (int, float)):
+            continue
+        target = by_id[mid]
+        series = target.setdefault("series", [])
+        existing_pt = next((pt for pt in series if pt.get("period") == period), None)
+        if existing_pt:
+            if existing_pt.get("value") == val:
+                continue
+            existing_pt["value"] = val
+        else:
+            series.append({"period": period, "value": val})
+            if len(series) > 8:
+                del series[0]
+        if upd.get("latest_value"):
+            target["latest_value"] = str(upd["latest_value"])
+        if upd.get("delta_badge"):
+            target["delta_badge"] = str(upd["delta_badge"])
+        if upd.get("source"):
+            target["source"] = str(upd["source"])
+        target["updated_at"] = target_date
+        updated += 1
+    return updated
+
+
 def load_rumor_radar() -> list:
     if not RUMOR_RADAR_PATH.exists():
         return []
@@ -1241,12 +1399,19 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
             flush=True
         )
 
-        # Stage 0: 权威一手源直连预抓
-        print("   ▶ [Stage 0] 正在并发直连预抓 JEDEC RSS、全球半导体实时流与激活基线监测页...", flush=True)
+        # Stage 0: 权威一手源直连预抓 (含 SEC EDGAR 官方 Submissions JSON 法定公告直抓)
+        print("   ▶ [Stage 0] 正在并发直连预抓 SEC EDGAR (14家核心大厂 8-K/6-K/10-Q)、JEDEC RSS 与激活基线监测页...", flush=True)
+        edgar_digest, edgar_ciks_ok, edgar_hits = probe_sec_edgar_submissions(target_date, lookback_days=5, timeout_sec=8)
         direct_digest, probed_cnt, fetched_cnt = probe_direct_sources(active_baselines, timeout_sec=8)
-        patrol_diag["direct_sources_probed"] = probed_cnt
-        patrol_diag["direct_items_fetched"] = fetched_cnt
-        print(f"   ✓ [Stage 0] 已探测 {probed_cnt} 个权威源，提取 {fetched_cnt} 条实时一手标题/时间指纹", flush=True)
+        patrol_diag["sec_edgar_ciks_probed"] = edgar_ciks_ok
+        patrol_diag["sec_edgar_filings_hit"] = edgar_hits
+        patrol_diag["direct_sources_probed"] = probed_cnt + edgar_ciks_ok
+        patrol_diag["direct_items_fetched"] = fetched_cnt + edgar_hits
+        print(
+            f"   ✓ [Stage 0] 已探测 {probed_cnt} 个产业源 + {edgar_ciks_ok} 家 SEC EDGAR 法定主体，"
+            f"命中 {edgar_hits} 份近期法定公告、提取 {fetched_cnt} 条实时一手标题指纹",
+            flush=True
+        )
 
         # Stage 1: 四轨 + 动态第 5 轨 (Track-E 线下传闻靶向求证轨) 并行分域深度检索
         tracks = build_four_search_tracks(target_date, batch_slot, active_baselines)
@@ -1302,8 +1467,10 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
         patrol_diag["tier1_model_used"] = ", ".join(sorted(used_t1_models)) if used_t1_models else "FAILED"
 
         combined_clues = ""
+        if edgar_digest:
+            combined_clues += f"## 【Stage 0.1 法定硬信源直连 · SEC EDGAR 近期 8-K/6-K/10-Q 官方披露】\n{edgar_digest}\n\n"
         if direct_digest:
-            combined_clues += f"## 【Stage 0 权威信源直连实时抓取摘要】\n{direct_digest}\n\n"
+            combined_clues += f"## 【Stage 0.2 权威产业信源直连实时抓取摘要】\n{direct_digest}\n\n"
         if track_outputs:
             combined_clues += "## 【Stage 1 四轨全网深度检索汇总】\n" + "\n\n".join(track_outputs)
 
@@ -1405,6 +1572,12 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
             for r in active_rumors
         ]
 
+        quant_list = load_quant_metrics()
+        quant_briefs = [
+            {"metric_id": q.get("metric_id"), "title": q.get("title"), "unit": q.get("unit"), "latest_value": q.get("latest_value")}
+            for q in quant_list
+        ]
+
         output_envelope_example = {
             "clusters": schema_example,
             "rumor_updates": [
@@ -1416,6 +1589,16 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
                     "source": "披露机构或媒体名",
                     "url": "https://完整原始链接",
                     "summary": "简明阐述本批捕获的侧面印证证据或 T0 法定公告证实/证伪结论"
+                }
+            ],
+            "quant_updates": [
+                {
+                    "metric_id": "QM-xxx (仅当本批一手数据刷新了定量指标库某序列最新一期数值时填写，否则留空数组)",
+                    "period": "4Q26 / FY27 等时间标签",
+                    "value": 0.0,
+                    "latest_value": "带单位展示值",
+                    "delta_badge": "环比/同比或核心备注",
+                    "source": "披露来源"
                 }
             ]
         }
@@ -1429,13 +1612,15 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
             f"{json.dumps(compact_guardrails, ensure_ascii=False)}\n\n"
             f"=== 当前持续追踪中的线下待求证传闻池（绝不可将未证实传闻本身混入 clusters 事实卡！） ===\n"
             f"{json.dumps(rumor_briefs, ensure_ascii=False)}\n\n"
+            f"=== 当前定量指标序列目录（若本批出现某指标的新一期确凿数字，同步填入 quant_updates） ===\n"
+            f"{json.dumps(quant_briefs, ensure_ascii=False)}\n\n"
             f"=== 本批次直连预抓与多轨全网深度检索原始线索 ===\n"
             f"{combined_clues}\n\n"
             f"=== 终审入库与传闻求证双轨铁律 ===\n"
-            f"1. **公开事实卡 `clusters`（弹性配额 0~10 条，宁缺毋滥）**：凡属过去 24~36 小时内新披露或相比既有基线有实质增量的已核实高价值情报，全部独立成卡收录；严禁把未经证实的线下传闻塞进 `clusters`。\n"
+            f"1. **公开事实卡 `clusters`（弹性配额 0~10 条，宁缺毋滥）**：凡属过去 24~36 小时内新披露或相比既有基线有实质增量的已核实高价值情报（尤其关注 Stage 0.1 SEC EDGAR 法定 8-K/6-K 原件），全部独立成卡收录；严禁把未经证实的线下传闻塞进 `clusters`。\n"
             f"2. **线下传闻靶向裁定 `rumor_updates`**：对照待求证传闻池，若本批线索出现相关新证据，请在 `rumor_updates` 中输出进展。**严格门禁**：只有命中一手法定原件（SEC 6-K/8-K、交易所正式公告、原厂官方声明）明确证实或否认时，才可将 `is_t0_official_ruling` 设为 `true` 并标为 `VERIFIED` 或 `FALSIFIED`；凡属媒体报道、供应链侧面信号（设备/环评/封测排单等），`is_t0_official_ruling` 必须为 `false`，状态仅可设为 `CORROBORATING`（侧面印证）或 `DISPUTED`（疑似相悖）。若某传闻本批无新线索，不要输出该传闻条目。\n"
             f"3. **两步时区核验、主线继承与事实隔离**：每条公开卡片准确填写 `source_local_time` 与 `source_timezone`；若属已入库主线后续进展，复用其 `storyline_cluster_id` 与 `storyline_title`；规划指引与已装机实绩严格分离。\n"
-            f"4. **严格输出纯 JSON 对象**（包含 `clusters` 与 `rumor_updates` 两个数组，勿输出多余解释文本）：\n"
+            f"4. **严格输出纯 JSON 对象**（包含 `clusters`、`rumor_updates` 与 `quant_updates` 三个数组，勿输出多余解释文本）：\n"
             f"{json.dumps(output_envelope_example, ensure_ascii=False, indent=2)}"
         )
 
@@ -1456,10 +1641,12 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
         raw_json_text = (tier2_resp.text or "{}").strip()
         parsed_data = extract_json_payload(raw_json_text)
         raw_rumor_updates = []
+        raw_quant_updates = []
         if isinstance(parsed_data, dict):
-            if "clusters" in parsed_data or "rumor_updates" in parsed_data:
+            if "clusters" in parsed_data or "rumor_updates" in parsed_data or "quant_updates" in parsed_data:
                 new_items = parsed_data.get("clusters") or []
                 raw_rumor_updates = parsed_data.get("rumor_updates") or []
+                raw_quant_updates = parsed_data.get("quant_updates") or []
             else:
                 new_items = [parsed_data]
         elif isinstance(parsed_data, list):
@@ -1511,8 +1698,15 @@ def run_llm_tiered_pipeline(api_key: str, state: dict, active_baselines: list, d
                 json.dump(rumors_list, rf, ensure_ascii=False, indent=2)
             print(f"   📡 [传闻求证雷达] 本批次捕获并更新 {rumors_updated_cnt} 条传闻求证轨迹！", flush=True)
 
-        patrol_diag["mode"] = "ACTIVE_5TRACK_RUMOR_RADAR" if active_rumors else "ACTIVE_4TRACK_PATROL"
+        quant_updated_cnt = apply_quant_updates(quant_list, raw_quant_updates, target_date)
+        if quant_updated_cnt > 0:
+            with open(QUANT_METRICS_PATH, "w", encoding="utf-8") as qf:
+                json.dump(quant_list, qf, ensure_ascii=False, indent=2)
+            print(f"   📊 [定量指标库] 本批次自动更新 {quant_updated_cnt} 项时间序列数据点！", flush=True)
+
+        patrol_diag["mode"] = "ACTIVE_5TRACK_EDGAR_RADAR" if active_rumors else "ACTIVE_4TRACK_EDGAR"
         patrol_diag["rumors_updated_count"] = rumors_updated_cnt
+        patrol_diag["quant_updated_count"] = quant_updated_cnt
         patrol_diag["added_clusters_count"] = added
         patrol_diag["note"] = f"多轨巡检完成：新增事实卡 {added} 条，更新传闻求证轨迹 {rumors_updated_cnt} 条"
         print(f"✅ [LLM 终审完成] 本批次 ({target_date} {batch_slot}) 新增置顶入库 {added} 条核验情报簇，更新传闻 {rumors_updated_cnt} 条！", flush=True)
@@ -1628,8 +1822,9 @@ def main():
         vault_filter=vault_filter
     )
 
-    dashboard_data["meta"]["version"] = "7.0.0-Gemini4-RumorRadar"
+    dashboard_data["meta"]["version"] = "8.0.0-Gemini4-ResearchWorkbench"
     dashboard_data["meta"]["rumor_stats"] = compute_rumor_stats(load_rumor_radar())
+    dashboard_data["meta"]["quant_metrics_count"] = len(load_quant_metrics())
     dashboard_data["meta"]["current_date"] = args.date
     dashboard_data["meta"]["last_updated_utc8"] = f"{args.date} {args.batch} (UTC+8)"
     dashboard_data["meta"]["token_stats"]["active_baselines_count"] = len(active_bls)
