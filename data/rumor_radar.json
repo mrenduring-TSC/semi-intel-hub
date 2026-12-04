@@ -1,5 +1,48 @@
 [
   {
+    "rumor_id": "RMR-20261204-005",
+    "created_at_utc8": "2026-12-04 15:10",
+    "updated_at_utc8": "2026-12-04 15:10",
+    "status": "CORROBORATING",
+    "category": "ORDER_LTA",
+    "category_label": "价格异动与长约订单",
+    "entities": [
+      "NVIDIA",
+      "比亚迪",
+      "字节跳动"
+    ],
+    "dimension": "DEMAND",
+    "claim": "已报道快讯未决悬念追踪：NVIDIA 联合比亚迪等四厂筹备的 256 卡 RTX PRO 5500 混插服务器机柜（整柜约 600 万美元）暂停后何时获中美政策指引重启，以及逾 1,000 万颗意向订单在 2026 年底至 2027H1 的实际获批出货比例（决定 84GB/卡 GDDR7 真实排产增量）。",
+    "expected_window": "2026Q4–2027H1",
+    "verify_signals": [
+      "供应链确认比亚迪等四家代工厂恢复 256 卡 RTX PRO 5500 专用机柜试产/量产备料",
+      "三星、SK 海力士或美光上调 2027H1 24Gb/32Gb GDDR7 晶圆投片与渠道合约报价",
+      "中国工信部门批复头部互联网大厂 RTX PRO 5500 年度采购配额或美 BIS 出具明确放行指引"
+    ],
+    "falsify_signals": [
+      "美国商务部 BIS 出台针对高显存工作站 GPU 集群化性能密度的补充禁令拦截 RTX PRO 5500 对华销售",
+      "国内监管窗口指导否决大厂批量采购，或确认 256 卡混插机柜项目彻底取消"
+    ],
+    "search_keywords": [
+      "RTX PRO 5500 China shipment",
+      "NVIDIA 256 RTX PRO 5500 server rack BYD",
+      "RTX PRO 5500 GDDR7 比亚迪 机柜"
+    ],
+    "linked_storyline_id": "STORY-2026-GDDR7-CHINA-AI",
+    "resolution_summary": "",
+    "resolved_cluster_id": "",
+    "evidence_trail": [
+      {
+        "date": "2026-12-04",
+        "direction": "CORROBORATE",
+        "source": "The Information / 中央日报 / 中时新闻网",
+        "url": "https://www.koreajoongangdaily.com/business/chinese-ai-firms-build-makeshift-clusters-from-nvidia-desktop-chips/13004590",
+        "linked_item_id": "INTEL-20261204-AM-007",
+        "summary": "基线已收录至『01 晨会精读』[INTEL-20261204-AM-007]：外媒披露逾 1,000 万颗意向订单 vs 1–2 年 600 万颗规划产量，但 256 卡专用混插机柜目前处于暂停状态，待中美政策明朗。"
+      }
+    ]
+  },
+  {
     "rumor_id": "RMR-20261203-004",
     "created_at_utc8": "2026-12-03 22:15",
     "updated_at_utc8": "2026-12-03 22:15",

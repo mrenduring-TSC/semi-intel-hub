@@ -2303,15 +2303,15 @@
       <div class="kpi-strip">
         <div class="kpi-cell" onclick="switchLayout('LAYOUT_SPLIT')" title="当前窗口展示 / 库内累计总数">
           <span class="kpi-label">窗口/总库</span>
-          <span class="kpi-num" id="kpiTotalClusters">06/35</span>
+          <span class="kpi-num" id="kpiTotalClusters">07/36</span>
         </div>
         <div class="kpi-cell" onclick="switchLayout('LAYOUT_SPLIT')" title="当前窗口内 S级与A级高置信情报">
           <span class="kpi-label">S/A高置信</span>
-          <span class="kpi-num accent" id="kpiHighGrade">06</span>
+          <span class="kpi-num accent" id="kpiHighGrade">07</span>
         </div>
         <div class="kpi-cell" onclick="switchLayout('LAYOUT_DEEPDIVE')" title="点击进入 03 传闻求证雷达与深研工单 (活跃传闻/窗口深研工单)">
           <span class="kpi-label">求证/工单</span>
-          <span class="kpi-num signal" id="kpiDeepTickets">03/02</span>
+          <span class="kpi-num signal" id="kpiDeepTickets">04/03</span>
         </div>
         <div class="kpi-cell" onclick="switchLayout('LAYOUT_BASELINES')" title="点击进入 05 动态基线">
           <span class="kpi-label">唤醒基线</span>
@@ -2547,27 +2547,28 @@
     <div class="modal-sheet" style="max-width:940px;">
       <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:11px;border-bottom:1.5px solid var(--ink);margin-bottom:12px;flex-wrap:wrap;gap:8px;">
         <div>
-          <div class="mono" style="font-size:11px;color:var(--signal);font-weight:600;letter-spacing:0.06em;">RUMOR &amp; HYPOTHESIS RADAR · 智能口语拆单 · 实时联网初筛 · 人工卡控工作台</div>
-          <h2 style="font-size:18px;font-weight:600;margin-top:2px;">粘贴口语碎片 → 一键拆单转书面标题并联网核查 → 人工预览确认后入库追踪</h2>
+          <div class="mono" style="font-size:11px;color:var(--signal);font-weight:600;letter-spacing:0.06em;">UNIFIED INTEL &amp; RUMOR INTAKE · 智能口语拆单 · 跨库新闻查重 · 快讯/悬念双轨分流工作台</div>
+          <h2 style="font-size:18px;font-weight:600;margin-top:2px;">粘贴口语或外媒快讯 → 自动查重『01晨会精读 + 03求证雷达』并联网辨析 → 人工卡控分流</h2>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <div class="seg-group">
-            <button type="button" class="seg-btn active" id="btnRumorTabOral" onclick="switchRumorIntakeMode('ORAL')">✨ 智能口语拆单 (推荐)</button>
+            <button type="button" class="seg-btn active" id="btnRumorTabOral" onclick="switchRumorIntakeMode('ORAL')">✨ 智能识别与分流 (推荐)</button>
             <button type="button" class="seg-btn" id="btnRumorTabManual" onclick="switchRumorIntakeMode('MANUAL')">📝 单条手动填表</button>
           </div>
           <button class="ed-btn" onclick="closeModal('modalRumorEntry')">关闭 ×</button>
         </div>
       </div>
 
-      <!-- 模式 1：V8.5 智能口语拆单 + 实时 Google Search 联网核查 + 人工卡控预览 -->
+      <!-- 模式 1：V8.6 智能口语/快讯拆单 + 双库查重 + 实时 Google Search 联网核查 + 人工卡控预览 -->
       <div id="oralIntakePanel">
         <div id="oralGeminiKeyBar" class="gemini-key-bar"></div>
 
         <div style="border:1px solid var(--ink);background:var(--paper);padding:12px 14px;margin-bottom:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
-            <label class="form-label" for="oralRawInput" style="margin:0;">STEP 1 · 粘贴原始口语听闻 / 微信聊天 / 电话纪要（支持一段话含多件事与主观猜测）*</label>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="mini-seg-btn" onclick="fillSampleOralRumorText()">填入多事件示例体验</button>
+            <label class="form-label" for="oralRawInput" style="margin:0;">STEP 1 · 粘贴线下口语听闻 / 微信群聊快讯 / 外媒纪要（自动查重库内已抓新闻并拆分未决悬念）*</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="mini-seg-btn" onclick="fillSampleOralRumorText()">填入口语拆单示例</button>
+              <button type="button" class="mini-seg-btn" onclick="fillSampleMediaFlashText()">填入外媒快讯查重示例</button>
               <button type="button" class="mini-seg-btn" onclick="clearOralIntakeAll()">清空重置</button>
             </div>
           </div>
@@ -2845,8 +2846,8 @@
       "retro_woken_baselines": 2,
       "rumors_updated_count": 0,
       "quant_updated_count": 3,
-      "added_clusters_count": 6,
-      "note": "2026-12-04 08:00 早盘巡检完成：新增核验入库 6 条情报簇（S级 2 条 / A级 4 条），唤醒基线 13/21 项，更新定量序列 3 项"
+      "added_clusters_count": 7,
+      "note": "2026-12-04 巡检与快讯补录完成：今日新增核验入库 7 条情报簇（含 RTX PRO 5500 84GB GDDR7 千万颗意向订单与 256卡机柜暂停核验），活跃求证传闻 4 条"
     },
     "executive_brief": {
       "generated_for": "2026-12-04 08:00 (UTC+8)",
@@ -2883,9 +2884,9 @@
       ]
     },
     "rumor_stats": {
-      "total": 4,
-      "active": 3,
-      "pending_verdict": 2,
+      "total": 5,
+      "active": 4,
+      "pending_verdict": 3,
       "verified": 0,
       "falsified": 1
     },
@@ -3015,6 +3016,125 @@
         "future_milestones": "2026-12-21 物理在途交付死线、2026-12-31 台湾代工白名单过渡截止及 NDAA 两院终表决",
         "confidence_level": "高",
         "confidence_basis": "BIS 联邦公报 91 FR 74970 及 12-01 FAQ 原文交叉核实，叠加彭博具名国会程序报道（S级）"
+      }
+    },
+    {
+      "item_id": "INTEL-20261204-AM-007",
+      "storyline_cluster_id": "STORY-2026-GDDR7-CHINA-AI",
+      "storyline_title": "中国云厂合规工作站 GPU 集群替代、256卡混插机柜与 GDDR7 存力传导",
+      "captured_date": "2026-12-04",
+      "captured_at_utc8": "2026-12-04 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-03",
+        "local_str": "2026-12-03 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-03 北京时间（当地时间 2026-12-03 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "外媒曝千万颗意向订单 · 256卡机柜暂停待批",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "The Information 曝字节等中国企业订购逾 1,000 万颗 NVIDIA RTX PRO 5500（单卡 84GB GDDR7）；比亚迪等筹备的 256 卡混插机柜暂停待中美政策指引",
+      "chief_insight": "美国封堵先进 AI 芯片与海外算力租赁后，中国头部云厂转向大规模串联搭载 84GB ECC GDDR7（非 HBM）的合规工作站显卡训练中小模型，意外开辟出百 PB 级高密度 GDDR7 增量需求池；但受制于 NVIDIA 未来 1–2 年仅 600 万颗规划产量、256 卡专用混插机柜急停及中美双向审批变数，实际存力拉动取决于最终配额兑现率。",
+      "verified_facts": [
+        "据《The Information》当地时间 2026-12-02/03 援引知情人士及两名 NVIDIA 员工披露：受美方严控先进 AI 芯片出口及封堵海外云租赁影响，字节跳动、阿里巴巴、腾讯等中国科技企业测试确认大规模串联工作站显卡可预训练较小规模 AI 模型，已向 NVIDIA 下达逾 1,000 万颗 `RTX PRO 5500` 订购意向（原文锚点：\"Chinese companies including ByteDance... ordered more than 10 million of the RTX Pro 5500\"；原文时间：2026-12-03 EST）。",
+        "核心存力规格核实：NVIDIA 于 2026 年 9 月发布的 Blackwell 架构工作站显卡 `RTX PRO 5500`（GB202 核心）单卡搭载 `84GB ECC GDDR7` 显存（显存带宽 `1,398 GB/s`，功耗最高 `600W`，支持液冷与双 42GB MIG 切分），因采用通用图形显存 GDDR7 而非受严控的 HBM，符合现行美国出口规则；按单卡 84GB 折算，每实际交付 100 万颗即对应 `84 PB` 高密度 GDDR7 显存消耗。",
+        "专用机柜筹备与暂停：NVIDIA 此前研发可容纳 `256 颗 RTX PRO 5500` 的专用 AI 服务器机柜（含芯片整柜售价约 `600 万美元`，支持 NVIDIA GPU 与国产自研 AI 芯片在同一系统内混插协同运行），包括比亚迪 (BYD) 在内的至少四家服务器制造商参与生产筹备并已试制数十套客户测试样机；但近期 NVIDIA 已正式通知部分供应商暂停该项目，等待中美两国政府进一步政策指引。",
+        "国产替代分流对冲：据路透社 12-03 报道，腾讯拟将原定至少 300 亿元人民币用于采购/租用 NVIDIA 芯片的预算中最高一半转向本土供应商（并拟追加投资燧原科技），阿里自研芯片训练 Qwen、DeepSeek 联合华为预训练下一代模型同步推进；NVIDIA 发言人回应强调国家安全优先与合规销售，未正面确认具体订单与机柜细节。"
+      ],
+      "planned_guidance": [
+        "两名 NVIDIA 员工透露，公司未来 1–2 年对 `RTX PRO 5500` 的规划总产量约为 `600 万颗`（显著低于逾 1,000 万颗客户订购量）；业界高管预估单卡售价约 `1.1 万美元`（国内渠道报价约 8.5–9 万元人民币），600 万颗规划产量对应潜在销售额约 `660 亿美元`，最快或于 2026 年底前向中国客户启动首批出货（256 卡专用机柜原定 2027 年中规模出货，现已暂停）。",
+        "报道指中国工信等部门数月前曾向大型科技企业收集采购计划，考虑国内算力紧缺或批准部分采购，但尚未公布具体获批配额。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "9月底至10月下旬外媒曾报道字节等考虑采购百万至 300 万颗级 RTX PRO 5500（当时传供应满足率仅 5%–10%），尚未披露 256 卡国产混插专用机柜方案、比亚迪代工参与及近期暂停指令。",
+        "what_changed": "11-19 BIS 封堵海外远程算力租赁后，陆企订购意向激增至逾 1,000 万颗，同时首次曝光 NVIDIA 1–2 年 600 万颗（约 660 亿美元）排产规划及联合比亚迪等筹备的 256 卡机柜因等待中美政策指引而暂停。",
+        "guardrail_redline": "【铁律红线】1. 严禁将“逾 1,000 万颗订购意向”直接折算为已锁定 GDDR7 晶圆消耗（NVIDIA 1–2 年规划产量上限仅约 600 万颗，且此前彭博曾指初期 4 个月实际分货或仅占订单约 1%）；2. 660 亿美元对应“600 万颗规划产量 × 1.1 万美元单价”，部分二手快讯将其误写为 1,000 万颗订单金额，须严格区分；3. 256 卡专用机柜已处于暂停状态。"
+      },
+      "discrepancy_matrix": [
+        {
+          "metric": "660 亿美元金额对应的芯片数量分母",
+          "source_a": "《The Information》/ 中央日报核实口径：600 万颗（1–2年规划产量）× 1.1 万美元/颗 = 约 660 亿美元",
+          "source_b": "部分快讯摘要混写口径：将逾 1,000 万颗订购量直接表述为价值约 660 亿美元",
+          "ruling": "以《The Information》原报道算式为准：1.1 万美元单价下 600 万颗规划产量对应 660 亿美元（1,000 万颗意向订单名义总额超 1,100 亿美元）"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261204-03",
+        "core_question": "RTX PRO 5500 单卡 84GB GDDR7 采用 24Gb 还是 32Gb 颗粒配置，以及三星、SK 海力士、美光在 2027H1 针对该工作站卡排产分配的 GDDR7 晶圆增量？",
+        "checklist": [
+          "拆解核对 RTX PRO 5500 (GB202, 512-bit/384-bit ECC) 84GB GDDR7 具体颗粒颗数与单颗容量 (24Gb vs 32Gb) 及主供原厂份额",
+          "跟踪年底首批对华实际交付量及中美监管部门对 256 卡混插机柜的合规裁定"
+        ],
+        "next_review_window": "2026-12-20 至 2027-01-31"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "发布",
+          "date": "2026-09-09",
+          "event": "NVIDIA 发布工作站显卡 RTX PRO 5500，搭载 84GB ECC GDDR7"
+        },
+        {
+          "stage": "早期询单",
+          "date": "2026-10-21",
+          "event": "路透曝字节/阿里/腾讯初步询单逾 300 万颗，预计初期仅获 5%–10% 供货"
+        },
+        {
+          "stage": "租赁封堵",
+          "date": "2026-11-19",
+          "event": "BIS 91 FR 74970 新规封堵中国企业海外数据中心远程算力租赁路径"
+        },
+        {
+          "stage": "爆单与机柜急停",
+          "date": "2026-12-03",
+          "event": "The Information 曝订购量破 1,000 万颗（规划产 600 万颗），比亚迪等参与的 256 卡机柜暂停待批"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261204-AM-001",
+          "target_title": "美参院放行三项涉华芯片法案捆绑 NDAA；BIS 远程接入新规排除硬件宽限期",
+          "relation": "直接诱因：BIS 封死海外云算力租赁通道，迫使国内云大厂抢订合规 GDDR7 工作站显卡自建训练集群"
+        }
+      ],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.koreajoongangdaily.com/business/chinese-ai-firms-build-makeshift-clusters-from-nvidia-desktop-chips/13004590",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "合规 AI 工作站 GPU / GDDR7 显存需求传导",
+        "info_form": "权威外媒深度调查报道",
+        "info_type": "算力替代采购、服务器代工与存储增量",
+        "core_entities": [
+          "NVIDIA",
+          "字节跳动",
+          "比亚迪"
+        ],
+        "related_parties": [
+          "阿里巴巴",
+          "腾讯",
+          "三星电子",
+          "SK海力士",
+          "美光"
+        ],
+        "disclosure_date": "2026-12-03",
+        "occurrence_time": "2026-12-02 至 2026-12-03",
+        "source": "The Information (引述自中时新闻网 / Korea JoongAng Daily / 首尔经济)",
+        "source_attribute": "具名权威科技外媒报道",
+        "url": "https://www.koreajoongangdaily.com/business/chinese-ai-firms-build-makeshift-clusters-from-nvidia-desktop-chips/13004590",
+        "quote_spec": "单卡 84GB ECC GDDR7 / 订购 >1,000 万颗 vs 1-2年规划产 600 万颗 (~$1.1万/颗, ~$660亿) / 256卡机柜 ~$600万",
+        "future_milestones": "2026年底首批对华实际出货兑现率、中美对 256 卡混插机柜政策指引",
+        "confidence_level": "中高",
+        "confidence_basis": "《The Information》引述多名知情人士与两名 NVIDIA 员工交叉披露，但属未官宣商业机密且含政策变数（A级）"
       }
     },
     {
@@ -7360,6 +7480,49 @@
 
     const FALLBACK_RUMORS_DATA = [
   {
+    "rumor_id": "RMR-20261204-005",
+    "created_at_utc8": "2026-12-04 15:10",
+    "updated_at_utc8": "2026-12-04 15:10",
+    "status": "CORROBORATING",
+    "category": "ORDER_LTA",
+    "category_label": "价格异动与长约订单",
+    "entities": [
+      "NVIDIA",
+      "比亚迪",
+      "字节跳动"
+    ],
+    "dimension": "DEMAND",
+    "claim": "已报道快讯未决悬念追踪：NVIDIA 联合比亚迪等四厂筹备的 256 卡 RTX PRO 5500 混插服务器机柜（整柜约 600 万美元）暂停后何时获中美政策指引重启，以及逾 1,000 万颗意向订单在 2026 年底至 2027H1 的实际获批出货比例（决定 84GB/卡 GDDR7 真实排产增量）。",
+    "expected_window": "2026Q4–2027H1",
+    "verify_signals": [
+      "供应链确认比亚迪等四家代工厂恢复 256 卡 RTX PRO 5500 专用机柜试产/量产备料",
+      "三星、SK 海力士或美光上调 2027H1 24Gb/32Gb GDDR7 晶圆投片与渠道合约报价",
+      "中国工信部门批复头部互联网大厂 RTX PRO 5500 年度采购配额或美 BIS 出具明确放行指引"
+    ],
+    "falsify_signals": [
+      "美国商务部 BIS 出台针对高显存工作站 GPU 集群化性能密度的补充禁令拦截 RTX PRO 5500 对华销售",
+      "国内监管窗口指导否决大厂批量采购，或确认 256 卡混插机柜项目彻底取消"
+    ],
+    "search_keywords": [
+      "RTX PRO 5500 China shipment",
+      "NVIDIA 256 RTX PRO 5500 server rack BYD",
+      "RTX PRO 5500 GDDR7 比亚迪 机柜"
+    ],
+    "linked_storyline_id": "STORY-2026-GDDR7-CHINA-AI",
+    "resolution_summary": "",
+    "resolved_cluster_id": "",
+    "evidence_trail": [
+      {
+        "date": "2026-12-04",
+        "direction": "CORROBORATE",
+        "source": "The Information / 中央日报 / 中时新闻网",
+        "url": "https://www.koreajoongangdaily.com/business/chinese-ai-firms-build-makeshift-clusters-from-nvidia-desktop-chips/13004590",
+        "linked_item_id": "INTEL-20261204-AM-007",
+        "summary": "基线已收录至『01 晨会精读』[INTEL-20261204-AM-007]：外媒披露逾 1,000 万颗意向订单 vs 1–2 年 600 万颗规划产量，但 256 卡专用混插机柜目前处于暂停状态，待中美政策明朗。"
+      }
+    ]
+  },
+  {
     "rumor_id": "RMR-20261203-004",
     "created_at_utc8": "2026-12-03 22:15",
     "updated_at_utc8": "2026-12-03 22:15",
@@ -8972,6 +9135,15 @@
       if (msg) msg.innerText = '已填入多事件口语示例，点击右侧「✨ 一键预览拆分与联网核查」查看拆分、脱敏与背景勘误效果。';
     }
 
+    function fillSampleMediaFlashText() {
+      const el = document.getElementById('oralRawInput');
+      if (el) {
+        el.value = 'AI算力与存储需求｜中国企业传订购逾千万颗 RTX PRO 5500，AI算力需求或打开 GDDR7 新增量。据《The Information》报道，受美国先进AI芯片出口及海外算力租赁限制影响，包括字节跳动在内的中国科技企业已向 NVIDIA 订购超过1,000万颗 RTX PRO 5500，用于AI模型训练。NVIDIA 未来1–2年规划产量据称约600万颗，单价约1.1万美元，对应潜在销售额660亿美元。此前 NVIDIA 曾推进搭载256颗该GPU的专用服务器机柜，但近期已暂停相关计划，等待中美两国进一步政策指引。AI服务器制造：包括比亚迪在内的至少四家服务器制造商参与 NVIDIA 专用AI服务器机柜的生产筹备，单柜搭载256颗GPU，整柜售价约600万美元，并支持 NVIDIA 与国产AI芯片在同一系统内协同运行。原计划2027年中开始规模出货，目前仅生产数十套样品，NVIDIA近期已暂停该项目，等待中美两国进一步政策指引。';
+      }
+      const msg = document.getElementById('oralParseStatusMsg');
+      if (msg) msg.innerText = '已填入外媒快讯示例，点击右侧「✨ 一键预览拆分与联网核查」体验跨『01 晨会精读』自动查重拦截与未决悬念剥离。';
+    }
+
     function clearOralIntakeAll() {
       window._oralDraftItems = [];
       const el = document.getElementById('oralRawInput');
@@ -9007,7 +9179,91 @@
       openModal('modalRumorEntry');
     }
 
-    // 扫描『03 求证雷达』活跃传闻，检测新口语是否属于某条既有传闻的后续补充线索
+    // 跨库查重引擎 1：扫描『01 晨会精读』已入库正式新闻簇（防止已抓取新闻重复录入传闻池）
+    function findBestExistingClusterMatch(entitiesArr, claimStr, rawSegmentStr) {
+      const clusters = appData.clusters || [];
+      if (clusters.length === 0) return null;
+
+      const normEnts = (entitiesArr || []).map(e => String(e).toLowerCase().trim()).filter(Boolean);
+      const blobIn = `${claimStr || ''} ${rawSegmentStr || ''}`.toLowerCase();
+
+      // 提取输入文本中的高辨识度型号/法规号/专有名词与关键量级数字
+      const specRegex = /\b(?:rtx\s*pro\s*\d+|gddr7|hbm[345]\w*|91\s*fr\s*74970|h\.r\.\s*8170|match\s*act|ndaa|a14|0\.017|copos|cowos|310\s*[×x]\s*310|milc|11-6|33-8|4096-dq|hibl|hizq|xd8|scada|trainium\w*|socamm\w*|md310|spc2|1[abc]\s*nm)\b/gi;
+      const numRegex = /(?:1[,，]?000\s*万|千万颗|600\s*万|660\s*亿|256\s*[颗卡]|84\s*gb|9\s*亿元|850\s*亿|170\.73\s*亿|939\s*亿|165\s*亿|862\.5\s*亿|1[,，]?926\s*亿|49\.8%|8\.8%|2[,，]?650\s*亿|500\s*亿)/gi;
+
+      const inSpecs = [...new Set((blobIn.match(specRegex) || []).map(s => s.replace(/\s+/g, ' ').trim()))];
+      const inNums = [...new Set((blobIn.match(numRegex) || []).map(s => s.replace(/[,，\s]+/g, '').replace('千万颗', '1000万')))];
+
+      let best = null;
+      let bestScore = 0;
+
+      for (const c of clusters) {
+        const f15 = c.legacy_15_fields || {};
+        const cEnts = [...(f15.core_entities || []), ...(f15.related_parties || [])].map(e => String(e).toLowerCase().trim());
+        const cBlob = [
+          c.title,
+          c.chief_insight,
+          ...(c.verified_facts || []),
+          ...(c.planned_guidance || []),
+          f15.quote_spec,
+          f15.source
+        ].join(' ').toLowerCase();
+        const cBlobNormNum = cBlob.replace(/[,，\s]+/g, '');
+
+        let sharedEnts = 0;
+        for (const ne of normEnts) {
+          if (cEnts.some(ce => ce === ne || (ne.length >= 2 && (ce.includes(ne) || ne.includes(ce))))) {
+            sharedEnts++;
+          }
+        }
+        if (sharedEnts === 0) {
+          for (const ce of cEnts) {
+            if (ce.length >= 2 && blobIn.includes(ce)) sharedEnts++;
+          }
+        }
+
+        let specScore = 0;
+        for (const sp of inSpecs) {
+          const spCompact = sp.replace(/\s+/g, '');
+          if (cBlob.includes(sp) || cBlobNormNum.includes(spCompact)) {
+            specScore += 5;
+          }
+        }
+
+        let numScore = 0;
+        for (const nm of inNums) {
+          if (cBlobNormNum.includes(nm)) {
+            numScore += 3;
+          }
+        }
+
+        // 标题中文三元组重合辅助分
+        let ngramHits = 0;
+        const cleanTitle = String(c.title || '').replace(/[^\u4e00-\u9fa5]/g, '');
+        for (let i = 0; i + 3 <= cleanTitle.length; i += 2) {
+          const tri = cleanTitle.slice(i, i + 3);
+          if (tri.length === 3 && blobIn.includes(tri)) ngramHits++;
+        }
+        const ngramScore = ngramHits >= 4 ? 4 : (ngramHits >= 2 ? 2 : 0);
+
+        const total = sharedEnts * 2.5 + specScore + numScore + ngramScore;
+        if (total >= 8.5 && total > bestScore) {
+          bestScore = total;
+          best = {
+            item_id: c.item_id,
+            title: c.title,
+            captured_date: resolveCapturedDate(c),
+            confidence_grade: c.confidence_grade || 'A',
+            source: f15.source || '已入库信源',
+            storyline_cluster_id: c.storyline_cluster_id || '',
+            score: total
+          };
+        }
+      }
+      return best;
+    }
+
+    // 跨库查重引擎 2：扫描『03 求证雷达』活跃传闻，检测是否属于某条既有传闻的后续补充线索
     function findBestExistingRumorMatch(entitiesArr, claimStr, rawSegmentStr) {
       const activePool = (rumorsData || []).filter(r => ['UNVERIFIED', 'CORROBORATING', 'DISPUTED'].includes(r.status));
       if (activePool.length === 0) return null;
@@ -9022,14 +9278,12 @@
         const rEnts = (r.entities || []).map(e => String(e).toLowerCase().trim());
         const rText = `${r.claim || ''} ${(r.search_keywords || []).join(' ')}`.toLowerCase();
 
-        // 计算核心主体重合数
         let sharedEnts = 0;
         for (const ne of normEnts) {
           if (rEnts.some(re => re === ne || (ne.length >= 2 && (re.includes(ne) || ne.includes(re))))) {
             sharedEnts++;
           }
         }
-        // 也检查文本直命既有主体名
         if (sharedEnts === 0) {
           for (const re of rEnts) {
             if (re.length >= 2 && combinedText.includes(re)) sharedEnts++;
@@ -9037,9 +9291,12 @@
         }
         if (sharedEnts === 0) continue;
 
-        // 提取关键主题词（金额、节点、核心动作）计算语义重合度
         let topicHits = 0;
-        const domainTokens = ['500亿', '融资', '增资', '入股', '收购', '接盘', '1c', 'hbm4', 'hbm3e', '良率', '混合键合', 'besi', '第7工厂', '翱捷', '产线', '平泽', 'p4'];
+        const domainTokens = [
+          '500亿', '融资', '增资', '入股', '收购', '接盘', '1c', 'hbm4', 'hbm3e', '良率',
+          '混合键合', 'besi', '第7工厂', '翱捷', '产线', '平泽', 'p4',
+          'rtx pro 5500', 'gddr7', '256', '机柜', '1,000万', '1000万', '600万'
+        ];
         for (const tk of domainTokens) {
           if (combinedText.includes(tk) && rText.includes(tk)) topicHits += 2;
         }
@@ -9056,6 +9313,90 @@
         }
       }
       return best;
+    }
+
+    // 识别粘贴文本是否属于「具名外媒/公告快讯转发」并自动剥离其中的「未决悬念」与「正式事实卡草稿」
+    function analyzeMediaFlashAndCliffhanger(rawSegment, entitiesArr) {
+      const seg = String(rawSegment || '').trim();
+      const mediaMatch = seg.match(/据\s*《([^》]+)》\s*报道|据\s*(路透社?|彭博社?|日经(?:亚洲|新闻)?|TrendForce|集微网|科创板日报|财联社|金融时报|华尔街日报|朝鲜日报|中央日报|The Information|Reuters|Bloomberg|FT|WSJ|Nikkei|Digitimes)\s*(?:报道|消息|披露)?/i);
+      const hasBriefingPipe = /^[^。\n]{2,18}[｜|][^。\n]{6,}/.test(seg);
+      const isMediaFlash = Boolean(mediaMatch || (hasBriefingPipe && seg.length >= 90));
+      const citedSource = mediaMatch ? (mediaMatch[1] || mediaMatch[2] || '权威媒体报道').trim() : (hasBriefingPipe ? '行业研报/快讯汇编' : '');
+
+      // 切分句子，提取已报道事实 vs 规划指引 vs 未决悬念
+      const sents = seg.split(/(?<=[。！？；])\s*/).map(s => s.trim()).filter(Boolean);
+      const verifiedFacts = [];
+      const plannedGuidance = [];
+      const cliffhangerSents = [];
+
+      let flashHeadline = '';
+      if (hasBriefingPipe) {
+        const pipeIdx = seg.search(/[｜|]/);
+        const afterPipe = seg.slice(pipeIdx + 1).trim();
+        const endFirst = afterPipe.search(/(?:据《|据\s*(?:路透|彭博|The Information)|[。！？\n])/i);
+        flashHeadline = (endFirst > 6 ? afterPipe.slice(0, endFirst) : afterPipe.slice(0, 56)).trim();
+      }
+
+      sents.forEach((s, idx) => {
+        let cleanS = s;
+        if (idx === 0 && hasBriefingPipe) {
+          const m = cleanS.match(/(?:据《[^》]+》报道|据[^，,]+报道)[，,]?[\s\S]*$/);
+          if (m) cleanS = m[0];
+        }
+        if (/暂停|等待.{0,12}(?:政策|指引|审批)|待批|尚未公布|尚不确定|能否|变数/.test(cleanS)) {
+          cliffhangerSents.push(cleanS.replace(/^[A-Za-z0-9\u4e00-\u9fa5]{2,8}[：:]\s*/, ''));
+        }
+        if (/未来\s*\d|规划产量|原计划|预计|或打开|潜在销售额|目标/.test(cleanS)) {
+          plannedGuidance.push(cleanS);
+        } else {
+          verifiedFacts.push(cleanS);
+        }
+      });
+
+      if (!flashHeadline) {
+        flashHeadline = (sents[0] || seg).replace(/^[A-Za-z0-9\u4e00-\u9fa5]{2,10}[｜|]\s*/, '').slice(0, 62).replace(/[。，,；]+$/, '');
+      }
+      if (verifiedFacts.length === 0) verifiedFacts.push(seg);
+      if (plannedGuidance.length === 0) plannedGuidance.push('后续排产、审批配额与实际交付进度仍待官方及上下游供应链进一步披露确认。');
+
+      const hasCliffhanger = cliffhangerSents.length > 0;
+      const entPrefix = (entitiesArr && entitiesArr.length > 0) ? entitiesArr.slice(0, 3).join('/') : '相关主体';
+      let cliffhangerClaim = '';
+      if (hasCliffhanger) {
+        const coreCliff = cliffhangerSents[0].replace(/[。！？；]+$/, '');
+        cliffhangerClaim = `已报道快讯未决悬念追踪：围绕 ${entPrefix}（${coreCliff}），持续跟踪后续政策指引落地、项目重启与实际订单交付兑现率。`;
+      }
+
+      // 智能推断 7 大维度
+      let dim = 'DEMAND';
+      if (/gddr7|ai算力|服务器|机柜|训练|推理|字节|阿里|腾讯|gpu/i.test(seg)) dim = 'DEMAND';
+      else if (/cowos|copos|base die|封装|中介层/i.test(seg)) dim = 'BASEDIE';
+      else if (/iedm|isscc|finfet|milc|3d dram/i.test(seg)) dim = 'TECH';
+      else if (/设备|光刻|刻蚀|mfc|键合机/i.test(seg)) dim = 'EQUIP';
+      else if (/法案|bis|ustr|关税|禁令/i.test(seg)) dim = 'POLICY';
+      else if (/招聘|任命|晋升|高管/i.test(seg)) dim = 'HR';
+      else if (/涨价|跌价|合约价|lta|扩产|产能/i.test(seg)) dim = 'SUPPLY';
+
+      return {
+        isMediaFlash,
+        citedSource: citedSource || '外部快讯导入',
+        flashHeadline,
+        dimension: dim,
+        verifiedFacts,
+        plannedGuidance,
+        hasCliffhanger,
+        cliffhangerClaim
+      };
+    }
+
+    function jumpFromModalToCluster(itemId) {
+      if (!itemId) return;
+      closeModal('modalRumorEntry');
+      currentDatePreset = 'ALL';
+      currentDimFilter = 'ALL';
+      currentBatchFilter = 'ALL';
+      indexReadFilter = 'ALL';
+      selectCluster(itemId);
     }
 
     function findMatchingStorylineId(entitiesArr) {
@@ -9089,11 +9430,11 @@
       throw new Error('无法从模型响应中解析出有效 JSON');
     }
 
-    // 识别口语中的常见半导体主体名
+    // 识别口语或快讯中的常见半导体及算力主体名
     function extractEntitiesFromSegment(seg) {
       const dict = [
         ['成都高真', ['成都高真', '高真', 'chjs']],
-        ['比亚迪', ['比亚迪']],
+        ['比亚迪', ['比亚迪', 'byd']],
         ['福建晋华', ['福建晋华', '晋华', 'jinhua']],
         ['长鑫存储', ['长鑫存储', '长鑫', 'cxmt']],
         ['长江存储', ['长江存储', '长存', 'ymtc']],
@@ -9105,6 +9446,7 @@
         ['铠侠', ['铠侠', 'kioxia']],
         ['闪迪', ['闪迪', 'sandisk', '西数']],
         ['台积电', ['台积电', 'tsmc']],
+        ['日月光投控', ['日月光', 'ase']],
         ['翱捷科技', ['翱捷科技', '翱捷', 'asr']],
         ['北方华创', ['北方华创', 'naura']],
         ['中微公司', ['中微公司', '中微', 'amec']],
@@ -9112,7 +9454,10 @@
         ['韩美半导体', ['韩美半导体', '韩美', 'hanmi']],
         ['Besi', ['besi']],
         ['ASML', ['asml']],
-        ['NVIDIA', ['nvidia', '英伟达']]
+        ['NVIDIA', ['nvidia', '英伟达', '辉达']],
+        ['字节跳动', ['字节跳动', '字节', 'bytedance']],
+        ['阿里巴巴', ['阿里巴巴', '阿里', 'alibaba']],
+        ['腾讯', ['腾讯', 'tencent']]
       ];
       const low = String(seg || '').toLowerCase();
       const found = [];
@@ -9124,19 +9469,100 @@
       return found;
     }
 
-    // 本地高智商口语拆分 + 适度脱敏改写 + 内置产线/基线勘误兜底引擎（0 API Key 亦可秒级工作）
+    // 统一为每条拆分草稿注入『跨 01 晨会精读 + 03 求证雷达』双库查重结论与智能默认分流模式
+    function enrichDraftWithCrossDbRouting(draft, rawSeg) {
+      const matchedCluster = findBestExistingClusterMatch(draft.entities, draft.public_claim, rawSeg);
+      const mediaInfo = analyzeMediaFlashAndCliffhanger(rawSeg, draft.entities);
+
+      draft.is_media_flash = mediaInfo.isMediaFlash;
+      draft.cited_source = mediaInfo.citedSource;
+      draft.cluster_title = mediaInfo.flashHeadline || draft.public_claim.replace(/^产业传闻[：:]\s*/, '').replace(/[。]+$/, '');
+      draft.cluster_dimension = mediaInfo.dimension;
+      draft.cluster_verified_facts = mediaInfo.verifiedFacts;
+      draft.cluster_planned_guidance = mediaInfo.plannedGuidance;
+      draft.has_cliffhanger = mediaInfo.hasCliffhanger;
+      draft.cliffhanger_claim = mediaInfo.cliffhangerClaim;
+      draft.base_public_claim = draft.public_claim;
+
+      if (matchedCluster) {
+        draft.matched_cluster_id = matchedCluster.item_id;
+        draft.matched_cluster_title = matchedCluster.title;
+        draft.matched_cluster_date = matchedCluster.captured_date;
+
+        if (draft.matched_existing_rumor_id) {
+          // 01 晨会精读已有同源报道，且 03 求证雷达也已在追踪该悬念 -> 默认取消勾选拦截重复！
+          draft.approved = false;
+          draft.action_mode = 'MERGE';
+          draft.dup_banner_type = 'BOTH_COVERED';
+        } else if (mediaInfo.hasCliffhanger) {
+          // 01 晨会精读已有同源报道，但 03 求证雷达尚未建单追踪其未决悬念 -> 默认切换为「仅剥离未决悬念建单」！
+          draft.approved = true;
+          draft.action_mode = 'CLIFFHANGER';
+          draft.public_claim = mediaInfo.cliffhangerClaim;
+          draft.initial_status = 'CORROBORATING';
+          draft.web_check_direction = 'CORROBORATE';
+          draft.dup_banner_type = 'CLUSTER_ONLY_HAS_CLIFF';
+        } else {
+          // 01 晨会精读已完整收录且无额外未决悬念 -> 默认取消勾选防重！
+          draft.approved = false;
+          draft.action_mode = 'NEW';
+          draft.dup_banner_type = 'CLUSTER_COVERED';
+        }
+      } else {
+        draft.matched_cluster_id = '';
+        draft.matched_cluster_title = '';
+        draft.matched_cluster_date = '';
+        draft.dup_banner_type = '';
+
+        if (draft.matched_existing_rumor_id) {
+          draft.approved = true;
+          draft.action_mode = 'MERGE';
+        } else if (mediaInfo.isMediaFlash) {
+          draft.approved = true;
+          draft.action_mode = mediaInfo.hasCliffhanger ? 'DUAL_TRACK' : 'PROMOTE_CLUSTER';
+          if (draft.action_mode === 'DUAL_TRACK' && mediaInfo.cliffhangerClaim) {
+            draft.public_claim = mediaInfo.cliffhangerClaim;
+            draft.initial_status = 'CORROBORATING';
+            draft.web_check_direction = 'CORROBORATE';
+          }
+        }
+      }
+      return draft;
+    }
+
+    // 本地高智商口语/快讯拆分 + 适度脱敏改写 + 双库查重 + 内置产线/基线勘误兜底引擎
     function localSmartSplitAndCheck(rawText, sourceContext) {
       const cleanRaw = String(rawText || '').trim();
       if (!cleanRaw) return [];
 
-      // 1. 话语篇章级多事件切分（遇到“另外/此外/还有/再就是/第二”或编号切分，同时保留同一事件的补充句如“当然...”“其他投资机构...”）
+      // 1. 话语篇章级多事件切分：遇到“另外/此外/还有/再就是/第二”切分；若遇空行分段，检查后一段是否为前一段的小标题补充（如“AI服务器制造：”）或共享核心主体
       const normalized = cleanRaw.replace(/\r\n/g, '\n');
-      const rawChunks = normalized
-        .split(/(?:[。！？；\n]+\s*)(?=(?:另外|此外|还有(?:个消息|一件事|就是)?|再就是|顺便说|另一件事|第二个?消息|其二|(?:^|\s)[2-9][、.．]|②|③))|\n{2,}/g)
+      const preBlocks = normalized
+        .split(/(?:[。！？；\n]+\s*)(?=(?:另外|此外|还有(?:个消息|一件事|就是)?|再就是|顺便说|另一件事|第二个?消息|其二|(?:^|\s)[2-9][、.．]|②|③))/g)
         .map(s => s.trim())
         .filter(Boolean);
 
-      // 若按连接词只切出 1 段，进一步检测是否存在句间核心半导体主体完全切换且无指代延续词的情况
+      const rawChunks = [];
+      for (const blk of preBlocks) {
+        const paras = blk.split(/\n{2,}/).map(p => p.trim()).filter(Boolean);
+        let acc = '';
+        let accEnts = [];
+        for (const p of paras) {
+          const pEnts = extractEntitiesFromSegment(p);
+          const isSubSection = /^[A-Za-z0-9\u4e00-\u9fa5]{2,12}[：:]/.test(p);
+          const sharesEntity = acc && pEnts.some(e => accEnts.includes(e));
+          if (!acc || isSubSection || sharesEntity) {
+            acc = acc ? `${acc} ${p}` : p;
+            pEnts.forEach(e => { if (!accEnts.includes(e)) accEnts.push(e); });
+          } else {
+            rawChunks.push(acc);
+            acc = p;
+            accEnts = pEnts;
+          }
+        }
+        if (acc) rawChunks.push(acc);
+      }
+
       const segments = [];
       for (const chunk of rawChunks) {
         const sentences = chunk.split(/(?<=[。！？；])\s*/).map(s => s.trim()).filter(Boolean);
@@ -9144,7 +9570,7 @@
         let curEnts = [];
         for (const sent of sentences) {
           const sEnts = extractEntitiesFromSegment(sent);
-          const isContinuation = /^(?:当然|其中|不过|但是|而且|并且|据说|听说里面|其他|另外其中|比例|这笔|该|里边|里面)/.test(sent);
+          const isContinuation = /^(?:当然|其中|不过|但是|而且|并且|据说|听说里面|其他|另外其中|比例|这笔|该|里边|里面|此前|原计划|AI服务器|存储)/.test(sent);
           const hasDisjointNewEnt = curBuf && !isContinuation && sEnts.length > 0 && curEnts.length > 0 && !sEnts.some(e => curEnts.includes(e));
           if (hasDisjointNewEnt && /^(?:听说|今天听到|有个消息)/.test(sent)) {
             segments.push(curBuf.trim());
@@ -9172,7 +9598,7 @@
           return m;
         });
 
-        // B. 识别地域/派系排他敏感条款（如“其他投资机构里边明确要求了，不能含有安徽相关的资本”）做适度中性化
+        // B. 识别地域/派系排他敏感条款做适度中性化
         let hasRegionalExclusion = false;
         working = working.replace(/[^。！？；，,]*?(?:明确要求了?|规定了?|要求)[，,]?\s*(?:不能|不得|禁止|排除)(?:含有?|有|引入|带)([^。！？；]+?资本)[。！？；]?/g, (m, capDesc) => {
           sensitiveExtracts.push(`敏感排他条款原话：明确要求不能含有${String(capDesc || '').trim()}`);
@@ -9180,7 +9606,7 @@
           return '';
         });
 
-        // C. 去除口语起首赘词与语气词，转换为书面化求证标题
+        // C. 转换为书面化求证标题
         let written = working
           .replace(/^(?:另外|此外|还有|再就是)[，,、\s]*/g, '')
           .replace(/^(?:我今天|今天|最近|刚刚)?(?:听到一个消息|听说个事|听到消息|听说|据传)[，,：:\s]*(?:说)?/g, '')
@@ -9194,31 +9620,31 @@
           .replace(/[。]+/g, '；')
           .trim();
 
+        if (written.length > 125) {
+          written = written.slice(0, 122).replace(/[，,；\s]+$/, '') + '…';
+        }
         if (hasRegionalExclusion) {
           written += '（传闻对特定地域关联资本设有排他限制）';
         }
-        if (!/^产业传闻|^供应链传闻/.test(written)) {
+        if (!/^产业传闻|^供应链传闻|^已报道快讯/.test(written)) {
           written = `产业传闻：${written}。`;
         } else if (!/[。]$/.test(written)) {
           written += '。';
         }
 
-        // D. 提取公开实体（注意剔除仅出现在敏感推测里的未证实第三方如“华为”）
         let entities = extractEntitiesFromSegment(written);
         if (entities.length === 0) entities = extractEntitiesFromSegment(seg);
         if (entities.length === 0) entities = ['半导体产业链'];
 
-        // E. 智能判断分类
         let category = 'POLICY_MNA';
-        if (/良率|送样|验证|qual|流片/i.test(written)) category = 'YIELD_QUAL';
-        else if (/扩产|新建|招标|设备|产能|万片/i.test(written) && !/收购|融资|入股/.test(written)) category = 'CAPACITY_FAB';
-        else if (/涨价|跌价|长约|lta|砍单/i.test(written)) category = 'ORDER_LTA';
-        else if (/架构|路线图|iedm|isscc|jedec|base die/i.test(written)) category = 'ARCH_ROADMAP';
+        if (/良率|送样|验证|qual|流片/i.test(seg)) category = 'YIELD_QUAL';
+        else if (/订购|订单|涨价|跌价|长约|lta|砍单|gddr7/i.test(seg) && !/收购|融资|入股/.test(seg)) category = 'ORDER_LTA';
+        else if (/扩产|新建|招标|设备|产能|万片/i.test(seg) && !/收购|融资|入股/.test(seg)) category = 'CAPACITY_FAB';
+        else if (/架构|路线图|iedm|isscc|jedec|base die/i.test(seg)) category = 'ARCH_ROADMAP';
 
-        // F. 内置半导体产线/并购历史勘误库 + 本地情报库交叉比对
         let initialStatus = 'UNVERIFIED';
         let checkDirection = 'NEUTRAL_BASELINE';
-        let checkSource = '本地半导体知识基线核查';
+        let checkSource = '本地半导体知识与已入库情报核查';
         let checkSummary = '当前公开库暂未检索到直接证实或证伪公告，建议建立独立条目交由每日 Track-E 靶向追踪工商变更与权威披露。';
         let checkSources = [];
         let verifySignals = [];
@@ -9256,22 +9682,28 @@
           ];
           searchKeywords = ['福建晋华 增资 500亿', '福建省晋华集成电路 工商变更 股东', '福建晋华 深圳 国资 融资', 'Fujian Jinhua funding'];
         } else {
-          // 动态检索当前已入库 clusters 与 baselines 是否有关联背景
-          const relatedCluster = (appData.clusters || []).find(c => {
-            const ce = (c.legacy_15_fields || {}).core_entities || [];
-            return entities.some(e => ce.includes(e));
-          });
-          if (relatedCluster) {
-            checkSummary = `关联库内近期核验基线（${resolveCapturedDate(relatedCluster)}）：《${relatedCluster.title}》— ${relatedCluster.chief_insight.slice(0, 95)}…（配置本机 Gemini Key 可进一步执行全网实时搜索勘误）`;
+          const directClusterHit = findBestExistingClusterMatch(entities, written, seg);
+          if (directClusterHit) {
+            initialStatus = 'CORROBORATING';
+            checkDirection = 'CORROBORATE';
+            checkSource = `库内『01 晨会精读』已收录 (${directClusterHit.item_id})`;
+            checkSummary = `命中库内已核验正式情报 [${directClusterHit.item_id}]《${directClusterHit.title}》（入库日 ${directClusterHit.captured_date}，来源：${directClusterHit.source}）。无需重复录入已知事实，建议仅追踪尚未落地的政策审批或实际交付悬念。`;
+          } else {
+            const relatedCluster = (appData.clusters || []).find(c => {
+              const ce = (c.legacy_15_fields || {}).core_entities || [];
+              return entities.some(e => ce.includes(e));
+            });
+            if (relatedCluster) {
+              checkSummary = `关联库内近期核验基线（${resolveCapturedDate(relatedCluster)}）：《${relatedCluster.title}》— ${relatedCluster.chief_insight.slice(0, 95)}…`;
+            }
           }
-          const mx = buildProxyMatrixObject(category, entities, written);
+          const mx = buildProxyMatrixObject(category, entities, seg);
           verifySignals = mx.verifySignals;
           falsifySignals = mx.falsifySignals;
           searchKeywords = mx.keywords;
         }
 
-        // G. 组装 100% 锁死本机的私密备忘（原始口语 + 敏感要素 + 来源备注）
-        const privLines = [`【原始口述】${seg}`];
+        const privLines = [`【原始输入】${seg}`];
         if (sensitiveExtracts.length > 0) {
           privLines.push(`【未公开敏感要素】${sensitiveExtracts.join('；')}`);
         }
@@ -9279,10 +9711,9 @@
           privLines.push(`【信源备注】${sourceContext}`);
         }
 
-        // H. 自动检测是否与既有活跃传闻重合
         const matchedExisting = findBestExistingRumorMatch(entities, written, seg);
 
-        return {
+        const draftObj = {
           draft_id: `DRF-${idx + 1}`,
           approved: true,
           action_mode: matchedExisting ? 'MERGE' : 'NEW',
@@ -9304,55 +9735,64 @@
           search_keywords: searchKeywords,
           private_note: privLines.join('\n')
         };
+
+        return enrichDraftWithCrossDbRouting(draftObj, seg);
       });
     }
 
-    // 浏览器直连本机 Gemini API + Google Search Grounding 实时拆单与全网核查
+    // 浏览器直连本机 Gemini API + Google Search Grounding 实时拆单、双库查重与全网核查
     async function callGeminiOralSplitAndGround(rawText, sourceContext, apiKey) {
       const activeRumorsBrief = (rumorsData || [])
         .filter(r => ['UNVERIFIED', 'CORROBORATING', 'DISPUTED'].includes(r.status))
         .map(r => ({ rumor_id: r.rumor_id, entities: r.entities, claim: r.claim }));
 
+      const recentClustersBrief = (appData.clusters || []).slice(0, 20).map(c => ({
+        item_id: c.item_id,
+        date: resolveCapturedDate(c),
+        entities: (c.legacy_15_fields || {}).core_entities || [],
+        title: c.title
+      }));
+
       const prompt = [
-        `你是顶尖半导体与存储产业首席情报核验官。用户刚听到一段线下口语传闻，请你完成【独立事件拆分 + 适度中性化书面标题改写 + Google Search 实时联网核查勘误 + 公私敏感信息物理分流 + 既有传闻查重】。`,
+        `你是顶尖半导体与存储产业首席情报核验官。用户刚粘贴了一段线下口语传闻或外部媒体/券商快讯，请你完成【独立事件拆分 + 跨『01晨会精读』与『03求证雷达』双库查重 + 适度中性化书面标题改写 + Google Search 实时联网核查勘误 + 公私敏感信息物理分流】。`,
         ``,
         `=== 当前北京时间 ===`,
         `${getTodayUtc8Str()}`,
         ``,
-        `=== 当前『03 求证雷达』已在追踪的活跃传闻列表（用于查重归并判断） ===`,
+        `=== 库内『01 晨会精读』已抓取收录的近期正式新闻列表（用于跨库防重比对） ===`,
+        JSON.stringify(recentClustersBrief),
+        ``,
+        `=== 库内『03 求证雷达』已在追踪的活跃传闻列表（用于传闻归并比对） ===`,
         JSON.stringify(activeRumorsBrief),
         ``,
-        `=== 用户输入的原始口语内容 ===`,
+        `=== 用户输入的原始内容 ===`,
         rawText,
         ``,
         `=== 严格执行准则 ===`,
-        `1. 【多事件独立拆分】：若口语中包含多件互不隶属的事（例如先讲A产线收购，又讲“另外B公司在做融资”），必须拆分为多个独立条目；但同一件事的多句细节补充（如金额、各方出资比例、推测背景、排他条款）必须归并在同一条目内，切勿拆碎。`,
-        `2. 【适度中性化公开书面标题 public_claim】：将口语转化为严谨书面语作为求证雷达标题（如“产业传闻：…”）。保留核心公司、融资金额/比例、产线节点等可求证要素；但必须剥离第一人称与口水词，且对讲述人主观猜测的敏感巨头点名（例如“当然，深圳应该是华为吧”）或敏感地域排斥细节（例如“明确要求不能含安徽相关资本”），在 public_claim 中必须改写为客观适度中性化表述（例如写为“深圳相关产业资本”、“且传闻对特定地域关联资本设有排他限制”），绝不可在公开标题中直接裸奔敏感点名猜测！`,
-        `3. 【敏感要素与原话归入 private_sensitive_note】：将该条对应的原始口语原句，以及被剥离的主观猜测/敏感排他细节完整提取出来，供本机私密保存。`,
-        `4. 【Google Search 实时联网核查勘误】：针对拆分出的每一条，立即使用 Google Search 检索涉事公司、厂区归属、历史并购接盘方、工商股权与官方报道！特别甄别半导体行业极易发生的“同城/同类项目张冠李戴”（例如：比亚迪2022年底15.9亿接盘的是双流区原成都紫光存储基地，而高新西区原成都格芯厂房由华虹集团接手，成都高真CHJS因涉案停摆清算）。`,
-        `   - 若公开事实显示该口语大概率系历史旧案混淆或与确凿记录相悖：initial_status 设为 "DISPUTED"，web_check_direction 设为 "CONTRADICT"，并在 web_check_summary 中清晰对比各方真实归属、时间与金额（达到 Google AI Overview 深度辨析水准）；`,
-        `   - 若搜到部分公开侧面线索与传闻方向吻合但尚无官宣：initial_status 设为 "CORROBORATING"，web_check_direction 设为 "CORROBORATE"；`,
-        `   - 若属全新未公开动向（暂无证实或反证报道）：initial_status 设为 "UNVERIFIED"，web_check_direction 设为 "NEUTRAL_BASELINE"，并在 web_check_summary 中简述涉事主体当前已核实的工商/产线基线状态。`,
-        `5. 【既有传闻查重】：对照活跃传闻列表，若某条口语明显是某条已有传闻的后续补充细节，填入其 rumor_id 到 matched_existing_rumor_id（否则留空字符串 ""）。`,
-        `6. 【严格输出纯 JSON 代码块】（不要输出任何多余前言，category 仅限 YIELD_QUAL / CAPACITY_FAB / ORDER_LTA / ARCH_ROADMAP / POLICY_MNA）：`,
+        `1. 【多事件独立拆分与同事件聚合】：若输入包含多件互不隶属的事，必须拆分为多个独立条目；若多段文字围绕同一核心事件（例如前段讲 RTX PRO 5500 订单、后段讲配套 256 卡服务器机柜与代工暂停），必须合并为 1 个条目，切勿拆碎。`,
+        `2. 【跨双库查重】：对照『01 晨会精读』列表，若该事件已被某篇正式新闻覆盖，将其 item_id 填入 matched_existing_cluster_id；对照『03 求证雷达』列表，若属既有活跃传闻重合或后续补充，将其 rumor_id 填入 matched_existing_rumor_id。`,
+        `3. 【适度中性化公开书面标题 public_claim】：转化为专业书面语。对口语中主观猜测的敏感巨头点名（如“深圳应该是华为吧”）或敏感地域排斥细节（如“明确要求不能含安徽相关资本”），必须在 public_claim 中改写为适度中性化表述（如“深圳相关产业资本”、“且传闻对特定地域关联资本设有排他限制”），把原话与敏感猜测放入 private_sensitive_note。`,
+        `4. 【Google Search 实时联网核查勘误】：针对每条立即检索涉事公司、厂区归属、历史并购接盘方与外媒原文，甄别同城/同类项目张冠李戴（如比亚迪接盘双流原成都紫光 vs 高新西区原成都格芯归华虹、成都高真停摆清算），给出 DISPUTED / CORROBORATING / UNVERIFIED 状态与详实核查摘要。`,
+        `5. 【严格输出纯 JSON 代码块】（category 仅限 YIELD_QUAL / CAPACITY_FAB / ORDER_LTA / ARCH_ROADMAP / POLICY_MNA）：`,
         '```json',
         JSON.stringify({
           items: [
             {
-              raw_segment: "切分对应的原始口语原句",
+              raw_segment: "对应的原始段落",
               public_claim: "适度中性化后的专业书面求证标题",
               private_sensitive_note: "提取出的主观猜测与未公开敏感排他细节（无则留空）",
               entities: ["核心公司标准简称"],
-              category: "POLICY_MNA",
+              category: "ORDER_LTA",
               expected_window: "2026Q4–2027H1",
               initial_status: "UNVERIFIED | CORROBORATING | DISPUTED",
               web_check_direction: "NEUTRAL_BASELINE | CORROBORATE | CONTRADICT",
-              web_check_source: "Google Search 实时联网核查（附主要媒体/机构简称）",
+              web_check_source: "Google Search 实时联网核查",
               web_check_summary: "100~220字高密度联网核查与项目辨析结论",
               web_sources: [{ title: "媒体或机构名", url: "https://..." }],
-              verify_signals: ["具体可验证的正向信号1", "正向信号2"],
+              verify_signals: ["具体正向证实信号1", "正向证实信号2"],
               falsify_signals: ["具体反向证伪红线1"],
               search_keywords: ["检索词1", "检索词2", "检索词3"],
+              matched_existing_cluster_id: "",
               matched_existing_rumor_id: ""
             }
           ]
@@ -9387,7 +9827,6 @@
             if (!resp.ok) {
               const errTxt = await resp.text();
               lastErr = new Error(`HTTP ${resp.status}: ${errTxt.slice(0, 140)}`);
-              // 若因该模型不支持 google_search tool 报 400，则自动尝试下一轮；若 401/403 Key 无效则直接抛出
               if (resp.status === 401 || resp.status === 403) throw lastErr;
               continue;
             }
@@ -9402,7 +9841,6 @@
               throw new Error('模型未返回有效拆分数组');
             }
 
-            // 提取 Google Search Grounding 真实网页引用链接
             const groundingChunks = ((cand.groundingMetadata || {}).groundingChunks || []);
             const groundedLinks = [];
             groundingChunks.forEach(ch => {
@@ -9422,7 +9860,7 @@
               const pubClaim = String(it.public_claim || '').trim() || `产业传闻：${rawSeg}`;
               const sensNote = String(it.private_sensitive_note || '').trim();
 
-              const privParts = [`【原始口述】${rawSeg}`];
+              const privParts = [`【原始输入】${rawSeg}`];
               if (sensNote) privParts.push(`【未公开敏感要素】${sensNote}`);
               if (sourceContext) privParts.push(`【信源备注】${sourceContext}`);
 
@@ -9447,7 +9885,6 @@
                 }
               }
 
-              // 合并模型输出的 web_sources 与 Grounding 元数据链接
               const itemSources = [];
               const seenU = new Set();
               (Array.isArray(it.web_sources) ? it.web_sources : []).forEach(s => {
@@ -9473,7 +9910,7 @@
 
               const fallbackMx = buildProxyMatrixObject(cat, ents, pubClaim);
 
-              return {
+              const draftObj = {
                 draft_id: `DRF-${idx + 1}`,
                 approved: true,
                 action_mode: matchedId ? 'MERGE' : 'NEW',
@@ -9495,11 +9932,32 @@
                 search_keywords: Array.isArray(it.search_keywords) && it.search_keywords.length > 0 ? it.search_keywords : fallbackMx.keywords,
                 private_note: privParts.join('\n')
               };
+
+              // 优先采纳模型返回的 matched_existing_cluster_id，同时叠加本地确定性跨库查重
+              const enriched = enrichDraftWithCrossDbRouting(draftObj, rawSeg);
+              const llmClusterId = String(it.matched_existing_cluster_id || '').trim();
+              if (!enriched.matched_cluster_id && llmClusterId) {
+                const foundC = (appData.clusters || []).find(c => c.item_id === llmClusterId);
+                if (foundC) {
+                  enriched.matched_cluster_id = foundC.item_id;
+                  enriched.matched_cluster_title = foundC.title;
+                  enriched.matched_cluster_date = resolveCapturedDate(foundC);
+                  if (enriched.matched_existing_rumor_id || !enriched.has_cliffhanger) {
+                    enriched.approved = false;
+                    enriched.dup_banner_type = enriched.matched_existing_rumor_id ? 'BOTH_COVERED' : 'CLUSTER_COVERED';
+                  } else {
+                    enriched.action_mode = 'CLIFFHANGER';
+                    enriched.public_claim = enriched.cliffhanger_claim || enriched.public_claim;
+                    enriched.dup_banner_type = 'CLUSTER_ONLY_HAS_CLIFF';
+                  }
+                }
+              }
+              return enriched;
             });
 
             return {
               drafts,
-              engineLabel: `🌐 ${modelName}${useSearchTool ? ' + Google Search 实时联网核查' : ' 智能解析'}`
+              engineLabel: `🌐 ${modelName}${useSearchTool ? ' + Google Search 实时核查 + 双库查重' : ' 智能解析 + 双库查重'}`
             };
           } catch (err) {
             lastErr = err;
@@ -9523,7 +9981,7 @@
       const rawText = rawEl ? rawEl.value.trim() : '';
       const sourceContext = ctxEl ? ctxEl.value.trim() : '';
       if (!rawText) {
-        alert('请先粘贴或输入您听到的口语传闻内容');
+        alert('请先粘贴或输入您听到的传闻或快讯内容');
         return;
       }
 
@@ -9533,21 +9991,21 @@
       try {
         if (hasRealLocalGeminiKey()) {
           const apiKey = String(safeGetItem('semi_local_api_key') || '').trim();
-          if (statusEl) statusEl.innerText = '⏳ 正在调用本机 Gemini + Google Search 拆分多事件并实时核查公开产线/工商记录（约 3–6 秒）…';
+          if (statusEl) statusEl.innerText = '⏳ 正在调用本机 Gemini + Google Search 拆分事件、跨双库查重并核查公开记录（约 3–6 秒）…';
           try {
             const res = await callGeminiOralSplitAndGround(rawText, sourceContext, apiKey);
             window._oralDraftItems = res.drafts;
             if (badgeEl) badgeEl.innerText = res.engineLabel;
-            if (statusEl) statusEl.innerText = `✓ 已智能拆分为 ${res.drafts.length} 个独立事件并完成实时联网背景勘误，请在下方核对无误后点击「同意通过」。`;
+            if (statusEl) statusEl.innerText = `✓ 已识别为 ${res.drafts.length} 个条目并完成跨『01晨会精读 + 03求证雷达』查重与联网辨析，请核对下方卡控建议。`;
           } catch (apiErr) {
             window._oralDraftItems = localSmartSplitAndCheck(rawText, sourceContext);
-            if (badgeEl) badgeEl.innerText = '📚 本地规则拆单与知识基线兜底';
-            if (statusEl) statusEl.innerText = `⚠️ Gemini 在线接口暂不可用（${String(apiErr.message || apiErr).slice(0, 75)}），已自动使用本地规则拆分为 ${window._oralDraftItems.length} 条供您核对。`;
+            if (badgeEl) badgeEl.innerText = '📚 本地双库查重与知识基线兜底';
+            if (statusEl) statusEl.innerText = `⚠️ Gemini 在线接口暂不可用（${String(apiErr.message || apiErr).slice(0, 75)}），已自动完成本地双库查重与拆单（共 ${window._oralDraftItems.length} 条）。`;
           }
         } else {
           window._oralDraftItems = localSmartSplitAndCheck(rawText, sourceContext);
-          if (badgeEl) badgeEl.innerText = '📚 本地规则拆单与内置基线核查（配置上方 Key 可开启 Google 实时搜索）';
-          if (statusEl) statusEl.innerText = `✓ 已将口语拆分为 ${window._oralDraftItems.length} 个独立求证条目并完成适度脱敏与本地基线比对，请在下方预览确认。`;
+          if (badgeEl) badgeEl.innerText = '📚 本地双库查重与基线辨析（配置上方 Key 可开启 Google 实时全网搜索）';
+          if (statusEl) statusEl.innerText = `✓ 已识别为 ${window._oralDraftItems.length} 个条目并完成跨『01晨会精读 + 03求证雷达』查重与脱敏，请在下方预览确认。`;
         }
 
         renderOralPreviewCards();
@@ -9562,9 +10020,18 @@
       if (!hintEl) return;
       const all = window._oralDraftItems || [];
       const approved = all.filter(d => d.approved);
-      const newCnt = approved.filter(d => d.action_mode !== 'MERGE' || !d.matched_existing_rumor_id).length;
-      const mergeCnt = approved.length - newCnt;
-      hintEl.innerText = `人工卡控确认：已勾选 ${approved.length} / ${all.length} 条（新建独立条目 ${newCnt} 条${mergeCnt > 0 ? ` · 归并追加既有传闻 ${mergeCnt} 条` : ''}）`;
+      const skippedDup = all.filter(d => !d.approved && d.matched_cluster_id).length;
+      const clusterCnt = approved.filter(d => d.action_mode === 'PROMOTE_CLUSTER' || d.action_mode === 'DUAL_TRACK').length;
+      const newRumorCnt = approved.filter(d => ['NEW', 'CLIFFHANGER', 'DUAL_TRACK'].includes(d.action_mode)).length;
+      const mergeRumorCnt = approved.filter(d => d.action_mode === 'MERGE' && d.matched_existing_rumor_id).length;
+
+      const parts = [];
+      if (clusterCnt > 0) parts.push(`录入『01晨会精读』${clusterCnt} 条`);
+      if (newRumorCnt > 0) parts.push(`新建『03求证雷达』${newRumorCnt} 条`);
+      if (mergeRumorCnt > 0) parts.push(`归并既有传闻 ${mergeRumorCnt} 条`);
+      if (skippedDup > 0) parts.push(`自动拦截已收录重复 ${skippedDup} 条`);
+
+      hintEl.innerText = `人工卡控确认：已勾选 ${approved.length} / ${all.length} 条${parts.length ? `（${parts.join(' · ')}）` : ''}`;
     }
 
     function renderOralPreviewCards() {
@@ -9579,7 +10046,7 @@
           : (d.web_check_direction === 'CORROBORATE' ? 'is-corroborate' : '');
         const dirLabel = d.web_check_direction === 'CONTRADICT'
           ? '⚠️ 相悖/混淆勘误'
-          : (d.web_check_direction === 'CORROBORATE' ? '⚡ 侧面印证线索' : '🔎 公开背景基线');
+          : (d.web_check_direction === 'CORROBORATE' ? '⚡ 侧面印证 / 已报核实' : '🔎 公开背景基线');
 
         const catOpts = Object.entries(RUMOR_CATEGORY_META).map(([k, v]) =>
           `<option value="${k}" ${d.category === k ? 'selected' : ''}>${escapeHtml(v.label)}</option>`
@@ -9589,14 +10056,83 @@
           `<a class="grounding-source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.title || '参考信源')} ↗</a>`
         ).join('');
 
-        const mergeToggleHtml = d.matched_existing_rumor_id ? `
-          <div style="display:inline-flex;align-items:center;gap:4px;">
+        // 构建分流动作按钮组（根据是否命中 01 晨会精读 / 03 求证雷达 / 具名媒体快讯动态呈现最贴切选项）
+        let routeButtonsHtml = '';
+        if (d.matched_cluster_id) {
+          routeButtonsHtml = `
+            <div class="seg-group">
+              ${d.has_cliffhanger ? `<button type="button" class="mini-seg-btn ${d.action_mode === 'CLIFFHANGER' && d.approved ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'CLIFFHANGER')">🎯 仅剥离未决悬念进雷达</button>` : ''}
+              ${d.matched_existing_rumor_id ? `<button type="button" class="mini-seg-btn ${d.action_mode === 'MERGE' && d.approved ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'MERGE')">🔗 追加补充至 ${escapeHtml(d.matched_existing_rumor_id)}</button>` : ''}
+              <button type="button" class="mini-seg-btn ${d.action_mode === 'NEW' && d.approved ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'NEW')">📡 仍强制新建传闻</button>
+            </div>
+          `;
+        } else if (d.is_media_flash) {
+          routeButtonsHtml = `
+            <div class="seg-group">
+              ${d.has_cliffhanger ? `<button type="button" class="mini-seg-btn ${d.action_mode === 'DUAL_TRACK' ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'DUAL_TRACK')">📰+📡 双轨 (事实进01 + 悬念进03)</button>` : ''}
+              <button type="button" class="mini-seg-btn ${d.action_mode === 'PROMOTE_CLUSTER' ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'PROMOTE_CLUSTER')">📰 仅入『01晨会精读』</button>
+              <button type="button" class="mini-seg-btn ${d.action_mode === 'NEW' ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'NEW')">📡 仅入『03求证雷达』</button>
+            </div>
+          `;
+        } else if (d.matched_existing_rumor_id) {
+          routeButtonsHtml = `
             <div class="seg-group">
               <button type="button" class="mini-seg-btn ${d.action_mode === 'MERGE' ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'MERGE')" title="${escapeHtml(d.matched_existing_claim)}">🔗 归并至 ${escapeHtml(d.matched_existing_rumor_id)}</button>
               <button type="button" class="mini-seg-btn ${d.action_mode === 'NEW' ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'NEW')">➕ 仍新建独立条目</button>
             </div>
-          </div>
-        ` : `<span class="meta-tag">➕ 新建独立条目</span>`;
+          `;
+        } else {
+          routeButtonsHtml = `
+            <div class="seg-group">
+              <button type="button" class="mini-seg-btn ${d.action_mode === 'NEW' ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'NEW')">📡 新建『03求证雷达』条目</button>
+              <button type="button" class="mini-seg-btn ${d.action_mode === 'PROMOTE_CLUSTER' ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'PROMOTE_CLUSTER')">📰 转为『01晨会精读』卡片</button>
+            </div>
+          `;
+        }
+
+        let crossDbAlertHtml = '';
+        if (d.matched_cluster_id) {
+          const jumpLink = `<button type="button" class="mini-seg-btn" style="margin-left:6px;" onclick="jumpFromModalToCluster('${escapeHtml(d.matched_cluster_id)}')">查看原卡 ↗</button>`;
+          if (d.dup_banner_type === 'BOTH_COVERED') {
+            crossDbAlertHtml = `
+              <div style="font-size:12.2px;color:var(--signal);background:var(--signal-soft);padding:7px 10px;margin-bottom:9px;border-left:3px solid var(--signal);">
+                <strong>📌 跨双库查重已自动拦截：</strong>『01 晨会精读』已收录同源新闻 <strong>[${escapeHtml(d.matched_cluster_id)}]</strong>《${escapeHtml(d.matched_cluster_title)}》${jumpLink}，且『03 求证雷达』<strong>[${escapeHtml(d.matched_existing_rumor_id)}]</strong> 已在跟踪其未决悬念。已为您<strong>默认取消勾选</strong>避免重复建卡；若本次文本含有全新补充细节，可点上方按钮追加。
+              </div>
+            `;
+          } else if (d.dup_banner_type === 'CLUSTER_ONLY_HAS_CLIFF') {
+            crossDbAlertHtml = `
+              <div style="font-size:12.2px;color:var(--accent);background:var(--accent-soft);padding:7px 10px;margin-bottom:9px;border-left:3px solid var(--accent);">
+                <strong>📌 跨库查重智能剥离：</strong>『01 晨会精读』已收录该新闻主体 <strong>[${escapeHtml(d.matched_cluster_id)}]</strong>《${escapeHtml(d.matched_cluster_title)}》${jumpLink}。系统已自动剥离已知报道内容，<strong>仅提取其中尚未落地的政策/交付未决悬念</strong>建立求证追踪并关联原卡！
+              </div>
+            `;
+          } else {
+            crossDbAlertHtml = `
+              <div style="font-size:12.2px;color:var(--signal);background:var(--signal-soft);padding:7px 10px;margin-bottom:9px;border-left:3px solid var(--signal);">
+                <strong>📌 跨库查重已自动拦截：</strong>『01 晨会精读』已完整收录同源新闻 <strong>[${escapeHtml(d.matched_cluster_id)}]</strong>《${escapeHtml(d.matched_cluster_title)}》${jumpLink}，已默认取消勾选避免重复入库。
+              </div>
+            `;
+          }
+        } else if (d.is_media_flash) {
+          crossDbAlertHtml = `
+            <div style="font-size:12.2px;color:var(--ok);background:var(--ok-soft);padding:6px 10px;margin-bottom:9px;border-left:3px solid var(--ok);">
+              <strong>📰 识别为库内尚未收录的具名快讯（来源：${escapeHtml(d.cited_source)}）：</strong>${d.action_mode === 'DUAL_TRACK' ? '已默认启用「双轨入库」——将已报道事实结构化转入『01 晨会精读』，同时把暂停/待批未决悬念挂入『03 求证雷达』持续盯防！' : '可一键结构化转入『01 晨会精读』正式情报库。'}
+            </div>
+          `;
+        } else if (d.matched_existing_rumor_id && d.action_mode === 'MERGE') {
+          crossDbAlertHtml = `
+            <div style="font-size:12px;color:var(--accent);background:var(--accent-soft);padding:5px 9px;margin-bottom:8px;border-left:2px solid var(--accent);">
+              <strong>智能查重命中既有传闻：</strong>${escapeHtml(d.matched_existing_claim)}（将把本次新线索追加到该条目轨迹下，私密原话同步追加至本机备忘）
+            </div>
+          `;
+        }
+
+        const titleLabel = d.action_mode === 'PROMOTE_CLUSTER'
+          ? '📰 『01 晨会精读』正式情报卡标题（自动拆分已报道事实与规划指引）*'
+          : (d.action_mode === 'DUAL_TRACK'
+              ? '📡 悬念追踪标题（同时将以《' + escapeHtml(d.cluster_title) + '》生成『01 晨会精读』事实卡）*'
+              : '☁️ 求证雷达公开书面标题（已适度脱敏，可直接微调文字）*');
+
+        const activeTextVal = d.action_mode === 'PROMOTE_CLUSTER' ? d.cluster_title : d.public_claim;
 
         return `
           <article class="oral-preview-card ${d.approved ? '' : 'is-unchecked'}" id="oral-draft-card-${idx}">
@@ -9606,31 +10142,27 @@
                   <input type="checkbox" ${d.approved ? 'checked' : ''} onchange="toggleOralDraftApprove(${idx}, this.checked)" />
                   <span>同意通过 #${pad2(idx + 1)}</span>
                 </label>
-                ${mergeToggleHtml}
+                ${routeButtonsHtml}
                 <select class="field-input" style="width:auto;height:24px;padding:0 6px;font-size:11.5px;" onchange="updateOralDraftField(${idx}, 'initial_status', this.value)">
                   <option value="UNVERIFIED" ${d.initial_status === 'UNVERIFIED' ? 'selected' : ''}>◌ 待求证追踪中</option>
                   <option value="CORROBORATING" ${d.initial_status === 'CORROBORATING' ? 'selected' : ''}>⚡ 侧面印证·待拍板</option>
                   <option value="DISPUTED" ${d.initial_status === 'DISPUTED' ? 'selected' : ''}>⚠️ 疑似相悖·待拍板</option>
                 </select>
               </div>
-              <span class="meta-tag ${stMeta.tagCls}">${stMeta.badge}</span>
+              <span class="meta-tag ${stMeta.tagCls}">${d.approved ? stMeta.badge : '⏸ 已默认跳过防重'}</span>
             </div>
 
-            ${d.matched_existing_rumor_id && d.action_mode === 'MERGE' ? `
-              <div style="font-size:12px;color:var(--accent);background:var(--accent-soft);padding:5px 9px;margin-bottom:8px;border-left:2px solid var(--accent);">
-                <strong>智能查重命中既有传闻：</strong>${escapeHtml(d.matched_existing_claim)}（将把本次新线索追加到该条目轨迹下，私密原话同步追加至本机备忘）
-              </div>
-            ` : ''}
+            ${crossDbAlertHtml}
 
             <div style="margin-bottom:8px;">
-              <label class="form-label" style="margin-bottom:3px;color:var(--accent);">☁️ 求证雷达公开书面标题（已适度脱敏，可直接微调文字）*</label>
+              <label class="form-label" style="margin-bottom:3px;color:var(--accent);">${titleLabel}</label>
               <textarea
                 id="oral-claim-${idx}"
                 class="code-textarea"
                 rows="2"
                 style="font-family:var(--font-sans);font-size:13.8px;font-weight:600;line-height:1.48;"
-                oninput="updateOralDraftField(${idx}, 'public_claim', this.value)"
-              >${escapeHtml(d.public_claim)}</textarea>
+                oninput="updateOralDraftField(${idx}, '${d.action_mode === 'PROMOTE_CLUSTER' ? 'cluster_title' : 'public_claim'}', this.value)"
+              >${escapeHtml(activeTextVal)}</textarea>
             </div>
 
             <div class="form-grid-2" style="margin-bottom:8px;">
@@ -9651,7 +10183,7 @@
             <div class="web-grounding-box ${boxCls}">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px;">
                 <span class="mono" style="font-size:11px;font-weight:700;color:var(--ink);">
-                  ${dirLabel} · [${escapeHtml(d.web_check_source)}] · 入库后直接挂载于该条目下方『持续求证轨迹』
+                  ${dirLabel} · [${escapeHtml(d.web_check_source)}] · 入库后直接挂载于条目下方『持续求证轨迹』
                 </span>
                 <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
                   <input type="checkbox" ${d.include_web_check ? 'checked' : ''} onchange="updateOralDraftField(${idx}, 'include_web_check', this.checked)" />
@@ -9688,7 +10220,7 @@
 
             <div class="private-memo-box" style="margin-top:6px;">
               <div class="section-kicker" style="margin-bottom:4px;">
-                <span style="color:var(--ink);">🔒 本机私密信源备忘（已自动存入原始口述与未公开敏感要素 · 绝不上传 GitHub）</span>
+                <span style="color:var(--ink);">🔒 本机私密信源备忘（已自动存入原始输入与未公开敏感要素 · 绝不上传 GitHub）</span>
                 <span>LOCAL ONLY</span>
               </div>
               <textarea
@@ -9712,13 +10244,19 @@
       item.approved = Boolean(checked);
       const card = document.getElementById('oral-draft-card-' + idx);
       if (card) card.classList.toggle('is-unchecked', !item.approved);
-      updateOralCommitSummaryHint();
+      renderOralPreviewCards();
     }
 
     function setOralDraftActionMode(idx, mode) {
       const item = (window._oralDraftItems || [])[idx];
       if (!item) return;
-      item.action_mode = (mode === 'MERGE' && item.matched_existing_rumor_id) ? 'MERGE' : 'NEW';
+      item.approved = true;
+      item.action_mode = mode;
+      if ((mode === 'CLIFFHANGER' || mode === 'DUAL_TRACK') && item.cliffhanger_claim) {
+        item.public_claim = item.cliffhanger_claim;
+      } else if (mode === 'NEW' && item.base_public_claim) {
+        item.public_claim = item.base_public_claim;
+      }
       renderOralPreviewCards();
     }
 
@@ -9744,27 +10282,165 @@
       }
     }
 
+    function buildPromotedClusterFromDraft(d, todayStr, seqIdx) {
+      const dimLabels = {
+        SUPPLY: '存储原厂供给与商业基本面',
+        BASEDIE: '逻辑底座与先进封测',
+        TECH: '前沿存储器件与系统架构',
+        DEMAND: '算力与终端需求传导',
+        EQUIP: '核心设备与材料交付验证',
+        HR: '关键人事与组织治理',
+        POLICY: '标准演进与贸易价格合规'
+      };
+      const dim = dimLabels[d.cluster_dimension] ? d.cluster_dimension : 'DEMAND';
+      const ents = (d.entities && d.entities.length > 0) ? d.entities : ['半导体产业链'];
+      const cid = `INTEL-${todayStr.replace(/-/g, '')}-USR-${pad2(seqIdx)}`;
+      const stId = findMatchingStorylineId(ents) || `STORY-${todayStr.replace(/-/g, '')}-USR-${pad2(seqIdx)}`;
+      const srcUrl = (d.web_check_sources && d.web_check_sources[0] && d.web_check_sources[0].url) || '';
+
+      return {
+        item_id: cid,
+        storyline_cluster_id: stId,
+        storyline_title: (d.cluster_title || d.public_claim).slice(0, 28),
+        captured_date: todayStr,
+        captured_at_utc8: `${todayStr} 20:00`,
+        batch: '20:00',
+        dimension: dim,
+        dimension_label: dimLabels[dim],
+        lifecycle_stage: d.has_cliffhanger ? 'VERIFYING' : 'VERIFIED',
+        lifecycle_label: `快讯导入核录 · ${d.cited_source || '媒体报道'}`,
+        confidence_grade: 'A',
+        need_deep_research: Boolean(d.has_cliffhanger),
+        title: String(d.cluster_title || d.public_claim).trim(),
+        chief_insight: d.web_check_summary && !d.web_check_summary.startsWith('当前公开库暂未')
+          ? d.web_check_summary
+          : `${d.cited_source || '权威渠道'}披露关键产业边际变化，已将客观报道事实与远期产能/销售额规划严格拆分归档。`,
+        verified_facts: d.cluster_verified_facts && d.cluster_verified_facts.length > 0 ? d.cluster_verified_facts : [d.public_claim],
+        planned_guidance: d.cluster_planned_guidance && d.cluster_planned_guidance.length > 0 ? d.cluster_planned_guidance : ['后续实际出货、排产与政策审批节奏待进一步跟踪确认。'],
+        delta_vs_baseline: {
+          previous_baseline: '库内既有跟踪基线尚未收录该笔最新快讯披露参数。',
+          what_changed: `${todayStr} 经统一录入工作台核录补充该条具名媒体快讯。`,
+          guardrail_redline: '【铁律红线】严格区分外媒引述的客户订购意向/规划产量与原厂法定财报确认收入，未决审批悬念已同步分流盯防。'
+        },
+        discrepancy_matrix: [],
+        deep_research_ticket: d.has_cliffhanger ? {
+          ticket_id: `DR-${todayStr.replace(/-/g, '')}-U${seqIdx}`,
+          core_question: d.cliffhanger_claim || d.public_claim,
+          checklist: d.verify_signals || ['跟踪后续官方公告与供应链实单兑现'],
+          next_review_window: d.expected_window || '持续追踪'
+        } : null,
+        lifecycle_timeline: [
+          { stage: '快讯披露', date: todayStr, event: String(d.cluster_title || d.public_claim).trim() }
+        ],
+        cross_domain_links: [],
+        document_vault: {
+          should_download: false,
+          doc_type: 'HTML_WEB_PAGE',
+          file_size_kb: 32,
+          page_anchor: '',
+          saved_filename: '',
+          download_url: srcUrl,
+          filter_reason: '已按完备性规则保留原始报道来源索引。'
+        },
+        published_time: {
+          utc8_str: todayStr,
+          local_str: `${todayStr} UTC+8`,
+          source_timezone: 'UTC+8',
+          is_beijing_native: true,
+          subtitle_display: `${todayStr} 北京时间`
+        },
+        legacy_15_fields: {
+          subcategory: dimLabels[dim],
+          info_form: '具名媒体快讯补录',
+          info_type: '产业动态与供需传导',
+          core_entities: ents.slice(0, 3),
+          related_parties: ents.slice(3).length > 0 ? ents.slice(3) : ['无'],
+          disclosure_date: todayStr,
+          occurrence_time: todayStr,
+          source: d.cited_source || '行业快讯',
+          source_attribute: '具名报道核录',
+          url: srcUrl,
+          quote_spec: (d.search_keywords || []).join(' / '),
+          future_milestones: d.expected_window || '持续追踪',
+          confidence_level: '中高',
+          confidence_basis: `基于 ${d.cited_source || '外部快讯'} 报道结构化拆解入库`
+        }
+      };
+    }
+
+    async function syncDashboardDataToGithub() {
+      const pat = safeGetItem('semi_github_pat') || '';
+      if (!pat) return false;
+      try {
+        const apiUrl = 'https://api.github.com/repos/mrenduring-TSC/semi-intel-hub/contents/data/dashboard_data.json';
+        const headers = {
+          'Accept': 'application/vnd.github+json',
+          'Authorization': `Bearer ${pat}`
+        };
+        let sha = undefined;
+        const getRes = await fetch(apiUrl + '?ref=main&t=' + Date.now(), { headers, cache: 'no-store' });
+        if (getRes.ok) {
+          const metaJson = await getRes.json();
+          sha = metaJson.sha;
+        }
+        const cleanDashStr = JSON.stringify(appData, null, 2) + '\n';
+        const putBody = {
+          message: `chore(intel): add promoted media cluster via unified intake [${getTodayUtc8Str()}]`,
+          content: encodeUtf8ToBase64(cleanDashStr),
+          branch: 'main'
+        };
+        if (sha) putBody.sha = sha;
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify(putBody)
+        });
+        return putRes.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
     async function commitApprovedOralDrafts(syncCloud) {
-      const approvedList = (window._oralDraftItems || []).filter(d => d.approved && String(d.public_claim || '').trim());
+      const approvedList = (window._oralDraftItems || []).filter(d => d.approved);
       if (approvedList.length === 0) {
-        alert('请至少勾选一条「同意通过」且标题非空的传闻条目');
+        alert('当前没有已勾选「同意通过」的条目（若为跨库查重自动跳过的已收录新闻，无需重复入库，直接关闭弹窗或点击查看原卡即可）');
         return;
       }
 
       const todayStr = getTodayUtc8Str();
       const nowHm = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(11, 16);
-      const affectedIds = [];
-      let createdCnt = 0;
-      let mergedCnt = 0;
+      const affectedRumorIds = [];
+      const createdClusterIds = [];
+      let createdRumorCnt = 0;
+      let mergedRumorCnt = 0;
+      let promotedClusterCnt = 0;
 
-      // 逆序插入新建项，使 #01 在求证雷达排在最上方
+      const customClustersSaved = JSON.parse(safeGetItem('semi_plan_b_custom_clusters') || '[]');
+
       const ordered = approvedList.slice().reverse();
       ordered.forEach((d, revIdx) => {
-        const isMerge = (d.action_mode === 'MERGE' && d.matched_existing_rumor_id);
+        const mode = d.action_mode || 'NEW';
+        let linkedClusterIdForRumor = d.matched_cluster_id || '';
+
+        // 1. 若选择「仅入 01 晨会精读」或「双轨入库」，先生成并写入正式情报簇
+        if (mode === 'PROMOTE_CLUSTER' || mode === 'DUAL_TRACK') {
+          const newCluster = buildPromotedClusterFromDraft(d, todayStr, promotedClusterCnt + 1);
+          appData.clusters.unshift(newCluster);
+          customClustersSaved.unshift(newCluster);
+          linkedClusterIdForRumor = newCluster.item_id;
+          createdClusterIds.push(newCluster.item_id);
+          promotedClusterCnt++;
+          if (mode === 'PROMOTE_CLUSTER') {
+            return;
+          }
+        }
+
+        // 2. 处理『03 求证雷达』归并或新建（含 CLIFFHANGER 与 DUAL_TRACK 的后半程悬念单）
+        const isMerge = (mode === 'MERGE' && d.matched_existing_rumor_id);
         const existingTarget = isMerge ? (rumorsData || []).find(r => r.rumor_id === d.matched_existing_rumor_id) : null;
 
         if (existingTarget) {
-          // 追加至既有传闻轨迹 + 追加本机私密原话
           existingTarget.evidence_trail = existingTarget.evidence_trail || [];
           const appendSummary = d.include_web_check && String(d.web_check_summary || '').trim()
             ? `【后续口风补充】${d.public_claim} ｜ 核查：${d.web_check_summary.trim()}`
@@ -9774,7 +10450,7 @@
             direction: d.web_check_direction || 'CORROBORATE',
             source: d.web_check_source || '口语补充与联网核查',
             url: (d.web_check_sources && d.web_check_sources[0] && d.web_check_sources[0].url) || '',
-            linked_item_id: '',
+            linked_item_id: linkedClusterIdForRumor,
             summary: appendSummary
           };
           if (Array.isArray(d.web_check_sources) && d.web_check_sources.length > 0) {
@@ -9794,10 +10470,9 @@
               : newPrivChunk;
             setPrivateRumorNote(existingTarget.rumor_id, combinedPriv);
           }
-          affectedIds.push(existingTarget.rumor_id);
-          mergedCnt++;
+          affectedRumorIds.push(existingTarget.rumor_id);
+          mergedRumorCnt++;
         } else {
-          // 新建独立求证雷达条目
           const suffix = String((Date.now() + revIdx * 7) % 10000).padStart(4, '0');
           const rid = `RMR-${todayStr.replace(/-/g, '')}-${suffix}`;
           const ents = (d.entities && d.entities.length > 0) ? d.entities : ['半导体产业链'];
@@ -9808,10 +10483,10 @@
           if (d.include_web_check && String(d.web_check_summary || '').trim()) {
             const initEv = {
               date: todayStr,
-              direction: d.web_check_direction || 'NEUTRAL_BASELINE',
-              source: d.web_check_source || '入库初筛核查',
+              direction: linkedClusterIdForRumor ? 'CORROBORATE' : (d.web_check_direction || 'NEUTRAL_BASELINE'),
+              source: linkedClusterIdForRumor ? `关联『01晨会精读』${linkedClusterIdForRumor}` : (d.web_check_source || '入库初筛核查'),
               url: (d.web_check_sources && d.web_check_sources[0] && d.web_check_sources[0].url) || '',
-              linked_item_id: '',
+              linked_item_id: linkedClusterIdForRumor,
               summary: d.web_check_summary.trim()
             };
             if (Array.isArray(d.web_check_sources) && d.web_check_sources.length > 0) {
@@ -9824,7 +10499,7 @@
             rumor_id: rid,
             created_at_utc8: `${todayStr} ${nowHm}`,
             updated_at_utc8: `${todayStr} ${nowHm}`,
-            status: d.initial_status || 'UNVERIFIED',
+            status: linkedClusterIdForRumor ? 'CORROBORATING' : (d.initial_status || 'UNVERIFIED'),
             category: catKey,
             category_label: catMeta.label,
             entities: ents,
@@ -9846,30 +10521,49 @@
           }
 
           rumorsData.unshift(cleanPub);
-          affectedIds.push(rid);
-          createdCnt++;
+          affectedRumorIds.push(rid);
+          createdRumorCnt++;
         }
       });
 
-      persistLocalRumorsOverlay(true);
+      if (promotedClusterCnt > 0) {
+        safeSetItem('semi_plan_b_custom_clusters', JSON.stringify(customClustersSaved));
+        appData.meta.current_date = todayStr;
+        updateEngineHeaderUI();
+        renderExecBriefStrip();
+      }
+      if (createdRumorCnt > 0 || mergedRumorCnt > 0) {
+        persistLocalRumorsOverlay(true);
+      }
+
       clearOralIntakeAll();
       closeModal('modalRumorEntry');
 
-      window._highlightedRumorSet = new Set(affectedIds);
-      highlightedRumorId = affectedIds[affectedIds.length - 1] || '';
-      warRoomSubTab = 'COMBINED';
-      rumorStatusFilter = 'ALL';
-      switchLayout('LAYOUT_DEEPDIVE');
+      if (affectedRumorIds.length > 0) {
+        window._highlightedRumorSet = new Set(affectedRumorIds);
+        highlightedRumorId = affectedRumorIds[affectedRumorIds.length - 1] || '';
+        warRoomSubTab = 'COMBINED';
+        rumorStatusFilter = 'ALL';
+        switchLayout('LAYOUT_DEEPDIVE');
+      } else if (createdClusterIds.length > 0) {
+        currentDatePreset = 'TODAY';
+        selectCluster(createdClusterIds[createdClusterIds.length - 1]);
+      }
 
       if (syncCloud) {
         const pat = safeGetItem('semi_github_pat') || '';
         if (pat) {
-          await syncRumorsToGithub();
+          if (createdRumorCnt > 0 || mergedRumorCnt > 0) await syncRumorsToGithub();
+          if (promotedClusterCnt > 0) await syncDashboardDataToGithub();
         } else {
-          showToast(`✓ 已入库（新建 ${createdCnt} 条${mergedCnt ? ` / 归并 ${mergedCnt} 条` : ''}）；如需同步上云请在 ◐ 控制台配置一次 GitHub Token`);
+          showToast(`✓ 已入库（晨会精读 +${promotedClusterCnt} / 求证雷达 +${createdRumorCnt}）；如需上云请在 ◐ 控制台填一次 GitHub Token`);
         }
       } else {
-        showToast(`✓ 已通过人工卡控入库（新建 ${createdCnt} 条${mergedCnt ? ` · 归并 ${mergedCnt} 条` : ''}，原始口语已锁死本机）`);
+        const summaryBits = [];
+        if (promotedClusterCnt > 0) summaryBits.push(`晨会精读 +${promotedClusterCnt} 条`);
+        if (createdRumorCnt > 0) summaryBits.push(`求证雷达新建 ${createdRumorCnt} 条`);
+        if (mergedRumorCnt > 0) summaryBits.push(`归并 ${mergedRumorCnt} 条`);
+        showToast(`✓ 已通过卡控分流入库（${summaryBits.join(' · ')}，原始输入已锁死本机）`);
       }
     }
 

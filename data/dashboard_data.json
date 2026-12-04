@@ -28,8 +28,8 @@
       "retro_woken_baselines": 2,
       "rumors_updated_count": 0,
       "quant_updated_count": 3,
-      "added_clusters_count": 6,
-      "note": "2026-12-04 08:00 早盘巡检完成：新增核验入库 6 条情报簇（S级 2 条 / A级 4 条），唤醒基线 13/21 项，更新定量序列 3 项"
+      "added_clusters_count": 7,
+      "note": "2026-12-04 巡检与快讯补录完成：今日新增核验入库 7 条情报簇（含 RTX PRO 5500 84GB GDDR7 千万颗意向订单与 256卡机柜暂停核验），活跃求证传闻 4 条"
     },
     "executive_brief": {
       "generated_for": "2026-12-04 08:00 (UTC+8)",
@@ -66,9 +66,9 @@
       ]
     },
     "rumor_stats": {
-      "total": 4,
-      "active": 3,
-      "pending_verdict": 2,
+      "total": 5,
+      "active": 4,
+      "pending_verdict": 3,
       "verified": 0,
       "falsified": 1
     },
@@ -198,6 +198,125 @@
         "future_milestones": "2026-12-21 物理在途交付死线、2026-12-31 台湾代工白名单过渡截止及 NDAA 两院终表决",
         "confidence_level": "高",
         "confidence_basis": "BIS 联邦公报 91 FR 74970 及 12-01 FAQ 原文交叉核实，叠加彭博具名国会程序报道（S级）"
+      }
+    },
+    {
+      "item_id": "INTEL-20261204-AM-007",
+      "storyline_cluster_id": "STORY-2026-GDDR7-CHINA-AI",
+      "storyline_title": "中国云厂合规工作站 GPU 集群替代、256卡混插机柜与 GDDR7 存力传导",
+      "captured_date": "2026-12-04",
+      "captured_at_utc8": "2026-12-04 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-03",
+        "local_str": "2026-12-03 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-03 北京时间（当地时间 2026-12-03 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "外媒曝千万颗意向订单 · 256卡机柜暂停待批",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "The Information 曝字节等中国企业订购逾 1,000 万颗 NVIDIA RTX PRO 5500（单卡 84GB GDDR7）；比亚迪等筹备的 256 卡混插机柜暂停待中美政策指引",
+      "chief_insight": "美国封堵先进 AI 芯片与海外算力租赁后，中国头部云厂转向大规模串联搭载 84GB ECC GDDR7（非 HBM）的合规工作站显卡训练中小模型，意外开辟出百 PB 级高密度 GDDR7 增量需求池；但受制于 NVIDIA 未来 1–2 年仅 600 万颗规划产量、256 卡专用混插机柜急停及中美双向审批变数，实际存力拉动取决于最终配额兑现率。",
+      "verified_facts": [
+        "据《The Information》当地时间 2026-12-02/03 援引知情人士及两名 NVIDIA 员工披露：受美方严控先进 AI 芯片出口及封堵海外云租赁影响，字节跳动、阿里巴巴、腾讯等中国科技企业测试确认大规模串联工作站显卡可预训练较小规模 AI 模型，已向 NVIDIA 下达逾 1,000 万颗 `RTX PRO 5500` 订购意向（原文锚点：\"Chinese companies including ByteDance... ordered more than 10 million of the RTX Pro 5500\"；原文时间：2026-12-03 EST）。",
+        "核心存力规格核实：NVIDIA 于 2026 年 9 月发布的 Blackwell 架构工作站显卡 `RTX PRO 5500`（GB202 核心）单卡搭载 `84GB ECC GDDR7` 显存（显存带宽 `1,398 GB/s`，功耗最高 `600W`，支持液冷与双 42GB MIG 切分），因采用通用图形显存 GDDR7 而非受严控的 HBM，符合现行美国出口规则；按单卡 84GB 折算，每实际交付 100 万颗即对应 `84 PB` 高密度 GDDR7 显存消耗。",
+        "专用机柜筹备与暂停：NVIDIA 此前研发可容纳 `256 颗 RTX PRO 5500` 的专用 AI 服务器机柜（含芯片整柜售价约 `600 万美元`，支持 NVIDIA GPU 与国产自研 AI 芯片在同一系统内混插协同运行），包括比亚迪 (BYD) 在内的至少四家服务器制造商参与生产筹备并已试制数十套客户测试样机；但近期 NVIDIA 已正式通知部分供应商暂停该项目，等待中美两国政府进一步政策指引。",
+        "国产替代分流对冲：据路透社 12-03 报道，腾讯拟将原定至少 300 亿元人民币用于采购/租用 NVIDIA 芯片的预算中最高一半转向本土供应商（并拟追加投资燧原科技），阿里自研芯片训练 Qwen、DeepSeek 联合华为预训练下一代模型同步推进；NVIDIA 发言人回应强调国家安全优先与合规销售，未正面确认具体订单与机柜细节。"
+      ],
+      "planned_guidance": [
+        "两名 NVIDIA 员工透露，公司未来 1–2 年对 `RTX PRO 5500` 的规划总产量约为 `600 万颗`（显著低于逾 1,000 万颗客户订购量）；业界高管预估单卡售价约 `1.1 万美元`（国内渠道报价约 8.5–9 万元人民币），600 万颗规划产量对应潜在销售额约 `660 亿美元`，最快或于 2026 年底前向中国客户启动首批出货（256 卡专用机柜原定 2027 年中规模出货，现已暂停）。",
+        "报道指中国工信等部门数月前曾向大型科技企业收集采购计划，考虑国内算力紧缺或批准部分采购，但尚未公布具体获批配额。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "9月底至10月下旬外媒曾报道字节等考虑采购百万至 300 万颗级 RTX PRO 5500（当时传供应满足率仅 5%–10%），尚未披露 256 卡国产混插专用机柜方案、比亚迪代工参与及近期暂停指令。",
+        "what_changed": "11-19 BIS 封堵海外远程算力租赁后，陆企订购意向激增至逾 1,000 万颗，同时首次曝光 NVIDIA 1–2 年 600 万颗（约 660 亿美元）排产规划及联合比亚迪等筹备的 256 卡机柜因等待中美政策指引而暂停。",
+        "guardrail_redline": "【铁律红线】1. 严禁将“逾 1,000 万颗订购意向”直接折算为已锁定 GDDR7 晶圆消耗（NVIDIA 1–2 年规划产量上限仅约 600 万颗，且此前彭博曾指初期 4 个月实际分货或仅占订单约 1%）；2. 660 亿美元对应“600 万颗规划产量 × 1.1 万美元单价”，部分二手快讯将其误写为 1,000 万颗订单金额，须严格区分；3. 256 卡专用机柜已处于暂停状态。"
+      },
+      "discrepancy_matrix": [
+        {
+          "metric": "660 亿美元金额对应的芯片数量分母",
+          "source_a": "《The Information》/ 中央日报核实口径：600 万颗（1–2年规划产量）× 1.1 万美元/颗 = 约 660 亿美元",
+          "source_b": "部分快讯摘要混写口径：将逾 1,000 万颗订购量直接表述为价值约 660 亿美元",
+          "ruling": "以《The Information》原报道算式为准：1.1 万美元单价下 600 万颗规划产量对应 660 亿美元（1,000 万颗意向订单名义总额超 1,100 亿美元）"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261204-03",
+        "core_question": "RTX PRO 5500 单卡 84GB GDDR7 采用 24Gb 还是 32Gb 颗粒配置，以及三星、SK 海力士、美光在 2027H1 针对该工作站卡排产分配的 GDDR7 晶圆增量？",
+        "checklist": [
+          "拆解核对 RTX PRO 5500 (GB202, 512-bit/384-bit ECC) 84GB GDDR7 具体颗粒颗数与单颗容量 (24Gb vs 32Gb) 及主供原厂份额",
+          "跟踪年底首批对华实际交付量及中美监管部门对 256 卡混插机柜的合规裁定"
+        ],
+        "next_review_window": "2026-12-20 至 2027-01-31"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "发布",
+          "date": "2026-09-09",
+          "event": "NVIDIA 发布工作站显卡 RTX PRO 5500，搭载 84GB ECC GDDR7"
+        },
+        {
+          "stage": "早期询单",
+          "date": "2026-10-21",
+          "event": "路透曝字节/阿里/腾讯初步询单逾 300 万颗，预计初期仅获 5%–10% 供货"
+        },
+        {
+          "stage": "租赁封堵",
+          "date": "2026-11-19",
+          "event": "BIS 91 FR 74970 新规封堵中国企业海外数据中心远程算力租赁路径"
+        },
+        {
+          "stage": "爆单与机柜急停",
+          "date": "2026-12-03",
+          "event": "The Information 曝订购量破 1,000 万颗（规划产 600 万颗），比亚迪等参与的 256 卡机柜暂停待批"
+        }
+      ],
+      "cross_domain_links": [
+        {
+          "target_id": "INTEL-20261204-AM-001",
+          "target_title": "美参院放行三项涉华芯片法案捆绑 NDAA；BIS 远程接入新规排除硬件宽限期",
+          "relation": "直接诱因：BIS 封死海外云算力租赁通道，迫使国内云大厂抢订合规 GDDR7 工作站显卡自建训练集群"
+        }
+      ],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.koreajoongangdaily.com/business/chinese-ai-firms-build-makeshift-clusters-from-nvidia-desktop-chips/13004590",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "合规 AI 工作站 GPU / GDDR7 显存需求传导",
+        "info_form": "权威外媒深度调查报道",
+        "info_type": "算力替代采购、服务器代工与存储增量",
+        "core_entities": [
+          "NVIDIA",
+          "字节跳动",
+          "比亚迪"
+        ],
+        "related_parties": [
+          "阿里巴巴",
+          "腾讯",
+          "三星电子",
+          "SK海力士",
+          "美光"
+        ],
+        "disclosure_date": "2026-12-03",
+        "occurrence_time": "2026-12-02 至 2026-12-03",
+        "source": "The Information (引述自中时新闻网 / Korea JoongAng Daily / 首尔经济)",
+        "source_attribute": "具名权威科技外媒报道",
+        "url": "https://www.koreajoongangdaily.com/business/chinese-ai-firms-build-makeshift-clusters-from-nvidia-desktop-chips/13004590",
+        "quote_spec": "单卡 84GB ECC GDDR7 / 订购 >1,000 万颗 vs 1-2年规划产 600 万颗 (~$1.1万/颗, ~$660亿) / 256卡机柜 ~$600万",
+        "future_milestones": "2026年底首批对华实际出货兑现率、中美对 256 卡混插机柜政策指引",
+        "confidence_level": "中高",
+        "confidence_basis": "《The Information》引述多名知情人士与两名 NVIDIA 员工交叉披露，但属未官宣商业机密且含政策变数（A级）"
       }
     },
     {
