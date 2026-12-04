@@ -9179,7 +9179,53 @@
       openModal('modalRumorEntry');
     }
 
-    // 跨库查重引擎 1：扫描『01 晨会精读』已入库正式新闻簇（防止已抓取新闻重复录入传闻池）
+    // 通用与词表无关的文本归一化指纹 + 字符二元组 (Bigram Dice & Containment) 相似度计算器
+    function normalizeTextForDedup(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/【原始输入】|【原始口述】|【未公开敏感要素】[\s\S]*$|【信源备注】[\s\S]*$/g, '')
+        .replace(/^(?:产业传闻|供应链传闻|已报道快讯未决悬念追踪)[：:\s]*/g, '')
+        .replace(/[^\w\u4e00-\u9fa5]+/g, '');
+    }
+
+    function computeUniversalTextSimilarity(strA, strB) {
+      const a = normalizeTextForDedup(strA);
+      const b = normalizeTextForDedup(strB);
+      if (!a || !b || a.length < 6 || b.length < 6) {
+        return { dice: 0, containment: 0, isExactDup: false };
+      }
+      if (a === b) {
+        return { dice: 1.0, containment: 1.0, isExactDup: true };
+      }
+      // 兼容截断标题（如 120 字加省略号）与完整多段原文的包含匹配
+      const shortStr = a.length <= b.length ? a : b;
+      const longStr = a.length <= b.length ? b : a;
+      const probe = shortStr.slice(0, Math.max(14, shortStr.length - 2));
+      if (probe.length >= 16 && longStr.includes(probe)) {
+        return { dice: 0.92, containment: 0.98, isExactDup: true };
+      }
+
+      const makeBigrams = s => {
+        const set = new Set();
+        for (let i = 0; i + 2 <= s.length; i++) {
+          set.add(s.slice(i, i + 2));
+        }
+        return set;
+      };
+      const setA = makeBigrams(a);
+      const setB = makeBigrams(b);
+      if (setA.size === 0 || setB.size === 0) {
+        return { dice: 0, containment: 0, isExactDup: false };
+      }
+      let inter = 0;
+      setA.forEach(bg => { if (setB.has(bg)) inter++; });
+      const dice = (2 * inter) / (setA.size + setB.size);
+      const containment = inter / Math.min(setA.size, setB.size);
+      const isExactDup = (dice >= 0.64) || (containment >= 0.76 && Math.min(a.length, b.length) >= 16);
+      return { dice, containment, isExactDup };
+    }
+
+    // 跨库查重引擎 1：扫描『01 晨会精读』已入库正式新闻簇（通用指纹相似度 + 型号/量级语义联合判定）
     function findBestExistingClusterMatch(entitiesArr, claimStr, rawSegmentStr) {
       const clusters = appData.clusters || [];
       if (clusters.length === 0) return null;
@@ -9187,8 +9233,7 @@
       const normEnts = (entitiesArr || []).map(e => String(e).toLowerCase().trim()).filter(Boolean);
       const blobIn = `${claimStr || ''} ${rawSegmentStr || ''}`.toLowerCase();
 
-      // 提取输入文本中的高辨识度型号/法规号/专有名词与关键量级数字
-      const specRegex = /\b(?:rtx\s*pro\s*\d+|gddr7|hbm[345]\w*|91\s*fr\s*74970|h\.r\.\s*8170|match\s*act|ndaa|a14|0\.017|copos|cowos|310\s*[×x]\s*310|milc|11-6|33-8|4096-dq|hibl|hizq|xd8|scada|trainium\w*|socamm\w*|md310|spc2|1[abc]\s*nm)\b/gi;
+      const specRegex = /\b(?:rtx\s*pro\s*\d+|gddr7|ufs\s*\d(?:\.\d)?|lpddr[456]\w*|hbm[345]\w*|91\s*fr\s*74970|h\.r\.\s*8170|match\s*act|ndaa|a14|0\.017|copos|cowos|310\s*[×x]\s*310|milc|11-6|33-8|4096-dq|hibl|hizq|xd8|scada|trainium\w*|socamm\w*|md310|spc2|1[abc]\s*nm)\b/gi;
       const numRegex = /(?:1[,，]?000\s*万|千万颗|600\s*万|660\s*亿|256\s*[颗卡]|84\s*gb|9\s*亿元|850\s*亿|170\.73\s*亿|939\s*亿|165\s*亿|862\.5\s*亿|1[,，]?926\s*亿|49\.8%|8\.8%|2[,，]?650\s*亿|500\s*亿)/gi;
 
       const inSpecs = [...new Set((blobIn.match(specRegex) || []).map(s => s.replace(/\s+/g, ' ').trim()))];
@@ -9200,15 +9245,37 @@
       for (const c of clusters) {
         const f15 = c.legacy_15_fields || {};
         const cEnts = [...(f15.core_entities || []), ...(f15.related_parties || [])].map(e => String(e).toLowerCase().trim());
+        const cFactsJoined = (c.verified_facts || []).join(' ');
         const cBlob = [
           c.title,
           c.chief_insight,
-          ...(c.verified_facts || []),
+          cFactsJoined,
           ...(c.planned_guidance || []),
           f15.quote_spec,
           f15.source
         ].join(' ').toLowerCase();
         const cBlobNormNum = cBlob.replace(/[,，\s]+/g, '');
+
+        // 1. 直接检测标题或事实段落的通用文本指纹/二元组高重合度（不依赖任何固定词表！）
+        const simTitle = computeUniversalTextSimilarity(rawSegmentStr || claimStr, c.title);
+        const simFacts = computeUniversalTextSimilarity(rawSegmentStr || claimStr, `${c.title} ${cFactsJoined}`);
+        const maxSim = Math.max(simTitle.dice, simFacts.dice, simTitle.containment * 0.9);
+        if (simTitle.isExactDup || simFacts.isExactDup) {
+          const dupScore = 25 + maxSim * 10;
+          if (dupScore > bestScore) {
+            bestScore = dupScore;
+            best = {
+              item_id: c.item_id,
+              title: c.title,
+              captured_date: resolveCapturedDate(c),
+              confidence_grade: c.confidence_grade || 'A',
+              source: f15.source || '已入库信源',
+              storyline_cluster_id: c.storyline_cluster_id || '',
+              score: dupScore
+            };
+          }
+          continue;
+        }
 
         let sharedEnts = 0;
         for (const ne of normEnts) {
@@ -9237,16 +9304,8 @@
           }
         }
 
-        // 标题中文三元组重合辅助分
-        let ngramHits = 0;
-        const cleanTitle = String(c.title || '').replace(/[^\u4e00-\u9fa5]/g, '');
-        for (let i = 0; i + 3 <= cleanTitle.length; i += 2) {
-          const tri = cleanTitle.slice(i, i + 3);
-          if (tri.length === 3 && blobIn.includes(tri)) ngramHits++;
-        }
-        const ngramScore = ngramHits >= 4 ? 4 : (ngramHits >= 2 ? 2 : 0);
-
-        const total = sharedEnts * 2.5 + specScore + numScore + ngramScore;
+        const simBonus = maxSim >= 0.35 ? 6 : (maxSim >= 0.24 ? 3.5 : 0);
+        const total = sharedEnts * 2.5 + specScore + numScore + simBonus;
         if (total >= 8.5 && total > bestScore) {
           bestScore = total;
           best = {
@@ -9263,10 +9322,10 @@
       return best;
     }
 
-    // 跨库查重引擎 2：扫描『03 求证雷达』活跃传闻，检测是否属于某条既有传闻的后续补充线索
+    // 跨库查重引擎 2：扫描『03 求证雷达』全部条目（区分“完全重复粘贴自动拦截” vs “同事件后续新口风归并”）
     function findBestExistingRumorMatch(entitiesArr, claimStr, rawSegmentStr) {
-      const activePool = (rumorsData || []).filter(r => ['UNVERIFIED', 'CORROBORATING', 'DISPUTED'].includes(r.status));
-      if (activePool.length === 0) return null;
+      const allPool = rumorsData || [];
+      if (allPool.length === 0) return null;
 
       const normEnts = (entitiesArr || []).map(e => String(e).toLowerCase().trim()).filter(Boolean);
       const combinedText = `${claimStr || ''} ${rawSegmentStr || ''}`.toLowerCase();
@@ -9274,7 +9333,36 @@
       let best = null;
       let bestScore = 0;
 
-      for (const r of activePool) {
+      for (const r of allPool) {
+        const rPrivRaw = getPrivateRumorNote(r.rumor_id) || '';
+        const simVsClaim = computeUniversalTextSimilarity(rawSegmentStr || claimStr, r.claim);
+        const simVsClaim2 = computeUniversalTextSimilarity(claimStr, r.claim);
+        const simVsPriv = rPrivRaw ? computeUniversalTextSimilarity(rawSegmentStr, rPrivRaw) : { dice: 0, containment: 0, isExactDup: false };
+
+        const isExact = simVsClaim.isExactDup || simVsClaim2.isExactDup || simVsPriv.isExactDup;
+        const bestDice = Math.max(simVsClaim.dice, simVsClaim2.dice, simVsPriv.dice);
+        const bestCont = Math.max(simVsClaim.containment, simVsClaim2.containment, simVsPriv.containment);
+
+        // A. 若文本指纹或二元组重合度达到高度雷同（哪怕公司不在词典、只有单主体甚至零主体），100% 判定为重复录入！
+        if (isExact) {
+          const exactScore = 50 + Math.max(bestDice, bestCont) * 10;
+          if (exactScore > bestScore) {
+            bestScore = exactScore;
+            best = {
+              rumor_id: r.rumor_id,
+              claim: r.claim,
+              status: r.status || 'UNVERIFIED',
+              is_exact_duplicate: true,
+              similarity: Math.round(Math.max(bestDice, bestCont) * 100),
+              reason: `与『03 求证雷达』已有条目 [${r.rumor_id}] 内容高度重复（重合度 ${Math.round(Math.max(bestDice, bestCont) * 100)}%），已自动拦截避免重复入库`
+            };
+          }
+          continue;
+        }
+
+        // B. 非完全重复时，仅针对活跃传闻检测是否属于“同一事件的后续新补充口风”
+        if (!['UNVERIFIED', 'CORROBORATING', 'DISPUTED'].includes(r.status)) continue;
+
         const rEnts = (r.entities || []).map(e => String(e).toLowerCase().trim());
         const rText = `${r.claim || ''} ${(r.search_keywords || []).join(' ')}`.toLowerCase();
 
@@ -9295,12 +9383,14 @@
         const domainTokens = [
           '500亿', '融资', '增资', '入股', '收购', '接盘', '1c', 'hbm4', 'hbm3e', '良率',
           '混合键合', 'besi', '第7工厂', '翱捷', '产线', '平泽', 'p4',
-          'rtx pro 5500', 'gddr7', '256', '机柜', '1,000万', '1000万', '600万'
+          'rtx pro 5500', 'gddr7', '256', '机柜', '1,000万', '1000万', '600万',
+          '移动nand', '数据中心ssd', 'essd', 'lpddr', '退出', '瑞银', 'ubs'
         ];
         for (const tk of domainTokens) {
           if (combinedText.includes(tk) && rText.includes(tk)) topicHits += 2;
         }
         if (sharedEnts >= 2) topicHits += 2;
+        if (bestDice >= 0.22 || bestCont >= 0.32) topicHits += 3;
 
         const totalScore = sharedEnts * 3 + topicHits;
         if (totalScore >= 5 && totalScore > bestScore) {
@@ -9308,6 +9398,9 @@
           best = {
             rumor_id: r.rumor_id,
             claim: r.claim,
+            status: r.status || 'UNVERIFIED',
+            is_exact_duplicate: false,
+            similarity: Math.round(bestDice * 100),
             reason: `命中既有活跃传闻 [${r.rumor_id}]（共享主体与事件主题），建议作为新线索归并追加`
           };
         }
@@ -9315,16 +9408,18 @@
       return best;
     }
 
-    // 识别粘贴文本是否属于「具名外媒/公告快讯转发」并自动剥离其中的「未决悬念」与「正式事实卡草稿」
+    // 识别粘贴文本是否属于「具名外媒/公告/高管大会公开发言」并自动剥离「未决悬念」与「正式事实卡草稿」
     function analyzeMediaFlashAndCliffhanger(rawSegment, entitiesArr) {
       const seg = String(rawSegment || '').trim();
       const mediaMatch = seg.match(/据\s*《([^》]+)》\s*报道|据\s*(路透社?|彭博社?|日经(?:亚洲|新闻)?|TrendForce|集微网|科创板日报|财联社|金融时报|华尔街日报|朝鲜日报|中央日报|The Information|Reuters|Bloomberg|FT|WSJ|Nikkei|Digitimes)\s*(?:报道|消息|披露)?/i);
+      const execConfMatch = seg.match(/(?:CEO|首席执行官|CFO|董事长|总裁|副总裁|高管)[^。！？\n]{0,26}?在\s*([^，,。！？\n]{2,26}?(?:大会|峰会|论坛|法说会|电话会|业绩会|发布会))\s*上?(?:表示|披露|透露|宣布|指出|确认|强调)/i);
       const hasBriefingPipe = /^[^。\n]{2,18}[｜|][^。\n]{6,}/.test(seg);
-      const isMediaFlash = Boolean(mediaMatch || (hasBriefingPipe && seg.length >= 90));
-      const citedSource = mediaMatch ? (mediaMatch[1] || mediaMatch[2] || '权威媒体报道').trim() : (hasBriefingPipe ? '行业研报/快讯汇编' : '');
+      const isMediaFlash = Boolean(mediaMatch || execConfMatch || (hasBriefingPipe && seg.length >= 90));
+      const citedSource = mediaMatch
+        ? (mediaMatch[1] || mediaMatch[2] || '权威媒体报道').trim()
+        : (execConfMatch ? `${execConfMatch[1].trim()} · 高管公开表态` : (hasBriefingPipe ? '行业研报/快讯汇编' : ''));
 
-      // 切分句子，提取已报道事实 vs 规划指引 vs 未决悬念
-      const sents = seg.split(/(?<=[。！？；])\s*/).map(s => s.trim()).filter(Boolean);
+      const sents = seg.replace(/\r\n/g, '\n').split(/(?<=[。！？；])|\n+/).map(s => s.trim()).filter(Boolean);
       const verifiedFacts = [];
       const plannedGuidance = [];
       const cliffhangerSents = [];
@@ -9346,7 +9441,7 @@
         if (/暂停|等待.{0,12}(?:政策|指引|审批)|待批|尚未公布|尚不确定|能否|变数/.test(cleanS)) {
           cliffhangerSents.push(cleanS.replace(/^[A-Za-z0-9\u4e00-\u9fa5]{2,8}[：:]\s*/, ''));
         }
-        if (/未来\s*\d|规划产量|原计划|预计|或打开|潜在销售额|目标/.test(cleanS)) {
+        if (/未来\s*\d|规划产量|原计划|预计|或打开|潜在销售额|接下来将重点|目标/.test(cleanS)) {
           plannedGuidance.push(cleanS);
         } else {
           verifiedFacts.push(cleanS);
@@ -9354,7 +9449,7 @@
       });
 
       if (!flashHeadline) {
-        flashHeadline = (sents[0] || seg).replace(/^[A-Za-z0-9\u4e00-\u9fa5]{2,10}[｜|]\s*/, '').slice(0, 62).replace(/[。，,；]+$/, '');
+        flashHeadline = (sents[0] || seg).replace(/^[A-Za-z0-9\u4e00-\u9fa5]{2,10}[｜|]\s*/, '').slice(0, 68).replace(/[。，,；]+$/, '');
       }
       if (verifiedFacts.length === 0) verifiedFacts.push(seg);
       if (plannedGuidance.length === 0) plannedGuidance.push('后续排产、审批配额与实际交付进度仍待官方及上下游供应链进一步披露确认。');
@@ -9367,15 +9462,14 @@
         cliffhangerClaim = `已报道快讯未决悬念追踪：围绕 ${entPrefix}（${coreCliff}），持续跟踪后续政策指引落地、项目重启与实际订单交付兑现率。`;
       }
 
-      // 智能推断 7 大维度
-      let dim = 'DEMAND';
-      if (/gddr7|ai算力|服务器|机柜|训练|推理|字节|阿里|腾讯|gpu/i.test(seg)) dim = 'DEMAND';
+      let dim = 'SUPPLY';
+      if (/移动nand|数据中心ssd|essd|lpddr|涨价|跌价|合约价|lta|扩产|产能/i.test(seg)) dim = 'SUPPLY';
+      else if (/gddr7|ai算力|服务器|机柜|训练|推理|字节|阿里|腾讯|gpu/i.test(seg)) dim = 'DEMAND';
       else if (/cowos|copos|base die|封装|中介层/i.test(seg)) dim = 'BASEDIE';
       else if (/iedm|isscc|finfet|milc|3d dram/i.test(seg)) dim = 'TECH';
       else if (/设备|光刻|刻蚀|mfc|键合机/i.test(seg)) dim = 'EQUIP';
       else if (/法案|bis|ustr|关税|禁令/i.test(seg)) dim = 'POLICY';
       else if (/招聘|任命|晋升|高管/i.test(seg)) dim = 'HR';
-      else if (/涨价|跌价|合约价|lta|扩产|产能/i.test(seg)) dim = 'SUPPLY';
 
       return {
         isMediaFlash,
@@ -9387,6 +9481,16 @@
         hasCliffhanger,
         cliffhangerClaim
       };
+    }
+
+    function jumpFromModalToRumor(rumorId) {
+      if (!rumorId) return;
+      closeModal('modalRumorEntry');
+      window._highlightedRumorSet = new Set([rumorId]);
+      highlightedRumorId = rumorId;
+      warRoomSubTab = 'COMBINED';
+      rumorStatusFilter = 'ALL';
+      switchLayout('LAYOUT_DEEPDIVE');
     }
 
     function jumpFromModalToCluster(itemId) {
@@ -9515,8 +9619,17 @@
         draft.dup_banner_type = '';
 
         if (draft.matched_existing_rumor_id) {
-          draft.approved = true;
-          draft.action_mode = 'MERGE';
+          if (draft.matched_existing_rumor_is_exact || ['VERIFIED', 'FALSIFIED', 'ARCHIVED'].includes(draft.matched_existing_rumor_status)) {
+            // 与『03 求证雷达』已有条目完全相同/高度雷同（重复粘贴），或该传闻已结案 -> 自动取消勾选防重！
+            draft.approved = false;
+            draft.action_mode = 'MERGE';
+            draft.dup_banner_type = 'EXACT_RUMOR_DUP';
+          } else {
+            // 同一事件的增量新补充线索 -> 默认归并追加
+            draft.approved = true;
+            draft.action_mode = 'MERGE';
+            draft.dup_banner_type = 'RUMOR_FOLLOWUP_MERGE';
+          }
         } else if (mediaInfo.isMediaFlash) {
           draft.approved = true;
           draft.action_mode = mediaInfo.hasCliffhanger ? 'DUAL_TRACK' : 'PROMOTE_CLUSTER';
@@ -9719,6 +9832,9 @@
           action_mode: matchedExisting ? 'MERGE' : 'NEW',
           matched_existing_rumor_id: matchedExisting ? matchedExisting.rumor_id : '',
           matched_existing_claim: matchedExisting ? matchedExisting.claim : '',
+          matched_existing_rumor_status: matchedExisting ? matchedExisting.status : '',
+          matched_existing_rumor_is_exact: Boolean(matchedExisting && matchedExisting.is_exact_duplicate),
+          matched_existing_similarity: matchedExisting ? matchedExisting.similarity : 0,
           merge_reason: matchedExisting ? matchedExisting.reason : '',
           public_claim: written,
           entities,
@@ -9866,23 +9982,38 @@
 
               let matchedId = String(it.matched_existing_rumor_id || '').trim();
               let matchedClaim = '';
+              let matchedRumorStatus = '';
+              let matchedRumorIsExact = false;
+              let matchedRumorSim = 0;
               let mergeReason = '';
-              if (matchedId) {
-                const foundR = (rumorsData || []).find(r => r.rumor_id === matchedId && ['UNVERIFIED', 'CORROBORATING', 'DISPUTED'].includes(r.status));
+              const localMatch = findBestExistingRumorMatch(ents, pubClaim, rawSeg);
+              if (localMatch && localMatch.is_exact_duplicate) {
+                matchedId = localMatch.rumor_id;
+                matchedClaim = localMatch.claim;
+                matchedRumorStatus = localMatch.status;
+                matchedRumorIsExact = true;
+                matchedRumorSim = localMatch.similarity;
+                mergeReason = localMatch.reason;
+              } else if (matchedId) {
+                const foundR = (rumorsData || []).find(r => r.rumor_id === matchedId);
                 if (foundR) {
                   matchedClaim = foundR.claim;
-                  mergeReason = `AI 识别命中既有活跃传闻 [${matchedId}]，建议归并追加新线索`;
+                  matchedRumorStatus = foundR.status || 'UNVERIFIED';
+                  const simChk = computeUniversalTextSimilarity(rawSeg, foundR.claim);
+                  matchedRumorIsExact = simChk.isExactDup;
+                  matchedRumorSim = Math.round(Math.max(simChk.dice, simChk.containment) * 100);
+                  mergeReason = `AI 识别命中既有传闻 [${matchedId}]`;
                 } else {
                   matchedId = '';
                 }
               }
-              if (!matchedId) {
-                const localMatch = findBestExistingRumorMatch(ents, pubClaim, rawSeg);
-                if (localMatch) {
-                  matchedId = localMatch.rumor_id;
-                  matchedClaim = localMatch.claim;
-                  mergeReason = localMatch.reason;
-                }
+              if (!matchedId && localMatch) {
+                matchedId = localMatch.rumor_id;
+                matchedClaim = localMatch.claim;
+                matchedRumorStatus = localMatch.status;
+                matchedRumorIsExact = localMatch.is_exact_duplicate;
+                matchedRumorSim = localMatch.similarity;
+                mergeReason = localMatch.reason;
               }
 
               const itemSources = [];
@@ -9916,6 +10047,9 @@
                 action_mode: matchedId ? 'MERGE' : 'NEW',
                 matched_existing_rumor_id: matchedId,
                 matched_existing_claim: matchedClaim,
+                matched_existing_rumor_status: matchedRumorStatus,
+                matched_existing_rumor_is_exact: matchedRumorIsExact,
+                matched_existing_similarity: matchedRumorSim,
                 merge_reason: mergeReason,
                 public_claim: pubClaim,
                 entities: ents,
@@ -10020,7 +10154,7 @@
       if (!hintEl) return;
       const all = window._oralDraftItems || [];
       const approved = all.filter(d => d.approved);
-      const skippedDup = all.filter(d => !d.approved && d.matched_cluster_id).length;
+      const skippedDup = all.filter(d => !d.approved && (d.matched_cluster_id || d.dup_banner_type === 'EXACT_RUMOR_DUP')).length;
       const clusterCnt = approved.filter(d => d.action_mode === 'PROMOTE_CLUSTER' || d.action_mode === 'DUAL_TRACK').length;
       const newRumorCnt = approved.filter(d => ['NEW', 'CLIFFHANGER', 'DUAL_TRACK'].includes(d.action_mode)).length;
       const mergeRumorCnt = approved.filter(d => d.action_mode === 'MERGE' && d.matched_existing_rumor_id).length;
@@ -10029,7 +10163,7 @@
       if (clusterCnt > 0) parts.push(`录入『01晨会精读』${clusterCnt} 条`);
       if (newRumorCnt > 0) parts.push(`新建『03求证雷达』${newRumorCnt} 条`);
       if (mergeRumorCnt > 0) parts.push(`归并既有传闻 ${mergeRumorCnt} 条`);
-      if (skippedDup > 0) parts.push(`自动拦截已收录重复 ${skippedDup} 条`);
+      if (skippedDup > 0) parts.push(`🚫 自动拦截重复录入 ${skippedDup} 条`);
 
       hintEl.innerText = `人工卡控确认：已勾选 ${approved.length} / ${all.length} 条${parts.length ? `（${parts.join(' · ')}）` : ''}`;
     }
@@ -10056,7 +10190,7 @@
           `<a class="grounding-source-chip" href="${escapeHtml(s.url)}" target="_blank" rel="noopener">${escapeHtml(s.title || '参考信源')} ↗</a>`
         ).join('');
 
-        // 构建分流动作按钮组（根据是否命中 01 晨会精读 / 03 求证雷达 / 具名媒体快讯动态呈现最贴切选项）
+        // 构建分流动作按钮组（根据是否命中 01 晨会精读 / 03 求证雷达完全重复 / 具名媒体快讯动态呈现最贴切选项）
         let routeButtonsHtml = '';
         if (d.matched_cluster_id) {
           routeButtonsHtml = `
@@ -10064,6 +10198,14 @@
               ${d.has_cliffhanger ? `<button type="button" class="mini-seg-btn ${d.action_mode === 'CLIFFHANGER' && d.approved ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'CLIFFHANGER')">🎯 仅剥离未决悬念进雷达</button>` : ''}
               ${d.matched_existing_rumor_id ? `<button type="button" class="mini-seg-btn ${d.action_mode === 'MERGE' && d.approved ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'MERGE')">🔗 追加补充至 ${escapeHtml(d.matched_existing_rumor_id)}</button>` : ''}
               <button type="button" class="mini-seg-btn ${d.action_mode === 'NEW' && d.approved ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'NEW')">📡 仍强制新建传闻</button>
+            </div>
+          `;
+        } else if (d.dup_banner_type === 'EXACT_RUMOR_DUP') {
+          routeButtonsHtml = `
+            <div class="seg-group">
+              <button type="button" class="mini-seg-btn ${d.action_mode === 'MERGE' && d.approved ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'MERGE')">🔗 仍强行追加至 ${escapeHtml(d.matched_existing_rumor_id)}</button>
+              <button type="button" class="mini-seg-btn ${d.action_mode === 'PROMOTE_CLUSTER' && d.approved ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'PROMOTE_CLUSTER')">📰 转为『01晨会精读』卡片</button>
+              <button type="button" class="mini-seg-btn ${d.action_mode === 'NEW' && d.approved ? 'active' : ''}" onclick="setOralDraftActionMode(${idx}, 'NEW')">➕ 强制另建新单</button>
             </div>
           `;
         } else if (d.is_media_flash) {
@@ -10096,7 +10238,7 @@
           if (d.dup_banner_type === 'BOTH_COVERED') {
             crossDbAlertHtml = `
               <div style="font-size:12.2px;color:var(--signal);background:var(--signal-soft);padding:7px 10px;margin-bottom:9px;border-left:3px solid var(--signal);">
-                <strong>📌 跨双库查重已自动拦截：</strong>『01 晨会精读』已收录同源新闻 <strong>[${escapeHtml(d.matched_cluster_id)}]</strong>《${escapeHtml(d.matched_cluster_title)}》${jumpLink}，且『03 求证雷达』<strong>[${escapeHtml(d.matched_existing_rumor_id)}]</strong> 已在跟踪其未决悬念。已为您<strong>默认取消勾选</strong>避免重复建卡；若本次文本含有全新补充细节，可点上方按钮追加。
+                <strong>🚫 跨双库查重已自动拦截：</strong>『01 晨会精读』已收录同源新闻 <strong>[${escapeHtml(d.matched_cluster_id)}]</strong>《${escapeHtml(d.matched_cluster_title)}》${jumpLink}，且『03 求证雷达』<strong>[${escapeHtml(d.matched_existing_rumor_id)}]</strong> 已在跟踪其未决悬念。已为您<strong>默认取消勾选</strong>避免重复建卡；若本次文本含有全新补充细节，可点上方按钮追加。
               </div>
             `;
           } else if (d.dup_banner_type === 'CLUSTER_ONLY_HAS_CLIFF') {
@@ -10108,20 +10250,28 @@
           } else {
             crossDbAlertHtml = `
               <div style="font-size:12.2px;color:var(--signal);background:var(--signal-soft);padding:7px 10px;margin-bottom:9px;border-left:3px solid var(--signal);">
-                <strong>📌 跨库查重已自动拦截：</strong>『01 晨会精读』已完整收录同源新闻 <strong>[${escapeHtml(d.matched_cluster_id)}]</strong>《${escapeHtml(d.matched_cluster_title)}》${jumpLink}，已默认取消勾选避免重复入库。
+                <strong>🚫 重复录入已自动拦截：</strong>『01 晨会精读』已收录高度重合情报 <strong>[${escapeHtml(d.matched_cluster_id)}]</strong>《${escapeHtml(d.matched_cluster_title)}》${jumpLink}，已默认取消勾选避免重复入库。
               </div>
             `;
           }
+        } else if (d.dup_banner_type === 'EXACT_RUMOR_DUP') {
+          const rJumpLink = `<button type="button" class="mini-seg-btn" style="margin-left:6px;" onclick="jumpFromModalToRumor('${escapeHtml(d.matched_existing_rumor_id)}')">跳转该条目 ↗</button>`;
+          const exStatusLabel = (RUMOR_STATUS_META[d.matched_existing_rumor_status] || {}).badge || d.matched_existing_rumor_status || '追踪中';
+          crossDbAlertHtml = `
+            <div style="font-size:12.2px;color:var(--signal);background:var(--signal-soft);padding:7px 10px;margin-bottom:9px;border-left:3px solid var(--signal);">
+              <strong>🚫 重复录入已自动拦截：</strong>『03 求证雷达』中已存在相同/高度雷同条目 <strong>[${escapeHtml(d.matched_existing_rumor_id)}]</strong>（${escapeHtml(exStatusLabel)} · 文本重合度 ${escapeHtml(String(d.matched_existing_similarity || 95))}%）：《${escapeHtml(String(d.matched_existing_claim || '').slice(0, 80))}${String(d.matched_existing_claim || '').length > 80 ? '…' : ''}》${rJumpLink}。已为您<strong>默认取消勾选</strong>避免重复入库！
+            </div>
+          `;
         } else if (d.is_media_flash) {
           crossDbAlertHtml = `
             <div style="font-size:12.2px;color:var(--ok);background:var(--ok-soft);padding:6px 10px;margin-bottom:9px;border-left:3px solid var(--ok);">
-              <strong>📰 识别为库内尚未收录的具名快讯（来源：${escapeHtml(d.cited_source)}）：</strong>${d.action_mode === 'DUAL_TRACK' ? '已默认启用「双轨入库」——将已报道事实结构化转入『01 晨会精读』，同时把暂停/待批未决悬念挂入『03 求证雷达』持续盯防！' : '可一键结构化转入『01 晨会精读』正式情报库。'}
+              <strong>📰 识别为库内尚未收录的公开披露/快讯（来源：${escapeHtml(d.cited_source)}）：</strong>${d.action_mode === 'DUAL_TRACK' ? '已默认启用「双轨入库」——将已报道事实结构化转入『01 晨会精读』，同时把暂停/待批未决悬念挂入『03 求证雷达』持续盯防！' : '已默认选中转入『01 晨会精读』正式情报库（亦可切为仅入 03 求证雷达）。'}
             </div>
           `;
         } else if (d.matched_existing_rumor_id && d.action_mode === 'MERGE') {
           crossDbAlertHtml = `
             <div style="font-size:12px;color:var(--accent);background:var(--accent-soft);padding:5px 9px;margin-bottom:8px;border-left:2px solid var(--accent);">
-              <strong>智能查重命中既有传闻：</strong>${escapeHtml(d.matched_existing_claim)}（将把本次新线索追加到该条目轨迹下，私密原话同步追加至本机备忘）
+              <strong>🔗 智能查重命中既有传闻 [${escapeHtml(d.matched_existing_rumor_id)}]：</strong>${escapeHtml(d.matched_existing_claim)}（识别为同事件增量补充，将追加到该条目轨迹下）
             </div>
           `;
         }
