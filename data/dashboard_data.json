@@ -4,59 +4,66 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-05",
+    "current_date": "2026-12-06",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-05 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-06 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
       "today_am_tokens": 51400,
       "today_pm_tokens_est": 46200,
-      "active_baselines_count": 13,
-      "dormant_baselines_count": 8,
-      "saved_context_ratio": "38.1%"
+      "active_baselines_count": 12,
+      "dormant_baselines_count": 9,
+      "saved_context_ratio": "42.9%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-05 08:00 (UTC+8)",
+      "run_time_utc8": "2026-12-06 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 38,
+      "direct_items_fetched": 14,
       "tracks_succeeded": "2/5",
       "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-4-neon",
-      "retro_woken_baselines": 0,
+      "retro_woken_baselines": 2,
       "active_rumors_tracked": 4,
       "rumors_updated_count": 0,
-      "added_clusters_count": 1,
-      "note": "多轨巡检完成：新增事实卡 1 条，更新传闻求证轨迹 0 条",
+      "added_clusters_count": 0,
+      "note": "多轨巡检完成：新增事实卡 0 条，更新传闻求证轨迹 0 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 0,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-05 08:00 (UTC+8)",
-      "is_today_new": true,
+      "generated_for": "2026-12-06 08:00 (UTC+8)",
+      "is_today_new": false,
       "takeaways": [
+        {
+          "item_id": "INTEL-20261204-AM-001",
+          "grade": "S",
+          "dimension_label": "标准演进与贸易价格合规",
+          "headline": "美参院银行委员会放行三项涉华芯片法案捆绑国防授权法 (NDAA)；BIS 远程接入新规 FAQ 排除硬件宽限期致台系 AI 服务器出货暂冻",
+          "point": "美国涉华出口管制在立法端与行政执法端同步收紧：国会层面 MATCH 法案（150 天盟友 DUV 销售与驻厂维保对齐死线）扫清参院银行委员会最后程序障碍并挂钩年度必过法案 NDAA；行政层面 BIS 91 FR 74970 移除中国关联设计方两项晶圆厂免审自证路径并明确 90 天宽限期不含硬件运输，直接引发台系代工厂季度 30–40 亿美元 AI 服务器合规滞留及消费级手机 SoC 审查外溢。"
+        },
+        {
+          "item_id": "INTEL-20261204-AM-007",
+          "grade": "A",
+          "dimension_label": "算力与终端需求传导",
+          "headline": "The Information 曝字节等中国企业订购逾 1,000 万颗 NVIDIA RTX PRO 5500（单卡 84GB GDDR7）；比亚迪等筹备的 256 卡混插机柜暂停待中美政策指引",
+          "point": "美国封堵先进 AI 芯片与海外算力租赁后，中国头部云厂转向大规模串联搭载 84GB ECC GDDR7（非 HBM）的合规工作站显卡训练中小模型，意外开辟出百 PB 级高密度 GDDR7 增量需求池；但受制于 NVIDIA 未来 1–2 年仅 600 万颗规划产量、256 卡专用混插机柜急停及中美双向审批变数，实际存力拉动取决于最终配额兑现率。"
+        },
+        {
+          "item_id": "INTEL-20261204-PM-002",
+          "grade": "A",
+          "dimension_label": "核心设备与材料交付验证",
+          "headline": "韩美半导体投1300亿韩元建第8工厂，专攻HBM4超薄16Hi堆叠",
+          "point": "在Besi混合键合步步紧逼的背景下，韩美半导体大幅追加1300亿韩元资本开支扩建第8工厂，意图通过升级TC Bonder 4.5 Griffin将热压微凸块技术极限延展至16Hi甚至20层HBM4，竭力延缓混合键合在主流HBM量产线的全面渗透时间点。"
+        },
         {
           "item_id": "INTEL-20261205-AM-001",
           "grade": "A",
           "dimension_label": "标准演进与贸易价格合规",
           "headline": "荷兰政府正式拒绝美方就MATCH法案要求限制ASML对华出口提议",
           "point": "荷兰明确抵制美国MATCH法案中的单边DUV制裁延伸要求，暂时守住成熟/中高端浸润式光刻设备对华合规交付通道，稳固本土存储与代工厂扩产预期。"
-        },
-        {
-          "item_id": "INTEL-20261205-AM-002",
-          "grade": "A",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "SK海力士搁置超450亿美元纽约州NAND超级工厂计划",
-          "point": "SK海力士实质性踩下海外资本开支刹车，放弃在美独立新建高成本先进NAND晶圆厂，将海外先进封装与本土利川/清州高堆叠NAND产能优先级置于地缘投建之上。"
-        },
-        {
-          "item_id": "INTEL-20261205-AM-001-1",
-          "grade": "B",
-          "dimension_label": "算力与终端需求传导",
-          "headline": "AWS 确认 Trainium4 采用 HBM4/4E，正洽三星/海力士供应并留守台积电",
-          "point": "相比 12-01 仅披露 5× 带宽与 2× 容量倍率基线，AWS 首次将 Trainium4 存力锁定至 HBM4/HBM4E 代际并明确晶圆代工留守台积电，同时面向三星与 SK 海力士双线询价，将加剧 2027H2 头部云厂自研 ASIC 对 HBM4/4E 产能的争夺并促使韩厂在速率与底座方案上竞价。"
         }
       ]
     },
