@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-05 08:00",
+    "updated_at_utc8": "2026-12-06 08:00",
     "status": "CORROBORATING",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -55,6 +55,14 @@
         "url": "https://www1.hkexnews.com.hk/",
         "linked_item_id": "",
         "summary": "针对256卡RTX PRO 5500服务器机柜及千万颗意向订单交付悬念，港股上市公司微盟集团(Weimob)披露斥资4.305亿元人民币采购5,000颗NVIDIA RTX PRO 5500 Blackwell GPU，为该系列单卡级渠道合法交付提供了首个公开上市公司法定采购凭据；但256卡整机柜混插项目因监管审批未决仍处于暂停(on hold)状态，尚未重启。"
+      },
+      {
+        "date": "2026-12-06",
+        "direction": "CORROBORATE",
+        "source": "Digitimes & 产业调研汇总",
+        "url": "https://www.digitimes.com/news/a20261205PD200.html",
+        "linked_item_id": "",
+        "summary": "靶向求证显示 NVIDIA、比亚迪等均未就 256 卡 RTX PRO 5500 专用机柜重启出具正式公告，项目仍处于暂停待两国政策指引状态；侧面信号显示因台积电先进制程优先保障 Rubin，该卡 2027Q1 前对华交付率或仅约 1%，且腾讯等大厂正将明年部分预算转向国产算力与通用内存，印证集群方案推进面临强约束阻力。"
       }
     ]
   },
