@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-06",
+    "current_date": "2026-12-07",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-06 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-07 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,26 +17,40 @@
       "saved_context_ratio": "42.9%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-06 08:00 (UTC+8)",
+      "run_time_utc8": "2026-12-07 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
       "direct_items_fetched": 38,
-      "tracks_succeeded": "1/5",
-      "tier1_model_used": "gemini-4-neon",
-      "tier2_model_used": "gemini-3.8-flash",
+      "tracks_succeeded": "0/5",
+      "tier1_model_used": "FAILED",
+      "tier2_model_used": "gemini-4-neon",
       "retro_woken_baselines": 3,
       "active_rumors_tracked": 4,
-      "rumors_updated_count": 1,
-      "added_clusters_count": 3,
-      "note": "多轨巡检完成：新增事实卡 3 条，更新传闻求证轨迹 1 条",
+      "rumors_updated_count": 0,
+      "added_clusters_count": 0,
+      "note": "多轨巡检完成：新增事实卡 0 条，更新传闻求证轨迹 0 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 0,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-06 08:00 (UTC+8)",
-      "is_today_new": true,
+      "generated_for": "2026-12-07 08:00 (UTC+8)",
+      "is_today_new": false,
       "takeaways": [
+        {
+          "item_id": "INTEL-20261205-AM-001",
+          "grade": "A",
+          "dimension_label": "标准演进与贸易价格合规",
+          "headline": "荷兰政府正式拒绝美方就MATCH法案要求限制ASML对华出口提议",
+          "point": "荷兰明确抵制美国MATCH法案中的单边DUV制裁延伸要求，暂时守住成熟/中高端浸润式光刻设备对华合规交付通道，稳固本土存储与代工厂扩产预期。"
+        },
+        {
+          "item_id": "INTEL-20261205-AM-002",
+          "grade": "A",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "SK海力士搁置超450亿美元纽约州NAND超级工厂计划",
+          "point": "SK海力士实质性踩下海外资本开支刹车，放弃在美独立新建高成本先进NAND晶圆厂，将海外先进封装与本土利川/清州高堆叠NAND产能优先级置于地缘投建之上。"
+        },
         {
           "item_id": "INTEL-20261206-AM-001",
           "grade": "A",
@@ -50,13 +64,6 @@
           "dimension_label": "标准演进与贸易价格合规",
           "headline": "中国拟对长存Xtacking晶圆键合技术实施出口管制，韩厂交叉授权谈判面临外生合规阻断",
           "point": "中国将 3D NAND 晶圆级键合架构纳入出口管制反制工具箱，切中了韩系双雄 300+ 层超多层闪存对 Xtacking 架构的物理依赖软肋，将商业层面的侵权授权谈判直接升级为国家级科技主权博弈筹码。"
-        },
-        {
-          "item_id": "INTEL-20261206-AM-003",
-          "grade": "A",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "美光确认退出移动端NAND闪存业务，产能全面倾斜企业级eSSD与高附加值存力",
-          "point": "美光主动剥离利润微薄且受消费电子波动牵制的智能手机 Mobile NAND 业务，将有限的先进 NAND 晶圆配额全量倒灌至毛利率高达 60%+ 的大容量 AI 企业级 QLC eSSD，加剧全球手机存储向三星/SK海力士两强的集中化垄断。"
         }
       ]
     },
