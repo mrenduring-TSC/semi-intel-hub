@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-06 08:00",
+    "updated_at_utc8": "2026-12-07 08:00",
     "status": "CORROBORATING",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -63,14 +63,22 @@
         "url": "https://www.digitimes.com/news/a20261205PD200.html",
         "linked_item_id": "",
         "summary": "靶向求证显示 NVIDIA、比亚迪等均未就 256 卡 RTX PRO 5500 专用机柜重启出具正式公告，项目仍处于暂停待两国政策指引状态；侧面信号显示因台积电先进制程优先保障 Rubin，该卡 2027Q1 前对华交付率或仅约 1%，且腾讯等大厂正将明年部分预算转向国产算力与通用内存，印证集群方案推进面临强约束阻力。"
+      },
+      {
+        "date": "2026-12-07",
+        "direction": "CORROBORATE",
+        "source": "The Information",
+        "url": "https://www.theinformation.com/articles/nvidia-halts-super-dense-gpu-rack-development-for-china",
+        "linked_item_id": "",
+        "summary": "多方报道证实 NVIDIA 确已紧急叫停与比亚迪等四家代工厂合作的 256 卡 RTX PRO 5500 混插高密度服务器机柜开发项目；截至目前代工厂未收到任何恢复备料指令，上游三星/美光尚未调整 GDDR7 排产，审批获批比例实际为 0%，项目处于彻底冻结状态。"
       }
     ]
   },
   {
     "rumor_id": "RMR-20261203-004",
     "created_at_utc8": "2026-12-03 22:15",
-    "updated_at_utc8": "2026-12-03 22:15",
-    "status": "UNVERIFIED",
+    "updated_at_utc8": "2026-12-07 08:00",
+    "status": "FALSIFIED",
     "category": "YIELD_QUAL",
     "category_label": "良率与客户导入",
     "entities": [
@@ -95,7 +103,7 @@
       "三星 HBM4 1c 良率 NVIDIA 验证"
     ],
     "linked_storyline_id": "STORY-2026-CUSTOM-BASEDIE",
-    "resolution_summary": "",
+    "resolution_summary": "传闻称三星平泽 P4 产线 1c nm DRAM 良率近期突破 60% 并拟于 2027Q1 送交 12Hi CS 样片，经核验存在重大事实与时序相悖：三星官方早于 2026 年 2 月即正式公告商业化量产 1c nm 12Hi HBM4 并向 NVIDIA 供货，其 12Hi 良率在上半年已跨过 60% 盈亏线并在 8 月突破 80%，当前平泽 P4 与市场攻坚重心系 2027 年 NVHBM/定制 Base Die，该迟滞传闻核心假说被官方量产实绩完全证伪。",
     "resolved_cluster_id": "",
     "evidence_trail": [
       {
@@ -105,14 +113,22 @@
         "url": "",
         "linked_item_id": "INTEL-20261202-AM-004",
         "summary": "背景参照：三星任命黄相准执掌存储、晋升朴镇彪主导 Custom HBM 并新设逻辑团队，组织端正全力攻坚 HBM4 客户导入，但尚未披露 1c nm 实际良率数字。"
+      },
+      {
+        "date": "2026-12-07",
+        "direction": "T0_FALSIFIED",
+        "source": "Samsung Electronics",
+        "url": "https://news.samsung.com/global/samsung-electronics-commences-mass-production-of-industry-leading-hbm4",
+        "linked_item_id": "",
+        "summary": "传闻称三星平泽 P4 产线 1c nm DRAM 良率近期突破 60% 并拟于 2027Q1 送交 12Hi CS 样片，经核验存在重大事实与时序相悖：三星官方早于 2026 年 2 月即正式公告商业化量产 1c nm 12Hi HBM4 并向 NVIDIA 供货，其 12Hi 良率在上半年已跨过 60% 盈亏线并在 8 月突破 80%，当前平泽 P4 与市场攻坚重心系 2027 年 NVHBM/定制 Base Die，该迟滞传闻核心假说被官方量产实绩完全证伪。"
       }
     ]
   },
   {
     "rumor_id": "RMR-20261201-003",
     "created_at_utc8": "2026-12-01 20:40",
-    "updated_at_utc8": "2026-12-03 15:00",
-    "status": "CORROBORATING",
+    "updated_at_utc8": "2026-12-07 08:00",
+    "status": "VERIFIED",
     "category": "POLICY_MNA",
     "category_label": "并购股权与生态绑定",
     "entities": [
@@ -135,7 +151,7 @@
       "长鑫 投资 端侧 AI 芯片"
     ],
     "linked_storyline_id": "STORY-2026-CXMT-ECOSYSTEM",
-    "resolution_summary": "",
+    "resolution_summary": "科创板上市公司翱捷科技（688220.SH）正式发布增资扩股法定公告，确认长鑫科技旗下全资投资平台长鑫芯越出资 9 亿元人民币增资翱捷创芯科技，获得 20% 股权及一席董事席位，专项协同定制端侧 AI 芯片存储配套，线下传闻获得 T0 一手监管原件完全证实。",
     "resolved_cluster_id": "",
     "evidence_trail": [
       {
@@ -145,6 +161,14 @@
         "url": "https://www.scmp.com/tech/tech-war/article/3376671/chinas-memory-giant-cxmt-bets-domestic-ai-chip-design-us-tightens-curbs",
         "linked_item_id": "INTEL-20261203-PM-001",
         "summary": "强印证：翱捷科技正式公告长鑫全资投资平台拟出资 9 亿元认购其定制芯片子公司 20% 股权（股权入股已证实；但是否包含具体 LPDDR/HBM 排他采购条款仍待工商交割与后续订单核实，保留待拍板状态）。"
+      },
+      {
+        "date": "2026-12-07",
+        "direction": "T0_VERIFIED",
+        "source": "上海证券交易所",
+        "url": "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-12-03/688220_20261203_1.pdf",
+        "linked_item_id": "",
+        "summary": "科创板上市公司翱捷科技（688220.SH）正式发布增资扩股法定公告，确认长鑫科技旗下全资投资平台长鑫芯越出资 9 亿元人民币增资翱捷创芯科技，获得 20% 股权及一席董事席位，专项协同定制端侧 AI 芯片存储配套，线下传闻获得 T0 一手监管原件完全证实。"
       }
     ]
   },

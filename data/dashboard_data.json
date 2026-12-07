@@ -21,62 +21,222 @@
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
       "direct_items_fetched": 38,
-      "tracks_succeeded": "0/5",
-      "tier1_model_used": "FAILED",
-      "tier2_model_used": "gemini-4-neon",
-      "retro_woken_baselines": 3,
+      "tracks_succeeded": "4/5",
+      "tier1_model_used": "gemini-3.8-flash",
+      "tier2_model_used": "gemini-3.8-flash",
+      "retro_woken_baselines": 6,
       "active_rumors_tracked": 4,
-      "rumors_updated_count": 0,
-      "added_clusters_count": 0,
-      "note": "多轨巡检完成：新增事实卡 0 条，更新传闻求证轨迹 0 条",
+      "rumors_updated_count": 3,
+      "added_clusters_count": 2,
+      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 3 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 0,
       "quant_updated_count": 0
     },
     "executive_brief": {
       "generated_for": "2026-12-07 08:00 (UTC+8)",
-      "is_today_new": false,
+      "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261205-AM-001",
-          "grade": "A",
-          "dimension_label": "标准演进与贸易价格合规",
-          "headline": "荷兰政府正式拒绝美方就MATCH法案要求限制ASML对华出口提议",
-          "point": "荷兰明确抵制美国MATCH法案中的单边DUV制裁延伸要求，暂时守住成熟/中高端浸润式光刻设备对华合规交付通道，稳固本土存储与代工厂扩产预期。"
+          "item_id": "INTEL-20261207-AM-001",
+          "grade": "S",
+          "dimension_label": "前沿存储器件与系统架构",
+          "headline": "五大存储巨头联合imec发布千层NAND专用高耐压FinFET，耐压破30V",
+          "point": "竞争五巨头罕见在imec平台联合攻坚千层NAND外围耐压极限，解决了垂直字线切换高压击穿与芯片面积膨胀的技术死局，扫清了向千层3D NAND演进的外围器件物理障碍。"
         },
         {
-          "item_id": "INTEL-20261205-AM-002",
+          "item_id": "INTEL-20261207-AM-002",
           "grade": "A",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "SK海力士搁置超450亿美元纽约州NAND超级工厂计划",
-          "point": "SK海力士实质性踩下海外资本开支刹车，放弃在美独立新建高成本先进NAND晶圆厂，将海外先进封装与本土利川/清州高堆叠NAND产能优先级置于地缘投建之上。"
-        },
-        {
-          "item_id": "INTEL-20261206-AM-001",
-          "grade": "A",
-          "dimension_label": "算力与终端需求传导",
-          "headline": "长鑫存储获腾讯超200亿元服务器DRAM年度长单，国产通用内存导入智算集群取得里程碑突破",
-          "point": "在美方对华 AI 算力与存储双重封锁加剧背景下，国内头部互联网大厂加速服务器基础架构去美化排他采购，长鑫 200 亿元长单标志着国产 DDR5/服务器内存已完全迈过超大规模云厂商的严苛可靠性准入门槛。"
-        },
-        {
-          "item_id": "INTEL-20261206-AM-002",
-          "grade": "A",
-          "dimension_label": "标准演进与贸易价格合规",
-          "headline": "中国拟对长存Xtacking晶圆键合技术实施出口管制，韩厂交叉授权谈判面临外生合规阻断",
-          "point": "中国将 3D NAND 晶圆级键合架构纳入出口管制反制工具箱，切中了韩系双雄 300+ 层超多层闪存对 Xtacking 架构的物理依赖软肋，将商业层面的侵权授权谈判直接升级为国家级科技主权博弈筹码。"
+          "dimension_label": "核心设备与材料交付验证",
+          "headline": "特斯拉得州晶圆厂向韩美半导体下达后道订单，拟锁定百台ASML光刻机",
+          "point": "美系车企自建垂直整合晶圆厂直接跨过OSAT向设备原厂采购HBM键合机，揭示AI终端巨头自研算力垂直闭环正在重构半导体设备交付优先级与供应链版图。"
         }
       ]
     },
     "rumor_stats": {
       "total": 5,
-      "active": 4,
-      "pending_verdict": 3,
-      "verified": 0,
-      "falsified": 1
+      "active": 2,
+      "pending_verdict": 2,
+      "verified": 1,
+      "falsified": 2
     },
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261207-AM-002",
+      "storyline_cluster_id": "STORY-2026-TERAFAB-CHAIN",
+      "storyline_title": "特斯拉得州 Terafab 晶圆厂扩建与半导体设备供应链绑定",
+      "captured_date": "2026-12-07",
+      "captured_at_utc8": "2026-12-07 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-05 04:30",
+        "local_str": "2026-12-04 15:30 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-05 04:30 北京时间（当地时间 2026-12-04 15:30 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-07 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "特斯拉得州晶圆厂向韩美半导体下达后道订单，拟锁定百台ASML光刻机",
+      "chief_insight": "美系车企自建垂直整合晶圆厂直接跨过OSAT向设备原厂采购HBM键合机，揭示AI终端巨头自研算力垂直闭环正在重构半导体设备交付优先级与供应链版图。",
+      "verified_facts": [
+        "韩国韩美半导体（Hanmi Semiconductor）确认正式与特斯拉得州 Terafab 晶圆制造项目签订首批采购订单（PO），为其先进制程与封装产线提供后道装备支持（原文锚点：\"Hanmi Semiconductor confirms first purchase order for Tesla Terafab\"；原文时间：2026-12-04 EST）。",
+        "韩国高压氢气退火厂商 HPSP 同步获得 Terafab 产线设备订单。"
+      ],
+      "planned_guidance": [
+        "特斯拉内部规划 Terafab 厂区总建筑面积达 1 亿平方英尺，计划 2027H1 进厂调试，2027 年 6 月投产测试芯片，2028 年底规模量产，2032 年后规划达到 100 万片/月产能。",
+        "特斯拉正寻求在 2030 年前锁定多达 100 台 ASML EUV 光刻机（潜在金额约 400 亿美元），目前处于排期洽谈阶段。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "市场仅知特斯拉筹建得州晶圆制造设施，前道与 AMAT、Lam、TEL 接触，未见后道封测设备确凿 PO。",
+        "what_changed": "韩美半导体及 HPSP 正式斩获 Terafab 首笔 PO 订单，确认其包含先进封装/后道键合工序自建布局。",
+        "guardrail_redline": "【铁律红线】百台 ASML EUV 及百万片月产能属特斯拉远期战略设想与询单意向，严禁记入 ASML 现有已确认在手订单（Backlog）或已装机实绩。"
+      },
+      "discrepancy_matrix": [
+        {
+          "field_name": "TC Bonder 供货范围",
+          "divergent_sources": [
+            "TrendForce / 供应链报道",
+            "韩美半导体官方口径"
+          ],
+          "divergence_details": "媒体称该笔订单包含直接用于 HBM 堆叠的 TC Bonder 设备；韩美官方则表示正展开深度谈判，首批 PO 具名明细包含先进后道处理设备，具体 TC Bonder 型号待最终定案。"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261207-01",
+        "core_question": "特斯拉 Terafab 采购韩美半导体 TC Bonder 是否直接用于车载 AI 推理芯片的片上 HBM 堆叠制造？首批交付机台台数与交付节点为何？",
+        "checklist": [
+          "查验韩美半导体向韩国 KRX 提交的单笔合同金额披露公告（重大合同标准）",
+          "跟踪 2027H1 特斯拉奥斯汀工厂环评及洁净室验收设备清单"
+        ],
+        "next_review_window": "2027-01-15 08:00 (韩美半导体季度经营说明)"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-07",
+          "event": "特斯拉得州晶圆厂向韩美半导体下达后道订单，拟锁定百台ASML光刻机"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.trendforce.com",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "客户订单",
+        "core_entities": [
+          "韩美半导体",
+          "特斯拉"
+        ],
+        "related_parties": [
+          "ASML",
+          "HPSP",
+          "Applied Materials"
+        ],
+        "disclosure_date": "2026-12-05",
+        "occurrence_time": "2026-12-04",
+        "source": "TrendForce",
+        "source_attribute": "具名报道",
+        "url": "https://www.trendforce.com",
+        "quote_spec": "Terafab 首批后道 PO，100台 EUV 长期规划",
+        "future_milestones": "2027H1 Terafab 设备进场安装",
+        "confidence_level": "中",
+        "confidence_basis": "原厂确认供货意向及多方供应链交叉佐证"
+      }
+    },
+    {
+      "item_id": "INTEL-20261207-AM-001",
+      "storyline_cluster_id": "STORY-2026-SAMSUNG-500LNAND",
+      "storyline_title": "500–1000+ 层超多层 3D NAND 沟道与外围器件物理攻坚",
+      "captured_date": "2026-12-07",
+      "captured_at_utc8": "2026-12-07 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-05 12:00",
+        "local_str": "2026-12-04 20:00 PST",
+        "source_timezone": "PST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-05 12:00 北京时间（当地时间 2026-12-04 20:00 PST）"
+      },
+      "batch": "08:00",
+      "dimension": "TECH",
+      "dimension_label": "前沿存储器件与系统架构",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-07 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "五大存储巨头联合imec发布千层NAND专用高耐压FinFET，耐压破30V",
+      "chief_insight": "竞争五巨头罕见在imec平台联合攻坚千层NAND外围耐压极限，解决了垂直字线切换高压击穿与芯片面积膨胀的技术死局，扫清了向千层3D NAND演进的外围器件物理障碍。",
+      "verified_facts": [
+        "三星电子、SK海力士、铠侠、美光与闪迪联合比利时微电子研究中心（imec）于IEDM 2026展示用于千层NAND外围电路的3D高耐压FinFET（原文锚点：\"Five memory makers co-develop >30V breakdown FinFET with imec for 1000-layer 3D NAND\"；原文时间：2026-12-04 PST）。",
+        "试制器件指标明确：Fin宽为20 nm，栅极氧化层厚度40 nm，关断态击穿电压（Off-state breakdown voltage）超过30V，显著提升开态电流并压缩字线开关芯片占用面积。"
+      ],
+      "planned_guidance": [
+        "imec规划该高耐压外围晶体管架构将于2028-2030年导入各原厂500层至1000层NAND制造工艺流程。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "3D NAND超过300层后主要依赖多层键合与外围置于阵列下方（COP/Xtacking），但在500层以上高耐压字线驱动电路漏电与击穿制约进一步微缩。",
+        "what_changed": "五大原厂首次确立统一的3D FinFET高耐压外围方案，以30V+击穿电压与20nm Fin线宽验证可行性。",
+        "guardrail_redline": "【铁律红线】此项研究为imec实验室前瞻原型，距各原厂实际商业晶圆产线导入仍有数年，严禁当作已量产NAND规格。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-07",
+          "event": "五大存储巨头联合imec发布千层NAND专用高耐压FinFET，耐压破30V"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.ieee-iedm.org",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "NAND",
+        "info_form": "标准核验",
+        "info_type": "技术产品",
+        "core_entities": [
+          "三星电子",
+          "SK海力士",
+          "美光",
+          "铠侠",
+          "闪迪"
+        ],
+        "related_parties": [
+          "imec",
+          "IEEE IEDM"
+        ],
+        "disclosure_date": "2026-12-05",
+        "occurrence_time": "2026-12-04",
+        "source": "IEEE IEDM",
+        "source_attribute": "一手官方",
+        "url": "https://www.ieee-iedm.org",
+        "quote_spec": "Fin宽 20nm, 栅氧 40nm, 击穿电压 >30V",
+        "future_milestones": "2027年底 500层+ 试验片验证报告",
+        "confidence_level": "高",
+        "confidence_basis": "IEDM顶会官方联合技术论文"
+      }
+    },
     {
       "item_id": "INTEL-20261206-AM-003",
       "storyline_cluster_id": "STORY-2026-SUPPLY-MICRON-NAND",
