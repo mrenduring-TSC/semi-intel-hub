@@ -2,8 +2,8 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-08 20:00",
-    "status": "CORROBORATING",
+    "updated_at_utc8": "2026-12-09 08:00",
+    "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
     "entities": [
@@ -87,6 +87,14 @@
         "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGhJc-pDkJSWXgLYl827bxY3r3flSvg588OaT3UR1VCtT4CmGHyR5R03ZDQmKOBv-7LkVUIIMvWJqAdxQo5eDWVPMUhWR6OkbNIpeE404wQTB7sWEBQ722CnfD0VzfznmFNwRo0YItwzbiEjnEHfeUUPxiPmvMFksNlYM52PpRz-XNL-7bafwgzW--6AgiC2eLbd53U52kRdGPpV-l3KnqyYtp3M96fFxgF",
         "linked_item_id": "",
         "summary": "权威外媒与供应链深度核验确认：NVIDIA确已通知产业链暂停256卡RTX PRO 5500专用高密机柜研发并待中美政策明朗；虽然大厂意向订购量超千万颗，但初期实际获批交付比例预计仅约5%~10%，GDDR7规模放量预期大幅冻结。"
+      },
+      {
+        "date": "2026-12-09",
+        "direction": "CONTRADICT",
+        "source": "Financial Times",
+        "url": "https://www.ft.com",
+        "linked_item_id": "",
+        "summary": "金融时报独家引述英伟达向中国客户发出的明确信号，称极不可能（unlikely to ship）向中国正式出货 RTX PRO 5500，且已于 12 月初叫停 256 卡专用高密机柜研发，大客户意向采购被政策红线事实冻结，项目重启预期被强力阻断。"
       }
     ]
   },
@@ -191,7 +199,7 @@
   {
     "rumor_id": "RMR-20261120-002",
     "created_at_utc8": "2026-11-20 09:30",
-    "updated_at_utc8": "2026-12-08 20:00",
+    "updated_at_utc8": "2026-12-09 08:00",
     "status": "CORROBORATING",
     "category": "CAPACITY_FAB",
     "category_label": "产能扩建与设备定标",
@@ -251,6 +259,14 @@
         "url": "https://kind.krx.co.kr/external/2025/06/20/000077/20250619001242/99111.htm",
         "linked_item_id": "",
         "summary": "首尔经济证实Besi设备已进入SK海力士清州产线进行16Hi混合键合量产评估；但韩美半导体向韩国监管披露将第7工厂混合键合机生产线投资额大幅追增56.4%至445.55亿韩元，工期延至2027-06以抢装超洁净室自研对抗，全单旁落被部分相悖修正。"
+      },
+      {
+        "date": "2026-12-09",
+        "direction": "CORROBORATE",
+        "source": "Seoul Economic Daily",
+        "url": "https://www.sedaily.com",
+        "linked_item_id": "",
+        "summary": "首尔经济日报及供应链证实 SK 海力士已将首批面向 16Hi+ HBM 的 D2W 混合键合设备全单交由 Besi，机台已调运至清州产线进行先进封装与良率验证；韩美半导体因仁川第 7 工厂延期且精度代差，尚未进入评估机台交付阶段，高端混合键合首发份额被 Besi 抢占。"
       }
     ]
   },

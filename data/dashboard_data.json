@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-08",
+    "current_date": "2026-12-09",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-08 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-09 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,53 +17,39 @@
       "saved_context_ratio": "47.6%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-08 20:00 (UTC+8)",
+      "run_time_utc8": "2026-12-09 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 38,
-      "tracks_succeeded": "5/5",
-      "tier1_model_used": "gemini-3.8-flash",
+      "direct_items_fetched": 39,
+      "tracks_succeeded": "2/5",
+      "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
       "tier2_model_used": "gemini-3.8-flash",
-      "retro_woken_baselines": 6,
+      "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 2,
-      "added_clusters_count": 4,
-      "note": "多轨巡检完成：新增事实卡 4 条，更新传闻求证轨迹 2 条",
+      "added_clusters_count": 2,
+      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 2 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 0,
+      "sec_edgar_filings_hit": 1,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-08 20:00 (UTC+8)",
+      "generated_for": "2026-12-09 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261208-PM-002",
+          "item_id": "INTEL-20261209-AM-002",
           "grade": "S",
-          "dimension_label": "算力与终端需求传导",
-          "headline": "AWS定型Trainium3存力参数：144GB HBM3e与512GB SRAM无HBM解码芯片",
-          "point": "AWS采用HBM大容量预填充与纯SRAM超低延迟解码的解耦架构，开创了超万亿MoE推理绕开HBM带宽墙的端到端范式。"
+          "dimension_label": "关键人事与组织治理",
+          "headline": "AMD法定披露前通用动力CEO菲比·诺瓦科维奇辞任董事会独立董事",
+          "point": "AMD董事会精简传统国防政商背景席位，治理重心进一步向全栈AI计算生态与超算存力部署聚焦，不影响公司核心战略推进。"
         },
         {
-          "item_id": "INTEL-20261208-PM-003",
-          "grade": "S",
-          "dimension_label": "前沿存储器件与系统架构",
-          "headline": "IEDM 2026发布首个16层3D DRAM芯片与170秒长保持4F²浮体单元",
-          "point": "垂直堆叠3D DRAM进入16层实物验证且无电容4F²保持时间突破170秒，标志着传统10nm以下DRAM微缩物理墙正被结构立体化瓦解。"
-        },
-        {
-          "item_id": "INTEL-20261208-AM-001",
+          "item_id": "INTEL-20261209-AM-001",
           "grade": "A",
           "dimension_label": "标准演进与贸易价格合规",
-          "headline": "荷兰外贸大臣紧急赴美游说抵制MATCH法案，力挺ASML对华出口合规",
-          "point": "荷兰内阁启动最高级别对美外交游说，直接对抗美议院拟将ASML浸润式DUV纳入MATCH法案的企图，荷美博弈走向公开化，关乎中国晶圆厂2027年扩产确定性。"
-        },
-        {
-          "item_id": "INTEL-20261208-AM-002",
-          "grade": "A",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "三星海力士DDR5封装基板采购价再涨15%，常规DRAM供给成本攀升",
-          "point": "高端基板产能被AI GPU与HBM大面积虹吸，导致常规PC/服务器DDR5基板年内二度涨价，直接抬高存储原厂常规DRAM制造成本并支撑合约价格抗跌。"
+          "headline": "美MATCH法案实施或延至2027年，ASML荷兰对华维保获窗口期喘息",
+          "point": "MATCH法案延至2027年预期发酵，延缓了在华存量光刻机维保全面断供的硬着陆风险，为国内长存、长鑫等存储厂利用既有 DUV 设备扩产争取了宝贵窗口。"
         }
       ]
     },
@@ -77,6 +63,164 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261209-AM-002",
+      "storyline_cluster_id": "STORY-2026-AMD-GOVERNANCE",
+      "storyline_title": "AMD 核心董事治理演进与全球算力战略布局",
+      "captured_date": "2026-12-09",
+      "captured_at_utc8": "2026-12-09 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-09 10:09",
+        "local_str": "2026-12-08 21:09 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-09 10:09 北京时间（当地时间 2026-12-08 21:09 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-09 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "AMD法定披露前通用动力CEO菲比·诺瓦科维奇辞任董事会独立董事",
+      "chief_insight": "AMD董事会精简传统国防政商背景席位，治理重心进一步向全栈AI计算生态与超算存力部署聚焦，不影响公司核心战略推进。",
+      "verified_facts": [
+        "AMD 于美东时间 2026-12-08 21:09（北京时间 2026-12-09 10:09）向美国 SEC 提交 Form 8-K（Item 5.02）法定披露文件，确认 Phebe N. Novakovic 于 2026-12-02 正式通知董事会辞去独立董事职务，辞职自即日起生效（原文锚点: \"On December 2, 2026, Phebe N. Novakovic notified the Board of Directors of Advanced Micro Devices, Inc. of her resignation as a director...\"；原文时间: 2026-12-08 21:09 EST）。",
+        "8-K 文件明确载明，诺瓦科维奇的辞职并非因与公司在运营、政策或实践方面存在任何分歧所致（原文锚点: \"Ms. Novakovic's decision to resign was not due to any disagreement with the Company on any matter relating to the Company's operations, policies or practices.\"）。"
+      ],
+      "planned_guidance": [
+        "AMD 董事会将按公司治理规程继续维持现有董事会运作与独立委员会构成，目前未同步任命递补独立董事。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "诺瓦科维奇自 2020 年起担任 AMD 独立董事，兼具军工防务与政商背景。",
+        "what_changed": "2026-12-08 SEC EDGAR 提交 8-K 法定确认其正式离任，无意见分歧。",
+        "guardrail_redline": "【铁律红线】此项离任已获一手 8-K 法定证实，严禁将其过度推演为地缘防务合规或涉华 GPU 出口限制风波。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-09",
+          "event": "AMD法定披露前通用动力CEO菲比·诺瓦科维奇辞任董事会独立董事"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": true,
+        "doc_type": "SEC_EDGAR_6K",
+        "file_size_kb": 12,
+        "page_anchor": "",
+        "saved_filename": "26-12-09_[人事-治理]_AMD_SEC_EDGAR_6K_AMD法定披露前通用动力CEO菲比·诺瓦科维奇辞任董事会.htm",
+        "download_url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/amd-20261202.htm",
+        "filter_reason": "✅ 通过完备性校验：法定交易所/监管机构完整披露原件 (SEC_EDGAR_6K, 12KB)。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "财报经营",
+        "info_type": "人事治理",
+        "core_entities": [
+          "AMD"
+        ],
+        "related_parties": [
+          "SEC",
+          "通用动力"
+        ],
+        "disclosure_date": "2026-12-09",
+        "occurrence_time": "2026-12-08",
+        "source": "SEC EDGAR",
+        "source_attribute": "一手官方",
+        "url": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000223/amd-20261202.htm",
+        "quote_spec": "Item 5.02 Resignation of Director",
+        "future_milestones": "AMD 后续 10-K 年报及 2027 股东大会代理声明书公布新任董事提名",
+        "confidence_level": "高",
+        "confidence_basis": "美国SEC EDGAR官方8-K法规文件"
+      }
+    },
+    {
+      "item_id": "INTEL-20261209-AM-001",
+      "storyline_cluster_id": "STORY-2026-MATCH-XTACKING",
+      "storyline_title": "美国 MATCH 法案对华设备限制与长存 Xtacking 专利授权",
+      "captured_date": "2026-12-09",
+      "captured_at_utc8": "2026-12-09 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-08 21:56",
+        "local_str": "2026-12-08 13:56 GMT",
+        "source_timezone": "GMT",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-08 21:56 北京时间（当地时间 2026-12-08 13:56 GMT）"
+      },
+      "batch": "08:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-09 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "美MATCH法案实施或延至2027年，ASML荷兰对华维保获窗口期喘息",
+      "chief_insight": "MATCH法案延至2027年预期发酵，延缓了在华存量光刻机维保全面断供的硬着陆风险，为国内长存、长鑫等存储厂利用既有 DUV 设备扩产争取了宝贵窗口。",
+      "verified_facts": [
+        "欧洲产业政策观察机构与外媒报道披露，美国国会内部在荷兰外贸大臣等欧洲代表团游说下，正就是否将针对 ASML 在华设备维保禁令的 MATCH 法案关键条款推迟至 2027 年生效展开博弈（原文锚点: \"U.S. law affecting ASML may be postponed until 2027\"；原文时间: 2026-12-08 13:56 GMT）。",
+        "荷兰政府在此前非公开磋商中多次重申单边长臂管辖将侵蚀欧洲半导体主权，若强推立即生效将导致 ASML 在华合规 DUV 浸润式机台的备件与原厂技术支持直接阻断。"
+      ],
+      "planned_guidance": [
+        "美国参议院银行委员会与国会谈判代表目前正在评估将具体维保制裁时间点与 2027 财年出口管制配套评估绑定的可行性，正式条文仍待参众两院 NDAA 最终协调文本敲定。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "美参院银行委员会此前力推 MATCH 法案搭车 NDAA，拟于 2026 年底前强制切断外资设备在华先进制程机台维护服务。",
+        "what_changed": "最新跨大西洋游说反馈显示法案关键服务禁令条款可能延至 2027 年执行，降低短期无序断供烈度。",
+        "guardrail_redline": "【铁律红线】立法谈判草案演变不等于正式定稿法律，严禁直接将其定性为“美国撤销限制”。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261209-MATCH-01",
+        "core_question": "MATCH 法案搭车 NDAA 最终投票文本是否保留了 2027 年生效的宽限缓冲期条款？",
+        "checklist": [
+          "核对美国参众两院 NDAA 最终合订本关于限制涉华芯片设备维保的具体款项生效日期",
+          "核对荷兰外贸部官方声明与 ASML 投资者关系部门对在华 DUV 维保指引的最新回应"
+        ],
+        "next_review_window": "2026-12-12 08:00 (UTC+8)"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-09",
+          "event": "美MATCH法案实施或延至2027年，ASML荷兰对华维保获窗口期喘息"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMXl4b0dlNm1kTHlUWDRRZzZPZ3hUUFFxbDl3OV9POE96NFFCZHlvWWc3NjhsV0Z0WThaNF9BVG8yeU5GOUlEMWUtS0lLWDY1Q1JIMTk0ZEw2WmZEbmpMamVXMDVLZHF5RTVhM3JoYkRjWUFjUm9jMHJaZko1NnZaNkp3?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "ASML"
+        ],
+        "related_parties": [
+          "美国国会",
+          "荷兰外事外贸部"
+        ],
+        "disclosure_date": "2026-12-08",
+        "occurrence_time": "2026-12-08",
+        "source": "IO+",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOMXl4b0dlNm1kTHlUWDRRZzZPZ3hUUFFxbDl3OV9POE96NFFCZHlvWWc3NjhsV0Z0WThaNF9BVG8yeU5GOUlEMWUtS0lLWDY1Q1JIMTk0ZEw2WmZEbmpMamVXMDVLZHF5RTVhM3JoYkRjWUFjUm9jMHJaZko1NnZaNkp3?oc=5",
+        "quote_spec": "MATCH Act postponed until 2027",
+        "future_milestones": "关注美参众两院 NDAA 最终签字版本条文",
+        "confidence_level": "中",
+        "confidence_basis": "产业政策前沿跟踪媒体与立法谈判动向"
+      }
+    },
     {
       "item_id": "INTEL-20261208-PM-004",
       "storyline_cluster_id": "STORY-2026-NAND-YMTC-CAP",
