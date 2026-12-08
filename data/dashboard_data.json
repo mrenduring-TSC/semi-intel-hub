@@ -4,52 +4,66 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-07",
+    "current_date": "2026-12-08",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-07 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-08 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
       "today_am_tokens": 51400,
       "today_pm_tokens_est": 46200,
-      "active_baselines_count": 12,
-      "dormant_baselines_count": 9,
-      "saved_context_ratio": "42.9%"
+      "active_baselines_count": 11,
+      "dormant_baselines_count": 10,
+      "saved_context_ratio": "47.6%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-07 08:00 (UTC+8)",
+      "run_time_utc8": "2026-12-08 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
       "direct_items_fetched": 38,
-      "tracks_succeeded": "4/5",
-      "tier1_model_used": "gemini-3.8-flash",
+      "tracks_succeeded": "5/5",
+      "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
       "tier2_model_used": "gemini-3.8-flash",
       "retro_woken_baselines": 6,
-      "active_rumors_tracked": 4,
-      "rumors_updated_count": 3,
-      "added_clusters_count": 2,
-      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 3 条",
+      "active_rumors_tracked": 2,
+      "rumors_updated_count": 1,
+      "added_clusters_count": 4,
+      "note": "多轨巡检完成：新增事实卡 4 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 0,
-      "quant_updated_count": 0
+      "quant_updated_count": 1
     },
     "executive_brief": {
-      "generated_for": "2026-12-07 08:00 (UTC+8)",
+      "generated_for": "2026-12-08 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261207-AM-001",
-          "grade": "S",
-          "dimension_label": "前沿存储器件与系统架构",
-          "headline": "五大存储巨头联合imec发布千层NAND专用高耐压FinFET，耐压破30V",
-          "point": "竞争五巨头罕见在imec平台联合攻坚千层NAND外围耐压极限，解决了垂直字线切换高压击穿与芯片面积膨胀的技术死局，扫清了向千层3D NAND演进的外围器件物理障碍。"
+          "item_id": "INTEL-20261208-AM-001",
+          "grade": "A",
+          "dimension_label": "标准演进与贸易价格合规",
+          "headline": "荷兰外贸大臣紧急赴美游说抵制MATCH法案，力挺ASML对华出口合规",
+          "point": "荷兰内阁启动最高级别对美外交游说，直接对抗美议院拟将ASML浸润式DUV纳入MATCH法案的企图，荷美博弈走向公开化，关乎中国晶圆厂2027年扩产确定性。"
         },
         {
-          "item_id": "INTEL-20261207-AM-002",
+          "item_id": "INTEL-20261208-AM-002",
           "grade": "A",
-          "dimension_label": "核心设备与材料交付验证",
-          "headline": "特斯拉得州晶圆厂向韩美半导体下达后道订单，拟锁定百台ASML光刻机",
-          "point": "美系车企自建垂直整合晶圆厂直接跨过OSAT向设备原厂采购HBM键合机，揭示AI终端巨头自研算力垂直闭环正在重构半导体设备交付优先级与供应链版图。"
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "三星海力士DDR5封装基板采购价再涨15%，常规DRAM供给成本攀升",
+          "point": "高端基板产能被AI GPU与HBM大面积虹吸，导致常规PC/服务器DDR5基板年内二度涨价，直接抬高存储原厂常规DRAM制造成本并支撑合约价格抗跌。"
+        },
+        {
+          "item_id": "INTEL-20261208-AM-003",
+          "grade": "A",
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "台积电CoWoS月产能拟冲20万片并评估涨价20%，海外封测厂破土动工",
+          "point": "CoWoS产能供需缺口长达52周以上，促使台积电在先进制程晶圆提价之外酝酿对先进封装单独提价20%，加速倒逼英伟达等头部客户外溢部分产能至OSAT阵营。"
+        },
+        {
+          "item_id": "INTEL-20261208-AM-004",
+          "grade": "A",
+          "dimension_label": "前沿存储器件与系统架构",
+          "headline": "三星敲定首代高带宽闪存zNAND-O有机基板方案，锁定工作站2029量产",
+          "point": "三星绕过昂贵硅中介层转攻有机基板+TSV SLC闪存，使高带宽闪存（HBF）从超算机柜下沉至个人AI工作站，以1/6内存成本重构端侧大模型推理硬件范式。"
         }
       ]
     },
@@ -63,6 +77,329 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261208-AM-004",
+      "storyline_cluster_id": "STORY-2026-HBF-FLASH",
+      "storyline_title": "高带宽闪存 (HBF) 标准推进与 AI 机柜闪存验证",
+      "captured_date": "2026-12-08",
+      "captured_at_utc8": "2026-12-08 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-07 17:00",
+        "local_str": "2026-12-07 18:00 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-07 17:00 北京时间（当地时间 2026-12-07 18:00 KST）"
+      },
+      "batch": "08:00",
+      "dimension": "TECH",
+      "dimension_label": "前沿存储器件与系统架构",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-08 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "三星敲定首代高带宽闪存zNAND-O有机基板方案，锁定工作站2029量产",
+      "chief_insight": "三星绕过昂贵硅中介层转攻有机基板+TSV SLC闪存，使高带宽闪存（HBF）从超算机柜下沉至个人AI工作站，以1/6内存成本重构端侧大模型推理硬件范式。",
+      "verified_facts": [
+        "三星电子确定面向端侧AI的第一代高带宽闪存方案命名为'zNAND-O'，正式敲定采用成本较低的有机基板（Organic Substrate）替代硅中介层（原文锚点：'Samsung Electronics has finalized the packaging route for its next-generation high-bandwidth flash memory zNAND-O using organic substrates instead of silicon interposers'；原文时间：2026-12-07 18:00 KST）。",
+        "该方案接口采用行业标准UCIe-S，并在三星NAND产线首次导入TSV（硅通孔）垂直互连工艺，堆叠基于第10代键合V-NAND架构的SLC存储裸片。",
+        "三星内部仿真数据显示，相较纯DRAM架构，'zNAND-O + DRAM'异构内存系统可将总体内存BOM成本压缩83%（降至约1/6），同时支持同功耗下端侧模型参数规模翻倍。"
+      ],
+      "planned_guidance": [
+        "商业化落地路径首批目标锁定个人AI工作站（PC与边缘图形工作站）而非高发热手机终端。",
+        "产品规划于2028年向特定客户提供验证样品，最早于2029年进入规模量产阶段。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前SK海力士推进512GB HBF验证基于TSV 8/16层NAND并协同OCP推进规范；铠侠聚焦XL-FLASH Gen3低延迟芯片与GP2 NVMe SSD方案。",
+        "what_changed": "三星正式确认其首代HBF产品代号zNAND-O的技术路径，明确弃用硅中介层采用有机基板，并将量产靶向锚定在2029年AI工作站端侧场景。",
+        "guardrail_redline": "【铁律红线】zNAND-O仅处于研发路线定型与内部仿真阶段，2028年送样、2029年量产口径不得计入已装机产能，不得与数据中心NVMe eSSD混淆。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261208-01",
+        "core_question": "三星zNAND-O有机基板方案与JEDEC SPHBM4有机基板规范（JESD330-4）及OCP HBF v0.7.0标准的兼容性与客户芯片集成就绪度待定点核实。",
+        "checklist": [
+          "核对三星是否在OCP或JEDEC提交zNAND-O引脚定义与信号完整性白皮书",
+          "追踪三星第10代V-NAND产线TSV专用键合设备招标与交机进展"
+        ],
+        "next_review_window": "2027-01-15 08:00 (CES 2027 原厂路线图更新窗口)"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-08",
+          "event": "三星敲定首代高带宽闪存zNAND-O有机基板方案，锁定工作站2029量产"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.etnews.com",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "NAND",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "三星电子"
+        ],
+        "related_parties": [
+          "OCP",
+          "UCIe Consortium"
+        ],
+        "disclosure_date": "2026-12-07",
+        "occurrence_time": "2026-12-07",
+        "source": "ETNews",
+        "source_attribute": "具名报道",
+        "url": "https://www.etnews.com",
+        "quote_spec": "有机基板封装 + TSV 键合 V-NAND SLC + UCIe-S接口，内存BOM降低83%",
+        "future_milestones": "2028年客户样片交付，2029年规模量产",
+        "confidence_level": "高",
+        "confidence_basis": "韩媒产业线独家获悉三星半导体存储部门路线图决策"
+      }
+    },
+    {
+      "item_id": "INTEL-20261208-AM-003",
+      "storyline_cluster_id": "STORY-2026-COWOS-ECOSYSTEM",
+      "storyline_title": "台积电 CoWoS 演进上限与 OSAT 2.5D 外溢扩产",
+      "captured_date": "2026-12-08",
+      "captured_at_utc8": "2026-12-08 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-07 14:30",
+        "local_str": "2026-12-07 14:30 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-07 14:30 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-08 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "台积电CoWoS月产能拟冲20万片并评估涨价20%，海外封测厂破土动工",
+      "chief_insight": "CoWoS产能供需缺口长达52周以上，促使台积电在先进制程晶圆提价之外酝酿对先进封装单独提价20%，加速倒逼英伟达等头部客户外溢部分产能至OSAT阵营。",
+      "verified_facts": [
+        "供应链研报与半导体跟踪确认，台积电CoWoS先进封装月产能在2026年底达到13万~14万片/月，规划于2027年进一步扩充至20万片/月（原文锚点：'TSMC CoWoS capacity reached 130k-140k/month by end-2026 and targets 200k/month in 2027'；原文时间：2026-12-07）。",
+        "英伟达锁定了其中超过60%的产能配额，但整体供需缺口仍维持在20%左右，部分客户订单交期维持在52至78周。",
+        "台积电除计划自2027年1月起对先进制程晶圆代工提价3%~6%外，正严肃评估对CoWoS先进封装代工价格上调最高20%。",
+        "台积电亚利桑那州Fab 5正式破土动工，并同步启动在美首座配套先进封装产线的建设。"
+      ],
+      "planned_guidance": [
+        "台积电内部目标通过海内外建厂将2.5D/3D先进封装打造成晶圆代工之外的独立高毛利支柱业务。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前台积电UBS大会确认全球19座厂在建，亚利桑那二厂N3设备进场，2026年底月产能约12万~13万片/月。",
+        "what_changed": "最新确认2027年CoWoS月产能目标拉升至20万片，并首度出现封装代工费或调涨至多20%的供应链报价预期。",
+        "guardrail_redline": "【铁律红线】20万片/月为2027年规划产能目标，不得作为当前已装机实际产能；封装涨价仍处评估阶段，以正式商业合同落地为准。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-08",
+          "event": "台积电CoWoS月产能拟冲20万片并评估涨价20%，海外封测厂破土动工"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=230872",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "台积电"
+        ],
+        "related_parties": [
+          "NVIDIA",
+          "AMD"
+        ],
+        "disclosure_date": "2026-12-07",
+        "occurrence_time": "2026-12-07",
+        "source": "BusinessKorea",
+        "source_attribute": "具名报道",
+        "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=230872",
+        "quote_spec": "2027年CoWoS目标20万片/月，封装报价拟涨最高20%",
+        "future_milestones": "2027年1月先进制程及封装新报价生效执行核验",
+        "confidence_level": "高",
+        "confidence_basis": "台湾与韩国主流半导体产业链多方交叉印证"
+      }
+    },
+    {
+      "item_id": "INTEL-20261208-AM-002",
+      "storyline_cluster_id": "STORY-2026-SUPPLY-DRAM-CHAIN",
+      "storyline_title": "DRAM 上游核心材料与封装基板供应链量价联动",
+      "captured_date": "2026-12-08",
+      "captured_at_utc8": "2026-12-08 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-07 15:30",
+        "local_str": "2026-12-07 16:30 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-07 15:30 北京时间（当地时间 2026-12-07 16:30 KST）"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-08 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "三星海力士DDR5封装基板采购价再涨15%，常规DRAM供给成本攀升",
+      "chief_insight": "高端基板产能被AI GPU与HBM大面积虹吸，导致常规PC/服务器DDR5基板年内二度涨价，直接抬高存储原厂常规DRAM制造成本并支撑合约价格抗跌。",
+      "verified_facts": [
+        "受AI服务器带动的DDR5常规内存需求激增、以及基板厂商产能大幅向高利润AI芯片倾斜影响，三星电子已与韩国核心封装基板供应商达成协议，将PC与服务器用DDR5内存封装基板采购价格上调约15%（原文锚点：'Samsung Electronics has agreed with key domestic suppliers to raise DDR5 packaging substrate procurement prices by around 15%'；原文时间：2026-12-07 16:30 KST）。",
+        "本次涨价为2026年年内第二次提价（上半年已有10%~15%涨幅），累计涨幅接近30%。",
+        "SK海力士亦已与相关基板供应商展开同等涨价幅度的正式商业谈判。"
+      ],
+      "planned_guidance": [
+        "供应链预期基板成本上涨将传导至2027年一季度服务器DDR5模组的综合合约报价谈判中。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前市场焦点集中于HBM TSV与先进封装瓶颈，常规DRAM封装材料供需处于弱平衡状态。",
+        "what_changed": "证实上游常规DDR5基板遭遇严重结构性产能挤压，原厂采购价年内二次大涨15%，成本端推升效应显著。",
+        "guardrail_redline": "【铁律红线】此项为存储原厂采购上游封装基板的物料采购价（BOM cost），并非原厂向终端客户销售DRAM的合约售价（ASP），两者严禁混淆。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-08",
+          "event": "三星海力士DDR5封装基板采购价再涨15%，常规DRAM供给成本攀升"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.koreaherald.com",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "行情报价",
+        "info_type": "价格行情",
+        "core_entities": [
+          "三星电子",
+          "SK海力士"
+        ],
+        "related_parties": [
+          "Daeduck Electronics",
+          "Korea Circuit"
+        ],
+        "disclosure_date": "2026-12-07",
+        "occurrence_time": "2026-12-07",
+        "source": "The Korea Herald",
+        "source_attribute": "具名报道",
+        "url": "https://www.koreaherald.com",
+        "quote_spec": "DDR5封装基板采购价环比调涨约15%",
+        "future_milestones": "1Q27原厂服务器内存合约价落地复核",
+        "confidence_level": "高",
+        "confidence_basis": "韩国核心财经媒体及封测基板供应链一手证实"
+      }
+    },
+    {
+      "item_id": "INTEL-20261208-AM-001",
+      "storyline_cluster_id": "STORY-2026-MATCH-XTACKING",
+      "storyline_title": "美国 MATCH 法案对华设备限制与长存 Xtacking 专利授权",
+      "captured_date": "2026-12-08",
+      "captured_at_utc8": "2026-12-08 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-07 20:43",
+        "local_str": "2026-12-07 20:43 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-07 20:43 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-08 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "荷兰外贸大臣紧急赴美游说抵制MATCH法案，力挺ASML对华出口合规",
+      "chief_insight": "荷兰内阁启动最高级别对美外交游说，直接对抗美议院拟将ASML浸润式DUV纳入MATCH法案的企图，荷美博弈走向公开化，关乎中国晶圆厂2027年扩产确定性。",
+      "verified_facts": [
+        "路透社与彭博社报道，荷兰外贸与发展合作大臣已紧急启程前往美国华盛顿，专门就美国国会加速推进的《MATCH法案》（要求进一步限制ASML对华出口DUV光刻机）展开面对面游说（原文锚点：'Dutch trade minister travels to US to lobby against MATCH bill targeting ASML'；原文时间：2026-12-07 12:43 GMT / 20:43 北京时间）。",
+        "荷兰政府在此行中再次重申独立贸易主权立场，强调单方面扩大半导体设备管制品类将严重损害欧洲产业竞争力及现有供应链稳定性。"
+      ],
+      "planned_guidance": [
+        "荷兰代表团旨在在美参议院就包含MATCH条款的国防授权法案（NDAA）表决前达成豁免共识或弱化针对ASML的条款。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前荷兰政府仅在内阁层面表态抵制美方就MATCH法案对ASML的限制要求，未派出高级官员赴美直面游说。",
+        "what_changed": "游说行动升级为外贸大臣带队紧急赴美闭门交锋，显示该法案进入最后立法博弈窗口期。",
+        "guardrail_redline": "【铁律红线】官员出访游说属于外交与立法博弈过程，不可等同于法案已被推翻或管制已被撤销，最终以美参众两院NDAA终版及行政签署为准。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261208-02",
+        "core_question": "美参院银行委员会捆绑进NDAA的MATCH法案最终文本是否保留对荷兰DUV设备的直接管辖或二级制裁条款。",
+        "checklist": [
+          "监控美参议院对NDAA法案修正案的公开表决清单与终版文本",
+          "追踪荷兰外交部在访美会谈结束后的正式新闻发布会实录"
+        ],
+        "next_review_window": "2026-12-12 08:00 (美参院NDAA立法进程核查窗口)"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-08",
+          "event": "荷兰外贸大臣紧急赴美游说抵制MATCH法案，力挺ASML对华出口合规"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.reuters.com",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "ASML",
+          "荷兰外贸部"
+        ],
+        "related_parties": [
+          "美国商务部 BIS",
+          "美国参议院"
+        ],
+        "disclosure_date": "2026-12-07",
+        "occurrence_time": "2026-12-07",
+        "source": "Reuters",
+        "source_attribute": "权威研调",
+        "url": "https://www.reuters.com",
+        "quote_spec": "荷兰外贸大臣赴美游说抵制MATCH法案对ASML出口管制",
+        "future_milestones": "美参议院NDAA终版文本审议核验",
+        "confidence_level": "高",
+        "confidence_basis": "路透社驻华盛顿及海牙多点外交信源交叉确认"
+      }
+    },
     {
       "item_id": "INTEL-20261207-AM-002",
       "storyline_cluster_id": "STORY-2026-TERAFAB-CHAIN",

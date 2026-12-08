@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-07 08:00",
+    "updated_at_utc8": "2026-12-08 08:00",
     "status": "CORROBORATING",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -71,6 +71,14 @@
         "url": "https://www.theinformation.com/articles/nvidia-halts-super-dense-gpu-rack-development-for-china",
         "linked_item_id": "",
         "summary": "多方报道证实 NVIDIA 确已紧急叫停与比亚迪等四家代工厂合作的 256 卡 RTX PRO 5500 混插高密度服务器机柜开发项目；截至目前代工厂未收到任何恢复备料指令，上游三星/美光尚未调整 GDDR7 排产，审批获批比例实际为 0%，项目处于彻底冻结状态。"
+      },
+      {
+        "date": "2026-12-08",
+        "direction": "CORROBORATE",
+        "source": "NVIDIA SEC Filings & HKEX",
+        "url": "https://www.sec.gov/edgar/searches.htm",
+        "linked_item_id": "",
+        "summary": "NVIDIA于2026-12-04向SEC提交Form NT 10-Q披露董事会独立委员会正调查潜在出口管制违规并新设国家安全委员会，且三季报明确未将任何中国算力收入纳入指引，侧面印证原厂对256卡机柜的主动冻结与极度审慎；同时港股微盟(02013.HK)公告分批采购5000张单卡RTX PRO 5500（总价4.3亿元），印证单卡渠道合规通畅，但整柜方案仍处于实质停滞状态。"
       }
     ]
   },
