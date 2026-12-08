@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-08",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-08 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-08 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,26 +17,40 @@
       "saved_context_ratio": "47.6%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-08 08:00 (UTC+8)",
+      "run_time_utc8": "2026-12-08 20:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
       "direct_items_fetched": 38,
       "tracks_succeeded": "5/5",
-      "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
+      "tier1_model_used": "gemini-3.8-flash",
       "tier2_model_used": "gemini-3.8-flash",
       "retro_woken_baselines": 6,
       "active_rumors_tracked": 2,
-      "rumors_updated_count": 1,
+      "rumors_updated_count": 2,
       "added_clusters_count": 4,
-      "note": "多轨巡检完成：新增事实卡 4 条，更新传闻求证轨迹 1 条",
+      "note": "多轨巡检完成：新增事实卡 4 条，更新传闻求证轨迹 2 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 0,
-      "quant_updated_count": 1
+      "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-08 08:00 (UTC+8)",
+      "generated_for": "2026-12-08 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
+        {
+          "item_id": "INTEL-20261208-PM-002",
+          "grade": "S",
+          "dimension_label": "算力与终端需求传导",
+          "headline": "AWS定型Trainium3存力参数：144GB HBM3e与512GB SRAM无HBM解码芯片",
+          "point": "AWS采用HBM大容量预填充与纯SRAM超低延迟解码的解耦架构，开创了超万亿MoE推理绕开HBM带宽墙的端到端范式。"
+        },
+        {
+          "item_id": "INTEL-20261208-PM-003",
+          "grade": "S",
+          "dimension_label": "前沿存储器件与系统架构",
+          "headline": "IEDM 2026发布首个16层3D DRAM芯片与170秒长保持4F²浮体单元",
+          "point": "垂直堆叠3D DRAM进入16层实物验证且无电容4F²保持时间突破170秒，标志着传统10nm以下DRAM微缩物理墙正被结构立体化瓦解。"
+        },
         {
           "item_id": "INTEL-20261208-AM-001",
           "grade": "A",
@@ -50,20 +64,6 @@
           "dimension_label": "存储原厂供给与商业基本面",
           "headline": "三星海力士DDR5封装基板采购价再涨15%，常规DRAM供给成本攀升",
           "point": "高端基板产能被AI GPU与HBM大面积虹吸，导致常规PC/服务器DDR5基板年内二度涨价，直接抬高存储原厂常规DRAM制造成本并支撑合约价格抗跌。"
-        },
-        {
-          "item_id": "INTEL-20261208-AM-003",
-          "grade": "A",
-          "dimension_label": "逻辑底座与先进封测",
-          "headline": "台积电CoWoS月产能拟冲20万片并评估涨价20%，海外封测厂破土动工",
-          "point": "CoWoS产能供需缺口长达52周以上，促使台积电在先进制程晶圆提价之外酝酿对先进封装单独提价20%，加速倒逼英伟达等头部客户外溢部分产能至OSAT阵营。"
-        },
-        {
-          "item_id": "INTEL-20261208-AM-004",
-          "grade": "A",
-          "dimension_label": "前沿存储器件与系统架构",
-          "headline": "三星敲定首代高带宽闪存zNAND-O有机基板方案，锁定工作站2029量产",
-          "point": "三星绕过昂贵硅中介层转攻有机基板+TSV SLC闪存，使高带宽闪存（HBF）从超算机柜下沉至个人AI工作站，以1/6内存成本重构端侧大模型推理硬件范式。"
         }
       ]
     },
@@ -77,6 +77,321 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261208-PM-004",
+      "storyline_cluster_id": "STORY-2026-NAND-YMTC-CAP",
+      "storyline_title": "长存三期产能放量与全球 NAND 投片格局演进",
+      "captured_date": "2026-12-08",
+      "captured_at_utc8": "2026-12-08 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-08 22:01",
+        "local_str": "2026-12-08 14:01 GMT",
+        "source_timezone": "GMT",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-08 22:01 北京时间（当地时间 2026-12-08 14:01 GMT）"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-08 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "长存NAND投片量预计2027下半年超海力士，武汉三期产出几何级放量",
+      "chief_insight": "长存Fab 3扩产驱动单季投片量向66.6万片跃进并反超海力士，将重塑全球NAND物理供给阶梯与ASP下行周期博弈。",
+      "verified_facts": [
+        "Omdia最新报告数据显示长存单季NAND晶圆投片量预计将从1Q26的34.5万片攀升至4Q27的66.6万片（原文锚点：\"China's YMTC projected to overtake SK hynix in NAND wafer input by late 2027\"；原文时间：2026-12-08 06:01 GMT）",
+        "SK海力士（含Solidigm）全球NAND季度晶圆投片量当前稳定在45万片/季水平，二者在2027年底投片剪刀差达约48%"
+      ],
+      "planned_guidance": [
+        "长存武汉Fab 3三期厂房年晶圆产出预计从2026年的9万片攀升至2027年的57.5万片",
+        "长存已启动Fab 4规划，定位于300层以上前沿3D NAND，本土关键设备采购比例目标设定为70%"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "长存位元出货量虽居全球前三，但实际投片基数仍受限于一期与二期洁净室承载力",
+        "what_changed": "2026-12-08 Omdia研调首次量化长存Fab 3在2027年贡献的57.5万片年产出，明确投片量于4Q27反超SK海力士48%",
+        "guardrail_redline": "【铁律红线】晶圆投片量（Wafer Input）不等于最终良品合格位元（Good Bit Output），且严禁用一期FAB3-2项目混同三期主体。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261208-01",
+        "core_question": "长存Fab 3在国产化设备（刻蚀/薄膜）高渗透下的综合良率爬坡曲线，与4Q27 66.6万片投片量对应的实际Bit产出兑现度待解",
+        "checklist": [
+          "核验Fab 3各子厂房洁净室交付与设备搬入节奏（2026-12-20至2027-01-15窗口）",
+          "追踪Xtacking 4.0/5.0架构下晶圆键合（W2W Bonding）工序良率折损率"
+        ],
+        "next_review_window": "2027-01-15 08:00 (UTC+8)"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-08",
+          "event": "长存NAND投片量预计2027下半年超海力士，武汉三期产出几何级放量"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.thekoreaherald.com/business/sk-hynix-nand-strategy-omdia-20261208",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "NAND",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "长江存储",
+          "SK海力士",
+          "Solidigm"
+        ],
+        "related_parties": [
+          "Omdia"
+        ],
+        "disclosure_date": "2026-12-08",
+        "occurrence_time": "2026-12-08",
+        "source": "The Korea Herald",
+        "source_attribute": "权威研调",
+        "url": "https://www.thekoreaherald.com/business/sk-hynix-nand-strategy-omdia-20261208",
+        "quote_spec": "YMTC 4Q27投片66.6万片/季 vs SK海力士45万片/季",
+        "future_milestones": "2027年底Fab 3产能满载与Fab 4土建规划公示",
+        "confidence_level": "高",
+        "confidence_basis": "权威半导体研调机构Omdia数据库一手引用"
+      }
+    },
+    {
+      "item_id": "INTEL-20261208-PM-003",
+      "storyline_cluster_id": "STORY-2026-IEDM-DRAM-FRONTIER",
+      "storyline_title": "3D DRAM、4F² 与氧化物半导体近存物理架构攻坚",
+      "captured_date": "2026-12-08",
+      "captured_at_utc8": "2026-12-08 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-09 01:00",
+        "local_str": "2026-12-08 09:00 PST",
+        "source_timezone": "PST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-09 01:00 北京时间（当地时间 2026-12-08 09:00 PST）"
+      },
+      "batch": "20:00",
+      "dimension": "TECH",
+      "dimension_label": "前沿存储器件与系统架构",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-08 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "IEDM 2026发布首个16层3D DRAM芯片与170秒长保持4F²浮体单元",
+      "chief_insight": "垂直堆叠3D DRAM进入16层实物验证且无电容4F²保持时间突破170秒，标志着传统10nm以下DRAM微缩物理墙正被结构立体化瓦解。",
+      "verified_facts": [
+        "三星电子在IEDM 2026 Session 11展示业内首个16层垂直堆叠3D DRAM芯片，集成GAA存取晶体管与Peri-on-Cell架构（原文锚点：\"16-Tier Vertically Stacked 3D DRAM with GAA Access Transistors\"；原文时间：2026-12-08）",
+        "SK海力士展示4F²无电容不对称双栅垂直栅极浮体单元（FBC），在85°C高温环境下实现170秒数据保持时间",
+        "imec发布小于2微米节距的W2W Cu-Cu混合键合存储解耦架构，实现外围CMOS底座与多层DRAM核心阵列的分离互联"
+      ],
+      "planned_guidance": [
+        "原厂规划3D DRAM在2029-2030年进入商业化量产路线，用以承接传统2D DRAM 0a/0b制程之后的微缩断崖"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "3D DRAM此前主要停留在仿真模拟与单层/双层测试片阶段，浮体无电容DRAM高温漏电严重（保持时间<1秒）",
+        "what_changed": "IEDM正式论文实测揭晓：三星直接拉升至16层芯片级实操，SK海力士将85°C高温保持时间暴拉至170秒实用门槛",
+        "guardrail_redline": "【铁律红线】顶会实测芯片为实验室研发阶段，严禁将其推论为已具备良率或已锁定商业客户定单。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-08",
+          "event": "IEDM 2026发布首个16层3D DRAM芯片与170秒长保持4F²浮体单元"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://ieee-iedm.org/program/session-11/",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "技术产品",
+        "info_type": "技术产品",
+        "core_entities": [
+          "三星电子",
+          "SK海力士",
+          "imec"
+        ],
+        "related_parties": [
+          "IEEE IEDM"
+        ],
+        "disclosure_date": "2026-12-09",
+        "occurrence_time": "2026-12-08",
+        "source": "IEEE IEDM",
+        "source_attribute": "一手官方",
+        "url": "https://ieee-iedm.org/program/session-11/",
+        "quote_spec": "16-Tier 3D DRAM; 4F² 170s retention @ 85°C; sub-2μm W2W bonding",
+        "future_milestones": "2027年各大原厂3D DRAM概念样片送样与EDA仿真模型收敛",
+        "confidence_level": "极高",
+        "confidence_basis": "顶会一手同行评审论文公开数据"
+      }
+    },
+    {
+      "item_id": "INTEL-20261208-PM-002",
+      "storyline_cluster_id": "STORY-2026-AWS-AI-MEMORY",
+      "storyline_title": "AWS 自研 Trainium3/4 与 Rubin 机柜存力架构演进",
+      "captured_date": "2026-12-08",
+      "captured_at_utc8": "2026-12-08 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-09 00:30",
+        "local_str": "2026-12-08 08:30 PST",
+        "source_timezone": "PST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-09 00:30 北京时间（当地时间 2026-12-08 08:30 PST）"
+      },
+      "batch": "20:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-08 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "AWS定型Trainium3存力参数：144GB HBM3e与512GB SRAM无HBM解码芯片",
+      "chief_insight": "AWS采用HBM大容量预填充与纯SRAM超低延迟解码的解耦架构，开创了超万亿MoE推理绕开HBM带宽墙的端到端范式。",
+      "verified_facts": [
+        "AWS官方白皮书与技术回顾确认Trainium3搭载4组HBM3e堆叠，单卡容量144 GiB，峰值内存带宽4.9 TB/s，板载SBUF为256 MiB（原文锚点：\"Trainium3 packs 144 GiB of HBM3e with 4.9 TB/s memory bandwidth\"；原文时间：2026-12-08）",
+        "Trainium3SR系统搭配零HBM、内置512 GB片上高速SRAM专用解码芯片，在1.1万亿参数Amazon Ergo模型实测中Decode输出达2,200 tokens/s",
+        "AWS上线搭载NVIDIA Vera Rubin的EC2 P7实例，单机柜NVL72将eSSD存储层标配至每GPU挂载4~8TB PCIe NVMe"
+      ],
+      "planned_guidance": [
+        "AWS Trainium4定于2027下半年交付，规划算力为Trainium3的10倍，内存带宽提升4倍（首发接入HBM4/4E）"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "AWS此前在re:Invent开幕时仅简要提及Trainium3代际存在，缺乏确切存力容量、SRAM辅解与KV Cache配比",
+        "what_changed": "2026-12-08大会闭幕正式公布完整存力传导参数：144GiB/4.9TB/s HBM3e、512GB SRAM Decode辅芯以及每GPU 4-8TB eSSD配置",
+        "guardrail_redline": "【铁律红线】Trainium3SR的512GB SRAM解码芯片为系统级配套辅芯，严禁与Trainium3单颗主NPU的144GiB HBM3e混为一谈。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-08",
+          "event": "AWS定型Trainium3存力参数：144GB HBM3e与512GB SRAM无HBM解码芯片"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://aws.amazon.com/blogs/aws/",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "技术产品",
+        "info_type": "技术产品",
+        "core_entities": [
+          "AWS",
+          "NVIDIA"
+        ],
+        "related_parties": [
+          "台积电",
+          "SK海力士"
+        ],
+        "disclosure_date": "2026-12-09",
+        "occurrence_time": "2026-12-08",
+        "source": "AWS",
+        "source_attribute": "一手官方",
+        "url": "https://aws.amazon.com/blogs/aws/",
+        "quote_spec": "Trainium3: 144GiB HBM3e, 4.9 TB/s; Trainium3SR: 512GB SRAM Decode",
+        "future_milestones": "2027H2 Trainium4交付与HBM4联合封测上量",
+        "confidence_level": "极高",
+        "confidence_basis": "AWS官方官方架构更新与实测技术文档"
+      }
+    },
+    {
+      "item_id": "INTEL-20261208-PM-001",
+      "storyline_cluster_id": "STORY-2026-ADVANCED-TEST-EQUIP",
+      "storyline_title": "超高密度 Chiplet 与 HBM4 封测设备进阶",
+      "captured_date": "2026-12-08",
+      "captured_at_utc8": "2026-12-08 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-08 07:30",
+        "local_str": "2026-12-07 18:30 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-08 07:30 北京时间（当地时间 2026-12-07 18:30 EST）"
+      },
+      "batch": "20:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-08 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "爱德万测试发布6037系统，针对HBM4与超高密Chiplet提供3kW温控",
+      "chief_insight": "单芯片3kW主动热控制Burn-In老化系统的商用，为逻辑底座与16Hi HBM4剧烈发热下的可靠性量产筛选扫除了物理测试瓶颈。",
+      "verified_facts": [
+        "爱德万测试（Advantest）推出针对AI Chiplet与多栈HBM4合封架构的6037老化测试系统（Burn-In Test System）（原文锚点：\"Advantest Introduces 6037 Burn-In Test System for High-Power AI Chiplets and HBM\"；原文时间：2026-12-07）",
+        "该设备单被测器件（DUT）主动温度控制（Active Thermal Control, ATC）功率上限达3 kW，单系统支持六机柜扩展至192个测试位点"
+      ],
+      "planned_guidance": [
+        "首批商用机台计划于2027年一季度正式移入台积电及OSAT主力代工厂配合下一代Rubin与MI400工程验证批"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "行业主流Burn-In测试机单工位ATC散热能力普遍在1.0~1.5 kW以内，无法承载2nm逻辑底座与HBM4全载发热",
+        "what_changed": "2026-12-07设备商正式推出商用化3kW工位温控系统，物理打通了超大光罩比AI芯片的量产级高温筛选",
+        "guardrail_redline": "【铁律红线】老化测试机台指标仅反映测试设备厂商技术准备度，严禁直接外推为各AI加速器芯片的实际量产功耗实测。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-08",
+          "event": "爱德万测试发布6037系统，针对HBM4与超高密Chiplet提供3kW温控"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://futurumgroup.com/insights/advantest-6037-burn-in-built-for-the-chiplet-hbm-era/",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "技术产品",
+        "info_type": "技术产品",
+        "core_entities": [
+          "爱德万测试"
+        ],
+        "related_parties": [
+          "台积电",
+          "NVIDIA",
+          "AMD"
+        ],
+        "disclosure_date": "2026-12-08",
+        "occurrence_time": "2026-12-07",
+        "source": "Advantest",
+        "source_attribute": "具名报道",
+        "url": "https://futurumgroup.com/insights/advantest-6037-burn-in-built-for-the-chiplet-hbm-era/",
+        "quote_spec": "Advantest 6037: 3 kW ATC per DUT, 192 slots",
+        "future_milestones": "2027Q1向台积电与先进封装OSAT工厂首批量产机台交付",
+        "confidence_level": "高",
+        "confidence_basis": "一手厂商产品发布与专业投研分析交叉确认"
+      }
+    },
     {
       "item_id": "INTEL-20261208-AM-004",
       "storyline_cluster_id": "STORY-2026-HBF-FLASH",

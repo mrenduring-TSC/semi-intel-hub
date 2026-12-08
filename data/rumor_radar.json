@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-08 08:00",
+    "updated_at_utc8": "2026-12-08 20:00",
     "status": "CORROBORATING",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -79,6 +79,14 @@
         "url": "https://www.sec.gov/edgar/searches.htm",
         "linked_item_id": "",
         "summary": "NVIDIA于2026-12-04向SEC提交Form NT 10-Q披露董事会独立委员会正调查潜在出口管制违规并新设国家安全委员会，且三季报明确未将任何中国算力收入纳入指引，侧面印证原厂对256卡机柜的主动冻结与极度审慎；同时港股微盟(02013.HK)公告分批采购5000张单卡RTX PRO 5500（总价4.3亿元），印证单卡渠道合规通畅，但整柜方案仍处于实质停滞状态。"
+      },
+      {
+        "date": "2026-12-08",
+        "direction": "CORROBORATE",
+        "source": "The Information / Financial Juice",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGhJc-pDkJSWXgLYl827bxY3r3flSvg588OaT3UR1VCtT4CmGHyR5R03ZDQmKOBv-7LkVUIIMvWJqAdxQo5eDWVPMUhWR6OkbNIpeE404wQTB7sWEBQ722CnfD0VzfznmFNwRo0YItwzbiEjnEHfeUUPxiPmvMFksNlYM52PpRz-XNL-7bafwgzW--6AgiC2eLbd53U52kRdGPpV-l3KnqyYtp3M96fFxgF",
+        "linked_item_id": "",
+        "summary": "权威外媒与供应链深度核验确认：NVIDIA确已通知产业链暂停256卡RTX PRO 5500专用高密机柜研发并待中美政策明朗；虽然大厂意向订购量超千万颗，但初期实际获批交付比例预计仅约5%~10%，GDDR7规模放量预期大幅冻结。"
       }
     ]
   },
@@ -183,7 +191,7 @@
   {
     "rumor_id": "RMR-20261120-002",
     "created_at_utc8": "2026-11-20 09:30",
-    "updated_at_utc8": "2026-12-02 20:00",
+    "updated_at_utc8": "2026-12-08 20:00",
     "status": "CORROBORATING",
     "category": "CAPACITY_FAB",
     "category_label": "产能扩建与设备定标",
@@ -235,6 +243,14 @@
         "url": "",
         "linked_item_id": "INTEL-20261202-PM-001",
         "summary": "口径收敛：确认 Besi 当前订单仍属研发/小批评估性质，绝非全量 HVM 独占定标；双方胜负手仍需追踪 2027H1 量产招标。"
+      },
+      {
+        "date": "2026-12-08",
+        "direction": "CORROBORATE",
+        "source": "Hanmi Semiconductor KRX Filing / Seoul Economy",
+        "url": "https://kind.krx.co.kr/external/2025/06/20/000077/20250619001242/99111.htm",
+        "linked_item_id": "",
+        "summary": "首尔经济证实Besi设备已进入SK海力士清州产线进行16Hi混合键合量产评估；但韩美半导体向韩国监管披露将第7工厂混合键合机生产线投资额大幅追增56.4%至445.55亿韩元，工期延至2027-06以抢装超洁净室自研对抗，全单旁落被部分相悖修正。"
       }
     ]
   },
