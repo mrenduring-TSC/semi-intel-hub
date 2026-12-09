@@ -1,4 +1,44 @@
-<!-- 采集窗口：2026-12-09 08:00 (北京时间) | 活跃基线：11项 | 累计条目数：55 -->
+<!-- 采集窗口：2026-12-09 20:00 (北京时间) | 活跃基线：11项 | 累计条目数：57 -->
+
+## 标题：TrendForce报告512Gb TLC闪存晶圆现货单周暴跌20.46%
+- 发布时间：2026-12-09 13:00 北京时间
+- 抓取入库日：2026-12-09
+- 小类：NAND
+- 信息形态：行情报价
+- 信息类型：价格行情
+- 核心主体：TrendForce, 三星电子, 铠侠, 美光
+- 关联方：现货模组厂商, 渠道分销商
+- 披露日期：2026-12-09
+- 发生时间：2026-12-09
+- 来源：TrendForce
+- 信源属性：权威研调
+- 链接：https://news.google.com/rss/articles/CBMi4gFBVV95cUxPSmJ2MGFoYnc4bFA4MEZhUmZzclB3NGN4QWhUSGpKVWJzdE42NG5LOEVSakh4Umg2aGlrVjcwVWhpaElKVnlrbDg0OFg3MFF4cUREcEVDRWlnZWRybmJSUVlHcUhMa1VGMld0Mi1XUlpGRGg5OFdpNlhrZmJCVGZOaXdnSm90aTB3OVBnOXdmeF9jcFY2RGlFbmxDZUxpRXV5bEs2OWw2ckpaVFZnREh5QmtPWGZDSXF6MlpDT0pSTktuRUVGaXV0dnZoU1lPM3VBa1ZRQW1YX2Z2cnBNbnE0ZnV3?oc=5
+- 报价规格：512Gb TLC NAND Flash晶圆现货价格单周跌幅20.46%
+- 未来节点：2026年12月下旬主流模组与eSSD合约结算价定盘
+- 置信度：高
+- 置信依据：行业公认存储现货高频监测基准源发布
+
+【💡首席洞察】现货市场现断崖式抛售标志渠道库存承压加速变现，晶圆现货与长约合约价剪刀差拉大至极值，倒逼模组厂与二级封测进入去库降价周期。 【✅已证实事实】TrendForce集邦咨询官方监测数据显示，512Gb TLC NAND Flash晶圆现货价格在过去一周内暴跌20.46%，出现深度库存抛售（原文锚点：'512Gb TLC NAND Wafer Spot Prices Tumble 20.46% Amid Inventory Sell-Offs'；原文时间：2026-12-09 13:00 UTC+8）。 现货暴跌主要受制于消费端及二级渠道模组厂面临年末结账与去库存变现压力，买方采买意愿大幅萎缩并全面压价。 【🔵规划与指引】研调机构预期若现货抛售未能在12月中旬前企稳，原厂对2027年首季的NAND晶圆长约报价让步压力将从当前4%–8%扩大至双位数。 【🛡️防错红线】【铁律红线】晶圆现货价格暴跌反映的是渠道流通货源与二级模组厂抛盘，严禁直接等同于三星、铠侠、美光等原厂面向头部云厂的eSSD企业级长约锁定价格。
+
+## 标题：SK海力士拟保留在华晶圆厂并正全面评估重庆封测业务重组
+- 发布时间：2026-12-09 14:35 北京时间（当地时间 2026-12-09 01:35 EST）
+- 抓取入库日：2026-12-09
+- 小类：逻辑与封测
+- 信息形态：事件进展
+- 信息类型：产能扩产
+- 核心主体：SK海力士
+- 关联方：SK海力士重庆封测厂, 无锡晶圆厂, 大连晶圆厂
+- 披露日期：2026-12-09
+- 发生时间：2026-12-09
+- 来源：彭博社
+- 信源属性：具名报道
+- 链接：https://news.google.com/rss/articles/CBMitAFBVV95cUxORUFDV0NTcnJMQVRSUm1IQmtoOFo4M19MUjBlV2Fxdi1uakF3X0h4Zk9GMUNtX25Hdks1WHVLWnMzYVhUdVk0X1pKVzBWRExwM0IwZVc5M1UyNVRfbVlNSDVaMWpYbk5LQ3hRcW1yZWRqYVFDc1lXRzV6YWhOSWdxZnBVeVFLTWVLTmZqMWdfUm51d0dLZHpyRlB5SzllcjNWYzREaS00cTEtSEVxa2liUVJfUGg?oc=5
+- 报价规格：SK海力士在华业务重组评估，重庆封装业务审视
+- 未来节点：2026年12月中旬KRX监管公告定点追踪
+- 置信度：高
+- 置信依据：彭博社首发具名行业报道，且完全命中既定定点追踪窗口BL-SKHYNIX-GLOBAL-FAB-009
+
+【💡首席洞察】海力士在重构全球封装版图过程中保留无锡DRAM与大连NAND资产，重点优化重庆传统后道封测以释放资金聚焦利川/清州及印第安纳先进制程。 【✅已证实事实】彭博社2026-12-09报道，SK海力士确认将保留其在中国的主要生产工厂（包括无锡DRAM晶圆厂及大连NAND晶圆厂），同时正对其后道封装与测试业务展开战略评估，其中包括重庆封测基地的运营与股权架构重组（原文锚点：'SK Hynix to Keep China Plant as It Reviews Packaging Operations'；原文时间：2026-12-09 01:35 EST）。 【🔵规划与指引】SK海力士正在评估将重庆封装测试设施的部分股权出让或引入战略投资者的可能性，以应对美国出口管制演变并优化全球供应链资本开支。 【🛡️防错红线】【铁律红线】评估重组后道封测不等于剥离退出中国市场，严禁将重庆封装业务重组外推至无锡DRAM或大连NAND晶圆厂关停；重庆股权变动须以KRX/SEC法定披露为准。
 
 ## 标题：AMD法定披露前通用动力CEO菲比·诺瓦科维奇辞任董事会独立董事
 - 发布时间：2026-12-09 10:09 北京时间（当地时间 2026-12-08 21:09 EST）

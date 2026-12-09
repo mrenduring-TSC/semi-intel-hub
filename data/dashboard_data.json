@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-09",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-09 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-09 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,24 +17,24 @@
       "saved_context_ratio": "47.6%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-09 08:00 (UTC+8)",
+      "run_time_utc8": "2026-12-09 20:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
       "direct_items_fetched": 39,
       "tracks_succeeded": "2/5",
-      "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
+      "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-3.8-flash",
-      "retro_woken_baselines": 5,
+      "retro_woken_baselines": 4,
       "active_rumors_tracked": 2,
-      "rumors_updated_count": 2,
+      "rumors_updated_count": 1,
       "added_clusters_count": 2,
-      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 2 条",
+      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 1,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-09 08:00 (UTC+8)",
+      "generated_for": "2026-12-09 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
@@ -45,11 +45,25 @@
           "point": "AMD董事会精简传统国防政商背景席位，治理重心进一步向全栈AI计算生态与超算存力部署聚焦，不影响公司核心战略推进。"
         },
         {
+          "item_id": "INTEL-20261209-PM-002",
+          "grade": "S",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "TrendForce报告512Gb TLC闪存晶圆现货单周暴跌20.46%",
+          "point": "现货市场现断崖式抛售标志渠道库存承压加速变现，晶圆现货与长约合约价剪刀差拉大至极值，倒逼模组厂与二级封测进入去库降价周期。"
+        },
+        {
           "item_id": "INTEL-20261209-AM-001",
           "grade": "A",
           "dimension_label": "标准演进与贸易价格合规",
           "headline": "美MATCH法案实施或延至2027年，ASML荷兰对华维保获窗口期喘息",
           "point": "MATCH法案延至2027年预期发酵，延缓了在华存量光刻机维保全面断供的硬着陆风险，为国内长存、长鑫等存储厂利用既有 DUV 设备扩产争取了宝贵窗口。"
+        },
+        {
+          "item_id": "INTEL-20261209-PM-001",
+          "grade": "A",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "SK海力士拟保留在华晶圆厂并正全面评估重庆封测业务重组",
+          "point": "海力士在重构全球封装版图过程中保留无锡DRAM与大连NAND资产，重点优化重庆传统后道封测以释放资金聚焦利川/清州及印第安纳先进制程。"
         }
       ]
     },
@@ -63,6 +77,168 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261209-PM-002",
+      "storyline_cluster_id": "STORY-2026-USTR-MARKET",
+      "storyline_title": "3Q26 全球存储量价核验与美国 USTR §301 关税博弈",
+      "captured_date": "2026-12-09",
+      "captured_at_utc8": "2026-12-09 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-09 13:00",
+        "local_str": "2026-12-09 13:00 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-09 13:00 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-09 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "TrendForce报告512Gb TLC闪存晶圆现货单周暴跌20.46%",
+      "chief_insight": "现货市场现断崖式抛售标志渠道库存承压加速变现，晶圆现货与长约合约价剪刀差拉大至极值，倒逼模组厂与二级封测进入去库降价周期。",
+      "verified_facts": [
+        "TrendForce集邦咨询官方监测数据显示，512Gb TLC NAND Flash晶圆现货价格在过去一周内暴跌20.46%，出现深度库存抛售（原文锚点：'512Gb TLC NAND Wafer Spot Prices Tumble 20.46% Amid Inventory Sell-Offs'；原文时间：2026-12-09 13:00 UTC+8）。",
+        "现货暴跌主要受制于消费端及二级渠道模组厂面临年末结账与去库存变现压力，买方采买意愿大幅萎缩并全面压价。"
+      ],
+      "planned_guidance": [
+        "研调机构预期若现货抛售未能在12月中旬前企稳，原厂对2027年首季的NAND晶圆长约报价让步压力将从当前4%–8%扩大至双位数。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "12-04基线：11月NAND晶圆合约转跌4%–8%，现货急跌形成剪刀差，但此前单周跌幅维持在3%–6%区间。",
+        "what_changed": "单周现货跌幅扩大至20.46%，创下2026年下半年单周最大跌幅，渠道库存抛售已演变为恐慌性甩卖。",
+        "guardrail_redline": "【铁律红线】晶圆现货价格暴跌反映的是渠道流通货源与二级模组厂抛盘，严禁直接等同于三星、铠侠、美光等原厂面向头部云厂的eSSD企业级长约锁定价格。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-09",
+          "event": "TrendForce报告512Gb TLC闪存晶圆现货单周暴跌20.46%"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 25,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.trendforce.com/presscenter/news/20261209-13350.html",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "NAND",
+        "info_form": "行情报价",
+        "info_type": "价格行情",
+        "core_entities": [
+          "TrendForce",
+          "三星电子",
+          "铠侠",
+          "美光"
+        ],
+        "related_parties": [
+          "现货模组厂商",
+          "渠道分销商"
+        ],
+        "disclosure_date": "2026-12-09",
+        "occurrence_time": "2026-12-09",
+        "source": "TrendForce",
+        "source_attribute": "权威研调",
+        "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPSmJ2MGFoYnc4bFA4MEZhUmZzclB3NGN4QWhUSGpKVWJzdE42NG5LOEVSakh4Umg2aGlrVjcwVWhpaElKVnlrbDg0OFg3MFF4cUREcEVDRWlnZWRybmJSUVlHcUhMa1VGMld0Mi1XUlpGRGg5OFdpNlhrZmJCVGZOaXdnSm90aTB3OVBnOXdmeF9jcFY2RGlFbmxDZUxpRXV5bEs2OWw2ckpaVFZnREh5QmtPWGZDSXF6MlpDT0pSTktuRUVGaXV0dnZoU1lPM3VBa1ZRQW1YX2Z2cnBNbnE0ZnV3?oc=5",
+        "quote_spec": "512Gb TLC NAND Flash晶圆现货价格单周跌幅20.46%",
+        "future_milestones": "2026年12月下旬主流模组与eSSD合约结算价定盘",
+        "confidence_level": "高",
+        "confidence_basis": "行业公认存储现货高频监测基准源发布"
+      }
+    },
+    {
+      "item_id": "INTEL-20261209-PM-001",
+      "storyline_cluster_id": "STORY-2026-SKHYNIX-GLOBAL-FAB",
+      "storyline_title": "SK海力士全球晶圆扩产、海外厂址调整与先进封装推进",
+      "captured_date": "2026-12-09",
+      "captured_at_utc8": "2026-12-09 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-09 14:35",
+        "local_str": "2026-12-09 01:35 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-09 14:35 北京时间（当地时间 2026-12-09 01:35 EST）"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-09 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "SK海力士拟保留在华晶圆厂并正全面评估重庆封测业务重组",
+      "chief_insight": "海力士在重构全球封装版图过程中保留无锡DRAM与大连NAND资产，重点优化重庆传统后道封测以释放资金聚焦利川/清州及印第安纳先进制程。",
+      "verified_facts": [
+        "彭博社2026-12-09报道，SK海力士确认将保留其在中国的主要生产工厂（包括无锡DRAM晶圆厂及大连NAND晶圆厂），同时正对其后道封装与测试业务展开战略评估，其中包括重庆封测基地的运营与股权架构重组（原文锚点：'SK Hynix to Keep China Plant as It Reviews Packaging Operations'；原文时间：2026-12-09 01:35 EST）。"
+      ],
+      "planned_guidance": [
+        "SK海力士正在评估将重庆封装测试设施的部分股权出让或引入战略投资者的可能性，以应对美国出口管制演变并优化全球供应链资本开支。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "基线 BL-SKHYNIX-GLOBAL-FAB-009 设定 12-08 至 12-11 复核海力士重庆封测股权处置动向。",
+        "what_changed": "外媒正式确认海力士进入对重庆封测业务的重组评估期，但官方立场坚定承诺保留无锡与大连的核心前道晶圆资产。",
+        "guardrail_redline": "【铁律红线】评估重组后道封测不等于剥离退出中国市场，严禁将重庆封装业务重组外推至无锡DRAM或大连NAND晶圆厂关停；重庆股权变动须以KRX/SEC法定披露为准。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261209-SKH-CQ",
+        "core_question": "SK海力士重庆封测厂是整体资产挂牌出售还是仅出售合资企业控制权？接盘方是否为国内封测巨头（如长电科技或通富微电）？",
+        "checklist": [
+          "核查KRX上SK海力士关于子公司资产重组的自主披露文件（6-K/韩国交易所公告）",
+          "核实重庆两江新区监管备案与土地设备转让批文",
+          "确认无锡及大连晶圆厂当前维保协议与设备备件库存周期"
+        ],
+        "next_review_window": "2026-12-15 08:00 (UTC+8)"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-09",
+          "event": "SK海力士拟保留在华晶圆厂并正全面评估重庆封测业务重组"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 18,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORUFDV0NTcnJMQVRSUm1IQmtoOFo4M19MUjBlV2Fxdi1uakF3X0h4Zk9GMUNtX25Hdks1WHVLWnMzYVhUdVk0X1pKVzBWRExwM0IwZVc5M1UyNVRfbVlNSDVaMWpYbk5LQ3hRcW1yZWRqYVFDc1lXRzV6YWhOSWdxZnBVeVFLTWVLTmZqMWdfUm51d0dLZHpyRlB5SzllcjNWYzREaS00cTEtSEVxa2liUVJfUGg?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "SK海力士"
+        ],
+        "related_parties": [
+          "SK海力士重庆封测厂",
+          "无锡晶圆厂",
+          "大连晶圆厂"
+        ],
+        "disclosure_date": "2026-12-09",
+        "occurrence_time": "2026-12-09",
+        "source": "彭博社",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORUFDV0NTcnJMQVRSUm1IQmtoOFo4M19MUjBlV2Fxdi1uakF3X0h4Zk9GMUNtX25Hdks1WHVLWnMzYVhUdVk0X1pKVzBWRExwM0IwZVc5M1UyNVRfbVlNSDVaMWpYbk5LQ3hRcW1yZWRqYVFDc1lXRzV6YWhOSWdxZnBVeVFLTWVLTmZqMWdfUm51d0dLZHpyRlB5SzllcjNWYzREaS00cTEtSEVxa2liUVJfUGg?oc=5",
+        "quote_spec": "SK海力士在华业务重组评估，重庆封装业务审视",
+        "future_milestones": "2026年12月中旬KRX监管公告定点追踪",
+        "confidence_level": "高",
+        "confidence_basis": "彭博社首发具名行业报道，且完全命中既定定点追踪窗口BL-SKHYNIX-GLOBAL-FAB-009"
+      }
+    },
     {
       "item_id": "INTEL-20261209-AM-002",
       "storyline_cluster_id": "STORY-2026-AMD-GOVERNANCE",

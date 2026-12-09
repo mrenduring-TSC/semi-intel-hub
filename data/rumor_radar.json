@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-09 08:00",
+    "updated_at_utc8": "2026-12-09 20:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -95,6 +95,14 @@
         "url": "https://www.ft.com",
         "linked_item_id": "",
         "summary": "金融时报独家引述英伟达向中国客户发出的明确信号，称极不可能（unlikely to ship）向中国正式出货 RTX PRO 5500，且已于 12 月初叫停 256 卡专用高密机柜研发，大客户意向采购被政策红线事实冻结，项目重启预期被强力阻断。"
+      },
+      {
+        "date": "2026-12-09",
+        "direction": "CONTRADICT",
+        "source": "Financial Times",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHF2DgCabNt8aj9iCkYJTPqhV8ZP8CjvDfs09At3FUCP5SlmlE0HsXGJroKkm_WAhrYHfBgBd52VDfGtBWgwFgad_u8WEqLxbtLVJmg3VTqdSj84mJIatvNi6b-DZvxURA8b4L-jgqwe5UyE6zAnNYHA64nUi2yvQC55GErnL1n6b3-Ttw=",
+        "linked_item_id": "",
+        "summary": "英国《金融时报》2026-12-08披露，NVIDIA已向中国客户沟通现阶段'不太可能'出货RTX PRO 5500芯片，需待评估在华业务后再议；且比亚迪等四厂256卡混插机柜并无任何试产恢复迹象，对应多达8,400万颗GDDR7芯片需求面临落空风险，对该传闻形成重大负向相悖信号。"
       }
     ]
   },
