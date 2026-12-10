@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-09",
+    "current_date": "2026-12-10",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-09 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-10 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,53 +17,39 @@
       "saved_context_ratio": "47.6%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-09 20:00 (UTC+8)",
+      "run_time_utc8": "2026-12-10 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 39,
+      "direct_items_fetched": 43,
       "tracks_succeeded": "2/5",
       "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-3.8-flash",
-      "retro_woken_baselines": 4,
+      "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
-      "rumors_updated_count": 1,
+      "rumors_updated_count": 2,
       "added_clusters_count": 2,
-      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 1 条",
+      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 2 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 1,
+      "sec_edgar_filings_hit": 5,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-09 20:00 (UTC+8)",
+      "generated_for": "2026-12-10 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261209-AM-002",
+          "item_id": "INTEL-20261210-AM-001",
           "grade": "S",
-          "dimension_label": "关键人事与组织治理",
-          "headline": "AMD法定披露前通用动力CEO菲比·诺瓦科维奇辞任董事会独立董事",
-          "point": "AMD董事会精简传统国防政商背景席位，治理重心进一步向全栈AI计算生态与超算存力部署聚焦，不影响公司核心战略推进。"
-        },
-        {
-          "item_id": "INTEL-20261209-PM-002",
-          "grade": "S",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "TrendForce报告512Gb TLC闪存晶圆现货单周暴跌20.46%",
-          "point": "现货市场现断崖式抛售标志渠道库存承压加速变现，晶圆现货与长约合约价剪刀差拉大至极值，倒逼模组厂与二级封测进入去库降价周期。"
-        },
-        {
-          "item_id": "INTEL-20261209-AM-001",
-          "grade": "A",
           "dimension_label": "标准演进与贸易价格合规",
-          "headline": "美MATCH法案实施或延至2027年，ASML荷兰对华维保获窗口期喘息",
-          "point": "MATCH法案延至2027年预期发酵，延缓了在华存量光刻机维保全面断供的硬着陆风险，为国内长存、长鑫等存储厂利用既有 DUV 设备扩产争取了宝贵窗口。"
+          "headline": "ASML公开警告美涉华芯片法案将反噬全球半导体供应链与设备维保",
+          "point": "ASML与荷兰政府就美方MATCH法案展开高频舆论与外交反制，直指设备长周期交付与非先进制程维护合规中断风险，短期为国内存储及代工厂设备确收争取缓冲期。"
         },
         {
-          "item_id": "INTEL-20261209-PM-001",
+          "item_id": "INTEL-20261210-AM-002",
           "grade": "A",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "SK海力士拟保留在华晶圆厂并正全面评估重庆封测业务重组",
-          "point": "海力士在重构全球封装版图过程中保留无锡DRAM与大连NAND资产，重点优化重庆传统后道封测以释放资金聚焦利川/清州及印第安纳先进制程。"
+          "dimension_label": "算力与终端需求传导",
+          "headline": "华为云灵衢昇腾950集群海外商用落地，单超节点上限锁定1024卡",
+          "point": "华为昇腾950海外算力供给首度进入商业兑现期，但单超节点规模自8192卡收缩至1024卡且供给严控，凸显自研HiBL/HiZQ存储合封良率爬坡期优先保障中国本土算力大盘。"
         }
       ]
     },
@@ -77,6 +63,165 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261210-AM-002",
+      "storyline_cluster_id": "STORY-2026-HUAWEI-NPU-MEMORY",
+      "storyline_title": "华为昇腾 950 海外商用落地与 960 超节点存力路线演进",
+      "captured_date": "2026-12-10",
+      "captured_at_utc8": "2026-12-10 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-09 23:00",
+        "local_str": "2026-12-09 23:00 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-09 23:00 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-10 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "华为云灵衢昇腾950集群海外商用落地，单超节点上限锁定1024卡",
+      "chief_insight": "华为昇腾950海外算力供给首度进入商业兑现期，但单超节点规模自8192卡收缩至1024卡且供给严控，凸显自研HiBL/HiZQ存储合封良率爬坡期优先保障中国本土算力大盘。",
+      "verified_facts": [
+        "华为云灵衢（Lingqu）昇腾 950 智算集群服务于 2026 年 11 月 30 日如期面向海外客户开启商业化上线（国内已于 9 月 30 日商用）。",
+        "海外可租用的单超节点集群物理上限明确设定为 1,024 颗昇腾 950DT NPU，华为轮值董事长徐直军明确表态 2029 年前海外供给极为有限，优先保障中国本土核心大厂。（原文锚点：'Huawei has officially made its Ascend 950 AI cluster available to international customers starting November 30... clusters capped at 1,024 Ascend 950DT processors'；原文时间：2026-12-09）"
+      ],
+      "planned_guidance": [
+        "下一代 Atlas 960E SuperPoD 超节点（支持 4,096 颗 NPU，全光互联，单卡 1.1 TB/s 双向互联带宽）及昇腾 960 预计最快于 2027 年 Q1 就绪，目标单卡存力翻倍至 288GB、9.6 TB/s 内存带宽。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前基线仅确认昇腾 950 海外云 11-30 为 9 月公布的计划节点，且国际站服务声明仍局限于中国境内测试，海外开通区域与规格未证实。",
+        "what_changed": "确认海外商用正式上线，但单超节点规模由早先宣称的 8,192 颗收紧限定至 1,024 颗 950DT，官方首度定调 2029 年前海外供给从紧。",
+        "guardrail_redline": "【铁律红线】严禁将 1,024 颗超节点上限反推单卡或自研 HiZQ 2.0 模块物理实测参数；Atlas 960E 系统规划上限不得折算为已量产供货能力。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261210-01",
+        "core_question": "昇腾 950DT 海外首发可用区（Region）具体落地据点及搭载 HiZQ 2.0 实际量产良率制约点待核",
+        "checklist": [
+          "核验华为云中东（利雅得）或欧洲可用区是否上架标准 950DT 算力规格实例",
+          "追踪 2027 年 2 月 ISSCC 22.6 论文发表后与 HiZQ 2.0 键合工艺（W2W 5-Layer）的实测对应关系"
+        ],
+        "next_review_window": "2026-12-15 08:00 (华为云国际站控制台月度更新)"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-10",
+          "event": "华为云灵衢昇腾950集群海外商用落地，单超节点上限锁定1024卡"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 128,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.techradar.com/news/huawei-ascend-950-cloud-global-rollout",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "事件进展",
+        "info_type": "客户订单",
+        "core_entities": [
+          "华为"
+        ],
+        "related_parties": [
+          "华为云",
+          "昇腾生态伙伴"
+        ],
+        "disclosure_date": "2026-12-09",
+        "occurrence_time": "2026-11-30",
+        "source": "TechRadar",
+        "source_attribute": "具名报道",
+        "url": "https://www.techradar.com/news/huawei-ascend-950-cloud-global-rollout",
+        "quote_spec": "1024 颗 950DT 超节点上限，单卡 144GB / 4 TB/s HiZQ 2.0",
+        "future_milestones": "2027Q1 昇腾 960 / Atlas 960E 试产验证",
+        "confidence_level": "高",
+        "confidence_basis": "华为云国际服务声明与外媒官方高管口径多源印证"
+      }
+    },
+    {
+      "item_id": "INTEL-20261210-AM-001",
+      "storyline_cluster_id": "STORY-2026-MATCH-XTACKING",
+      "storyline_title": "美国 MATCH 法案对华设备限制与长存 Xtacking 专利授权",
+      "captured_date": "2026-12-10",
+      "captured_at_utc8": "2026-12-10 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-10 02:02",
+        "local_str": "2026-12-09 18:02 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-10 02:02 北京时间（当地时间 2026-12-09 18:02 UTC）"
+      },
+      "batch": "08:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-10 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "ASML公开警告美涉华芯片法案将反噬全球半导体供应链与设备维保",
+      "chief_insight": "ASML与荷兰政府就美方MATCH法案展开高频舆论与外交反制，直指设备长周期交付与非先进制程维护合规中断风险，短期为国内存储及代工厂设备确收争取缓冲期。",
+      "verified_facts": [
+        "ASML 于 2026 年 12 月 9 日通过路透社与彭博社公开警告，美国拟推进的针对中资关联晶圆厂及长存键合技术的单边限制法案（MATCH Act 等），将对全球芯片供应链产生连锁震荡，并严重损害跨国设备商维保与零部件交付稳定性。（原文锚点：'ASML warns on US bill that could curb its China sales... warned of severe knock-on effects across the global chip industry'；原文时间：2026-12-09 18:02 GMT）",
+        "该表态紧随荷兰外贸大臣赴美游说及荷兰内阁表态拒绝美方扩大对既有合法 DUV 机台维保实施连带制裁的要求。"
+      ],
+      "planned_guidance": [
+        "美林（BofA）最新研报评估，若 MATCH 法案以目前版本通过，ASML、ASM 及 Besi 在 2027 年的潜在受限敞口将占其各自对华营收的 12%–25%。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前基线仅记录美参院银行委员会放行三项法案草案捆绑 NDAA，以及荷兰官员赴美闭门游说传闻。",
+        "what_changed": "ASML 官方正式打破沉默公开发布警告，直接点名美国拟议法案的系统性破坏力，荷兰政企结盟进入公开化博弈阶段。",
+        "guardrail_redline": "【铁律红线】设备厂口头抗议不改变美国立法既定程序；在 NDAA 正式法案文本出炉前，不推断具体豁免税号或维保条款已实质变更。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-10",
+          "event": "ASML公开警告美涉华芯片法案将反噬全球半导体供应链与设备维保"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 95,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.reuters.com/technology/asml-warns-us-bill-that-could-curb-china-sales-2026-12-09/",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "ASML"
+        ],
+        "related_parties": [
+          "美国国会",
+          "荷兰外贸部",
+          "长存"
+        ],
+        "disclosure_date": "2026-12-10",
+        "occurrence_time": "2026-12-09",
+        "source": "路透社",
+        "source_attribute": "具名报道",
+        "url": "https://www.reuters.com/technology/asml-warns-us-bill-that-could-curb-china-sales-2026-12-09/",
+        "quote_spec": "MATCH Act 对华销售与设备售后连带限制",
+        "future_milestones": "2026-12 下旬美国 NDAA 参众两院协调委员会最终文本表决",
+        "confidence_level": "高",
+        "confidence_basis": "跨国设备龙头一手具名警告与欧美主流媒体即时同步"
+      }
+    },
     {
       "item_id": "INTEL-20261209-PM-002",
       "storyline_cluster_id": "STORY-2026-USTR-MARKET",

@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-09 20:00",
+    "updated_at_utc8": "2026-12-10 08:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -103,6 +103,14 @@
         "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHF2DgCabNt8aj9iCkYJTPqhV8ZP8CjvDfs09At3FUCP5SlmlE0HsXGJroKkm_WAhrYHfBgBd52VDfGtBWgwFgad_u8WEqLxbtLVJmg3VTqdSj84mJIatvNi6b-DZvxURA8b4L-jgqwe5UyE6zAnNYHA64nUi2yvQC55GErnL1n6b3-Ttw=",
         "linked_item_id": "",
         "summary": "英国《金融时报》2026-12-08披露，NVIDIA已向中国客户沟通现阶段'不太可能'出货RTX PRO 5500芯片，需待评估在华业务后再议；且比亚迪等四厂256卡混插机柜并无任何试产恢复迹象，对应多达8,400万颗GDDR7芯片需求面临落空风险，对该传闻形成重大负向相悖信号。"
+      },
+      {
+        "date": "2026-12-10",
+        "direction": "CONTRADICT",
+        "source": "金融时报 (Financial Times)",
+        "url": "https://www.ft.com/content/nvidia-pro-5500-china-shipment-freeze",
+        "linked_item_id": "",
+        "summary": "FT 披露英伟达已向中国数据中心客户内部释放‘暂不太可能向中国交付 RTX PRO 5500’信号，以待全面业务重估；比亚迪等四家代工厂 256 卡混插机柜维持冻结无恢复迹象，导致原本规划的约 8,400 万颗 24Gb/32Gb GDDR7 采购预期显著承压。"
       }
     ]
   },
@@ -207,7 +215,7 @@
   {
     "rumor_id": "RMR-20261120-002",
     "created_at_utc8": "2026-11-20 09:30",
-    "updated_at_utc8": "2026-12-09 08:00",
+    "updated_at_utc8": "2026-12-10 08:00",
     "status": "CORROBORATING",
     "category": "CAPACITY_FAB",
     "category_label": "产能扩建与设备定标",
@@ -275,6 +283,14 @@
         "url": "https://www.sedaily.com",
         "linked_item_id": "",
         "summary": "首尔经济日报及供应链证实 SK 海力士已将首批面向 16Hi+ HBM 的 D2W 混合键合设备全单交由 Besi，机台已调运至清州产线进行先进封装与良率验证；韩美半导体因仁川第 7 工厂延期且精度代差，尚未进入评估机台交付阶段，高端混合键合首发份额被 Besi 抢占。"
+      },
+      {
+        "date": "2026-12-10",
+        "direction": "CORROBORATE",
+        "source": "韩美半导体 KRX 交易所法定披露",
+        "url": "https://dart.fss.or.kr",
+        "linked_item_id": "",
+        "summary": "韩美半导体发布交易所公告，虽将用于生产 HBM 混合键合机（Hybrid Bonder）的 7 工厂投资额上调至约 446 亿韩元，但同时正式将竣工投产期由 2026 下半年大幅推迟至 2027 年 6 月底；且 11 月至今无 SK 海力士混合键合中标公告，侧面印证其在海力士 16Hi 首发量产评估中进度落后、Besi 暂占首单上风的产业链传闻。"
       }
     ]
   },
