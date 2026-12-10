@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-10",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-10 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-10 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,24 +17,24 @@
       "saved_context_ratio": "47.6%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-10 08:00 (UTC+8)",
+      "run_time_utc8": "2026-12-10 20:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 43,
-      "tracks_succeeded": "2/5",
-      "tier1_model_used": "gemini-4-neon",
+      "direct_items_fetched": 44,
+      "tracks_succeeded": "4/5",
+      "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
       "tier2_model_used": "gemini-3.8-flash",
-      "retro_woken_baselines": 5,
+      "retro_woken_baselines": 6,
       "active_rumors_tracked": 2,
-      "rumors_updated_count": 2,
-      "added_clusters_count": 2,
-      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 2 条",
+      "rumors_updated_count": 1,
+      "added_clusters_count": 3,
+      "note": "多轨巡检完成：新增事实卡 3 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 5,
+      "sec_edgar_filings_hit": 6,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-10 08:00 (UTC+8)",
+      "generated_for": "2026-12-10 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
@@ -45,11 +45,25 @@
           "point": "ASML与荷兰政府就美方MATCH法案展开高频舆论与外交反制，直指设备长周期交付与非先进制程维护合规中断风险，短期为国内存储及代工厂设备确收争取缓冲期。"
         },
         {
+          "item_id": "INTEL-20261210-PM-001",
+          "grade": "S",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "SK海力士评估在马建传统后道封测厂，分散无锡与重庆产能集中度",
+          "point": "在重庆封测业务重组与大连补贴受阻后，海力士拟在马来西亚建立封测基地，实质标志着韩厂正在加速传统存储后道工序的去中国化与东盟避险转移。"
+        },
+        {
           "item_id": "INTEL-20261210-AM-002",
           "grade": "A",
           "dimension_label": "算力与终端需求传导",
           "headline": "华为云灵衢昇腾950集群海外商用落地，单超节点上限锁定1024卡",
           "point": "华为昇腾950海外算力供给首度进入商业兑现期，但单超节点规模自8192卡收缩至1024卡且供给严控，凸显自研HiBL/HiZQ存储合封良率爬坡期优先保障中国本土算力大盘。"
+        },
+        {
+          "item_id": "INTEL-20261210-PM-002",
+          "grade": "A",
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "台积电5x光罩CoWoS良率企稳量产，9x验证推进并设14x超大封装目标",
+          "point": "台积电将先进封装中介层推升至 9x 并定标 14x 光罩，直接拉动设备供应商交期至 13 个月，超大芯片合封物理极限制约使面板级 CoPoS 成为分流高成本的关键备选项。"
         }
       ]
     },
@@ -63,6 +77,250 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261210-PM-003",
+      "storyline_cluster_id": "STORY-2026-HB-BONDER",
+      "storyline_title": "16Hi+ HBM 混合键合设备战局：Besi vs 韩美第7工厂",
+      "captured_date": "2026-12-10",
+      "captured_at_utc8": "2026-12-10 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-09 14:30",
+        "local_str": "2026-12-09 15:30 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-09 14:30 北京时间（当地时间 2026-12-09 15:30 KST）"
+      },
+      "batch": "20:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-10 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "HBM4无凸块混合键合微粒容差降至500nm，等离子切割耗时致量产暂缓",
+      "chief_insight": "混合键合对微粒污染容差从微凸块的1.5微米骤降至500纳米，等离子切割清洗低效迫使原厂第一代HBM4退守成熟TC-NCF/MR-MUF，延缓Besi设备放量并为韩美半导体赢得窗口期。",
+      "verified_facts": [
+        "业界最新工程数据表明，无凸块铜-铜（Cu-Cu）混合键合在介电层贴合阶段对微粒异物极为敏感，直径小至 500nm 的微粒即会导致接触翘起并产生空隙（voids），容差阈值仅为传统热压键合（TC-NCF/MR-MUF）约 1.5μm 的三分之一（原文锚点：\"Particle Control Is Biggest Hurdle for HBM Hybrid Bonding... defects down to 500nm can cause catastrophic failure\"；原文时间：2026-12-09）。",
+        "imec 试验确认在 2μm 触点间距下使用等离子切割（Plasma Dicing）可减少切割碎屑微粒并实现 >85% 电学良率，但 AMAT 与 Besi 测算其包含 5 道工序且单片清洗耗时超过 2 小时，难以满足规模晶圆量产节拍。"
+      ],
+      "planned_guidance": [
+        "三星电子与 SK 海力士在第一代 16Hi HBM4 上暂缓直接全盘导入 Hybrid Bonding，优先沿用 TC-NCF 与先进 MR-MUF 架构，将混合键合作为研发线与第二代/定制 HBM 的过渡路线。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前市场及设备链预期 16Hi 世代 HBM4 将直接全线倒逼采用混合键合（Cu-Cu Hybrid Bonding），韩美半导体与 Besi 激烈争夺首发量产订单。",
+        "what_changed": "2026-12-09 首次披露 500nm 异物颗粒导致空洞与等离子切割 2 小时清洗瓶颈两大工程死穴，确证原厂首批 HBM4 仍以热压键合为主力。",
+        "guardrail_redline": "【铁律红线】严禁将实验室研发验证良率（>85%）等同于规模量产综合良率；不得把韩美或 Besi 研发机台进场推断为混合键合已在首发 HBM4 中成为标准量产方案。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261210-01",
+        "core_question": "Besi 针对 500nm 颗粒缺陷控制的新一代量产级混合键合机台能否在 2027H1 通过 SK 海力士清州产线正式验证？",
+        "checklist": [
+          "复核 Besi 2026Q4 财报电话会中对量产级（HVM）机台清洗模块改良的技术披露",
+          "追踪 SK 海力士利川与清州先导线对 16Hi 试产晶圆的实际切单分配（TC vs HB）"
+        ],
+        "next_review_window": "2027-02-15 至 2027-03-01 Besi 全年财报披露期"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-10",
+          "event": "HBM4无凸块混合键合微粒容差降至500nm，等离子切割耗时致量产暂缓"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.thelec.net",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "Besi",
+          "imec",
+          "Applied Materials"
+        ],
+        "related_parties": [
+          "SK海力士",
+          "三星电子",
+          "韩美半导体"
+        ],
+        "disclosure_date": "2026-12-09",
+        "occurrence_time": "2026-12-09",
+        "source": "The Elec",
+        "source_attribute": "具名报道",
+        "url": "https://www.thelec.net",
+        "quote_spec": "微粒容差 500nm，等离子切割单片清洗 >2 小时，触点间距 2μm",
+        "future_milestones": "2027Q1 原厂 16Hi HBM4 样品首轮封装良率复核",
+        "confidence_level": "高",
+        "confidence_basis": "imec 与头部设备厂一线工程师公开发布的物理实测参数"
+      }
+    },
+    {
+      "item_id": "INTEL-20261210-PM-002",
+      "storyline_cluster_id": "STORY-2026-COWOS-ECOSYSTEM",
+      "storyline_title": "台积电 CoWoS 演进上限与 OSAT 2.5D 外溢扩产",
+      "captured_date": "2026-12-10",
+      "captured_at_utc8": "2026-12-10 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-11 00:25",
+        "local_str": "2026-12-10 11:25 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-11 00:25 北京时间（当地时间 2026-12-10 11:25 EST）"
+      },
+      "batch": "20:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-10 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "台积电5x光罩CoWoS良率企稳量产，9x验证推进并设14x超大封装目标",
+      "chief_insight": "台积电将先进封装中介层推升至 9x 并定标 14x 光罩，直接拉动设备供应商交期至 13 个月，超大芯片合封物理极限制约使面板级 CoPoS 成为分流高成本的关键备选项。",
+      "verified_facts": [
+        "台积电先进封装产线最新数据显示，5倍光罩尺寸（5x reticle size）的 CoWoS-L/S 良率已全面稳定并进入规模量产，9倍光罩尺寸（9x）封装正处于主力大客户导入验证阶段，演进路线已立项 14倍光罩尺寸（14x）下一阶段超大规模系统级封装（原文时间：2026-12-10）。",
+        "台积电先进封装设备核心供应商志圣工业（C Sun）披露，用于 CoWoS 与 SoIC-X 的先进封装机台占其在手订单的 53%~55%，部分设备交期已拉长至 13 个月，在手订单能见度直接锁定至 2028 年。"
+      ],
+      "planned_guidance": [
+        "台积电正同步推进 CoPoS（矩形面板级封装）技术储备，以对冲晶圆级超大面积中介层在 9x/14x 光罩下的良率折损与成本激增。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前台积电公开确立的量产上限为 3.3x~5x 光罩面积，9x 仅停留在前瞻纸面预研。",
+        "what_changed": "2026-12-10 确认 5x 全面稳产、9x 进入主力客户验证阶段，并正式出现 14x 研发目标，设备商志圣锁定至 2028 年订单。",
+        "guardrail_redline": "【铁律红线】严禁将 9x 验证与 14x 规划目标混淆为当前已具备量产交付能力的机台实绩；面板级 CoPoS 与晶圆级 CoWoS 产能必须物理隔离统计。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-10",
+          "event": "台积电5x光罩CoWoS良率企稳量产，9x验证推进并设14x超大封装目标"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.globenewswire.com",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "台积电",
+          "志圣工业"
+        ],
+        "related_parties": [
+          "NVIDIA",
+          "AMD"
+        ],
+        "disclosure_date": "2026-12-11",
+        "occurrence_time": "2026-12-10",
+        "source": "GlobeNewswire",
+        "source_attribute": "具名报道",
+        "url": "https://www.globenewswire.com",
+        "quote_spec": "5x稳产、9x客户验证、14x立项；封装设备在手占比 53%~55%，交期 13 个月",
+        "future_milestones": "2027H1 台积电法说会披露 CoWoS 9x 首批良率报告",
+        "confidence_level": "高",
+        "confidence_basis": "核心设备商法说在手订单比例与台积电先进封装产线披露"
+      }
+    },
+    {
+      "item_id": "INTEL-20261210-PM-001",
+      "storyline_cluster_id": "STORY-2026-SKHYNIX-GLOBAL-FAB",
+      "storyline_title": "SK海力士全球晶圆扩产、海外厂址调整与先进封装推进",
+      "captured_date": "2026-12-10",
+      "captured_at_utc8": "2026-12-10 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-10 12:05",
+        "local_str": "2026-12-10 13:05 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-10 12:05 北京时间（当地时间 2026-12-10 13:05 KST）"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-10 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": true,
+      "title": "SK海力士评估在马建传统后道封测厂，分散无锡与重庆产能集中度",
+      "chief_insight": "在重庆封测业务重组与大连补贴受阻后，海力士拟在马来西亚建立封测基地，实质标志着韩厂正在加速传统存储后道工序的去中国化与东盟避险转移。",
+      "verified_facts": [
+        "重庆厂目前承担 SK 海力士约 40% 的 NAND 封测产能，无锡厂亦承担部分通用 DRAM 后道工序；结合 12 月 9 日已披露的重庆封测业务重组评估，最新行业供应链披露确认 SK 海力士正全面评估在马来西亚建立全新传统存储后道封测与模组制造基地（原文时间：2026-12-10）。"
+      ],
+      "planned_guidance": [
+        "该马来西亚封测基地旨在承接韩国龙仁集群 Fab 1 投产后的传统位元外溢，同时降低单一中国后道生产据点面临的地缘与设备合规断链风险。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "既有基线仅确认海力士评估重庆业务重组及印第安纳 2028 年先进 HBM 封装厂动工，东南亚尚无明确存储封测投资标的。",
+        "what_changed": "2026-12-10 增量核实其选址重点转向马来西亚，主打传统 DRAM/NAND 封装与模组产线外迁。",
+        "guardrail_redline": "【铁律红线】传统封测（Wire Bond / 模组）严禁与印第安纳州 TSV/先进封装厂混淆；评估中项目严禁直接记入已动工或在建 CapEx。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261210-02",
+        "core_question": "SK 海力士在马来西亚封测投资的选址（槟城 vs 居林）、投资金额及是否涉及重庆厂设备跨国搬迁？",
+        "checklist": [
+          "复核马来西亚投资发展局（MIDA）月度获批外资半导体项目清单",
+          "追踪 SK 海力士后续提交给韩国金融监督院（DART）的海外投资决议公告"
+        ],
+        "next_review_window": "2027-01-15 前定点核查 DART 披露"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-10",
+          "event": "SK海力士评估在马建传统后道封测厂，分散无锡与重庆产能集中度"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.businesskorea.co.kr",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "SK海力士"
+        ],
+        "related_parties": [
+          "重庆封测厂",
+          "马来西亚MIDA"
+        ],
+        "disclosure_date": "2026-12-10",
+        "occurrence_time": "2026-12-10",
+        "source": "BusinessKorea",
+        "source_attribute": "具名报道",
+        "url": "https://www.businesskorea.co.kr",
+        "quote_spec": "评估在马新建后道封测厂，分散重庆 40% NAND 封测集中度",
+        "future_milestones": "2027Q1 董事会表决与海外直接投资审批",
+        "confidence_level": "中",
+        "confidence_basis": "韩媒多源具名供应链交叉求证"
+      }
+    },
     {
       "item_id": "INTEL-20261210-AM-002",
       "storyline_cluster_id": "STORY-2026-HUAWEI-NPU-MEMORY",

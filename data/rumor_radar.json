@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-10 08:00",
+    "updated_at_utc8": "2026-12-10 20:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -111,6 +111,14 @@
         "url": "https://www.ft.com/content/nvidia-pro-5500-china-shipment-freeze",
         "linked_item_id": "",
         "summary": "FT 披露英伟达已向中国数据中心客户内部释放‘暂不太可能向中国交付 RTX PRO 5500’信号，以待全面业务重估；比亚迪等四家代工厂 256 卡混插机柜维持冻结无恢复迹象，导致原本规划的约 8,400 万颗 24Gb/32Gb GDDR7 采购预期显著承压。"
+      },
+      {
+        "date": "2026-12-10",
+        "direction": "CONTRADICT",
+        "source": "Financial Times",
+        "url": "https://www.ft.com",
+        "linked_item_id": "",
+        "summary": "截至 2026-12-10，NVIDIA 与比亚迪未发布任何机柜重启的 T0 法定公告。相反，FT 披露英伟达已向中国客户暗示因业务重新评估，RTX PRO 5500 芯片不太可能如期交付，叠加东南亚发货暂停与欧洲渠道零星单卡炒作，256 卡专用机柜量产备料短期重启假设显著相悖。"
       }
     ]
   },
