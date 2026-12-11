@@ -128,10 +128,10 @@
       "三星电子",
       "美光"
     ],
-    "latest_value": "+249.5%",
-    "delta_badge": "2026 秋季预测上修",
-    "source": "WSTS 秋季报告",
-    "updated_at": "2026-12-02",
+    "latest_value": "+344.8% YoY (超 1 万亿美元)",
+    "delta_badge": "秋季大幅上调（突破万亿美元）",
+    "source": "WSTS / SIA 2026年秋季半导体市场预测",
+    "updated_at": "2026-12-11",
     "guardrail_note": "系 WSTS 存储子项美元销售额同比增速预测，严禁直接等同于物理 Bit 出货增速。",
     "series": [
       {
@@ -148,7 +148,7 @@
       },
       {
         "period": "2026E",
-        "value": 249.5
+        "value": 344.8
       }
     ]
   },

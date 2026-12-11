@@ -4,66 +4,66 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-10",
+    "current_date": "2026-12-11",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-10 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-11 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
       "today_am_tokens": 51400,
       "today_pm_tokens_est": 46200,
-      "active_baselines_count": 11,
-      "dormant_baselines_count": 10,
-      "saved_context_ratio": "47.6%"
+      "active_baselines_count": 10,
+      "dormant_baselines_count": 11,
+      "saved_context_ratio": "52.4%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-10 20:00 (UTC+8)",
+      "run_time_utc8": "2026-12-11 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 44,
-      "tracks_succeeded": "4/5",
+      "direct_items_fetched": 45,
+      "tracks_succeeded": "3/5",
       "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
       "tier2_model_used": "gemini-3.8-flash",
-      "retro_woken_baselines": 6,
+      "retro_woken_baselines": 7,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 1,
-      "added_clusters_count": 3,
-      "note": "多轨巡检完成：新增事实卡 3 条，更新传闻求证轨迹 1 条",
+      "added_clusters_count": 4,
+      "note": "多轨巡检完成：新增事实卡 4 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 6,
-      "quant_updated_count": 0
+      "quant_updated_count": 1
     },
     "executive_brief": {
-      "generated_for": "2026-12-10 20:00 (UTC+8)",
+      "generated_for": "2026-12-11 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261210-AM-001",
+          "item_id": "INTEL-20261211-AM-003",
+          "grade": "S",
+          "dimension_label": "算力与终端需求传导",
+          "headline": "NVIDIA延迟10-Q披露停止对华交付H200计提4亿美元减值且未申请继任出口许可",
+          "point": "NVIDIA 首次通过法定财务文件明确放弃对华申请高阶计算卡继任许可，标志着通过合规版 GPU 维系国内主流 HBM 采购链路径基本阻断，倒逼国内云厂彻底转向国产算力底座及大显存 GDDR7 工作站平替方案。"
+        },
+        {
+          "item_id": "INTEL-20261211-AM-004",
           "grade": "S",
           "dimension_label": "标准演进与贸易价格合规",
-          "headline": "ASML公开警告美涉华芯片法案将反噬全球半导体供应链与设备维保",
-          "point": "ASML与荷兰政府就美方MATCH法案展开高频舆论与外交反制，直指设备长周期交付与非先进制程维护合规中断风险，短期为国内存储及代工厂设备确收争取缓冲期。"
+          "headline": "荷兰串联欧洲盟友抗击美MATCH法案，警告ASML非美设备禁令破坏盟友互信",
+          "point": "荷方联合欧洲盟友升级对美外交抗辩，延缓涉华非美制造设备管制的即时生效，为国内晶圆厂及长存/长鑫锁单交付与既有光刻机维保博得关键缓冲期。"
         },
         {
-          "item_id": "INTEL-20261210-PM-001",
-          "grade": "S",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "SK海力士评估在马建传统后道封测厂，分散无锡与重庆产能集中度",
-          "point": "在重庆封测业务重组与大连补贴受阻后，海力士拟在马来西亚建立封测基地，实质标志着韩厂正在加速传统存储后道工序的去中国化与东盟避险转移。"
-        },
-        {
-          "item_id": "INTEL-20261210-AM-002",
+          "item_id": "INTEL-20261211-AM-001",
           "grade": "A",
-          "dimension_label": "算力与终端需求传导",
-          "headline": "华为云灵衢昇腾950集群海外商用落地，单超节点上限锁定1024卡",
-          "point": "华为昇腾950海外算力供给首度进入商业兑现期，但单超节点规模自8192卡收缩至1024卡且供给严控，凸显自研HiBL/HiZQ存储合封良率爬坡期优先保障中国本土算力大盘。"
+          "dimension_label": "前沿存储器件与系统架构",
+          "headline": "澜起科技发布MRDIMM白皮书，MRCD02套片破12800MT/s并打通CXL3.2动态池化",
+          "point": "MRDIMM 借助多路复用芯片在模组级实现带宽翻倍，叠加 CXL 3.2 动态容量扩展，为服务器在通用内存层构筑高带宽、大容量二级分级存储，有效减轻推理端 KV Cache 对昂贵 HBM 的资源占用。"
         },
         {
-          "item_id": "INTEL-20261210-PM-002",
+          "item_id": "INTEL-20261211-AM-002",
           "grade": "A",
-          "dimension_label": "逻辑底座与先进封测",
-          "headline": "台积电5x光罩CoWoS良率企稳量产，9x验证推进并设14x超大封装目标",
-          "point": "台积电将先进封装中介层推升至 9x 并定标 14x 光罩，直接拉动设备供应商交期至 13 个月，超大芯片合封物理极限制约使面板级 CoPoS 成为分流高成本的关键备选项。"
+          "dimension_label": "关键人事与组织治理",
+          "headline": "三星电子正式任命朴振表执掌新设逻辑开发团队，专攻cHBM Base Die与zHBM",
+          "point": "三星将前沿逻辑芯片设计专家直接注入存储事业部解决方案室，物理打破 Memory 与 Foundry 间藩篱，全力加速自研 SF4/SF3 制程 Custom HBM Base Die 对接北美顶尖 CSP ASIC 需求。"
         }
       ]
     },
@@ -77,6 +77,314 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261211-AM-004",
+      "storyline_cluster_id": "STORY-2026-MATCH-XTACKING",
+      "storyline_title": "美国 MATCH 法案对华设备限制与长存 Xtacking 专利授权",
+      "captured_date": "2026-12-11",
+      "captured_at_utc8": "2026-12-11 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-10 23:46",
+        "local_str": "2026-12-10 16:46 CET",
+        "source_timezone": "CET",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-10 23:46 北京时间（当地时间 2026-12-10 16:46 CET）"
+      },
+      "batch": "08:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-11 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "荷兰串联欧洲盟友抗击美MATCH法案，警告ASML非美设备禁令破坏盟友互信",
+      "chief_insight": "荷方联合欧洲盟友升级对美外交抗辩，延缓涉华非美制造设备管制的即时生效，为国内晶圆厂及长存/长鑫锁单交付与既有光刻机维保博得关键缓冲期。",
+      "verified_facts": [
+        "彭博社引述荷兰外贸官员及知情人士称，荷兰政府正游说包括德国、法国在内的欧盟成员国，共同抵制美国国会正推进的 MATCH 法案中对 ASML 设备对华销售及维保的单边域外管辖条款（原文锚点：\"Netherlands Rallies European Allies Against US Law on ASML\"；原文时间：2026-12-10 16:46 CET）。",
+        "荷方在向欧盟理事会提交的备忘录中强调，该法案若通过将强制非美企业遵守单边禁令，严重侵蚀欧洲战略自主并扰乱半导体设备既有长期履约合同。"
+      ],
+      "planned_guidance": [
+        "荷兰外贸大臣正协调在 12 月下旬欧盟外事委员会就美芯片法案联合发声，力推将相关争议纳入美欧贸易与技术委员会 (TTC) 双边磋商框架解决。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前基线记录美参院银行委员会放行 MATCH 法案捆绑 NDAA，且荷兰外贸大臣已赴美紧急游说，荷兰政府正式拒绝美方限制 ASML 对华常规设备与维保要求。",
+        "what_changed": "荷兰从单边个案应对转向串联法德等欧盟核心成员国形成多边联合反制阵营，抵制美国单边长臂管辖扩张。",
+        "guardrail_redline": "【铁律红线】严格区分公开外交游说与美方立法法定撤案；在参众两院 NDAA 终案出炉前，严禁将盟友抗辩直接等同于制裁风险完全消除。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-11",
+          "event": "荷兰串联欧洲盟友抗击美MATCH法案，警告ASML非美设备禁令破坏盟友互信"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.bloomberg.com/news/articles/2026-12-10/netherlands-rallies-european-allies-against-us-law-on-asml",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "ASML",
+          "荷兰外贸部"
+        ],
+        "related_parties": [
+          "美国商务部 BIS",
+          "欧盟委员会",
+          "长江存储",
+          "中芯国际"
+        ],
+        "disclosure_date": "2026-12-10",
+        "occurrence_time": "2026-12-11",
+        "source": "Bloomberg",
+        "source_attribute": "权威研调",
+        "url": "https://www.bloomberg.com/news/articles/2026-12-10/netherlands-rallies-european-allies-against-us-law-on-asml",
+        "quote_spec": "MATCH 法案排除非美设备域外长臂管辖争议",
+        "future_milestones": "美参众两院 NDAA 联席闭门磋商文本定稿 (2026-12-下旬)",
+        "confidence_level": "高",
+        "confidence_basis": "彭博社一手外交与政府线人交叉印证"
+      }
+    },
+    {
+      "item_id": "INTEL-20261211-AM-003",
+      "storyline_cluster_id": "STORY-2026-GDDR7-CHINA-AI",
+      "storyline_title": "中国云厂合规工作站 GPU 集群替代、256卡混插机柜与 GDDR7 存力传导",
+      "captured_date": "2026-12-11",
+      "captured_at_utc8": "2026-12-11 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-10 10:41",
+        "local_str": "2026-12-09 21:41 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-10 10:41 北京时间（当地时间 2026-12-09 21:41 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-11 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "NVIDIA延迟10-Q披露停止对华交付H200计提4亿美元减值且未申请继任出口许可",
+      "chief_insight": "NVIDIA 首次通过法定财务文件明确放弃对华申请高阶计算卡继任许可，标志着通过合规版 GPU 维系国内主流 HBM 采购链路径基本阻断，倒逼国内云厂彻底转向国产算力底座及大显存 GDDR7 工作站平替方案。",
+      "verified_facts": [
+        "NVIDIA 在补交的截至 2026 年 10 月 25 日财季 10-Q 法定文件中披露：因中方进口限制影响，已停止向中国交付 H200 产品，FY2027 前九个月累计计提了 4 亿美元 H200 存货过剩及不可撤销采购承诺跌价准备（原文锚点：\"At present, we are not pursuing licenses to ship a successor to the H200 into the China market\"；原文时间：2026-12-09 21:41 EST）。",
+        "文件确认 Q3 财季向中国市场出货的 Hopper 数据中心产品收入为 24 亿美元，但强调 BIS 2026 年 11 月 19 日针对远程接入的高级半导体新规（91 FR 74970）正对东南亚等中转销售渠道形成进一步阻断。",
+        "官方文件全篇未披露任何关于为中国市场特别定制 256 卡 RTX PRO 5500 混插服务器或获得美商务部豁免放行的批复记录。"
+      ],
+      "planned_guidance": [
+        "NVIDIA 管理层维持不将受限地区增量数据中心芯片许可纳入未来业绩预测指引的保守口径。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前市场流传国内云厂正观望 NVIDIA 继任方案，并意向订购上千万颗 RTX PRO 5500 以 256 卡机柜实现算力集群替代。",
+        "what_changed": "NVIDIA 官方通过法定 10-Q 确认不再寻求继任许可，并计提巨额 H200 存货减值，正面扑灭了短期内官方合法渠道引入同级 HBM 算力卡继任产品的预期。",
+        "guardrail_redline": "【铁律红线】严禁将 10-Q 的 H200 减值跨口径推导为 NVIDIA 全球整体数据中心 HBM 采购量下滑；海外 Blackwell 及 Rubin 架构需求维持强劲。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-11",
+          "event": "NVIDIA延迟10-Q披露停止对华交付H200计提4亿美元减值且未申请继任出口许可"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": true,
+        "doc_type": "SEC_EDGAR_6K",
+        "file_size_kb": 210,
+        "page_anchor": "",
+        "saved_filename": "26-12-10_[需求-算力]_NVIDIA_SEC_EDGAR_6K_NVIDIA延迟10-Q披露停止对华交付H200计提4亿.htm",
+        "download_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "filter_reason": "✅ 通过完备性校验：法定交易所/监管机构完整披露原件 (SEC_EDGAR_6K, 210KB)。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "财报经营",
+        "info_type": "客户订单",
+        "core_entities": [
+          "NVIDIA"
+        ],
+        "related_parties": [
+          "美国商务部 BIS",
+          "台积电",
+          "SK海力士"
+        ],
+        "disclosure_date": "2026-12-10",
+        "occurrence_time": "2026-12-10",
+        "source": "SEC EDGAR",
+        "source_attribute": "一手官方",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "quote_spec": "计提 4 亿美元 H200 存货及采购承诺损失，未申请继任出口许可",
+        "future_milestones": "FY2027 年报法定披露与中国市场替代产品实际落地情况 (2027-03)",
+        "confidence_level": "高",
+        "confidence_basis": "SEC EDGAR 官方 10-Q 法定披露"
+      }
+    },
+    {
+      "item_id": "INTEL-20261211-AM-002",
+      "storyline_cluster_id": "STORY-2026-CUSTOM-BASEDIE",
+      "storyline_title": "HBM4 / C-HBM4E 3nm 定制逻辑底座与韩厂组织重塑",
+      "captured_date": "2026-12-11",
+      "captured_at_utc8": "2026-12-11 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-10 17:00",
+        "local_str": "2026-12-10 18:00 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-10 17:00 北京时间（当地时间 2026-12-10 18:00 KST）"
+      },
+      "batch": "08:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-11 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "三星电子正式任命朴振表执掌新设逻辑开发团队，专攻cHBM Base Die与zHBM",
+      "chief_insight": "三星将前沿逻辑芯片设计专家直接注入存储事业部解决方案室，物理打破 Memory 与 Foundry 间藩篱，全力加速自研 SF4/SF3 制程 Custom HBM Base Die 对接北美顶尖 CSP ASIC 需求。",
+      "verified_facts": [
+        "三星电子在最新组织架构细化调整中确认：新晋副社长朴振表（Park Jin-pyo）正式就任存储事业部解决方案开发室下新设的 Logic Development Team（逻辑开发团队）负责人（原文锚点：\"Logic Development Team to develop next-generation custom HBM base dies\"；原文时间：2026-12-10 KST）。",
+        "此前在 Hot Chips 2026 披露关键定制存储架构的韩尚旭（Han Sang-wook）常务一并调入该团队，团队核心主攻方向锁定基于自研先进制程的 Custom HBM (cHBM) Base Die 逻辑控制器及下一代 zHBM 前沿互联。"
+      ],
+      "planned_guidance": [
+        "三星规划在 CES 2027 首次向特定客户闭门展示集成自研 SF4 逻辑底座的 16-High HBM4 工程样片平台。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前仅确认三星 11-20 调整高管（黄相俊主管存储）以及晋升名单包含朴振表，韩联社曾报道考虑新设逻辑开发团队，但具体主官归属尚未正式确证。",
+        "what_changed": "确认新设逻辑开发团队正式设立并由朴振表挂帅履新，明确了 Custom HBM Base Die 与 zHBM 的研发阵列与战略优先级。",
+        "guardrail_redline": "【铁律红线】区分人事组织就位与芯片流片成功；严禁将逻辑团队成立推导为 SF4 Base Die 已实现良率企稳或大批量量产。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-11",
+          "event": "三星电子正式任命朴振表执掌新设逻辑开发团队，专攻cHBM Base Die与zHBM"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.thelec.net/news/articleView.html?idxno=5114",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "人事治理",
+        "core_entities": [
+          "三星电子"
+        ],
+        "related_parties": [
+          "NVIDIA",
+          "台积电",
+          "AMD"
+        ],
+        "disclosure_date": "2026-12-10",
+        "occurrence_time": "2026-12-10",
+        "source": "The Elec",
+        "source_attribute": "权威研调",
+        "url": "https://www.thelec.net/news/articleView.html?idxno=5114",
+        "quote_spec": "新设 Logic Development Team，由朴振表副社长统领 cHBM Base Die 研发",
+        "future_milestones": "CES 2027 展出 16Hi HBM4 与 SF4 Base Die 定制架构 (2027-01)",
+        "confidence_level": "高",
+        "confidence_basis": "韩媒产业记者多源核对三星定期高管人事落地分工"
+      }
+    },
+    {
+      "item_id": "INTEL-20261211-AM-001",
+      "storyline_cluster_id": "STORY-2026-CXL-POOL-REUSE",
+      "storyline_title": "CXL 内存池化与传统 DRAM 模组高带宽复用架构",
+      "captured_date": "2026-12-11",
+      "captured_at_utc8": "2026-12-11 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-10 17:30",
+        "local_str": "2026-12-10 17:30 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-10 17:30 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "TECH",
+      "dimension_label": "前沿存储器件与系统架构",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-11 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "澜起科技发布MRDIMM白皮书，MRCD02套片破12800MT/s并打通CXL3.2动态池化",
+      "chief_insight": "MRDIMM 借助多路复用芯片在模组级实现带宽翻倍，叠加 CXL 3.2 动态容量扩展，为服务器在通用内存层构筑高带宽、大容量二级分级存储，有效减轻推理端 KV Cache 对昂贵 HBM 的资源占用。",
+      "verified_facts": [
+        "澜起科技正式发布《MRDIMM: Breaking Through the Memory Bandwidth Bottleneck to Unleash Overall Server Compute Potential》白皮书，阐释面向密集型与稀疏 AI 负载的互联落地技术架构。",
+        "官方披露配合第二代 MRDIMM 的 MRCD02 与 MDB02 套片方案支持 2:1 多路复用解复用，等效最高传输速率突破 12,800 MT/s，并已在 AMD 第六代 EPYC 处理器平台上完成端到端系统互操作性实测验证。",
+        "结合 CXL 3.2 内存扩展控制器 MXC M88MX6852（支持 PCIe 6.2 64 GT/s 与双通道 DDR5-8000），澜起演示了基于动态容量设备 (DCD) 的多主控节点内存池化方案，控制器端到端附加延迟控制在约 70 ns。"
+      ],
+      "planned_guidance": [
+        "澜起科技指引 MRCD02/MDB02 套片预计将于 2027 年上半年伴随新一代服务器 CPU 平台规模放量出货。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前基线仅收录三星 MD310 及美光 Abaco 池化方案，澜起 MXC 控制器此前处于试产与实验室调优阶段。",
+        "what_changed": "澜起科技正式将 MRDIMM 第二代 12,800 MT/s 套片与 CXL 3.2 动态容量池化（70ns 附加延迟）形成完整联合技术方案并打通 EPYC 生态实测验证。",
+        "guardrail_redline": "【铁律红线】MRDIMM 与 CXL 扩展控制器为服务器主存及扩展层，严禁等同于近存 HBM 替代；严禁将 70ns 控制器附加延迟误写为系统整机 DRAM 端到端访问总延迟。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-11",
+          "event": "澜起科技发布MRDIMM白皮书，MRCD02套片破12800MT/s并打通CXL3.2动态池化"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.montage-tech.com/Blog/MRDIMM-Breaking-Through-Memory-Bandwidth-Bottleneck",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "标准核验",
+        "info_type": "技术产品",
+        "core_entities": [
+          "澜起科技"
+        ],
+        "related_parties": [
+          "AMD",
+          "JEDEC",
+          "CXL Consortium"
+        ],
+        "disclosure_date": "2026-12-10",
+        "occurrence_time": "2026-12-10",
+        "source": "Montage Technology",
+        "source_attribute": "一手官方",
+        "url": "https://www.montage-tech.com/Blog/MRDIMM-Breaking-Through-Memory-Bandwidth-Bottleneck",
+        "quote_spec": "MRCD02/MDB02 套片传输速率 >12,800 MT/s，CXL 3.2 MXC 附加延迟约 70 ns",
+        "future_milestones": "搭配下一代服务器平台的大批量商业送样与量产确收 (2027H1)",
+        "confidence_level": "高",
+        "confidence_basis": "原厂官方技术发布白皮书与实测数据"
+      }
+    },
     {
       "item_id": "INTEL-20261210-PM-003",
       "storyline_cluster_id": "STORY-2026-HB-BONDER",

@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-10 20:00",
+    "updated_at_utc8": "2026-12-11 08:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -119,6 +119,14 @@
         "url": "https://www.ft.com",
         "linked_item_id": "",
         "summary": "截至 2026-12-10，NVIDIA 与比亚迪未发布任何机柜重启的 T0 法定公告。相反，FT 披露英伟达已向中国客户暗示因业务重新评估，RTX PRO 5500 芯片不太可能如期交付，叠加东南亚发货暂停与欧洲渠道零星单卡炒作，256 卡专用机柜量产备料短期重启假设显著相悖。"
+      },
+      {
+        "date": "2026-12-11",
+        "direction": "CONTRADICT",
+        "source": "SEC EDGAR / NVIDIA Form 10-Q",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "linked_item_id": "INTEL-20261211-AM-003",
+        "summary": "NVIDIA 延迟补交的官方 10-Q 明确披露已计提 4 亿美元 H200 存货与采购减值，且目前未在寻求向中国出口 H200 继任产品的许可证，同时全篇未提 256 卡 RTX PRO 5500 机柜重启或对华豁免；官方对华高阶算力出口策略全面转向收缩合规，与传闻中'短期内恢复千卡机柜试产及千万颗规模放量'的预期显著相悖。"
       }
     ]
   },
