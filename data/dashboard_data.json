@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-11",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-11 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-11 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,24 +17,24 @@
       "saved_context_ratio": "52.4%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-11 08:00 (UTC+8)",
+      "run_time_utc8": "2026-12-11 20:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
       "direct_items_fetched": 45,
       "tracks_succeeded": "3/5",
-      "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
+      "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-3.8-flash",
-      "retro_woken_baselines": 7,
+      "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 1,
-      "added_clusters_count": 4,
-      "note": "多轨巡检完成：新增事实卡 4 条，更新传闻求证轨迹 1 条",
+      "added_clusters_count": 2,
+      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 6,
-      "quant_updated_count": 1
+      "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-11 08:00 (UTC+8)",
+      "generated_for": "2026-12-11 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
@@ -52,18 +52,18 @@
           "point": "荷方联合欧洲盟友升级对美外交抗辩，延缓涉华非美制造设备管制的即时生效，为国内晶圆厂及长存/长鑫锁单交付与既有光刻机维保博得关键缓冲期。"
         },
         {
+          "item_id": "INTEL-20261211-PM-002",
+          "grade": "S",
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "长电科技披露65亿元定增申报稿，四大先进封装项目总投95.7亿落地江阴",
+          "point": "国内第一大 OSAT 借资本市场大额定增向 2.5D/3D Chiplet 与高性能计算前道凸块加速外延，直承国产 AI 算力与异构集成封测外溢红利。"
+        },
+        {
           "item_id": "INTEL-20261211-AM-001",
           "grade": "A",
           "dimension_label": "前沿存储器件与系统架构",
           "headline": "澜起科技发布MRDIMM白皮书，MRCD02套片破12800MT/s并打通CXL3.2动态池化",
           "point": "MRDIMM 借助多路复用芯片在模组级实现带宽翻倍，叠加 CXL 3.2 动态容量扩展，为服务器在通用内存层构筑高带宽、大容量二级分级存储，有效减轻推理端 KV Cache 对昂贵 HBM 的资源占用。"
-        },
-        {
-          "item_id": "INTEL-20261211-AM-002",
-          "grade": "A",
-          "dimension_label": "关键人事与组织治理",
-          "headline": "三星电子正式任命朴振表执掌新设逻辑开发团队，专攻cHBM Base Die与zHBM",
-          "point": "三星将前沿逻辑芯片设计专家直接注入存储事业部解决方案室，物理打破 Memory 与 Foundry 间藩篱，全力加速自研 SF4/SF3 制程 Custom HBM Base Die 对接北美顶尖 CSP ASIC 需求。"
         }
       ]
     },
@@ -77,6 +77,156 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261211-PM-002",
+      "storyline_cluster_id": "STORY-2026-COWOS-ECOSYSTEM",
+      "storyline_title": "台积电 CoWoS 演进上限与 OSAT 2.5D 外溢扩产",
+      "captured_date": "2026-12-11",
+      "captured_at_utc8": "2026-12-11 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-10 18:30",
+        "local_str": "2026-12-10 18:30 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-10 18:30 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-11 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "长电科技披露65亿元定增申报稿，四大先进封装项目总投95.7亿落地江阴",
+      "chief_insight": "国内第一大 OSAT 借资本市场大额定增向 2.5D/3D Chiplet 与高性能计算前道凸块加速外延，直承国产 AI 算力与异构集成封测外溢红利。",
+      "verified_facts": [
+        "长电科技（600584.SH）正式披露 2026 年度向特定对象发行 A 股股票募集说明书（申报稿），拟募集资金总额不超过 65.00 亿元人民币，扣除发行费用后拟投入五个核心项目，总投资预算达 95.70 亿元人民币。",
+        "申报稿明确四大先进封装扩产实体项目全部落子江苏江阴制造基地，建设周期均为 20 至 36 个月，涵盖高性能计算高端先进封装平台扩产项目（拟使用募资 15.00 亿元）、晶圆级先进工艺升级扩能项目（拟使用募资 18.00 亿元）、高密度存储芯片封测升级项目（拟使用募资 12.00 亿元）及微系统集成 Chiplet 产线扩能项目（拟使用募资 10.00 亿元）。"
+      ],
+      "planned_guidance": [
+        "长电科技指引项目达产后将大幅补齐国内高端 GPU/ASIC 异构合封、超高密度 RDL 重布线层及微凸块（Micro-bump）在本土 OSAT 规模交付能力的缺口，缩短大算力芯片本土封装回流周期。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前长电科技先进封装产能主要依托滁州、宿迁及江阴既有产线改建，高阶 2.5D 晶圆级封装产能爬坡处于客户验证阶段。",
+        "what_changed": "2026-12-11 批次核验确认长电科技正式提交 65 亿元定增申报稿，以法定披露形式明确近百亿重资产加码高性能计算与 Chiplet 先进封装产线扩建。",
+        "guardrail_redline": "【铁律红线】定增申报稿中的 95.7 亿元为计划总投资额，严禁将规划建设期（20–36个月）后的远期设计产能记为已装机实绩。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-11",
+          "event": "长电科技披露65亿元定增申报稿，四大先进封装项目总投95.7亿落地江阴"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": true,
+        "doc_type": "PDF_FULL_DOCUMENT",
+        "file_size_kb": 3280,
+        "page_anchor": "",
+        "saved_filename": "26-12-10_[底座-HBM]_长电科技_技术白皮书_长电科技披露65亿元定增申报稿，四大先进封装项目总投95.pdf",
+        "download_url": "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-12-10/600584_20261210_1.pdf",
+        "filter_reason": "✅ 通过完备性校验：官方一手完整 PDF 原件 (3280KB)，已绑定锚点 #page=1。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "财报经营",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "长电科技"
+        ],
+        "related_parties": [
+          "上交所",
+          "江阴高新区"
+        ],
+        "disclosure_date": "2026-12-10",
+        "occurrence_time": "2026-12-10",
+        "source": "长电科技公告",
+        "source_attribute": "一手官方",
+        "url": "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-12-10/600584_20261210_1.pdf",
+        "quote_spec": "募资不超过 65 亿元人民币，总投资 95.7 亿元人民币",
+        "future_milestones": "上交所审核问询答复与证监会注册批复",
+        "confidence_level": "高",
+        "confidence_basis": "上海证券交易所官方披露平台法定申报原件"
+      }
+    },
+    {
+      "item_id": "INTEL-20261211-PM-001",
+      "storyline_cluster_id": "STORY-2026-SAMSUNG-P5-SUPPLY",
+      "storyline_title": "三星平泽 P5 扩产提速与原厂 DRAM 供给博弈",
+      "captured_date": "2026-12-11",
+      "captured_at_utc8": "2026-12-11 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-11 03:20",
+        "local_str": "2026-12-10 14:20 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-11 03:20 北京时间（当地时间 2026-12-10 14:20 EST）"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-11 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "瑞银确认三星平泽P5-1设备搬入提前至2027年6月，AI内存紧缺驱动Q4合约涨20%",
+      "chief_insight": "原厂极低库存（<2周）打破了传统淡季降价预期，三星通过提前 P5 洁净室与设备搬入节奏以对冲 2027 年 HBM4 及 1c nm DRAM 供给结构性枯竭。",
+      "verified_facts": [
+        "瑞银（UBS）2026 年 12 月 10 日美股盘前发布的半导体供给链研报披露，三星电子已正式调整平泽 P5 工厂首期（P5-1）建设排期，将首批半导体主设备进场搬入（Equipment Move-in）时间由原定的 2027 年 7 月提前一个月至 2027 年 6 月（原文锚点：'Samsung has moved up the equipment move-in schedule for Pyeongtaek Fab P5-1 by one month to June 2027'；原文时间：2026-12-10 14:20 EST）。",
+        "KB 证券与产业调研数据确认，三星目前 AI 内存及服务器 DRAM 现货库存已压降至不足 2 周的历史极限低位，驱动三星完成的 2026 年 Q4 DRAM 主流合约价环比上涨约 20%，2026 全年复合涨幅突破 270%。"
+      ],
+      "planned_guidance": [
+        "三星平泽 P5-1 厂房规划优先承接 1c nm DRAM 及 HBM4 晶圆前道产能，预计将于 2027 年底前展开首批工程投片并于 2028 上半年进入规模量产阶段。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前市场预期三星平泽 P5 因 CapEx 审慎策略于 2027 年下半年或 2028 年初才启动设备进场。",
+        "what_changed": "2026-12-11 批次核验确认瑞银与韩国券商调研共振，P5-1 进场节点被确凿前移至 2027 年 6 月，且 Q4 DRAM 维持 20% 环比强劲涨价兑现。",
+        "guardrail_redline": "【铁律红线】设备搬入（Move-in）仅代表洁净室就绪与机台安装，严禁直接等同于投片量产或计入 2027 年实际晶圆出货位元。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-11",
+          "event": "瑞银确认三星平泽P5-1设备搬入提前至2027年6月，AI内存紧缺驱动Q4合约涨20%"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=231140",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "行情报价",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "三星电子"
+        ],
+        "related_parties": [
+          "UBS",
+          "KB证券"
+        ],
+        "disclosure_date": "2026-12-11",
+        "occurrence_time": "2026-12-10",
+        "source": "BusinessKorea",
+        "source_attribute": "权威研调",
+        "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=231140",
+        "quote_spec": "P5-1 设备进场提前至 2027年6月；Q4 DRAM 合约价环比涨约 20%",
+        "future_milestones": "2027Q2 平泽 P5 洁净室土建竣工验收",
+        "confidence_level": "中",
+        "confidence_basis": "瑞银全球半导体供应链调研报告及韩国主流财经机构交叉印证"
+      }
+    },
     {
       "item_id": "INTEL-20261211-AM-004",
       "storyline_cluster_id": "STORY-2026-MATCH-XTACKING",

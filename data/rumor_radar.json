@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-11 08:00",
+    "updated_at_utc8": "2026-12-11 20:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -127,6 +127,14 @@
         "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
         "linked_item_id": "INTEL-20261211-AM-003",
         "summary": "NVIDIA 延迟补交的官方 10-Q 明确披露已计提 4 亿美元 H200 存货与采购减值，且目前未在寻求向中国出口 H200 继任产品的许可证，同时全篇未提 256 卡 RTX PRO 5500 机柜重启或对华豁免；官方对华高阶算力出口策略全面转向收缩合规，与传闻中'短期内恢复千卡机柜试产及千万颗规模放量'的预期显著相悖。"
+      },
+      {
+        "date": "2026-12-11",
+        "direction": "CONTRADICT",
+        "source": "Financial Times",
+        "url": "https://www.investing.com/news/stock-market-news/nvidia-unlikely-to-ship-rtx-pro-5500-to-china-as-chip-smuggling-shifts-to-europe--report-93CH-5072614",
+        "linked_item_id": "",
+        "summary": "金融时报及行业线索显示，英伟达已向中国数据中心客户释放信号称短期内不太可能对华出货 RTX PRO 5500，且英伟达延迟披露的 10-Q 确认不再为对华受限芯片申请出口许可并正接受多部门转运合规调查，256卡工作站混插机柜重启预期遭遇实质性政策与供应双重阻断。"
       }
     ]
   },
