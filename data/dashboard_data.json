@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-11",
+    "current_date": "2026-12-12",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-11 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-12 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,53 +17,32 @@
       "saved_context_ratio": "52.4%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-11 20:00 (UTC+8)",
+      "run_time_utc8": "2026-12-12 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 45,
-      "tracks_succeeded": "3/5",
+      "direct_items_fetched": 40,
+      "tracks_succeeded": "2/5",
       "tier1_model_used": "gemini-4-neon",
-      "tier2_model_used": "gemini-3.8-flash",
+      "tier2_model_used": "gemini-4-neon",
       "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 1,
-      "added_clusters_count": 2,
-      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 1 条",
+      "added_clusters_count": 1,
+      "note": "多轨巡检完成：新增事实卡 1 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 6,
+      "sec_edgar_filings_hit": 7,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-11 20:00 (UTC+8)",
+      "generated_for": "2026-12-12 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261211-AM-003",
-          "grade": "S",
-          "dimension_label": "算力与终端需求传导",
-          "headline": "NVIDIA延迟10-Q披露停止对华交付H200计提4亿美元减值且未申请继任出口许可",
-          "point": "NVIDIA 首次通过法定财务文件明确放弃对华申请高阶计算卡继任许可，标志着通过合规版 GPU 维系国内主流 HBM 采购链路径基本阻断，倒逼国内云厂彻底转向国产算力底座及大显存 GDDR7 工作站平替方案。"
-        },
-        {
-          "item_id": "INTEL-20261211-AM-004",
-          "grade": "S",
-          "dimension_label": "标准演进与贸易价格合规",
-          "headline": "荷兰串联欧洲盟友抗击美MATCH法案，警告ASML非美设备禁令破坏盟友互信",
-          "point": "荷方联合欧洲盟友升级对美外交抗辩，延缓涉华非美制造设备管制的即时生效，为国内晶圆厂及长存/长鑫锁单交付与既有光刻机维保博得关键缓冲期。"
-        },
-        {
-          "item_id": "INTEL-20261211-PM-002",
-          "grade": "S",
-          "dimension_label": "逻辑底座与先进封测",
-          "headline": "长电科技披露65亿元定增申报稿，四大先进封装项目总投95.7亿落地江阴",
-          "point": "国内第一大 OSAT 借资本市场大额定增向 2.5D/3D Chiplet 与高性能计算前道凸块加速外延，直承国产 AI 算力与异构集成封测外溢红利。"
-        },
-        {
-          "item_id": "INTEL-20261211-AM-001",
-          "grade": "A",
-          "dimension_label": "前沿存储器件与系统架构",
-          "headline": "澜起科技发布MRDIMM白皮书，MRCD02套片破12800MT/s并打通CXL3.2动态池化",
-          "point": "MRDIMM 借助多路复用芯片在模组级实现带宽翻倍，叠加 CXL 3.2 动态容量扩展，为服务器在通用内存层构筑高带宽、大容量二级分级存储，有效减轻推理端 KV Cache 对昂贵 HBM 的资源占用。"
+          "item_id": "INTEL-20261212-AM-001",
+          "grade": "B",
+          "dimension_label": "核心设备与材料交付验证",
+          "headline": "晶圆切割颗粒污染掣肘，HBM混合键合大规模导入或推迟至HBM5",
+          "point": "继微粒容差收窄至500nm与等离子切割耗时瓶颈曝光后，产业链进一步将混合键合大规模商用窗口看延至HBM5，短期利好三星TC-NCF与SK海力士MR-MUF工艺延寿及TC Bonder设备商订单护城河，混合键合设备存储端放量节奏面临后移。"
         }
       ]
     },
@@ -77,6 +56,99 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261212-AM-001",
+      "storyline_cluster_id": "STORY-2026-HB-BONDER",
+      "storyline_title": "16Hi+ HBM 混合键合设备战局：Besi vs 韩美第7工厂",
+      "captured_date": "2026-12-12",
+      "captured_at_utc8": "2026-12-12 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-11",
+        "local_str": "2026-12-11 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-11 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-12 08:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "晶圆切割颗粒污染掣肘，HBM混合键合大规模导入或推迟至HBM5",
+      "chief_insight": "继微粒容差收窄至500nm与等离子切割耗时瓶颈曝光后，产业链进一步将混合键合大规模商用窗口看延至HBM5，短期利好三星TC-NCF与SK海力士MR-MUF工艺延寿及TC Bonder设备商订单护城河，混合键合设备存储端放量节奏面临后移。",
+      "verified_facts": [
+        "DIGITIMES 于 2026-12-11 报道，供应链指出晶圆切割（wafer dicing）环节产生的颗粒污染（particle contamination）问题，正成为无凸块混合键合（Hybrid Bonding）在 HBM 中大规模导入的关键制约因素（原文锚点：\"HBM hybrid bonding could slip to HBM5\"；原文时间：2026-12-11）。",
+        "该报道与 2026-12-10 已入库的 TheElec 产业链信息（HBM4 混合键合微粒容差降至 500nm、等离子切割耗时拖慢量产）形成双源交叉，共同指向当前后道切割洁净度与吞吐效率尚未满足 HBM 大规模量产门禁。"
+      ],
+      "planned_guidance": [
+        "DIGITIMES 引述供应链评估推演，混合键合技术在 HBM 中的大规模商用导入可能推迟至 HBM5 世代，而非原市场预期的 HBM4 后期或 HBM4E 阶段全面铺开。",
+        "在此过渡窗口期内，三星电子的 TC-NCF 与 SK 海力士的 MR-MUF 传统芯片堆叠封装工艺使用周期预计将被拉长，间接延缓韩美半导体等热压键合（TC Bonder）主力供应商在高端 HBM 产线的技术替代压力（属媒体与供应链推演，尚待存储原厂官方技术路线图确认）。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "2026-12-10 TheElec 披露 HBM4 无凸块混合键合微粒容差收窄至 500nm 且等离子切割耗时致量产暂缓；BL-EQP-BONDER-015 基线亦明确 Besi 10-22 披露的混合键合采购仅属未具名原厂研发级订单。",
+        "what_changed": "2026-12-12 08:00 批次捕获 DIGITIMES 2026-12-11 新增报道，将瓶颈影响从 HBM4 量产暂缓进一步量化为世代级顺延预期（大规模导入或滑向 HBM5），并明确点出对三星 TC-NCF 与 SK 海力士 MR-MUF 传统封装工艺生命周期延长的直接传导。",
+        "guardrail_redline": "【铁律红线】DIGITIMES 报道属产业链媒体推演，严禁等同于三星电子或 SK 海力士已官方宣布放弃 HBM4 16Hi/HBM4E 阶段的混合键合研发或小批量定制导入；严禁据此直接折算 Besi、韩美半导体或韩华精密的订单份额定论，亦不得将设备工艺周期变化等同于原厂已承诺 HBM 晶圆产能增减。"
+      },
+      "discrepancy_matrix": [
+        {
+          "topic": "HBM 混合键合大规模导入世代节点",
+          "source_a": "市场此前预期及部分设备链传闻（预计 HBM4 16Hi / HBM4E 启动量产导入）",
+          "source_b": "DIGITIMES（2026-12-11 报道因晶圆切割颗粒污染，大规模导入或推迟至 HBM5）",
+          "assessment": "研发评估导入与大规模量产（HVM）普及存在代际时差；两方口径差异核心在于 16Hi 阶段究竟采用改进型 MR-MUF/TC-NCF 为主还是提前切换混合键合，需待原厂 2026Q4 法说会及设备厂量产 PO 披露核验。"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261212-01",
+        "core_question": "三星电子与 SK 海力士在 HBM4 16Hi 及 HBM4E 世代是否将全面沿用改进型 TC-NCF / MR-MUF，抑或仅对特定定制 HBM 客户小批量导入混合键合？",
+        "checklist": [
+          "复核三星电子与 SK 海力士在后续财报法说会或官方技术博客中对 HBM4 16Hi / HBM4E 堆叠键合工艺（MR-MUF/TC-NCF vs Hybrid Bonding）的正式表态",
+          "核查 Besi 后续财报中是否出现存储原厂量产级（HVM）混合键合机批量正式 PO，以与实验室研发评估机严格切割",
+          "追踪韩美半导体（Hanmi）与韩华精密机械面向 16Hi 超薄芯片堆叠的新一代 TC Bonder 交易所大单披露"
+        ],
+        "next_review_window": "2027年1月下旬至2月（三星、SK海力士及 Besi 2026Q4 财报季窗口）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-12",
+          "event": "晶圆切割颗粒污染掣肘，HBM混合键合大规模导入或推迟至HBM5"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFaREIsIRqvFCXwshhcpLGQQImqRqq-WMlofhDbTrstPqGEseQV3vYFARGhDyer4xZbz___uQLHoXW76qtYvN9I2QF5iNugfWlQmKZYAGXKgHVfz5KRoF4wYQKwYuWcz4XSxLnEdQDVMQllO1Ss1Ohvi0EuPbIAFjEMX4qjf8ipm6i640Zlpz8mXVOC2aGhgQU=",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "三星电子",
+          "SK海力士"
+        ],
+        "related_parties": [
+          "Besi",
+          "韩美半导体"
+        ],
+        "disclosure_date": "2026-12-11",
+        "occurrence_time": "2026-12-11",
+        "source": "DIGITIMES",
+        "source_attribute": "具名报道",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFaREIsIRqvFCXwshhcpLGQQImqRqq-WMlofhDbTrstPqGEseQV3vYFARGhDyer4xZbz___uQLHoXW76qtYvN9I2QF5iNugfWlQmKZYAGXKgHVfz5KRoF4wYQKwYuWcz4XSxLnEdQDVMQllO1Ss1Ohvi0EuPbIAFjEMX4qjf8ipm6i640Zlpz8mXVOC2aGhgQU=",
+        "quote_spec": "晶圆切割颗粒污染制约；HBM 混合键合大规模导入或推迟至 HBM5；TC-NCF / MR-MUF 工艺周期延长",
+        "future_milestones": "2027年1-2月三星/SK海力士/Besi 2026Q4 财报会核查 HBM4 16Hi 键合路线与混合键合 HVM 订单进展",
+        "confidence_level": "中",
+        "confidence_basis": "DIGITIMES 供应链报道并与前日 TheElec 500nm 微粒容差报道形成交叉印证，但尚未获存储原厂官方公告证实，定为 B 级。"
+      }
+    },
     {
       "item_id": "INTEL-20261211-PM-002",
       "storyline_cluster_id": "STORY-2026-COWOS-ECOSYSTEM",

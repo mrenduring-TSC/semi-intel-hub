@@ -239,8 +239,8 @@
   {
     "rumor_id": "RMR-20261120-002",
     "created_at_utc8": "2026-11-20 09:30",
-    "updated_at_utc8": "2026-12-10 08:00",
-    "status": "CORROBORATING",
+    "updated_at_utc8": "2026-12-12 08:00",
+    "status": "DISPUTED",
     "category": "CAPACITY_FAB",
     "category_label": "产能扩建与设备定标",
     "entities": [
@@ -315,6 +315,14 @@
         "url": "https://dart.fss.or.kr",
         "linked_item_id": "",
         "summary": "韩美半导体发布交易所公告，虽将用于生产 HBM 混合键合机（Hybrid Bonder）的 7 工厂投资额上调至约 446 亿韩元，但同时正式将竣工投产期由 2026 下半年大幅推迟至 2027 年 6 月底；且 11 月至今无 SK 海力士混合键合中标公告，侧面印证其在海力士 16Hi 首发量产评估中进度落后、Besi 暂占首单上风的产业链传闻。"
+      },
+      {
+        "date": "2026-12-12",
+        "direction": "CONTRADICT",
+        "source": "DIGITIMES",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFaREIsIRqvFCXwshhcpLGQQImqRqq-WMlofhDbTrstPqGEseQV3vYFARGhDyer4xZbz___uQLHoXW76qtYvN9I2QF5iNugfWlQmKZYAGXKgHVfz5KRoF4wYQKwYuWcz4XSxLnEdQDVMQllO1Ss1Ohvi0EuPbIAFjEMX4qjf8ipm6i640Zlpz8mXVOC2aGhgQU=",
+        "linked_item_id": "INTEL-20261212-AM-001",
+        "summary": "DIGITIMES 2026-12-11 报道称，受晶圆切割颗粒污染制约，HBM 混合键合大规模导入可能推迟至 HBM5 世代，从而延长 SK 海力士 MR-MUF 与三星 TC-NCF 传统芯片堆叠工艺的使用周期。该产业链媒体信号对 16Hi+ HBM 短期内大举切换混合键合并导致韩美半导体热压键合份额迅速旁落的传闻逻辑构成侧面相悖；但因非 T0 官方公告且未排除 Besi 研发评估线小规模导入，暂列为 DISPUTED 待后续财报及 PO 订单核验。"
       }
     ]
   },
