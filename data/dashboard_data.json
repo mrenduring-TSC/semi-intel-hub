@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-12",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-12 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-12 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,11 +17,11 @@
       "saved_context_ratio": "52.4%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-12 08:00 (UTC+8)",
+      "run_time_utc8": "2026-12-12 20:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 40,
-      "tracks_succeeded": "2/5",
+      "direct_items_fetched": 46,
+      "tracks_succeeded": "1/5",
       "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-4-neon",
       "retro_woken_baselines": 5,
@@ -34,9 +34,16 @@
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-12 08:00 (UTC+8)",
+      "generated_for": "2026-12-12 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
+        {
+          "item_id": "INTEL-20261212-PM-001",
+          "grade": "S",
+          "dimension_label": "核心设备与材料交付验证",
+          "headline": "应用材料向SEC提交FY2026 10-K年报（财年截至2026年10月）",
+          "point": "应用材料截至2026年10月25日的FY2026经审计10-K法定原件已正式落地SEC EDGAR，为交叉核验DRAM/HBM与NAND前道扩产实绩、先进封装设备订单及涉华出口管制敞口提供核心T0基准，须下载全文完成拆解。"
+        },
         {
           "item_id": "INTEL-20261212-AM-001",
           "grade": "B",
@@ -56,6 +63,89 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261212-PM-001",
+      "storyline_cluster_id": "STORY-2026-EQUIP-AMAT-10K",
+      "storyline_title": "应用材料FY2026年报披露与存储设备核验",
+      "captured_date": "2026-12-12",
+      "captured_at_utc8": "2026-12-12 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-12 10:26",
+        "local_str": "2026-12-11 21:26 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-12 10:26 北京时间（当地时间 2026-12-11 21:26 EST）"
+      },
+      "batch": "20:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-12 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": true,
+      "title": "应用材料向SEC提交FY2026 10-K年报（财年截至2026年10月）",
+      "chief_insight": "应用材料截至2026年10月25日的FY2026经审计10-K法定原件已正式落地SEC EDGAR，为交叉核验DRAM/HBM与NAND前道扩产实绩、先进封装设备订单及涉华出口管制敞口提供核心T0基准，须下载全文完成拆解。",
+      "verified_facts": [
+        "应用材料（Applied Materials, AMAT）于北京时间 2026-12-12 10:26（当地时间 2026-12-11 21:26 EST）向美国证监会（SEC EDGAR）正式提交 FY2026 年度报告 Form 10-K，对应非自然年财年周期截至 2026 年 10 月 25 日（自然年 2025 年 10 月至 2026 年 10 月）（原文锚点：\"10-K [amat-20261025.htm]\"；原文时间：2026-12-11 21:26 EST）。",
+        "本批次直连巡检已确认法定原件归档链接及披露时间戳，尚未完成 10-K 正文财务附注、分业务收入结构及风险因子的逐项文本解析，暂不外推具体财务或订单数字。"
+      ],
+      "planned_guidance": [
+        "后续将按动态基线窗口持续跟踪实质交付与官方公告。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前仅能依托季度业绩与产业链预测跟踪应用材料 FY2026 存储前道及先进封装设备交付节奏，尚缺经审计全年 Form 10-K 法定披露文件。",
+        "what_changed": "2026-12-12 10:26（北京时间）应用材料正式向 SEC 提交 FY2026 Form 10-K（截至 2026-10-25），触发 T0 法定年报原件归档及深度解析工单。",
+        "guardrail_redline": "【铁律红线】本批尚未解析 10-K 正文，严禁估算或外推应用材料 DRAM/HBM/NAND 设备收入占比、中国大陆营收占比、Backlog 或 2027 财年指引；所有定量指标须待原件正文核验后再行入库。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261212-01",
+        "core_question": "应用材料 FY2026 10-K 经审计正文披露的 DRAM/HBM 与 NAND 设备收入结构、先进封装/混合键合订单进展及涉华出口管制风险敞口具体口径如何？",
+        "checklist": [
+          "核验 FY2026（自然年 2025 年 10 月至 2026 年 10 月）Semiconductor Systems 分部中 DRAM/HBM 与 Flash 收入占比及同比增减",
+          "核验 10-K 财务附注及风险因子中对中国大陆营收占比、BIS 出口管制及美国涉华芯片法案潜在影响的法定披露原文",
+          "核验面向 HBM 先进封装与混合键合相关设备的经审计在手订单（Backlog）及产能扩张资本开支指引"
+        ],
+        "next_review_window": "2026-12-13 08:00 (UTC+8) 完成 10-K 全文下载与正文拆解后复核"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-12",
+          "event": "应用材料向SEC提交FY2026 10-K年报（财年截至2026年10月）"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": true,
+        "doc_type": "SEC_EDGAR_6K",
+        "file_size_kb": 210,
+        "page_anchor": "",
+        "saved_filename": "26-12-12_[设备-材料]_Applied Materials (应用材料)_SEC_EDGAR_6K_应用材料向SEC提交FY2026_10-K年报（财年截至.htm",
+        "download_url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm",
+        "filter_reason": "✅ 通过完备性校验：法定交易所/监管机构完整披露原件 (SEC_EDGAR_6K, 210KB)。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "财报经营",
+        "info_type": "客户订单",
+        "core_entities": [
+          "Applied Materials (应用材料)"
+        ],
+        "related_parties": [
+          "SEC"
+        ],
+        "disclosure_date": "2026-12-12",
+        "occurrence_time": "2026-12-12",
+        "source": "SEC EDGAR",
+        "source_attribute": "一手官方",
+        "url": "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm",
+        "quote_spec": "Form 10-K（非自然年 FY2026，截至 2026-10-25）；正文数据待下载解析",
+        "future_milestones": "2026-12-13 08:00 前完成 10-K 正文存储设备拆分及合规风险项深度核验",
+        "confidence_level": "高",
+        "confidence_basis": "SEC EDGAR 直连法定披露原件（S级信源）"
+      }
+    },
     {
       "item_id": "INTEL-20261212-AM-001",
       "storyline_cluster_id": "STORY-2026-HB-BONDER",

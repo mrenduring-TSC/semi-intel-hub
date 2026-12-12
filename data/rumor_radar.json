@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-11 20:00",
+    "updated_at_utc8": "2026-12-12 20:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -135,6 +135,14 @@
         "url": "https://www.investing.com/news/stock-market-news/nvidia-unlikely-to-ship-rtx-pro-5500-to-china-as-chip-smuggling-shifts-to-europe--report-93CH-5072614",
         "linked_item_id": "",
         "summary": "金融时报及行业线索显示，英伟达已向中国数据中心客户释放信号称短期内不太可能对华出货 RTX PRO 5500，且英伟达延迟披露的 10-Q 确认不再为对华受限芯片申请出口许可并正接受多部门转运合规调查，256卡工作站混插机柜重启预期遭遇实质性政策与供应双重阻断。"
+      },
+      {
+        "date": "2026-12-12",
+        "direction": "CONTRADICT",
+        "source": "Financial Times",
+        "url": "https://www.ft.com",
+        "linked_item_id": "",
+        "summary": "截至 2026-12-12，NVIDIA（SEC 10-Q/8-K）与比亚迪均未就 256 卡 RTX PRO 5500 混插机柜重启或取消发布 T0 法定公告，亦未检索到比亚迪等四家代工厂恢复试产备料或三星/SK海力士/美光因该机型上调 2027H1 GDDR7 投片的正向信号。相反，本批捕获多条显著偏负的媒体与供应链交叉信号：Financial Times（2026-12-08）披露，尽管 RTX PRO 5500 在现行美方出口管制下仍属允许对华销售型号，但 NVIDIA 已向中国客户释放“不太可能出货（unlikely to ship）”信号，须待重新评估中国业务后再议，同期中国买家已转向欧洲采购单卡经香港中转入境且国内 RTX 5090 黑市价 5 个月内暴涨 150%（2 万涨至 5 万元）；DIGITIMES（2026-11-27）亦指出 RTX PRO 5500 对华推进受阻及订单取消令约 8,400 万颗 GDDR7 芯片需求面临悬空风险。港股微盟集团（2026-11-26）公告采购合计 5,000 张 RTX PRO 5500（总金额约 4.305 亿元）仅印证中小规模分销单卡合同，无法证明大厂百万级意向订单或 256 卡整柜获批。因缺乏 T0 官方终局定论，暂维持非 T0 侧面相悖（DISPUTED）裁定。"
       }
     ]
   },
