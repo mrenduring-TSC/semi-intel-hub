@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-12",
+    "current_date": "2026-12-13",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-12 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-13 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,7 +17,7 @@
       "saved_context_ratio": "52.4%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-12 20:00 (UTC+8)",
+      "run_time_utc8": "2026-12-13 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
       "direct_items_fetched": 46,
@@ -34,22 +34,15 @@
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-12 20:00 (UTC+8)",
+      "generated_for": "2026-12-13 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261212-PM-001",
-          "grade": "S",
-          "dimension_label": "核心设备与材料交付验证",
-          "headline": "应用材料向SEC提交FY2026 10-K年报（财年截至2026年10月）",
-          "point": "应用材料截至2026年10月25日的FY2026经审计10-K法定原件已正式落地SEC EDGAR，为交叉核验DRAM/HBM与NAND前道扩产实绩、先进封装设备订单及涉华出口管制敞口提供核心T0基准，须下载全文完成拆解。"
-        },
-        {
-          "item_id": "INTEL-20261212-AM-001",
+          "item_id": "INTEL-20261213-AM-001",
           "grade": "B",
-          "dimension_label": "核心设备与材料交付验证",
-          "headline": "晶圆切割颗粒污染掣肘，HBM混合键合大规模导入或推迟至HBM5",
-          "point": "继微粒容差收窄至500nm与等离子切割耗时瓶颈曝光后，产业链进一步将混合键合大规模商用窗口看延至HBM5，短期利好三星TC-NCF与SK海力士MR-MUF工艺延寿及TC Bonder设备商订单护城河，混合键合设备存储端放量节奏面临后移。"
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "长鑫科技首展LPDDR6并官宣G5平台量产，新品携手豆包手机亮相",
+          "point": "继拿下腾讯服务器DRAM大单后，长鑫科技官宣G5平台量产并首展LPDDR6且同台绑定“豆包手机”，标志着国产DRAM正加速由通用服务器向新一代高带宽端侧AI智能手机生态双向渗透。"
         }
       ]
     },
@@ -63,6 +56,92 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261213-AM-001",
+      "storyline_cluster_id": "STORY-2026-CXMT-ECOSYSTEM",
+      "storyline_title": "长鑫存储盈利爆发、HBM3E 攻坚与端侧 AI 生态绑定",
+      "captured_date": "2026-12-13",
+      "captured_at_utc8": "2026-12-13 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-12 22:26",
+        "local_str": "2026-12-12 22:26 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-12 22:26 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-13 08:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "长鑫科技首展LPDDR6并官宣G5平台量产，新品携手豆包手机亮相",
+      "chief_insight": "继拿下腾讯服务器DRAM大单后，长鑫科技官宣G5平台量产并首展LPDDR6且同台绑定“豆包手机”，标志着国产DRAM正加速由通用服务器向新一代高带宽端侧AI智能手机生态双向渗透。",
+      "verified_facts": [
+        "据财联社 2026-12-12 22:26（北京时间）披露，长鑫科技（长鑫存储）首次公开展示 LPDDR6 内存新品，并正式官宣 G5 平台实现量产。",
+        "同期，长鑫科技新品与“豆包手机”一同公开亮相，释放国产 DRAM 切入本土端侧 AI 智能手机核心供应链的明确信号。"
+      ],
+      "planned_guidance": [
+        "LPDDR6 目前处于首次公开展示阶段，距离 JEDEC 生态完善、终端客户系统级认证及规模商用出货仍需验证周期，不得等同于 LPDDR6 已实现批量供货。",
+        "G5 平台对应的具体制程节点、单颗容量密度、良率爬坡进度以及在“豆包手机”中的实际供货份额与出货量均尚未公开，需待原厂技术规格书或拆机报告进一步核实。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前基线记录长鑫存储通用 DRAM 月产能达 30 万片/月，并于 2026-12-06 捕获其获腾讯超 200 亿元服务器 DRAM 年度长单，但端侧新一代制程量产状态与 LPDDR6 进展尚未公开披露。",
+        "what_changed": "2026-12-13 08:00 早盘批捕获财联社 12-12 晚间新增动态：长鑫科技正式官宣 G5 平台量产并首次公开展示 LPDDR6，同时新品与“豆包手机”同台亮相。",
+        "guardrail_redline": "【铁律红线】严禁将“首展 LPDDR6”等同于 LPDDR6 规模量产或商业供货；在获取完整正文或长鑫官方技术规格前，严禁擅自臆测 G5 平台制程纳米数、LPDDR6 传输速率或“豆包手机”单机内存配置及独供比例。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261213-01",
+        "core_question": "长鑫科技 G5 平台的具体工艺代际与产品谱系是什么？首展 LPDDR6 的实测速率/封装口径及量产时间表如何？其与“豆包手机”是量产供货还是联合展示关系？",
+        "checklist": [
+          "调取财联社报道全文及长鑫科技官方通稿，核实 G5 平台制程定义、覆盖产品线（DDR5/LPDDR5X/LPDDR6）及良率/产能口径",
+          "核实首展 LPDDR6 样片的数据速率（MT/s）、单颗容量、接口位宽与是否对齐 JEDEC 最新标准进展",
+          "核查“豆包手机”硬件配置及拆解/供应链披露，确认长鑫新品在其中的实际搭载型号与供应份额"
+        ],
+        "next_review_window": "2026-12-13 20:00 晚盘批至 2026-12-16 期间跟踪原文及发布会官方技术资料"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-13",
+          "event": "长鑫科技首展LPDDR6并官宣G5平台量产，新品携手豆包手机亮相"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9lVEtXWFNXLV9nZWJaUGhodnVaSmxPbkw5d3lmUlI5SUEyZ21NZ0t6TmhkT2VZSXNMTnBsWHdiYkxFWUExT0lGNA?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "长鑫科技",
+          "长鑫存储"
+        ],
+        "related_parties": [
+          "豆包手机",
+          "字节跳动"
+        ],
+        "disclosure_date": "2026-12-12",
+        "occurrence_time": "2026-12-12",
+        "source": "财联社",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9lVEtXWFNXLV9nZWJaUGhodnVaSmxPbkw5d3lmUlI5SUEyZ21NZ0t6TmhkT2VZSXNMTnBsWHdiYkxFWUExT0lGNA?oc=5",
+        "quote_spec": "首展 LPDDR6；官宣 G5 平台量产（详细速率、制程与容量待正文核验）",
+        "future_milestones": "2026-12-13 至 2026-12-16 核查发布会技术规格书及端侧终端量产导入进展",
+        "confidence_level": "中",
+        "confidence_basis": "权威财经快讯机构财联社发布，但当前仅获标题摘要尚未读取正文与原厂官方规格书，暂评 B 级并挂起深研复核。"
+      }
+    },
     {
       "item_id": "INTEL-20261212-PM-001",
       "storyline_cluster_id": "STORY-2026-EQUIP-AMAT-10K",
