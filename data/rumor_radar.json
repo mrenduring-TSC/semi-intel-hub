@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-13 08:00",
+    "updated_at_utc8": "2026-12-13 20:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -151,6 +151,14 @@
         "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
         "linked_item_id": "",
         "summary": "截至 2026-12-13，NVIDIA（SEC 文件）与比亚迪（港深交易所）均无 256 卡 RTX PRO 5500 混插机柜重启或量产备料的 T0 官方公告；同时据《金融时报》2026-12-08 报道，尽管 RTX PRO 5500 在现行美方规则下合规（TPP 略低于 4,800、显存带宽 1,398 GB/s 略低于 1,400 GB/s 红线），但 NVIDIA 已向中国客户释放信号，在完成对华业务重新评估前目前“不太可能（unlikely）”出货 RTX PRO 5500，与大厂 256 卡机柜重启及千万颗级放量预期相悖。另一方面，非一线大厂上市公司微盟集团（11-26 公告采购 5,000 张，约 4.29–4.305 亿元）与杭州园林（11-12 公告采购 30,000 片，未锁定下游订单）虽披露渠道采购，但不足以证实头部云厂 256 卡混插机柜项目恢复。"
+      },
+      {
+        "date": "2026-12-13",
+        "direction": "CONTRADICT",
+        "source": "Financial Times / Investing.com",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9hGyDh4lMLkoRwwXSc17err_KoqvfQ7XW3lOH64NqqaZLmK2Dgi8b_3VfUxlNqIpHxQeJCIGSX6fL6zuMBqRUVL9yXIgMlO67g878_50P2kRcoMBTkADEViJ6AHoedEJGSf-rQK7ZOBZVfVum1Mrg68kUwjgqegRxBHl_jYd7TCDOEuqAJKm9J4IBmyUM21zjTOuZznmogOOFCBvD_D3ER0zwdYSTmoAQjWNhqUPjF7EgI_TBfhpHC96e02pXHNA2CKHMZkjQwSoNyMg7",
+        "linked_item_id": "",
+        "summary": "出现显著反向恶化线索但尚无NVIDIA/比亚迪T0官方定论：据《金融时报》2026-12-08披露，NVIDIA已告知中国客户在“重新评估中国业务”前目前不太可能向华出货RTX PRO 5500；此前The Information亦指出256卡专用混插机柜仍处于暂停状态，截至12月13日无任何比亚迪等代工厂重启备料信号；DIGITIMES则侧面提示若中国订单取消，约8,400万颗24Gb GDDR7需求预期将面临考验（此前微盟集团11-26、杭州园林11-25等国内买方采购公告均早于12月8日冻结信号）。"
       }
     ]
   },

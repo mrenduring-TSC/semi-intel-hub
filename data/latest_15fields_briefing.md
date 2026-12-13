@@ -1,4 +1,44 @@
-<!-- 采集窗口：2026-12-13 08:00 (北京时间) | 活跃基线：10项 | 累计条目数：71 -->
+<!-- 采集窗口：2026-12-13 20:00 (北京时间) | 活跃基线：10项 | 累计条目数：73 -->
+
+## 标题：Q3全球HBM份额三星升至35%追近海力士，三大原厂均已录得HBM4营收
+- 发布时间：2026-12-13 北京时间（当地时间 2026-12-13 UTC）
+- 抓取入库日：2026-12-13
+- 小类：HBM
+- 信息形态：事件进展
+- 信息类型：市场份额与商业放量
+- 核心主体：三星电子, SK海力士, 美光
+- 关联方：Counterpoint Research
+- 披露日期：2026-12-13
+- 发生时间：2026-12-13
+- 来源：Counterpoint Research
+- 信源属性：权威研调（NeoTeo、KED Global、韩联社、每日经济转述）
+- 链接：https://www.neoteo.com/samsung-and-sk-hynix-hbm-shares-q3-2026-gap/
+- 报价规格：3Q26 HBM营收份额：SK海力士44%、三星35%、美光21%（海力士与三星差距由33%p收窄至9%p）；三厂均录得HBM4营收
+- 未来节点：2026-12-18 美光FY27Q1财报电话会；2027年HBM4占各厂总营收两位数比例兑现核验
+- 置信度：高
+- 置信依据：权威行业研调Counterpoint Research数据，获韩媒及国际财经媒体同日多轨交叉印证
+
+【💡首席洞察】三星将与SK海力士的HBM营收份额差距同比大幅压缩至9个百分点，且三大存储原厂均在2026年Q3开始确认HBM4营收，标志着全球HBM竞争格局由海力士单极领跑切换为三强同期切入HBM4商业兑现的新周期。 【✅已证实事实】Counterpoint Research发布的2026年Q3全球HBM市场报告显示，按营收口径统计，SK海力士以44%份额保持第一，三星电子跃升至35%位居第二，美光占比21%（原文锚点："SK hynix led with 44%, Samsung Electronics rose to 35%, and Micron accounted for 21%"；原文时间：2026-12-13，NeoTeo；同日获KED Global于09:15 GMT、韩联社于07:03 GMT及每日经济于06:22 GMT交叉报道）。 三星电子与SK海力士在HBM营收份额上的差距，已由2025年Q3的33个百分点显著收窄至2026年Q3的9个百分点，一年内追近24个百分点（原文锚点："gap narrowed from 33 percentage points in Q3 2025 to 9 percentage points in Q3 2026"；原文时间：2026-12-13）。 报告披露，三星电子、SK海力士与美光三大原厂均已于2026年Q3开始录得HBM4相关营收（原文锚点："all three memory makers began recording HBM4 revenue in Q3 2026"；原文时间：2026-12-13）。 【🔵规划与指引】Counterpoint Research预计，自2027年起，HBM4将在三星、SK海力士与美光各自的总营收中占据两位数百分比（研调机构预测，非原厂已装机或锁单实绩）。 【🛡️防错红线】【铁律红线】研调机构测算的Q3 HBM营收份额及“开始录得HBM4营收”并不等同于三家原厂HBM4均已进入头部AI客户大规模量产（HVM）阶段，付费工程样片与小批量交付均可计入营收；严禁据此直接外推2027年各厂在NVIDIA Rubin或云厂ASIC中的HBM4定型分配份额。
+
+## 标题：三星4nm HBM4逻辑底座拉动Q3代工营收，台积电市占率创74%新高
+- 发布时间：2026-12-12 北京时间
+- 抓取入库日：2026-12-13
+- 小类：逻辑与封测
+- 信息形态：财报经营
+- 信息类型：技术产品
+- 核心主体：三星晶圆代工, 台积电
+- 关联方：三星电子, TrendForce
+- 披露日期：2026-12-12
+- 发生时间：2026-12-12
+- 来源：TrendForce
+- 信源属性：权威研调（Focus Taiwan / 中央社转述）
+- 链接：https://focustaiwan.tw/business/202612120007
+- 报价规格：3Q26代工营收与份额：台积电467.0亿美元（环比+16.2%，份额74%）；三星代工34.3亿美元（环比+5.2%，份额5.4%），受HBM4 4nm逻辑底座拉动
+- 未来节点：2027年1月台积电及三星2026 Q4财报与法说会验证HBM4 Base Die持续放量节奏
+- 置信度：高
+- 置信依据：TrendForce季度晶圆代工权威追踪报告，由台湾中央社（Focus Taiwan）具名发布
+
+【💡首席洞察】三星内部4nm HBM4逻辑底座已在Q3实质拉动晶圆代工营收环比增长，为“存储+代工一体化”路线提供了首批财务层面的交叉佐证；但台积电74%的创纪录代工市占率仍牢牢锁定外部HBM4 Base Die与AI算力主芯片的核心代工枢轴。 【✅已证实事实】TrendForce发布的2026年Q3全球晶圆代工市场报告显示，台积电（TSMC）市占率升至创纪录的74%，单季营收达467.0亿美元，环比增长16.2%（原文锚点："TSMC's global foundry market share rose to a record 74% with revenue of US$46.70 billion, up 16.2% QoQ"；原文时间：2026-12-12，Focus Taiwan / CNA）。 三星晶圆代工（Samsung Foundry）以5.4%市占率居全球第二，Q3营收为34.3亿美元，环比增长5.2%（原文锚点："Samsung Foundry ranked second with a 5.4% share and revenue of US$3.43 billion, up 5.2% QoQ"；原文时间：2026-12-12）。 TrendForce明确指出，三星代工Q3营收环比增长的主要推手来自三星HBM4出货量提升，直接带动了配套4nm逻辑底座（4nm logic base dies）的出货与营收贡献（原文锚点："Samsung's rising HBM4 shipments directly boosted shipments and revenue contribution of matching 4nm logic base dies"；原文时间：2026-12-12）。 【🔵规划与指引】与同期Counterpoint披露三星Q3录得HBM4营收且HBM份额升至35%形成双轨呼应，三星通过自研4nm Base Die实现标准HBM4的内部垂直协同已初见财务成效；但在下一代3nm/2nm定制HBM4E（cHBM）领域，三星能否凭此缩小与台积电N3P/N2P代工生态的差距仍待观察。 【🛡️防错红线】【铁律红线】TrendForce未披露4nm HBM4逻辑底座在三星34.3亿美元Q3代工营收中的具体金额占比或等效晶圆片数，严禁将三星代工全部5.2%环比增量等同于HBM4 Base Die净增量，亦严禁将标准HBM4的4nm内部代工实绩外推为定制HBM4E（3nm/2nm）的外部大客户代工归属。
 
 ## 标题：长鑫科技首展LPDDR6并官宣G5平台量产，新品携手豆包手机亮相
 - 发布时间：2026-12-12 22:26 北京时间
