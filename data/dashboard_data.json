@@ -4,39 +4,53 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-13",
+    "current_date": "2026-12-14",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-13 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-14 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
       "today_am_tokens": 51400,
       "today_pm_tokens_est": 46200,
-      "active_baselines_count": 10,
-      "dormant_baselines_count": 11,
-      "saved_context_ratio": "52.4%"
+      "active_baselines_count": 11,
+      "dormant_baselines_count": 10,
+      "saved_context_ratio": "47.6%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-13 20:00 (UTC+8)",
+      "run_time_utc8": "2026-12-14 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 46,
-      "tracks_succeeded": "3/5",
+      "direct_items_fetched": 45,
+      "tracks_succeeded": "2/5",
       "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-4-neon",
       "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 1,
-      "added_clusters_count": 2,
-      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 1 条",
+      "added_clusters_count": 0,
+      "note": "多轨巡检完成：新增事实卡 0 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 7,
+      "sec_edgar_filings_hit": 6,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-13 20:00 (UTC+8)",
-      "is_today_new": true,
+      "generated_for": "2026-12-14 08:00 (UTC+8)",
+      "is_today_new": false,
       "takeaways": [
+        {
+          "item_id": "INTEL-20261211-PM-002",
+          "grade": "S",
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "长电科技披露65亿元定增申报稿，四大先进封装项目总投95.7亿落地江阴",
+          "point": "国内第一大 OSAT 借资本市场大额定增向 2.5D/3D Chiplet 与高性能计算前道凸块加速外延，直承国产 AI 算力与异构集成封测外溢红利。"
+        },
+        {
+          "item_id": "INTEL-20261212-PM-001",
+          "grade": "S",
+          "dimension_label": "核心设备与材料交付验证",
+          "headline": "应用材料向SEC提交FY2026 10-K年报（财年截至2026年10月）",
+          "point": "应用材料截至2026年10月25日的FY2026经审计10-K法定原件已正式落地SEC EDGAR，为交叉核验DRAM/HBM与NAND前道扩产实绩、先进封装设备订单及涉华出口管制敞口提供核心T0基准，须下载全文完成拆解。"
+        },
         {
           "item_id": "INTEL-20261213-PM-001",
           "grade": "A",
@@ -50,13 +64,6 @@
           "dimension_label": "存储原厂供给与商业基本面",
           "headline": "Q3全球HBM份额三星升至35%追近海力士，三大原厂均已录得HBM4营收",
           "point": "三星将与SK海力士的HBM营收份额差距同比大幅压缩至9个百分点，且三大存储原厂均在2026年Q3开始确认HBM4营收，标志着全球HBM竞争格局由海力士单极领跑切换为三强同期切入HBM4商业兑现的新周期。"
-        },
-        {
-          "item_id": "INTEL-20261213-AM-001",
-          "grade": "B",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "长鑫科技首展LPDDR6并官宣G5平台量产，新品携手豆包手机亮相",
-          "point": "继拿下腾讯服务器DRAM大单后，长鑫科技官宣G5平台量产并首展LPDDR6且同台绑定“豆包手机”，标志着国产DRAM正加速由通用服务器向新一代高带宽端侧AI智能手机生态双向渗透。"
         }
       ]
     },

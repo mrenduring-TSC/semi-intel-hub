@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-13 20:00",
+    "updated_at_utc8": "2026-12-14 08:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -159,6 +159,14 @@
         "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9hGyDh4lMLkoRwwXSc17err_KoqvfQ7XW3lOH64NqqaZLmK2Dgi8b_3VfUxlNqIpHxQeJCIGSX6fL6zuMBqRUVL9yXIgMlO67g878_50P2kRcoMBTkADEViJ6AHoedEJGSf-rQK7ZOBZVfVum1Mrg68kUwjgqegRxBHl_jYd7TCDOEuqAJKm9J4IBmyUM21zjTOuZznmogOOFCBvD_D3ER0zwdYSTmoAQjWNhqUPjF7EgI_TBfhpHC96e02pXHNA2CKHMZkjQwSoNyMg7",
         "linked_item_id": "",
         "summary": "出现显著反向恶化线索但尚无NVIDIA/比亚迪T0官方定论：据《金融时报》2026-12-08披露，NVIDIA已告知中国客户在“重新评估中国业务”前目前不太可能向华出货RTX PRO 5500；此前The Information亦指出256卡专用混插机柜仍处于暂停状态，截至12月13日无任何比亚迪等代工厂重启备料信号；DIGITIMES则侧面提示若中国订单取消，约8,400万颗24Gb GDDR7需求预期将面临考验（此前微盟集团11-26、杭州园林11-25等国内买方采购公告均早于12月8日冻结信号）。"
+      },
+      {
+        "date": "2026-12-14",
+        "direction": "CONTRADICT",
+        "source": "SEC EDGAR (NVIDIA Form 10-Q) / 产业链交叉核验",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+        "linked_item_id": "",
+        "summary": "本批T0法定核查与渠道线索均指向强负向/偏证伪方向（尚无重启迹象）：NVIDIA FY2027 Q3 Form 10-Q（截至2026年10月25日）确认已于2026年11月停止对华出货H200、目前不再为H200中国继任芯片申请美国出口许可并计提4亿美元减值，且NVIDIA、比亚迪及比亚迪电子均无256卡RTX PRO 5500机柜恢复备料或对华获批出货的正式公告；此外12月8日以来出现NVIDIA向中国客户吹风不太可能出货RTX PRO 5500及GDDR7订单承压的负面渠道信号。因尚未出现BIS明文禁售RTX PRO 5500或官方公告彻底取消256卡机柜的T0直接证伪文件，暂按非T0疑似相悖（DISPUTED）记录。"
       }
     ]
   },
