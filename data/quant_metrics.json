@@ -10,10 +10,10 @@
       "三星电子",
       "美光"
     ],
-    "latest_value": ">1,926 亿美元",
-    "delta_badge": "+24.5% QoQ (3Q26)",
-    "source": "TrendForce (2026-12-01)",
-    "updated_at": "2026-12-02",
+    "latest_value": "461 亿美元",
+    "delta_badge": "+65.0% YoY (SEMI 全球 DRAM 设备制造端年销售预测)",
+    "source": "SEMI (2026-12-14)",
+    "updated_at": "2026-12-14",
     "guardrail_note": "含 HBM 与通用 DRAM 原厂营收合计；力积电自有消费 DRAM (+74.2%) 与含代工 (+47%) 分母严禁混用。",
     "series": [
       {
@@ -31,6 +31,10 @@
       {
         "period": "3Q26",
         "value": 1926
+      },
+      {
+        "period": "FY26 SEMI OEM",
+        "value": 461.0
       }
     ]
   },

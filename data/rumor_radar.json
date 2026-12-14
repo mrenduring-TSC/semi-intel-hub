@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-14 08:00",
+    "updated_at_utc8": "2026-12-14 20:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -167,6 +167,14 @@
         "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
         "linked_item_id": "",
         "summary": "本批T0法定核查与渠道线索均指向强负向/偏证伪方向（尚无重启迹象）：NVIDIA FY2027 Q3 Form 10-Q（截至2026年10月25日）确认已于2026年11月停止对华出货H200、目前不再为H200中国继任芯片申请美国出口许可并计提4亿美元减值，且NVIDIA、比亚迪及比亚迪电子均无256卡RTX PRO 5500机柜恢复备料或对华获批出货的正式公告；此外12月8日以来出现NVIDIA向中国客户吹风不太可能出货RTX PRO 5500及GDDR7订单承压的负面渠道信号。因尚未出现BIS明文禁售RTX PRO 5500或官方公告彻底取消256卡机柜的T0直接证伪文件，暂按非T0疑似相悖（DISPUTED）记录。"
+      },
+      {
+        "date": "2026-12-14",
+        "direction": "CONTRADICT",
+        "source": "Financial Times",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGWGfX5QfVF0Ays9mR7cbcf838daHSszDl5I2q9VAAbYw7uGxMndbbfxMEQNEuLR5spmCBtBPjAwxDd-QWtPKw6zuIKrTYIEx4acDZaAY_bTXwl3sZEWPn3WbQ7IiEM1aABNzXg0U2nLeZdvcmkD_JApLBTVx78It0K4qj399mXx67w76hywSdCo-KYGDwEGNR3VEI0k2BWtcptkVFMPyciI_r-3WMWbZdr__63frjiFGOsoySfcYd8J",
+        "linked_item_id": "",
+        "summary": "权威信源爆出 NVIDIA 已向中国客户释放‘目前不太可能交付 RTX PRO 5500’的明确信号，且 11 月美方更新东南亚转口限制后出货受阻，比亚迪等代工厂暂无 256 卡机柜量产备料迹象，原预估上千万元的机柜项目面临实质搁置，8400 万颗 GDDR7 增量排产逻辑受挫。"
       }
     ]
   },

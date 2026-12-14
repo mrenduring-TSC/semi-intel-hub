@@ -1,4 +1,84 @@
-<!-- 采集窗口：2026-12-14 08:00 (北京时间) | 活跃基线：11项 | 累计条目数：73 -->
+<!-- 采集窗口：2026-12-14 20:00 (北京时间) | 活跃基线：11项 | 累计条目数：77 -->
+
+## 标题：中方解除对ASML镀膜德国供应商Sindlhauser制裁，光刻机供应链关键堵点化解
+- 发布时间：2026-12-15 02:22 北京时间（当地时间 2026-12-14 18:22 GMT）
+- 抓取入库日：2026-12-14
+- 小类：设备与材料
+- 信息形态：事件进展
+- 信息类型：政策贸易
+- 核心主体：Sindlhauser Materials, ASML
+- 关联方：中国商务部, 卡尔蔡司
+- 披露日期：2026-12-15
+- 发生时间：2026-12-14
+- 来源：Bloomberg
+- 信源属性：具名报道
+- 链接：https://news.google.com/rss/articles/CBMixgFBVV95cUxQTEJSajZsWHFnLVUzc0N3UXVDS0VLajUxSWhFbVhHeGdac3h5QmhNV0JIa3FrNlc5eDMwazVyWXJEWFFyTndydG0zNU5FMnBRYlFITTQybHNKRk1xMWkxd2p2MjBoNFJSNW9qcmJuajZLLTVzYm1PRE9IbnFGUVBkZkRUU2d0SGZVb1laNFNsSmY5OWd4cUMxZUIwZEhscXlzdmVKYUVYNFRNTmF3MGNkU3E3Q2l4TG80bjNKUHNpcFpWd3dNU2c?oc=5
+- 报价规格：恢复 ASML 光学反射镜关键靶材/涂层供应商 Sindlhauser 对华出口与正常商贸往来
+- 未来节点：关注美 MATCH 法案正式签署及对华存量设备技术服务细则出台
+- 置信度：高
+- 置信依据：彭博社跨国产业核实
+
+【💡首席洞察】在欧洲多国抵制美国 MATCH 法案外溢管制的背景下，中方精准解禁 ASML 光学反射镜关键涂层商 Sindlhauser，表明中欧在非美成熟与浸没式光刻机维保及零部件链路上达成策略性合规对冲，缓解国内存量晶圆厂维保断链风险。 【✅已证实事实】中国商务部与海关总署正式解除此前对德国 Sindlhauser Materials GmbH 实施的出口制裁，恢复其正常贸易地位（原文锚点：'China lifts sanctions against German company Sindlhauser in ASML's supply chain'；原文时间：2026-12-14 18:22 GMT）。 Sindlhauser 为 ASML 及其核心光学系统供应商（蔡司等）提供关键溅射靶材与高精度光学涂层材料，此前列入管制清单曾引发欧洲半导体供应链对外延断料的担忧。 【🔵规划与指引】欧洲产业界推演此举将为荷兰政府后续在 MATCH 法案中争取非美技术设备对华维保豁免提供政策回旋空间。 【🛡️防错红线】【铁律红线】此举属于材料供应商个体合规解禁，不代表美国对华先进制程（ArFi 浸没式/EUV）及先进封装键合设备管制政策发生任何实质性松绑。
+
+## 标题：美MATCH法案拟将混合键合与热压键合设备入规，直指HBM及3D堆叠产线
+- 发布时间：2026-12-14 11:30 北京时间
+- 抓取入库日：2026-12-14
+- 小类：设备与材料
+- 信息形态：事件进展
+- 信息类型：政策贸易
+- 核心主体：美国国会, 美国商务部 BIS
+- 关联方：Besi, 韩美半导体, ASMPT, 拓荆科技
+- 披露日期：2026-12-14
+- 发生时间：2026-12-14
+- 来源：HSBC
+- 信源属性：权威研调
+- 链接：https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGCl6wozCtyNNrpSNAdW8cFd5nKE1rGjQE7D1Zuwz0ZmXngw3qNgQ8Nybnu8-UxvV-Djsd2QAT93mh7gWQL63OIBCVQnLC13o3IiqBYC8Nwo0QXUJuD66YiOA==
+- 报价规格：管制清单扩围覆盖后道先进封装混合键合 (Hybrid Bonding) 及高精度热压键合 (TCB) 工具
+- 未来节点：2027 年 Q1 关注 NDAA 最终签署及 BIS 落地执行细则
+- 置信度：中
+- 置信依据：国际顶级投行法案研报穿透
+
+【💡首席洞察】MATCH 法案首次将后道键合工具（Hybrid Bonding 与高精度 TCB）纳入穿透审查清单，标志着半导体出口管制正式从前道光刻/刻蚀延伸至后道 3D 堆叠核心工艺，将显著倒逼国产混合键合设备的客户验证与导入速度。 【✅已证实事实】汇丰（HSBC）与伯恩斯坦（Bernstein）最新机构研报披露，纳入美国《国防授权法案》（NDAA）框架审议的《MATCH 法案》管制范围显著扩围，首次将晶圆级混合键合（W2W / D2W Hybrid Bonding）设备以及高精度热压键合（TCB）设备纳入技术管控清单（原文锚点：'Bernstein: MATCH Act includes advanced back-end hybrid bonding tools into restricted scope'；原文时间：2026-12-11 至 2026-12-14）。 法案同时穿透审查含有美国技术的射频发生器（RF Generators）、静电吸盘（ESC）与阻抗匹配网络等底层核心零部件。 【🔵规划与指引】机构推演该项限制一旦最终签署落地，将使 Besi、韩美半导体（Hanmi）等高端键合设备对华出货面临许可证审查，直接压制非授权产线的 HBM 封装能力扩展。 【🛡️防错红线】【铁律红线】NDAA/MATCH 法案仍在最终立法与行政落地签署流程中，不等于 BIS 已签发正式公布的最终规则（Final Rule）；严禁将研报分析视作商务部正式实施的行政令。
+
+## 标题：SK海力士确认36GB 12Hi HBM4进入Rubin供货，三星HBM份额追至35%
+- 发布时间：2026-12-14 09:30 北京时间（当地时间 2026-12-14 10:30 KST）
+- 抓取入库日：2026-12-14
+- 小类：HBM
+- 信息形态：行情报价
+- 信息类型：客户订单
+- 核心主体：SK海力士, 三星电子
+- 关联方：NVIDIA, Rebellions, Counterpoint Research
+- 披露日期：2026-12-14
+- 发生时间：2026-12-14
+- 来源：Counterpoint Research
+- 信源属性：权威研调
+- 链接：https://news.google.com/rss/articles/CBMiWEFVX3lxTE9RZy1BeW5EVkc5R0s3VW5DcWUtb3JXNUxyWHl4NGYzMENVaklYQXZXd1BqT21pV0pBMmJlbXNxM1llMnl6VHM1OGVEaVdBaC1TUllmd1BfNEw?oc=5
+- 报价规格：3Q26 全球 HBM 份额：SK海力士 44%，三星 35%；海力士 36GB 12Hi HBM4 规模交付
+- 未来节点：2027 年 Q1 NVIDIA Vera Rubin 首批机柜批量交付验证
+- 置信度：高
+- 置信依据：第三方权威统计与官方产业演讲
+
+【💡首席洞察】SK 海力士通过 Vera Rubin 首供 12Hi HBM4 锁定算力王座，但三星通过 1c DRAM 产能释放与良率追赶已将份额差距收窄至 9 个百分点，HBM 赛道由海力士绝对寡头转向双强均势博弈。 【✅已证实事实】Counterpoint 最新跟踪数据显示，2026 年 Q3 全球 HBM 市场中 SK 海力士份额约为 44%，三星电子凭借扩大向云端客户供货份额升至 35%，双雄份额差距缩窄至 9 个百分点（原文锚点：'Samsung closes in on SK Hynix in race for HBM dominance, gap shrinks to 9% in Q3'；原文时间：2026-12-13 至 2026-12-14）。 SK 海力士在产业峰会披露，其采用 1b DRAM 堆叠的第六代 12 层 36GB HBM4 已全面进入向 NVIDIA Vera Rubin 平台规模供货阶段，并已送样下一代 12 层 48GB HBM4E 样品；同时展示内嵌冷却元件（ICE）的 iHBM 结构，封装热阻降低逾 30%。 【🔵规划与指引】三星正加速 16 层 48GB HBM4 样片向北美客户送样验证，并计划通过向 AI 推理芯片厂商 Rebellions 追加约 3000 亿韩元战略投资，构建自有 Foundry 代工与定制 HBM 闭环。 【🛡️防错红线】【铁律红线】SK 海力士 48GB HBM4E 目前处于工程送样阶段，严禁与 Rubin 平台已量产商用的 36GB HBM4 混淆。
+
+## 标题：前CEO杨士宁正式退出长江存储董事会，长存治理结构完成代际平稳交接
+- 发布时间：2026-12-14 15:57 北京时间
+- 抓取入库日：2026-12-14
+- 小类：NAND
+- 信息形态：事件进展
+- 信息类型：人事治理
+- 核心主体：长江存储, 杨士宁
+- 关联方：陈南翔, 紫光集团
+- 披露日期：2026-12-14
+- 发生时间：2026-12-14
+- 来源：观察者网
+- 信源属性：具名报道
+- 链接：https://news.google.com/rss/articles/CBMidEFVX3lxTE9ZaWlsbm1UZ21FSzlxZVhrcTlydTRaV05TRXZ2RjNoMXB2VUt4bTVpYUpxeHYwaVpTQXFEcnRNZ3VSdERwLWtWeEUzeU1WZnA5aVA2LXVGLXgwclBzQnd1eHh4TUR2Q0ZjNmV6dFRmRVVZRldt?oc=5
+- 报价规格：杨士宁退出长江存储科技有限责任公司董事备案名单
+- 未来节点：2027 年 Q1 长存三期洁净室首批设备搬入核验
+- 置信度：高
+- 置信依据：工商注册官方变更登记
+
+【💡首席洞察】杨士宁正式退出长存董事会标志着长存第一阶段技术开创期核心元老治理闭环完成，当前管理与研发架构全面由陈南翔及新一代技术梯队掌控，不影响武汉三期及 300 层以上 Xtacking 工艺扩产既定节奏。 【✅已证实事实】国家企业信用信息公示系统及最新工商登记变更显示，长江存储科技有限责任公司董事备案发生变更，前首席执行官（CEO）杨士宁（Simon Yang）正式退出董事会名单（原文锚点：'前CEO杨士宁退出长江存储董事'；原文时间：2026-12-14 15:57 北京时间）。 杨士宁曾于 2016 至 2022 年间担任长江存储首席执行官，主导了 Xtacking 架构的研发与早期商业化落地，此前已卸任 CEO 仅保留董事职务。 【🔵规划与指引】产业推演长江存储高层代际更迭已平稳落地，公司当前核心战略聚焦于三期产线产能爬坡与下一代超多层 3D NAND 工艺攻坚。 【🛡️防错红线】【铁律红线】此项为人事治理变更事实，严禁将其推导为主体发生技术路线变轨或经营动荡。
 
 ## 标题：Q3全球HBM份额三星升至35%追近海力士，三大原厂均已录得HBM4营收
 - 发布时间：2026-12-13 北京时间（当地时间 2026-12-13 UTC）

@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-14",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-14 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-14 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,53 +17,53 @@
       "saved_context_ratio": "47.6%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-14 08:00 (UTC+8)",
+      "run_time_utc8": "2026-12-14 20:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
       "direct_items_fetched": 45,
-      "tracks_succeeded": "2/5",
-      "tier1_model_used": "gemini-4-neon",
-      "tier2_model_used": "gemini-4-neon",
-      "retro_woken_baselines": 5,
+      "tracks_succeeded": "3/5",
+      "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
+      "tier2_model_used": "gemini-3.8-flash",
+      "retro_woken_baselines": 6,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 1,
-      "added_clusters_count": 0,
-      "note": "多轨巡检完成：新增事实卡 0 条，更新传闻求证轨迹 1 条",
+      "added_clusters_count": 4,
+      "note": "多轨巡检完成：新增事实卡 4 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 6,
-      "quant_updated_count": 0
+      "quant_updated_count": 1
     },
     "executive_brief": {
-      "generated_for": "2026-12-14 08:00 (UTC+8)",
-      "is_today_new": false,
+      "generated_for": "2026-12-14 20:00 (UTC+8)",
+      "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261211-PM-002",
-          "grade": "S",
-          "dimension_label": "逻辑底座与先进封测",
-          "headline": "长电科技披露65亿元定增申报稿，四大先进封装项目总投95.7亿落地江阴",
-          "point": "国内第一大 OSAT 借资本市场大额定增向 2.5D/3D Chiplet 与高性能计算前道凸块加速外延，直承国产 AI 算力与异构集成封测外溢红利。"
-        },
-        {
-          "item_id": "INTEL-20261212-PM-001",
-          "grade": "S",
-          "dimension_label": "核心设备与材料交付验证",
-          "headline": "应用材料向SEC提交FY2026 10-K年报（财年截至2026年10月）",
-          "point": "应用材料截至2026年10月25日的FY2026经审计10-K法定原件已正式落地SEC EDGAR，为交叉核验DRAM/HBM与NAND前道扩产实绩、先进封装设备订单及涉华出口管制敞口提供核心T0基准，须下载全文完成拆解。"
-        },
-        {
-          "item_id": "INTEL-20261213-PM-001",
+          "item_id": "INTEL-20261214-PM-001",
           "grade": "A",
-          "dimension_label": "逻辑底座与先进封测",
-          "headline": "三星4nm HBM4逻辑底座拉动Q3代工营收，台积电市占率创74%新高",
-          "point": "三星内部4nm HBM4逻辑底座已在Q3实质拉动晶圆代工营收环比增长，为“存储+代工一体化”路线提供了首批财务层面的交叉佐证；但台积电74%的创纪录代工市占率仍牢牢锁定外部HBM4 Base Die与AI算力主芯片的核心代工枢轴。"
+          "dimension_label": "关键人事与组织治理",
+          "headline": "前CEO杨士宁正式退出长江存储董事会，长存治理结构完成代际平稳交接",
+          "point": "杨士宁正式退出长存董事会标志着长存第一阶段技术开创期核心元老治理闭环完成，当前管理与研发架构全面由陈南翔及新一代技术梯队掌控，不影响武汉三期及 300 层以上 Xtacking 工艺扩产既定节奏。"
         },
         {
-          "item_id": "INTEL-20261213-PM-002",
+          "item_id": "INTEL-20261214-PM-002",
           "grade": "A",
           "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "Q3全球HBM份额三星升至35%追近海力士，三大原厂均已录得HBM4营收",
-          "point": "三星将与SK海力士的HBM营收份额差距同比大幅压缩至9个百分点，且三大存储原厂均在2026年Q3开始确认HBM4营收，标志着全球HBM竞争格局由海力士单极领跑切换为三强同期切入HBM4商业兑现的新周期。"
+          "headline": "SK海力士确认36GB 12Hi HBM4进入Rubin供货，三星HBM份额追至35%",
+          "point": "SK 海力士通过 Vera Rubin 首供 12Hi HBM4 锁定算力王座，但三星通过 1c DRAM 产能释放与良率追赶已将份额差距收窄至 9 个百分点，HBM 赛道由海力士绝对寡头转向双强均势博弈。"
+        },
+        {
+          "item_id": "INTEL-20261214-PM-003",
+          "grade": "A",
+          "dimension_label": "标准演进与贸易价格合规",
+          "headline": "美MATCH法案拟将混合键合与热压键合设备入规，直指HBM及3D堆叠产线",
+          "point": "MATCH 法案首次将后道键合工具（Hybrid Bonding 与高精度 TCB）纳入穿透审查清单，标志着半导体出口管制正式从前道光刻/刻蚀延伸至后道 3D 堆叠核心工艺，将显著倒逼国产混合键合设备的客户验证与导入速度。"
+        },
+        {
+          "item_id": "INTEL-20261214-PM-004",
+          "grade": "A",
+          "dimension_label": "标准演进与贸易价格合规",
+          "headline": "中方解除对ASML镀膜德国供应商Sindlhauser制裁，光刻机供应链关键堵点化解",
+          "point": "在欧洲多国抵制美国 MATCH 法案外溢管制的背景下，中方精准解禁 ASML 光学反射镜关键涂层商 Sindlhauser，表明中欧在非美成熟与浸没式光刻机维保及零部件链路上达成策略性合规对冲，缓解国内存量晶圆厂维保断链风险。"
         }
       ]
     },
@@ -77,6 +77,313 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261214-PM-004",
+      "storyline_cluster_id": "STORY-2026-MATCH-XTACKING",
+      "storyline_title": "美国 MATCH 法案对华设备限制与长存 Xtacking 专利授权",
+      "captured_date": "2026-12-14",
+      "captured_at_utc8": "2026-12-14 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-15 02:22",
+        "local_str": "2026-12-14 18:22 GMT",
+        "source_timezone": "GMT",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-15 02:22 北京时间（当地时间 2026-12-14 18:22 GMT）"
+      },
+      "batch": "20:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-14 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "中方解除对ASML镀膜德国供应商Sindlhauser制裁，光刻机供应链关键堵点化解",
+      "chief_insight": "在欧洲多国抵制美国 MATCH 法案外溢管制的背景下，中方精准解禁 ASML 光学反射镜关键涂层商 Sindlhauser，表明中欧在非美成熟与浸没式光刻机维保及零部件链路上达成策略性合规对冲，缓解国内存量晶圆厂维保断链风险。",
+      "verified_facts": [
+        "中国商务部与海关总署正式解除此前对德国 Sindlhauser Materials GmbH 实施的出口制裁，恢复其正常贸易地位（原文锚点：'China lifts sanctions against German company Sindlhauser in ASML's supply chain'；原文时间：2026-12-14 18:22 GMT）。",
+        "Sindlhauser 为 ASML 及其核心光学系统供应商（蔡司等）提供关键溅射靶材与高精度光学涂层材料，此前列入管制清单曾引发欧洲半导体供应链对外延断料的担忧。"
+      ],
+      "planned_guidance": [
+        "欧洲产业界推演此举将为荷兰政府后续在 MATCH 法案中争取非美技术设备对华维保豁免提供政策回旋空间。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前中方针对欧洲涉美制裁企业实施对等反制，Sindlhauser 处于限制名单，供应链担忧 ASML 零部件供应受到反向波及。",
+        "what_changed": "2026-12-14 确认制裁正式解除，ASML 上游光学涂层供应链断供警报解除。",
+        "guardrail_redline": "【铁律红线】此举属于材料供应商个体合规解禁，不代表美国对华先进制程（ArFi 浸没式/EUV）及先进封装键合设备管制政策发生任何实质性松绑。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-14",
+          "event": "中方解除对ASML镀膜德国供应商Sindlhauser制裁，光刻机供应链关键堵点化解"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 95,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTEJSajZsWHFnLVUzc0N3UXVDS0VLajUxSWhFbVhHeGdac3h5QmhNV0JIa3FrNlc5eDMwazVyWXJEWFFyTndydG0zNU5FMnBRYlFITTQybHNKRk1xMWkxd2p2MjBoNFJSNW9qcmJuajZLLTVzYm1PRE9IbnFGUVBkZkRUU2d0SGZVb1laNFNsSmY5OWd4cUMxZUIwZEhscXlzdmVKYUVYNFRNTmF3MGNkU3E3Q2l4TG80bjNKUHNpcFpWd3dNU2c?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "Sindlhauser Materials",
+          "ASML"
+        ],
+        "related_parties": [
+          "中国商务部",
+          "卡尔蔡司"
+        ],
+        "disclosure_date": "2026-12-15",
+        "occurrence_time": "2026-12-14",
+        "source": "Bloomberg",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTEJSajZsWHFnLVUzc0N3UXVDS0VLajUxSWhFbVhHeGdac3h5QmhNV0JIa3FrNlc5eDMwazVyWXJEWFFyTndydG0zNU5FMnBRYlFITTQybHNKRk1xMWkxd2p2MjBoNFJSNW9qcmJuajZLLTVzYm1PRE9IbnFGUVBkZkRUU2d0SGZVb1laNFNsSmY5OWd4cUMxZUIwZEhscXlzdmVKYUVYNFRNTmF3MGNkU3E3Q2l4TG80bjNKUHNpcFpWd3dNU2c?oc=5",
+        "quote_spec": "恢复 ASML 光学反射镜关键靶材/涂层供应商 Sindlhauser 对华出口与正常商贸往来",
+        "future_milestones": "关注美 MATCH 法案正式签署及对华存量设备技术服务细则出台",
+        "confidence_level": "高",
+        "confidence_basis": "彭博社跨国产业核实"
+      }
+    },
+    {
+      "item_id": "INTEL-20261214-PM-003",
+      "storyline_cluster_id": "STORY-2026-MATCH-XTACKING",
+      "storyline_title": "美国 MATCH 法案对华设备限制与长存 Xtacking 专利授权",
+      "captured_date": "2026-12-14",
+      "captured_at_utc8": "2026-12-14 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-14 11:30",
+        "local_str": "2026-12-14 11:30 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-14 11:30 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-14 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "美MATCH法案拟将混合键合与热压键合设备入规，直指HBM及3D堆叠产线",
+      "chief_insight": "MATCH 法案首次将后道键合工具（Hybrid Bonding 与高精度 TCB）纳入穿透审查清单，标志着半导体出口管制正式从前道光刻/刻蚀延伸至后道 3D 堆叠核心工艺，将显著倒逼国产混合键合设备的客户验证与导入速度。",
+      "verified_facts": [
+        "汇丰（HSBC）与伯恩斯坦（Bernstein）最新机构研报披露，纳入美国《国防授权法案》（NDAA）框架审议的《MATCH 法案》管制范围显著扩围，首次将晶圆级混合键合（W2W / D2W Hybrid Bonding）设备以及高精度热压键合（TCB）设备纳入技术管控清单（原文锚点：'Bernstein: MATCH Act includes advanced back-end hybrid bonding tools into restricted scope'；原文时间：2026-12-11 至 2026-12-14）。",
+        "法案同时穿透审查含有美国技术的射频发生器（RF Generators）、静电吸盘（ESC）与阻抗匹配网络等底层核心零部件。"
+      ],
+      "planned_guidance": [
+        "机构推演该项限制一旦最终签署落地，将使 Besi、韩美半导体（Hanmi）等高端键合设备对华出货面临许可证审查，直接压制非授权产线的 HBM 封装能力扩展。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前管制讨论主要聚焦于 ASML 浸没式 DUV 及其零部件，后道封装设备未被正式纳入法定限制范围。",
+        "what_changed": "2026-12-14 研报确认法案文本已正式覆盖后道混合键合（Hybrid Bonding）与热压键合（TCB）设备。",
+        "guardrail_redline": "【铁律红线】NDAA/MATCH 法案仍在最终立法与行政落地签署流程中，不等于 BIS 已签发正式公布的最终规则（Final Rule）；严禁将研报分析视作商务部正式实施的行政令。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-14",
+          "event": "美MATCH法案拟将混合键合与热压键合设备入规，直指HBM及3D堆叠产线"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 80,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGCl6wozCtyNNrpSNAdW8cFd5nKE1rGjQE7D1Zuwz0ZmXngw3qNgQ8Nybnu8-UxvV-Djsd2QAT93mh7gWQL63OIBCVQnLC13o3IiqBYC8Nwo0QXUJuD66YiOA==",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "美国国会",
+          "美国商务部 BIS"
+        ],
+        "related_parties": [
+          "Besi",
+          "韩美半导体",
+          "ASMPT",
+          "拓荆科技"
+        ],
+        "disclosure_date": "2026-12-14",
+        "occurrence_time": "2026-12-14",
+        "source": "HSBC",
+        "source_attribute": "权威研调",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGCl6wozCtyNNrpSNAdW8cFd5nKE1rGjQE7D1Zuwz0ZmXngw3qNgQ8Nybnu8-UxvV-Djsd2QAT93mh7gWQL63OIBCVQnLC13o3IiqBYC8Nwo0QXUJuD66YiOA==",
+        "quote_spec": "管制清单扩围覆盖后道先进封装混合键合 (Hybrid Bonding) 及高精度热压键合 (TCB) 工具",
+        "future_milestones": "2027 年 Q1 关注 NDAA 最终签署及 BIS 落地执行细则",
+        "confidence_level": "中",
+        "confidence_basis": "国际顶级投行法案研报穿透"
+      }
+    },
+    {
+      "item_id": "INTEL-20261214-PM-002",
+      "storyline_cluster_id": "STORY-2026-HBM4-SHARE-RACE",
+      "storyline_title": "全球 HBM 份额格局重塑与 HBM4 商业营收放量",
+      "captured_date": "2026-12-14",
+      "captured_at_utc8": "2026-12-14 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-14 09:30",
+        "local_str": "2026-12-14 10:30 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-14 09:30 北京时间（当地时间 2026-12-14 10:30 KST）"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-14 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "SK海力士确认36GB 12Hi HBM4进入Rubin供货，三星HBM份额追至35%",
+      "chief_insight": "SK 海力士通过 Vera Rubin 首供 12Hi HBM4 锁定算力王座，但三星通过 1c DRAM 产能释放与良率追赶已将份额差距收窄至 9 个百分点，HBM 赛道由海力士绝对寡头转向双强均势博弈。",
+      "verified_facts": [
+        "Counterpoint 最新跟踪数据显示，2026 年 Q3 全球 HBM 市场中 SK 海力士份额约为 44%，三星电子凭借扩大向云端客户供货份额升至 35%，双雄份额差距缩窄至 9 个百分点（原文锚点：'Samsung closes in on SK Hynix in race for HBM dominance, gap shrinks to 9% in Q3'；原文时间：2026-12-13 至 2026-12-14）。",
+        "SK 海力士在产业峰会披露，其采用 1b DRAM 堆叠的第六代 12 层 36GB HBM4 已全面进入向 NVIDIA Vera Rubin 平台规模供货阶段，并已送样下一代 12 层 48GB HBM4E 样品；同时展示内嵌冷却元件（ICE）的 iHBM 结构，封装热阻降低逾 30%。"
+      ],
+      "planned_guidance": [
+        "三星正加速 16 层 48GB HBM4 样片向北美客户送样验证，并计划通过向 AI 推理芯片厂商 Rebellions 追加约 3000 亿韩元战略投资，构建自有 Foundry 代工与定制 HBM 闭环。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前市场预期 SK 海力士在 HBM 市场保持 50% 以上垄断地位，三星在 30% 以下徘徊。",
+        "what_changed": "2026 年 Q3 确凿份额数据显示三星已攀升至 35%，差距收窄至 9 个百分点，且双方均已步入 HBM4 商业交付与送样周期。",
+        "guardrail_redline": "【铁律红线】SK 海力士 48GB HBM4E 目前处于工程送样阶段，严禁与 Rubin 平台已量产商用的 36GB HBM4 混淆。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-14",
+          "event": "SK海力士确认36GB 12Hi HBM4进入Rubin供货，三星HBM份额追至35%"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 85,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9RZy1BeW5EVkc5R0s3VW5DcWUtb3JXNUxyWHl4NGYzMENVaklYQXZXd1BqT21pV0pBMmJlbXNxM1llMnl6VHM1OGVEaVdBaC1TUllmd1BfNEw?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "HBM",
+        "info_form": "行情报价",
+        "info_type": "客户订单",
+        "core_entities": [
+          "SK海力士",
+          "三星电子"
+        ],
+        "related_parties": [
+          "NVIDIA",
+          "Rebellions",
+          "Counterpoint Research"
+        ],
+        "disclosure_date": "2026-12-14",
+        "occurrence_time": "2026-12-14",
+        "source": "Counterpoint Research",
+        "source_attribute": "权威研调",
+        "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9RZy1BeW5EVkc5R0s3VW5DcWUtb3JXNUxyWHl4NGYzMENVaklYQXZXd1BqT21pV0pBMmJlbXNxM1llMnl6VHM1OGVEaVdBaC1TUllmd1BfNEw?oc=5",
+        "quote_spec": "3Q26 全球 HBM 份额：SK海力士 44%，三星 35%；海力士 36GB 12Hi HBM4 规模交付",
+        "future_milestones": "2027 年 Q1 NVIDIA Vera Rubin 首批机柜批量交付验证",
+        "confidence_level": "高",
+        "confidence_basis": "第三方权威统计与官方产业演讲"
+      }
+    },
+    {
+      "item_id": "INTEL-20261214-PM-001",
+      "storyline_cluster_id": "STORY-2026-HR-YMTC-GOVERNANCE",
+      "storyline_title": "头部存储原厂关键人事与公司治理重塑",
+      "captured_date": "2026-12-14",
+      "captured_at_utc8": "2026-12-14 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-14 15:57",
+        "local_str": "2026-12-14 15:57 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-14 15:57 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-14 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "前CEO杨士宁正式退出长江存储董事会，长存治理结构完成代际平稳交接",
+      "chief_insight": "杨士宁正式退出长存董事会标志着长存第一阶段技术开创期核心元老治理闭环完成，当前管理与研发架构全面由陈南翔及新一代技术梯队掌控，不影响武汉三期及 300 层以上 Xtacking 工艺扩产既定节奏。",
+      "verified_facts": [
+        "国家企业信用信息公示系统及最新工商登记变更显示，长江存储科技有限责任公司董事备案发生变更，前首席执行官（CEO）杨士宁（Simon Yang）正式退出董事会名单（原文锚点：'前CEO杨士宁退出长江存储董事'；原文时间：2026-12-14 15:57 北京时间）。",
+        "杨士宁曾于 2016 至 2022 年间担任长江存储首席执行官，主导了 Xtacking 架构的研发与早期商业化落地，此前已卸任 CEO 仅保留董事职务。"
+      ],
+      "planned_guidance": [
+        "产业推演长江存储高层代际更迭已平稳落地，公司当前核心战略聚焦于三期产线产能爬坡与下一代超多层 3D NAND 工艺攻坚。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "杨士宁仍位列长存董事会成员名单中，属于关键治理顾问角色。",
+        "what_changed": "2026-12-14 工商登记变更确认杨士宁正式退出董事会，治理架构全面平移至现任执行层。",
+        "guardrail_redline": "【铁律红线】此项为人事治理变更事实，严禁将其推导为主体发生技术路线变轨或经营动荡。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-14",
+          "event": "前CEO杨士宁正式退出长江存储董事会，长存治理结构完成代际平稳交接"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 65,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9ZaWlsbm1UZ21FSzlxZVhrcTlydTRaV05TRXZ2RjNoMXB2VUt4bTVpYUpxeHYwaVpTQXFEcnRNZ3VSdERwLWtWeEUzeU1WZnA5aVA2LXVGLXgwclBzQnd1eHh4TUR2Q0ZjNmV6dFRmRVVZRldt?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "NAND",
+        "info_form": "事件进展",
+        "info_type": "人事治理",
+        "core_entities": [
+          "长江存储",
+          "杨士宁"
+        ],
+        "related_parties": [
+          "陈南翔",
+          "紫光集团"
+        ],
+        "disclosure_date": "2026-12-14",
+        "occurrence_time": "2026-12-14",
+        "source": "观察者网",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9ZaWlsbm1UZ21FSzlxZVhrcTlydTRaV05TRXZ2RjNoMXB2VUt4bTVpYUpxeHYwaVpTQXFEcnRNZ3VSdERwLWtWeEUzeU1WZnA5aVA2LXVGLXgwclBzQnd1eHh4TUR2Q0ZjNmV6dFRmRVVZRldt?oc=5",
+        "quote_spec": "杨士宁退出长江存储科技有限责任公司董事备案名单",
+        "future_milestones": "2027 年 Q1 长存三期洁净室首批设备搬入核验",
+        "confidence_level": "高",
+        "confidence_basis": "工商注册官方变更登记"
+      }
+    },
     {
       "item_id": "INTEL-20261213-PM-002",
       "storyline_cluster_id": "STORY-2026-HBM4-SHARE-RACE",
