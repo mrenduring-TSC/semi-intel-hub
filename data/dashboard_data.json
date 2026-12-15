@@ -4,66 +4,59 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-14",
+    "current_date": "2026-12-15",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-14 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-15 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
       "today_am_tokens": 51400,
       "today_pm_tokens_est": 46200,
-      "active_baselines_count": 11,
-      "dormant_baselines_count": 10,
-      "saved_context_ratio": "47.6%"
+      "active_baselines_count": 12,
+      "dormant_baselines_count": 9,
+      "saved_context_ratio": "42.9%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-14 20:00 (UTC+8)",
+      "run_time_utc8": "2026-12-15 20:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 45,
+      "direct_items_fetched": 41,
       "tracks_succeeded": "3/5",
-      "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
-      "tier2_model_used": "gemini-3.8-flash",
-      "retro_woken_baselines": 6,
+      "tier1_model_used": "gemini-4-neon",
+      "tier2_model_used": "gemini-4-neon",
+      "retro_woken_baselines": 1,
       "active_rumors_tracked": 2,
-      "rumors_updated_count": 1,
-      "added_clusters_count": 4,
-      "note": "多轨巡检完成：新增事实卡 4 条，更新传闻求证轨迹 1 条",
+      "rumors_updated_count": 0,
+      "added_clusters_count": 3,
+      "note": "多轨巡检完成：新增事实卡 3 条，更新传闻求证轨迹 0 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 6,
-      "quant_updated_count": 1
+      "sec_edgar_filings_hit": 2,
+      "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-14 20:00 (UTC+8)",
+      "generated_for": "2026-12-15 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261214-PM-001",
-          "grade": "A",
-          "dimension_label": "关键人事与组织治理",
-          "headline": "前CEO杨士宁正式退出长江存储董事会，长存治理结构完成代际平稳交接",
-          "point": "杨士宁正式退出长存董事会标志着长存第一阶段技术开创期核心元老治理闭环完成，当前管理与研发架构全面由陈南翔及新一代技术梯队掌控，不影响武汉三期及 300 层以上 Xtacking 工艺扩产既定节奏。"
-        },
-        {
-          "item_id": "INTEL-20261214-PM-002",
+          "item_id": "INTEL-20261215-PM-001",
           "grade": "A",
           "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "SK海力士确认36GB 12Hi HBM4进入Rubin供货，三星HBM份额追至35%",
-          "point": "SK 海力士通过 Vera Rubin 首供 12Hi HBM4 锁定算力王座，但三星通过 1c DRAM 产能释放与良率追赶已将份额差距收窄至 9 个百分点，HBM 赛道由海力士绝对寡头转向双强均势博弈。"
+          "headline": "SK海力士被曝研议日本宫城建封装厂，官方回应尚无确定事项",
+          "point": "继评估马来西亚后道封测以分散无锡与重庆集中度后，SK海力士再传与韩日政府接触研议日本宫城县后道封装厂，显示其正加速紧贴日本核心设备材料集群布局海外封装备份，但在官方明确“尚无确定事项”前严禁计入已承诺供给。"
         },
         {
-          "item_id": "INTEL-20261214-PM-003",
+          "item_id": "INTEL-20261215-PM-003",
           "grade": "A",
-          "dimension_label": "标准演进与贸易价格合规",
-          "headline": "美MATCH法案拟将混合键合与热压键合设备入规，直指HBM及3D堆叠产线",
-          "point": "MATCH 法案首次将后道键合工具（Hybrid Bonding 与高精度 TCB）纳入穿透审查清单，标志着半导体出口管制正式从前道光刻/刻蚀延伸至后道 3D 堆叠核心工艺，将显著倒逼国产混合键合设备的客户验证与导入速度。"
+          "dimension_label": "算力与终端需求传导",
+          "headline": "路透：NVIDIA取消256卡RTX PRO 5500机柜并暂停四款芯片",
+          "point": "256卡高密混插机柜因整柜聚合算力触及美国出口管制红线而遭取消、叠加多款原合规芯片暂停对华交付，意味着市场此前博弈的百万级RTX PRO 5500所对应的GDDR7存力拉货增量预期大幅证伪，中国云厂资本开支与存力需求将加速向国产超节点集群迁移。"
         },
         {
-          "item_id": "INTEL-20261214-PM-004",
-          "grade": "A",
-          "dimension_label": "标准演进与贸易价格合规",
-          "headline": "中方解除对ASML镀膜德国供应商Sindlhauser制裁，光刻机供应链关键堵点化解",
-          "point": "在欧洲多国抵制美国 MATCH 法案外溢管制的背景下，中方精准解禁 ASML 光学反射镜关键涂层商 Sindlhauser，表明中欧在非美成熟与浸没式光刻机维保及零部件链路上达成策略性合规对冲，缓解国内存量晶圆厂维保断链风险。"
+          "item_id": "INTEL-20261215-PM-002",
+          "grade": "B",
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "三星传2027年3月量产HBM4E，半数4nm代工产能划拨BaseDie",
+          "point": "三星正尝试把内部4nm（SF4）代工资源与HBM4E高速定制底座深度绑定以抢跑2027年3月量产窗口，意在借助IDM垂直整合优势绕开台积电逻辑底座排队瓶颈，正面抢夺NVIDIA下一代定制HBM（含NVHBM）份额。"
         }
       ]
     },
@@ -77,6 +70,299 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261215-PM-003",
+      "storyline_cluster_id": "STORY-2026-GDDR7-CHINA-AI",
+      "storyline_title": "中国云厂合规工作站 GPU 集群替代、256卡混插机柜与 GDDR7 存力传导",
+      "captured_date": "2026-12-15",
+      "captured_at_utc8": "2026-12-15 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-15",
+        "local_str": "2026-12-15 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-15 北京时间（当地时间 2026-12-15 UTC）"
+      },
+      "batch": "20:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-15 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "路透：NVIDIA取消256卡RTX PRO 5500机柜并暂停四款芯片",
+      "chief_insight": "256卡高密混插机柜因整柜聚合算力触及美国出口管制红线而遭取消、叠加多款原合规芯片暂停对华交付，意味着市场此前博弈的百万级RTX PRO 5500所对应的GDDR7存力拉货增量预期大幅证伪，中国云厂资本开支与存力需求将加速向国产超节点集群迁移。",
+      "verified_facts": [
+        "2026年12月15日，路透社援引两位知情人士独家披露，NVIDIA已通知中国客户，原计划推出的集成256颗RTX PRO 5500显卡的机柜级服务器系统已被取消，直接原因是整柜聚合算力将超出美国出口管制上限（原文锚点：\"rack-level systems linking 256 RTX Pro 5500 cards\", \"cancelled\", \"aggregate computing power\"；原文时间：2026-12-15）。",
+        "同日路透社报道称，NVIDIA已通知中国客户暂停交付4款原本符合美国出口管制规定的对华AI芯片（包括L20、RTX Pro 5000、RTX Pro 6000D），并取消了新款RTX PRO 5500原定于2026年12月进行的小批量出货计划；目前NVIDIA尚未说明暂停持续时间，亦未回应置评请求或发布专项SEC 8-K公告。",
+        "结合NVIDIA于2026年12月9日补交的FY27 Q3（截至2026年10月25日）SEC Form 10-Q及8-K法定原件，公司披露正接受美国SEC、司法部及商务部调查（涉及内控重大缺陷及芯片经第三方违规转运至中国），警示出口管制罚款具有合理可能性且金额可能重大，当季中国大陆及香港营收达110.5亿美元（去年同期29.7亿美元）。",
+        "存力传导核验：RTX PRO 5500单卡搭载84GB GDDR7（既定追踪基线），截至2026年12月15日三星、SK海力士与美光均未出现2027H1 24Gb/32Gb GDDR7投片或合约报价上调印证；本次路透报道未披露L20、RTX Pro 5000、RTX Pro 6000D及RTX PRO 5500的最新显存供应商份额、封装形态及整机eSSD配比。"
+      ],
+      "planned_guidance": [
+        "此前媒体报道的2026年10月字节跳动、阿里巴巴、腾讯合计逾300万张意向订单（标价超350亿美元）及11月彭博所称总计约600万张意向订单（预计4个月内仅约1%获批交付）、原定2027年Q1大规模商用交付均为前期市场传闻与意向指引，不得计入实际出货。",
+        "2026年12月9日中国电信253亿元智算超节点服务器集采（预估5,248台）落地，反映国内算力采购加速向国产超节点方案倾斜，但具体替代海外合规GPU的量化比例尚待后续订单核验。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前12月11日基线仅确认NVIDIA在延迟10-Q中停止对华交付H200并计提4亿美元减值，市场仍处于观望256卡RTX PRO 5500机柜能否获政策放行及12月小批量出货窗口阶段。",
+        "what_changed": "2026年12月15日路透社独家披露256卡RTX PRO 5500机柜取消、12月小批量出货取消及L20/RTX Pro 5000/6000D暂停交付，出口合规收紧已从高端算力芯片外溢至此前合规的工作站GPU与机柜集成形态。",
+        "guardrail_redline": "【铁律红线】路透社信源属两位知情人士具名媒体独家报道，在NVIDIA发布SEC 8-K/官方声明或比亚迪等代工方发布交易所公告前，不可按T0法定公告口径定性；严禁凭空外推GDDR7具体减产片数。"
+      },
+      "discrepancy_matrix": [
+        {
+          "topic": "NVIDIA对华合规芯片暂停及256卡机柜取消的官方定性",
+          "source_a": "路透社2026-12-15援引两位知情人士：确认取消256卡机柜与12月小批量出货，暂停四款芯片交付",
+          "source_b": "NVIDIA SEC EDGAR及官方IR / 比亚迪交易所公告：截至2026-12-15尚未发布任何专项8-K或官方置评",
+          "status": "待T0官方公告或财报电话会正式确认"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261215-01",
+        "core_question": "NVIDIA是否会通过SEC 8-K或官方声明正式确认取消256卡RTX PRO 5500机柜及暂停L20/RTX Pro 5000/6000D对华供货？该举措对2027H1全球GDDR7晶圆投片与渠道库存的具体冲击幅度有多大？",
+        "checklist": [
+          "监测NVIDIA SEC EDGAR 8-K披露及官方新闻稿回应",
+          "核查美国商务部BIS是否针对工作站GPU多卡聚合算力密度发布正式补充禁令",
+          "跟踪比亚迪电子/工业富联等服务器ODM厂商及三星/海力士/美光2027H1 GDDR7排产指引变化"
+        ],
+        "next_review_window": "2026-12-16 至 2026-12-22（重点监测美股盘后8-K及美光12月18日财报电话会口径）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-15",
+          "event": "路透：NVIDIA取消256卡RTX PRO 5500机柜并暂停四款芯片"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "NVIDIA",
+          "RTX PRO 5500"
+        ],
+        "related_parties": [
+          "比亚迪",
+          "字节跳动",
+          "阿里巴巴",
+          "腾讯",
+          "美国商务部BIS"
+        ],
+        "disclosure_date": "2026-12-15",
+        "occurrence_time": "2026-12-15",
+        "source": "Reuters",
+        "source_attribute": "具名报道（路透社独家，Euronext转载全文，结合NVIDIA 10-Q法定背景）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
+        "quote_spec": "取消256卡RTX PRO 5500（84GB GDDR7/卡）整机柜及12月小批量出货；暂停L20、RTX Pro 5000、RTX Pro 6000D交付",
+        "future_milestones": "跟踪NVIDIA官方8-K/回应、BIS出口细则及2027H1 GDDR7上游报价",
+        "confidence_level": "高",
+        "confidence_basis": "路透社双知情信源独家披露，与NVIDIA 12月9日10-Q披露的监管调查及出口合规风险高度吻合"
+      }
+    },
+    {
+      "item_id": "INTEL-20261215-PM-002",
+      "storyline_cluster_id": "STORY-2026-BASEDIE-FOUNDRY",
+      "storyline_title": "晶圆代工格局与 HBM4 逻辑底座商业放量",
+      "captured_date": "2026-12-15",
+      "captured_at_utc8": "2026-12-15 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-15",
+        "local_str": "2026-12-14 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-15 北京时间（当地时间 2026-12-14 KST）"
+      },
+      "batch": "20:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-15 20:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "三星传2027年3月量产HBM4E，半数4nm代工产能划拨BaseDie",
+      "chief_insight": "三星正尝试把内部4nm（SF4）代工资源与HBM4E高速定制底座深度绑定以抢跑2027年3月量产窗口，意在借助IDM垂直整合优势绕开台积电逻辑底座排队瓶颈，正面抢夺NVIDIA下一代定制HBM（含NVHBM）份额。",
+      "verified_facts": [
+        "2026年12月14日韩媒SE Daily、TechPowerUp及12月15日DIGITIMES报道，三星电子已将原定2027年6月启动的HBM4E大规模量产时间表提前约3个月至2027年3月（原文锚点：\"HBM4E\", \"March 2027\", \"SF4\", \"NVHBM\"；原文时间：2026-12-14/15）。",
+        "报道披露三星HBM4E采用2048-DQ（2048 pins）接口架构，当前设计单针速率14 Gbps/pin（对应单堆栈理论峰值带宽3.6 TB/s），在16 Gbps/pin模式下单堆栈峰值带宽可达4 TB/s。",
+        "报道称三星电子已将旗下4nm（SF4）晶圆代工节点的半数产能划拨用于HBM4E逻辑底座（Base Die）制造，以满足包括NVHBM在内的高度定制化底座需求。"
+      ],
+      "planned_guidance": [
+        "媒体援引产业链口径称，三星HBM4与HBM4E合计月产能预计在2026年底达到约2万片晶圆，2027年进一步扩产至5万片/月（原文表述为“翻倍至5万片/月”，需核实具体基数与口径）。",
+        "报道同时提及三星此前已于2026年10月通过NVIDIA Vera Rubin NVL72机架认证——上述量产节点提前、产能爬坡数字及认证范围均属韩媒产业链报道口径，尚未获三星电子官方IR公告确认，不得计入已装机量产实绩。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前12月13日基线确认三星4nm HBM4逻辑底座已开始拉动Q3代工营收，且12月11日三星任命朴振表主导下一代cHBM/zHBM研发，但HBM4E原预期量产时点位于2027年年中（6月）。",
+        "what_changed": "本批韩媒披露三星将HBM4E量产目标大幅提前3个月至2027年3月，并首次量化披露4nm（SF4）代工产能有高达50%划拨专供HBM4E逻辑底座，同时给出14~16 Gbps/pin（3.6~4.0 TB/s单栈）速率目标。",
+        "guardrail_redline": "【铁律红线】韩媒报道的2027年3月量产及2万→5万片/月产能目标属于规划与媒体指引，尚未经三星官方证实；在核清“2026年10月通过Vera Rubin NVL72认证”系HBM4还是HBM4E早期样片前，严禁将HBM4E定性为已通过NVIDIA量产终验。"
+      },
+      "discrepancy_matrix": [
+        {
+          "topic": "HBM4/HBM4E 产能爬坡口径与晶圆分母",
+          "source_a": "SE Daily / TechPowerUp 报道称“2026年底约2万片/月，2027年翻倍至5万片/月”",
+          "source_b": "数学上2万至5万为2.5倍，且报道未明确该月产能系指DRAM TSV投片口径还是SF4 Base Die代工晶圆口径",
+          "status": "待后续核实晶圆口径分母与三星官方指引"
+        },
+        {
+          "topic": "2026年10月通过 NVIDIA Vera Rubin NVL72 认证的产品代际",
+          "source_a": "报道将“2026年10月通过Vera Rubin NVL72机架认证”与HBM4E提前量产并列陈述",
+          "source_b": "行业既有进度显示2026年Q4主流认证集中在HBM4 12Hi量产供货，HBM4E量产窗口在2027年",
+          "status": "待核实10月认证对象究竟为HBM4抑或HBM4E工程样片"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261215-02",
+        "core_question": "三星2027年3月量产HBM4E及划拨50% SF4产能用于Base Die是否获官方证实？“2万→5万片/月”究竟为DRAM TSV产能还是4nm逻辑底座晶圆产能？",
+        "checklist": [
+          "回溯SE Daily 2026-12-14韩文原稿及DIGITIMES 12-15原文核对晶圆产能分母定义",
+          "核实2026年10月NVIDIA Vera Rubin NVL72认证的具体HBM代际（HBM4 vs HBM4E）",
+          "核查三星SF4总月产能基数以测算50%划拨对应的逻辑底座实际产出上限与客户（含NVHBM）归属"
+        ],
+        "next_review_window": "2026-12-16 至 2027-01-31（三星2026 Q4财报业绩说明会）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-15",
+          "event": "三星传2027年3月量产HBM4E，半数4nm代工产能划拨BaseDie"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.techpowerup.com",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "三星电子",
+          "HBM4E",
+          "SF4 Base Die"
+        ],
+        "related_parties": [
+          "NVIDIA",
+          "SK海力士",
+          "台积电"
+        ],
+        "disclosure_date": "2026-12-15",
+        "occurrence_time": "2026-12-14",
+        "source": "SE Daily",
+        "source_attribute": "具名报道（韩媒SE Daily首报，TechPowerUp与DIGITIMES转述）",
+        "url": "https://www.techpowerup.com",
+        "quote_spec": "HBM4E 2048-DQ，14 Gbps/pin（3.6 TB/s）至16 Gbps/pin（4 TB/s）；SF4半数产能供Base Die；量产目标提前至2027-03",
+        "future_milestones": "2027年1月三星财报会口径核验；2027年3月HBM4E量产节点追踪",
+        "confidence_level": "中",
+        "confidence_basis": "多家中韩台科技媒体跟进报道，但尚未获三星电子T0官方证实且存在认证代际与产能分母待核实悬念"
+      }
+    },
+    {
+      "item_id": "INTEL-20261215-PM-001",
+      "storyline_cluster_id": "STORY-2026-SKHYNIX-GLOBAL-FAB",
+      "storyline_title": "SK海力士全球晶圆扩产、海外厂址调整与先进封装推进",
+      "captured_date": "2026-12-15",
+      "captured_at_utc8": "2026-12-15 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-15 07:47",
+        "local_str": "2026-12-14 23:47 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-15 07:47 北京时间（当地时间 2026-12-14 23:47 UTC）"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-15 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "SK海力士被曝研议日本宫城建封装厂，官方回应尚无确定事项",
+      "chief_insight": "继评估马来西亚后道封测以分散无锡与重庆集中度后，SK海力士再传与韩日政府接触研议日本宫城县后道封装厂，显示其正加速紧贴日本核心设备材料集群布局海外封装备份，但在官方明确“尚无确定事项”前严禁计入已承诺供给。",
+      "verified_facts": [
+        "2026年12月15日北京时间07:47（当地时间2026年12月14日23:47 GMT），路透社转引《日本经济新闻》（Nikkei Asia）报道称，SK海力士已开始与韩日政府沟通，研究在日本东北部宫城县建设半导体后道工序（封装）工厂的可行性（原文锚点：\"SK Hynix to build semiconductor facility in Japan, Nikkei reports\"；原文时间：2026-12-14 23:47 GMT）。",
+        "2026年12月15日，SK海力士官方就日本建厂报道作出正式回应，表示公司正在研究建设新增生产基地等多种方案，但目前尚无确定事项。"
+      ],
+      "planned_guidance": [
+        "《日本经济新闻》报道提及的潜在投资规模或达数千亿日元、拟于2026年12月下旬启动选址谈判、具体方案或于2027年公布，以及贴近宫城县及周边日本半导体设备与材料供应商集群的选址考量，均属媒体披露的早期可行性研究信息，尚未进入环评、土建或正式资本开支承诺阶段。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "依据BL-SKHYNIX-GLOBAL-FAB-009基线，SK海力士已通过6-K否认推进俄亥俄DRAM厂，印第安纳封装厂维持2028-10洁净室与2029H2量产计划，Solidigm美国NAND厂扩产未定，12月10日另传评估马来西亚传统后道厂，原计划于12月17日至21日定点复核日本基地传闻。",
+        "what_changed": "日本基地传闻提前落地为《日经》具名披露的宫城县后道封装厂与数千亿日元潜在投资意向，且SK海力士于12月15日快速给出“正在研究多种方案，尚无确定事项”的官方回应。",
+        "guardrail_redline": "【铁律红线】严格遵守BL-SKHYNIX-GLOBAL-FAB-009防错红线：日本宫城封装厂目前处于媒体报道的早期研究阶段且官方尚未拍板，严禁计入已承诺产能或CapEx底表，亦严禁与印第安纳HBM封装厂或马来西亚后道评估案混同合并。"
+      },
+      "discrepancy_matrix": [
+        {
+          "topic": "SK海力士日本宫城县半导体后道封装厂推进状态",
+          "source_a": "《日本经济新闻》/ 路透社：已与韩日政府沟通，拟12月下旬启动选址谈判，潜在投资数千亿日元",
+          "source_b": "SK海力士2026-12-15官方回应：正在研究建设新增生产基地等多种方案，目前尚无确定事项",
+          "status": "处于早期选址评估期，尚未形成董事会正式投资决议"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261215-03",
+        "core_question": "SK海力士是否会在2026年12月下旬按《日经》所述启动宫城县选址实质谈判，并在KRX发布正式澄清或投资公告？其拟建后道工艺究竟面向先进HBM封装还是常规封测？",
+        "checklist": [
+          "在12月17日至21日原定复核窗口及12月下旬监测KRX（韩国交易所）SK海力士正式公告（6-K/公平披露）",
+          "核查日本经产省（METI）及宫城县地方政府补贴与土地对接官方文件",
+          "厘清日本潜在基地与马来西亚传统封测评估、重庆封测重组三者之间的工艺定位分工"
+        ],
+        "next_review_window": "2026-12-17 至 2026-12-31（对应BL-SKHYNIX-GLOBAL-FAB-009日本基地复核窗口）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-15",
+          "event": "SK海力士被曝研议日本宫城建封装厂，官方回应尚无确定事项"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPM0JNaFdCaGxnMXRpbzBRbTd6Q1Fpc2ZXanNBNmZ2UTF0bTViYUllckRYWlpCSEZPSWx6WmxQaFRLNzE1NUpGVGwzbk55TER4dG0zdUloc2N6UzBNd2o2aG5fS2VLbVoyWFFfVURNY0NINFdKS3UyQnJPNHNlMUI3SFdzbGRvczlPWDBCZHdwRmVTQzBKTzBRS1RQdjMxeXptbUVEd1pramJKZHZ4SzFuc2tKbw?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "SK海力士",
+          "日本宫城县封装厂"
+        ],
+        "related_parties": [
+          "韩国政府",
+          "日本政府",
+          "日本半导体设备与材料供应链"
+        ],
+        "disclosure_date": "2026-12-15",
+        "occurrence_time": "2026-12-15",
+        "source": "Nikkei Asia",
+        "source_attribute": "具名报道（日经亚洲首报、路透社转引，并含SK海力士官方回应）",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPM0JNaFdCaGxnMXRpbzBRbTd6Q1Fpc2ZXanNBNmZ2UTF0bTViYUllckRYWlpCSEZPSWx6WmxQaFRLNzE1NUpGVGwzbk55TER4dG0zdUloc2N6UzBNd2o2aG5fS2VLbVoyWFFfVURNY0NINFdKS3UyQnJPNHNlMUI3SFdzbGRvczlPWDBCZHdwRmVTQzBKTzBRS1RQdjMxeXptbUVEd1pramJKZHZ4SzFuc2tKbw?oc=5",
+        "quote_spec": "潜在投资数千亿日元（可行性研究阶段，官方称尚无确定事项）；拟2026年12月下旬启动选址谈判、2027年公布方案",
+        "future_milestones": "2026年12月下旬选址谈判进展及KRX正式公告核查",
+        "confidence_level": "高",
+        "confidence_basis": "日经与路透社具名报道叠加SK海力士官方12月15日直接回应，状态边界清晰"
+      }
+    },
     {
       "item_id": "INTEL-20261214-PM-004",
       "storyline_cluster_id": "STORY-2026-MATCH-XTACKING",
