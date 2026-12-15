@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-15",
+    "current_date": "2026-12-16",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-15 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-16 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,46 +17,52 @@
       "saved_context_ratio": "42.9%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-15 20:00 (UTC+8)",
-      "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
+      "run_time_utc8": "2026-12-16 08:00 (UTC+8)",
+      "mode": "ERROR_FALLBACK",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 41,
+      "direct_items_fetched": 40,
       "tracks_succeeded": "3/5",
       "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-4-neon",
-      "retro_woken_baselines": 1,
+      "retro_woken_baselines": 4,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 3,
-      "note": "多轨巡检完成：新增事实卡 3 条，更新传闻求证轨迹 0 条",
+      "added_clusters_count": 0,
+      "note": "调用异常安全回退: Expecting ',' delimiter: line 118 column 10 (char 5815)",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 2,
-      "quant_updated_count": 0
+      "sec_edgar_filings_hit": 1
     },
     "executive_brief": {
-      "generated_for": "2026-12-15 20:00 (UTC+8)",
-      "is_today_new": true,
+      "generated_for": "2026-12-16 08:00 (UTC+8)",
+      "is_today_new": false,
       "takeaways": [
+        {
+          "item_id": "INTEL-20261214-PM-002",
+          "grade": "A",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "SK海力士确认36GB 12Hi HBM4进入Rubin供货，三星HBM份额追至35%",
+          "point": "SK 海力士通过 Vera Rubin 首供 12Hi HBM4 锁定算力王座，但三星通过 1c DRAM 产能释放与良率追赶已将份额差距收窄至 9 个百分点，HBM 赛道由海力士绝对寡头转向双强均势博弈。"
+        },
+        {
+          "item_id": "INTEL-20261214-PM-003",
+          "grade": "A",
+          "dimension_label": "标准演进与贸易价格合规",
+          "headline": "美MATCH法案拟将混合键合与热压键合设备入规，直指HBM及3D堆叠产线",
+          "point": "MATCH 法案首次将后道键合工具（Hybrid Bonding 与高精度 TCB）纳入穿透审查清单，标志着半导体出口管制正式从前道光刻/刻蚀延伸至后道 3D 堆叠核心工艺，将显著倒逼国产混合键合设备的客户验证与导入速度。"
+        },
+        {
+          "item_id": "INTEL-20261214-PM-004",
+          "grade": "A",
+          "dimension_label": "标准演进与贸易价格合规",
+          "headline": "中方解除对ASML镀膜德国供应商Sindlhauser制裁，光刻机供应链关键堵点化解",
+          "point": "在欧洲多国抵制美国 MATCH 法案外溢管制的背景下，中方精准解禁 ASML 光学反射镜关键涂层商 Sindlhauser，表明中欧在非美成熟与浸没式光刻机维保及零部件链路上达成策略性合规对冲，缓解国内存量晶圆厂维保断链风险。"
+        },
         {
           "item_id": "INTEL-20261215-PM-001",
           "grade": "A",
           "dimension_label": "存储原厂供给与商业基本面",
           "headline": "SK海力士被曝研议日本宫城建封装厂，官方回应尚无确定事项",
           "point": "继评估马来西亚后道封测以分散无锡与重庆集中度后，SK海力士再传与韩日政府接触研议日本宫城县后道封装厂，显示其正加速紧贴日本核心设备材料集群布局海外封装备份，但在官方明确“尚无确定事项”前严禁计入已承诺供给。"
-        },
-        {
-          "item_id": "INTEL-20261215-PM-003",
-          "grade": "A",
-          "dimension_label": "算力与终端需求传导",
-          "headline": "路透：NVIDIA取消256卡RTX PRO 5500机柜并暂停四款芯片",
-          "point": "256卡高密混插机柜因整柜聚合算力触及美国出口管制红线而遭取消、叠加多款原合规芯片暂停对华交付，意味着市场此前博弈的百万级RTX PRO 5500所对应的GDDR7存力拉货增量预期大幅证伪，中国云厂资本开支与存力需求将加速向国产超节点集群迁移。"
-        },
-        {
-          "item_id": "INTEL-20261215-PM-002",
-          "grade": "B",
-          "dimension_label": "逻辑底座与先进封测",
-          "headline": "三星传2027年3月量产HBM4E，半数4nm代工产能划拨BaseDie",
-          "point": "三星正尝试把内部4nm（SF4）代工资源与HBM4E高速定制底座深度绑定以抢跑2027年3月量产窗口，意在借助IDM垂直整合优势绕开台积电逻辑底座排队瓶颈，正面抢夺NVIDIA下一代定制HBM（含NVHBM）份额。"
         }
       ]
     },
