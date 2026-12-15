@@ -1669,7 +1669,7 @@
 
     .storyline-node-btn {
       display: grid;
-      grid-template-columns: 62px 84px 28px 1fr auto;
+      grid-template-columns: 82px 84px 28px 1fr auto;
       align-items: center;
       gap: 8px;
       width: 100%;
@@ -1696,7 +1696,7 @@
     }
     @media (max-width: 680px) {
       .storyline-node-btn {
-        grid-template-columns: 56px 76px 26px 1fr;
+        grid-template-columns: 72px 76px 26px 1fr;
       }
       .storyline-node-status { display: none; }
     }
@@ -14825,8 +14825,31 @@
       const list = getFilteredClusters();
       list.forEach(c => readClusterIds.add(c.item_id));
       safeSetItem('semi_read_ids', JSON.stringify([...readClusterIds]));
+      if (indexReadFilter === 'UNREAD') {
+        syncSelectedAfterFilter();
+      }
       renderCurrentView();
       showToast(`已将当前列表 ${list.length} 条标记为已读`);
+    }
+
+    function markStorylineRead(storylineId) {
+      if (!storylineId) return;
+      const nodes = getStorylineThreadGlobal(storylineId);
+      let newlyMarked = 0;
+      nodes.forEach(n => {
+        if (!readClusterIds.has(n.item_id)) {
+          readClusterIds.add(n.item_id);
+          newlyMarked++;
+        }
+      });
+      safeSetItem('semi_read_ids', JSON.stringify([...readClusterIds]));
+      if (indexReadFilter === 'UNREAD') {
+        syncSelectedAfterFilter();
+      }
+      renderCurrentView();
+      showToast(newlyMarked > 0
+        ? `已将该主线剩余 ${newlyMarked} 期全部标记为已读`
+        : '该主线全部期数均已为已读状态');
     }
 
     function toggleStarCluster(ev, itemId) {
@@ -15634,26 +15657,33 @@
           (indexGroupMode === 'STORYLINE' && c.storyline_cluster_id && c.storyline_cluster_id === currentItem.storyline_cluster_id)
         );
         const isActive = isCurrentSid ? 'active' : '';
-        const isRead = entry.windowMembers.every(m => readClusterIds.has(m.item_id));
+        const unreadMemberCount = entry.windowMembers.filter(m => !readClusterIds.has(m.item_id)).length;
+        const isRead = (unreadMemberCount === 0);
         const isStarred = entry.windowMembers.some(m => starredClusterIds.has(m.item_id));
         const isNoted = entry.windowMembers.some(m => hasAnalystNote(m.item_id));
         const capDate = resolveCapturedDate(c);
         const isTodayNew = (capDate === todayStr);
+        const hasMultiUnread = (indexGroupMode === 'STORYLINE' && entry.windowMembers.length > 1 && unreadMemberCount > 0);
+        const dotTitle = isRead
+          ? '已读'
+          : (hasMultiUnread
+            ? `该主线当前窗口尚有 ${unreadMemberCount} 期未读（可在右侧演进链逐期阅读或一键标记本主线全已读）`
+            : '未读');
         const threadBadgeHtml = threadTotal > 1
-          ? `<span class="storyline-count-badge" title="同一事件主线跨全库共 ${threadTotal} 期演进">演进×${threadTotal}</span>`
+          ? `<span class="storyline-count-badge" title="${hasMultiUnread ? `同主线全库共 ${threadTotal} 期，当前窗口尚有 ${unreadMemberCount} 期未读` : `同一事件主线跨全库共 ${threadTotal} 期演进`}">演进×${threadTotal}${hasMultiUnread ? ` · ${unreadMemberCount}未读` : ''}</span>`
           : '';
         const noteTagHtml = isNoted ? '<span class="meta-tag meta-tag--grade-A" title="含本机私密投研批注">✎批注</span>' : '';
 
         if (indexDensity === 'COMPACT') {
           return `
             <article class="index-item--compact ${isActive} ${isRead ? 'is-read' : ''}" data-item-id="${escapeHtml(c.item_id)}" onclick="selectCluster('${escapeHtml(c.item_id)}', { fromIndexList: true })" title="${escapeHtml(c.title)} | 发布: ${escapeHtml(getPublishedSubtitle(c))}">
-              <span class="unread-dot ${isRead ? 'is-read' : ''}"></span>
+              <span class="unread-dot ${isRead ? 'is-read' : ''}" title="${escapeHtml(dotTitle)}"></span>
               <button type="button" class="star-btn ${isStarred ? 'starred' : ''}" onclick="toggleStarCluster(event, '${escapeHtml(c.item_id)}')" title="标星收藏 (快捷键 S)">${isStarred ? '★' : '☆'}</button>
               <span class="index-folio-no">${pad2(idx + 1)}</span>
               <span class="meta-tag meta-tag--grade-${escapeHtml(c.confidence_grade)}" style="justify-content:center;padding:0 3px;">${escapeHtml(c.confidence_grade)}</span>
               <span class="compact-title">${isNoted ? '✎ ' : ''}${escapeHtml(c.title)}</span>
               <span style="display:inline-flex;align-items:center;gap:4px;">
-                ${threadTotal > 1 ? `<span class="storyline-count-badge">×${threadTotal}</span>` : ''}
+                ${threadTotal > 1 ? `<span class="storyline-count-badge" title="${hasMultiUnread ? `当前窗口尚有 ${unreadMemberCount} 期未读` : `全库共 ${threadTotal} 期`}">×${threadTotal}${hasMultiUnread ? `·${unreadMemberCount}未读` : ''}</span>` : ''}
                 <span class="index-item-date">${escapeHtml(capDate.slice(5))}</span>
               </span>
             </article>
@@ -15670,7 +15700,7 @@
           <article class="index-item ${isActive} ${isRead ? 'is-read' : ''}" data-item-id="${escapeHtml(c.item_id)}" onclick="selectCluster('${escapeHtml(c.item_id)}', { fromIndexList: true })">
             <div class="index-item-meta">
               <div class="index-item-tags">
-                <span class="unread-dot ${isRead ? 'is-read' : ''}" title="${isRead ? '已读' : '未读'}"></span>
+                <span class="unread-dot ${isRead ? 'is-read' : ''}" title="${escapeHtml(dotTitle)}"></span>
                 <button type="button" class="star-btn ${isStarred ? 'starred' : ''}" onclick="toggleStarCluster(event, '${escapeHtml(c.item_id)}')" title="标星重点 (快捷键 S)">${isStarred ? '★' : '☆'}</button>
                 <span class="index-folio-no">${pad2(idx + 1)}</span>
                 ${newTag}
@@ -15799,25 +15829,35 @@
       let storylineThreadHtml = '';
       if (threadNodes.length > 1) {
         const stTitle = currentItem.storyline_title || currentItem.storyline_cluster_id;
+        const threadUnreadCount = threadNodes.filter(n => !readClusterIds.has(n.item_id)).length;
         const nodesHtml = threadNodes.map((node, nIdx) => {
           const isCurNode = (node.item_id === currentItem.item_id);
+          const isNodeRead = readClusterIds.has(node.item_id);
           const nDate = resolveCapturedDate(node);
+          const statusTxt = isCurNode ? '● 当前阅读' : (isNodeRead ? '已读 · 对比 →' : '未读 · 切换 →');
+          const statusColor = (isCurNode || !isNodeRead) ? 'var(--accent)' : 'var(--ink-3)';
           return `
             <button type="button" class="storyline-node-btn ${isCurNode ? 'is-current' : ''}" onclick="selectClusterInThread('${escapeHtml(node.item_id)}')">
-              <span class="mono" style="font-size:11px;color:${isCurNode ? 'var(--accent)' : 'var(--ink-3)'};font-weight:600;">第 ${nIdx + 1}/${threadNodes.length} 期</span>
+              <span class="mono" style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:${isCurNode ? 'var(--accent)' : 'var(--ink-3)'};font-weight:600;white-space:nowrap;">
+                <span class="unread-dot ${isNodeRead ? 'is-read' : ''}" title="${isNodeRead ? '已读' : '未读'}"></span>
+                <span>第 ${nIdx + 1}/${threadNodes.length} 期</span>
+              </span>
               <span class="mono" style="font-size:11px;color:var(--ink-3);">${escapeHtml(nDate)}</span>
               <span class="meta-tag meta-tag--grade-${escapeHtml(node.confidence_grade)}" style="justify-content:center;padding:0 3px;">${escapeHtml(node.confidence_grade)}</span>
-              <span style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(node.title)}</span>
-              <span class="mono storyline-node-status" style="font-size:10.5px;color:${isCurNode ? 'var(--accent)' : 'var(--ink-3)'};">${isCurNode ? '● 当前阅读' : '切换对比 →'}</span>
+              <span style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${!isNodeRead && !isCurNode ? 'font-weight:600;color:var(--ink);' : ''}">${escapeHtml(node.title)}</span>
+              <span class="mono storyline-node-status" style="font-size:10.5px;color:${statusColor};${!isNodeRead && !isCurNode ? 'font-weight:600;' : ''}">${statusTxt}</span>
             </button>
           `;
         }).join('');
 
         storylineThreadHtml = `
           <section class="storyline-thread-box" aria-label="同事件主线跨期演进链">
-            <div class="section-kicker" style="margin-bottom:4px;">
+            <div class="section-kicker" style="margin-bottom:4px;flex-wrap:wrap;">
               <span style="color:var(--accent);">STORYLINE EVOLUTION · 同主线跨期演进：${escapeHtml(stTitle)}</span>
-              <span>全库共 ${threadNodes.length} 期串联 · 点击任意节点对比阅读</span>
+              <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span>全库共 ${threadNodes.length} 期串联${threadUnreadCount > 0 ? ` · <strong style="color:var(--accent);">${threadUnreadCount} 期未读</strong>` : ' · 已全部读完 ✓'}</span>
+                ${threadUnreadCount > 0 ? `<button type="button" class="mini-seg-btn" onclick="markStorylineRead('${escapeHtml(currentItem.storyline_cluster_id)}')" title="将该主线下所有历史期数一键标记为已读">✓ 本主线全已读</button>` : ''}
+              </span>
             </div>
             <div class="storyline-node-list">${nodesHtml}</div>
           </section>
