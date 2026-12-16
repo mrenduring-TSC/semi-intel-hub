@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-16 20:00",
+    "updated_at_utc8": "2026-12-17 08:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -191,6 +191,14 @@
         "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEbW9sHi3JSF82sXxQzGM8eawmhSAsSGZz9Bc5RuQYoiT9dqMCzVLFlDKX-JUlnfHxq7vvmwTZncxfWjh7mkGSPazJkseAEpSlNzeitxwIPk3QFB02r3lUpoOHVwOqKRtsCPNYndnDyBnNmiZwN_0toT3oqmhR6LGXi0K_B5ldiplyphAl-UNSxGHb1lib0qsxL5nlrK-C6_ucouA0XoMUbT8RAY8rLjn2HB2GTZVTdksKGEAp2tORqOMo_Qh9sGBcz5ddPlwPJgQEe4UXDenyuX5ZNtJNZ-X_2zSqIAVpiq55QWWQwhsEy3cXRjPbTlioRNzx8lkS4XlPSMOLsGOAEII20XmyDuxHcdC1ZLEL7BIUvziYY",
         "linked_item_id": "",
         "summary": "出现强相悖媒体与供应链证据，但尚未触发T0法定原件终局证伪：1）路透社于2026-12-15披露（Tom's Hardware、Nasdaq/RTTNews同步转载），NVIDIA已通知中国客户因整柜聚合算力超出美国出口管制上限，正式取消256卡RTX PRO 5500服务器机柜项目，同时暂停L20、RTX PRO 5000、RTX PRO 6000D及另一款合规芯片对华供应并取消12月RTX PRO 5500小批量出货；2）供应链侧面交叉（DigiTimes 12-10）显示GDDR7紧缺与3GB颗粒涨至60-70美元系HBM挤占及海外推理产品（如Rubin CPX）驱动，未见对华5500机柜复产带来的2027H1 GDDR7新增投片；3）截至2026-12-16，NVIDIA尚未就此提交SEC Form 8-K，比亚迪（002594.SZ/01211.HK）亦无深港交易所正式公告，依门禁铁律暂标为DISPUTED而非T0 FALSIFIED。"
+      },
+      {
+        "date": "2026-12-17",
+        "direction": "CONTRADICT",
+        "source": "路透社",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
+        "linked_item_id": "",
+        "summary": "触及反向证伪红线：路透社最新独家核实，因整柜混插总算力触及美国出口管制性能红线，NVIDIA已正式通知中国大厂客户全面取消256卡RTX PRO 5500机柜级系统项目，并暂停向中国交付4款对华合规GPU。比亚迪代工机柜重启及逾1000万颗意向订单预期彻底落空，GDDR7大额排产增量假设被证伪。"
       }
     ]
   },

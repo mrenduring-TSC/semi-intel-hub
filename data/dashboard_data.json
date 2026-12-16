@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-16",
+    "current_date": "2026-12-17",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-16 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-17 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,39 +17,53 @@
       "saved_context_ratio": "42.9%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-16 20:00 (UTC+8)",
+      "run_time_utc8": "2026-12-17 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
       "direct_items_fetched": 40,
       "tracks_succeeded": "2/5",
       "tier1_model_used": "gemini-4-neon",
-      "tier2_model_used": "gemini-4-neon",
-      "retro_woken_baselines": 4,
+      "tier2_model_used": "gemini-3.8-flash",
+      "retro_woken_baselines": 2,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 1,
-      "added_clusters_count": 1,
-      "note": "多轨巡检完成：新增事实卡 1 条，更新传闻求证轨迹 1 条",
+      "added_clusters_count": 4,
+      "note": "多轨巡检完成：新增事实卡 4 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 1,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-16 20:00 (UTC+8)",
+      "generated_for": "2026-12-17 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261216-AM-001",
-          "grade": "B",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "长鑫科技公告拟斥资25亿-50亿元回购股份",
-          "point": "高资本开支属性的头部 DRAM 原厂启动 25亿-50亿元规模股份回购预案，折射本轮存储上行周期下国产 DRAM 龙头现金流与资本运作空间显著改善，但资金来源及对 2027 年扩产 CapEx 的实际排挤效应仍待正式公告原件核验。"
+          "item_id": "INTEL-20261217-AM-001",
+          "grade": "S",
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "台积电提交SEC 6-K法定文件，亚利桑那Fab 21股东大会通过重要治理案",
+          "point": "台积电通过SEC 6-K硬核法定披露确认亚利桑那子公司TSMC Arizona股东大会决议，确保Fab 21在2027年4nm/3nm向Base Die及高端算力芯片供货的合规法理基础牢固。"
         },
         {
-          "item_id": "INTEL-20261216-PM-001",
-          "grade": "B",
+          "item_id": "INTEL-20261217-AM-002",
+          "grade": "S",
           "dimension_label": "关键人事与组织治理",
-          "headline": "兆易创新实控人朱一明3日增持172万股，持股比例升至7.02%",
-          "point": "在长鑫科技同日公告25亿-50亿元回购之际，兆易创新实控人朱一明连续三日增持172万股将持股比例提至7.02%，向市场释放国产存储生态核心控制人对估值底部与长期治理稳定性的强信心信号，但资本动作本身不直接等同于NOR Flash或利基DRAM基本面价格拐点。"
+          "headline": "兆易创新实控人朱一明2日再增持129.09万股强化治理与持股信心",
+          "point": "实控人朱一明连续两日通过二级市场增持近130万股，与长鑫回购及入股中兴形成“合肥系/兆易系”存储资本闭环互锁，向二级市场释放强烈的估值防御与业绩底线信号。"
+        },
+        {
+          "item_id": "INTEL-20261217-AM-003",
+          "grade": "S",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "长鑫科技出资26.44亿港元认购中兴通讯新发H股建立深度算存协同",
+          "point": "长鑫科技以26.44亿港元持股中兴约3%建立资本与产业纽带，标志着国产通用DRAM与端侧/服务器存储原厂从单纯器件供应升级为“整机网络算力-存力协同定制”的深度生态捆绑。"
+        },
+        {
+          "item_id": "INTEL-20261217-AM-004",
+          "grade": "S",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "苹果与美光达成85亿美元美国本土制造存储芯片长约协议",
+          "point": "苹果以85亿美元大单锁定美光本土产能，实质性对冲CHIPS法案供应链回流与潜在关税风险，大幅抬高美光CY2027端侧LPDDR/NAND在手SCA底价覆盖率。"
         }
       ]
     },
@@ -63,6 +77,306 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261217-AM-004",
+      "storyline_cluster_id": "STORY-2026-MICRON-APPLE-LTA",
+      "storyline_title": "美光长约锁单与美系端侧存力本土供应链重塑",
+      "captured_date": "2026-12-17",
+      "captured_at_utc8": "2026-12-17 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-17 05:33",
+        "local_str": "2026-12-16 16:33 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-17 05:33 北京时间（当地时间 2026-12-16 16:33 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-17 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "苹果与美光达成85亿美元美国本土制造存储芯片长约协议",
+      "chief_insight": "苹果以85亿美元大单锁定美光本土产能，实质性对冲CHIPS法案供应链回流与潜在关税风险，大幅抬高美光CY2027端侧LPDDR/NAND在手SCA底价覆盖率。",
+      "verified_facts": [
+        "美光科技与苹果公司正式宣布扩大长期战略合作，签署价值85亿美元的采购协议，由美光在美国本土晶圆厂为苹果制造并供应存储芯片（原文锚点：\"Micron, Apple expand partnership with $8.5 billion deal for US-made memory chips\"；原文时间：2026-12-16 16:33 EST）。",
+        "该笔协议覆盖苹果移动设备所需的先进移动存储（主要为LPDDR与NAND），美光将依托其纽约州及爱达荷州扩建基地提供合规本土产能。"
+      ],
+      "planned_guidance": [
+        "两家公司规划在未来数年内随着美国晶圆制造基地的爬坡逐步释放出货，美光重申到2028年前后实现美国本土DRAM先进晶圆产出的目标。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前美光公开在手长约现金定金与金融承诺总额为320亿美元（QM-MICRON-LTA-DEPOSIT），且端侧长约主要由韩系双雄主导。",
+        "what_changed": "苹果单笔敲定85亿美元排他性/本土采购协议，直接向美光注水高确定性LTA，美光在美系顶级终端客户的存力采购份额显著提升。",
+        "guardrail_redline": "【铁律红线】严禁将85亿美元合约总金额直接折算为当期已交付物理位元出货量，亦不得混同于数据中心HBM专有合约。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-17",
+          "event": "苹果与美光达成85亿美元美国本土制造存储芯片长约协议"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 128,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTE9MR1dLNUFDN2xOWlVQMTRMdld6a25TcTZjaDRldkhJWGxCaDBGcWpaeEloc0tsbnVURDA1VXVNVnhMb2xfQ3VLQVIzMmVQamxYbkttTk5yWmRRTk5KMjdHWXNvMVpSWTBtTnotOVF3UVR6elhnLUl6TmlOTmRON1FsaTlJSG9nQjk0SEExQmZrUEt2OWFlcjdncHh0dHdVdFpRblpyV2ZvaGVyZWl6TkJ0N3NWdw?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "财报经营",
+        "info_type": "客户订单",
+        "core_entities": [
+          "美光",
+          "苹果"
+        ],
+        "related_parties": [
+          "美国商务部"
+        ],
+        "disclosure_date": "2026-12-17",
+        "occurrence_time": "2026-12-17",
+        "source": "路透社",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTE9MR1dLNUFDN2xOWlVQMTRMdld6a25TcTZjaDRldkhJWGxCaDBGcWpaeEloc0tsbnVURDA1VXVNVnhMb2xfQ3VLQVIzMmVQamxYbkttTk5yWmRRTk5KMjdHWXNvMVpSWTBtTnotOVF3UVR6elhnLUl6TmlOTmRON1FsaTlJSG9nQjk0SEExQmZrUEt2OWFlcjdncHh0dHdVdFpRblpyV2ZvaGVyZWl6TkJ0N3NWdw?oc=5",
+        "quote_spec": "85亿美元长约合同",
+        "future_milestones": "2026-12-18 05:30 美光FY27Q1电话会复核SCA增量及本土交付排期",
+        "confidence_level": "高",
+        "confidence_basis": "路透社与CNBC多源一手交叉核实"
+      }
+    },
+    {
+      "item_id": "INTEL-20261217-AM-003",
+      "storyline_cluster_id": "STORY-2026-CXMT-ECOSYSTEM",
+      "storyline_title": "长鑫存储盈利爆发、HBM3E 攻坚与端侧 AI 生态绑定",
+      "captured_date": "2026-12-17",
+      "captured_at_utc8": "2026-12-17 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-16 21:19",
+        "local_str": "2026-12-16 21:19 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-16 21:19 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-17 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "长鑫科技出资26.44亿港元认购中兴通讯新发H股建立深度算存协同",
+      "chief_insight": "长鑫科技以26.44亿港元持股中兴约3%建立资本与产业纽带，标志着国产通用DRAM与端侧/服务器存储原厂从单纯器件供应升级为“整机网络算力-存力协同定制”的深度生态捆绑。",
+      "verified_facts": [
+        "中兴通讯（000063.SZ / 0763.HK）发布法定公告，拟向长鑫科技集团股份有限公司配售1.48亿股新H股，募集资金净额约26.44亿港元，长鑫科技认购后将持有中兴通讯约3%股权（原文锚点：\"中兴通讯向长鑫科技配售募资26.44亿港元 用于算力产品研发\"；原文时间：2026-12-16 21:19 GMT+8）。",
+        "募集资金将专项用于算力产品研发及软硬件生态构建，两家公司将在服务器DRAM、通信设备存储及端侧AI硬件展开联合技术攻关。"
+      ],
+      "planned_guidance": [
+        "长鑫科技与中兴通讯规划通过资本绑定强化供应链自主韧性，推进新一代LPDDR5X/6及高带宽服务器内存模组在国产算力基础设施中的导入放量。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前长鑫科技动态主要集中于25亿-50亿元股份回购（2026-12-16）及端侧手机生态绑定（豆包手机合作）。",
+        "what_changed": "长鑫首次跨界向国内一线ICT算力通信设备龙头进行大额对外战略股权投资（26.44亿港元），算存垂直一体化生态从终端向智算基础设施纵深推进。",
+        "guardrail_redline": "【铁律红线】本次入股主体为长鑫科技集团股份有限公司，不得将认购金额与此前长鑫自身的回购计划相混淆，亦不得跨口径推断其已向中兴出货HBM。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-17",
+          "event": "长鑫科技出资26.44亿港元认购中兴通讯新发H股建立深度算存协同"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 95,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAyT3FrU2N2TU8wbmp0VmFGZHJDTUlEUTVMelVmZUNxNmk5S2JLZmRJODJ1Wml3YnBneTJPM1U1THdlT2Iwa05udQ?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "事件进展",
+        "info_type": "客户订单",
+        "core_entities": [
+          "长鑫科技",
+          "中兴通讯"
+        ],
+        "related_parties": [
+          "香港联合交易所"
+        ],
+        "disclosure_date": "2026-12-16",
+        "occurrence_time": "2026-12-16",
+        "source": "财联社",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAyT3FrU2N2TU8wbmp0VmFGZHJDTUlEUTVMelVmZUNxNmk5S2JLZmRJODJ1Wml3YnBneTJPM1U1THdlT2Iwa05udQ?oc=5",
+        "quote_spec": "26.44亿港元配售总额，发行1.48亿股新H股（持股约3%）",
+        "future_milestones": "中兴通讯股东大会审议配股及监管备案落地",
+        "confidence_level": "高",
+        "confidence_basis": "上市公司公告披露确凿事实"
+      }
+    },
+    {
+      "item_id": "INTEL-20261217-AM-002",
+      "storyline_cluster_id": "STORY-2026-HR-GIGADEVICE-GOV",
+      "storyline_title": "兆易创新实控人增持与国产存储生态资本治理联动",
+      "captured_date": "2026-12-17",
+      "captured_at_utc8": "2026-12-17 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-16 20:01",
+        "local_str": "2026-12-16 20:01 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-16 20:01 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-17 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "兆易创新实控人朱一明2日再增持129.09万股强化治理与持股信心",
+      "chief_insight": "实控人朱一明连续两日通过二级市场增持近130万股，与长鑫回购及入股中兴形成“合肥系/兆易系”存储资本闭环互锁，向二级市场释放强烈的估值防御与业绩底线信号。",
+      "verified_facts": [
+        "兆易创新（603986.SH）法定信息披露显示，公司实际控制人、董事长朱一明于2026年12月15日至12月16日通过集中竞价交易增持公司股份合计129.09万股（原文锚点：\"兆易创新：12月15日至12月16日董事朱一明增持股份合计129.09万股\"；原文时间：2026-12-16 20:01 GMT+8）。",
+        "此为朱一明继此前12月上旬增持172万股后的连续二级市场买入动作，其实际直接及间接持股比例进一步上升。"
+      ],
+      "planned_guidance": [
+        "实控人增持计划仍在既定履行区间内推进，公司明确表示增持系基于对国产存储长远发展前景的认可与公司治理价值的维护。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "截至2026-12-16，已记录基线为朱一明此前3日增持172万股，持股比例升至7.02%。",
+        "what_changed": "12月15-16日新增增持129.09万股，增持节奏密集且无减持对冲，进一步刷新实控人个人净持股水位。",
+        "guardrail_redline": "【铁律红线】将朱一明个人二级市场增持事实与兆易创新上市公司本身的NOR/NAND业务基本面严格隔离，严禁将个人增持直接等同于业绩超预期预告。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-17",
+          "event": "兆易创新实控人朱一明2日再增持129.09万股强化治理与持股信心"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 80,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9OUWFMdmpKVUxMUzBLOUhvZ2F5bTNkSExkLThtRU81aGFQU0wwN05ZXy1FSUZrNmcxTWhJdE1MNVh5UG0tOGQzWUpkVV9Tc2MyQ2FVNm1CU0V1UFVDZDlzU1Bn?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "事件进展",
+        "info_type": "人事治理",
+        "core_entities": [
+          "兆易创新",
+          "朱一明"
+        ],
+        "related_parties": [
+          "上海证券交易所"
+        ],
+        "disclosure_date": "2026-12-16",
+        "occurrence_time": "2026-12-16",
+        "source": "证券之星",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9OUWFMdmpKVUxMUzBLOUhvZ2F5bTNkSExkLThtRU81aGFQU0wwN05ZXy1FSUZrNmcxTWhJdE1MNVh5UG0tOGQzWUpkVV9Tc2MyQ2FVNm1CU0V1UFVDZDlzU1Bn?oc=5",
+        "quote_spec": "129.09万股增持数量",
+        "future_milestones": "增持计划实施期限届满公告",
+        "confidence_level": "高",
+        "confidence_basis": "法定董监高增持备案数据"
+      }
+    },
+    {
+      "item_id": "INTEL-20261217-AM-001",
+      "storyline_cluster_id": "STORY-2026-TSMC-AZ-EXPANSION",
+      "storyline_title": "台积电全球先进代工与亚利桑那晶圆厂扩张推进",
+      "captured_date": "2026-12-17",
+      "captured_at_utc8": "2026-12-17 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-17 00:08",
+        "local_str": "2026-12-16 11:08 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-17 00:08 北京时间（当地时间 2026-12-16 11:08 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-17 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "台积电提交SEC 6-K法定文件，亚利桑那Fab 21股东大会通过重要治理案",
+      "chief_insight": "台积电通过SEC 6-K硬核法定披露确认亚利桑那子公司TSMC Arizona股东大会决议，确保Fab 21在2027年4nm/3nm向Base Die及高端算力芯片供货的合规法理基础牢固。",
+      "verified_facts": [
+        "台积电向美国证券交易委员会（SEC）提交最新Form 6-K法定报告，正式归档TSMC Arizona Corporation股东大会通过的治理与法案决议文件（原文锚点：\"tsmcazagm20261216.htm\"；原文时间：2026-12-16 11:08 EST）。",
+        "文件确认亚利桑那基地的建设推进与公司法定治理结构平稳运行，继续为美系客户高端先进制程（包括N4/N3）及先进封装枢轴提供合规产能支撑。"
+      ],
+      "planned_guidance": [
+        "台积电维持此前规划，亚利桑那第一期晶圆厂稳步量产，二期3nm厂房依序推进设备进场评估，全球在建晶圆厂总数仍维持19座高位。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前台积电亚利桑那基地累计投资规划基准为2,650亿美元（QM-TSMC-AZ-INV），市场关注美国补贴协议与治理审核进展。",
+        "what_changed": "美东时间12月16日SEC EDGAR官方披露正式文件落地，形成T0法定硬核证据链闭环，无治理或法律障碍阻滞。",
+        "guardrail_redline": "【铁律红线】SEC 6-K公告核验严禁推测未披露的良率或月产片数（WSPM），不得把公司治理决议外推为当期已实现量产产值。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-17",
+          "event": "台积电提交SEC 6-K法定文件，亚利桑那Fab 21股东大会通过重要治理案"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": true,
+        "doc_type": "SEC_EDGAR_6K",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "26-12-17_[底座-HBM]_台积电_SEC_EDGAR_6K_台积电提交SEC_6-K法定文件，亚利桑那Fab_21股.htm",
+        "download_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/tsmcazagm20261216.htm",
+        "filter_reason": "✅ 通过完备性校验：法定交易所/监管机构完整披露原件 (SEC_EDGAR_6K, 45KB)。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "台积电",
+          "TSMC Arizona"
+        ],
+        "related_parties": [
+          "SEC"
+        ],
+        "disclosure_date": "2026-12-17",
+        "occurrence_time": "2026-12-17",
+        "source": "SEC EDGAR",
+        "source_attribute": "一手官方",
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/tsmcazagm20261216.htm",
+        "quote_spec": "TSMC Arizona AGM 决议案法定归档",
+        "future_milestones": "2027年1月中旬台积电Q4法说会更新海外资本开支与晶圆交付进度",
+        "confidence_level": "高",
+        "confidence_basis": "SEC监管申报文件一手事实"
+      }
+    },
     {
       "item_id": "INTEL-20261216-PM-001",
       "storyline_cluster_id": "STORY-2026-HR-GIGADEVICE-GOV",
