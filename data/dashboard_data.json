@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-16",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-16 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-16 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,11 +17,11 @@
       "saved_context_ratio": "42.9%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-16 08:00 (UTC+8)",
+      "run_time_utc8": "2026-12-16 20:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
       "direct_items_fetched": 40,
-      "tracks_succeeded": "1/5",
+      "tracks_succeeded": "2/5",
       "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-4-neon",
       "retro_woken_baselines": 4,
@@ -34,7 +34,7 @@
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-16 08:00 (UTC+8)",
+      "generated_for": "2026-12-16 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
@@ -43,6 +43,13 @@
           "dimension_label": "存储原厂供给与商业基本面",
           "headline": "长鑫科技公告拟斥资25亿-50亿元回购股份",
           "point": "高资本开支属性的头部 DRAM 原厂启动 25亿-50亿元规模股份回购预案，折射本轮存储上行周期下国产 DRAM 龙头现金流与资本运作空间显著改善，但资金来源及对 2027 年扩产 CapEx 的实际排挤效应仍待正式公告原件核验。"
+        },
+        {
+          "item_id": "INTEL-20261216-PM-001",
+          "grade": "B",
+          "dimension_label": "关键人事与组织治理",
+          "headline": "兆易创新实控人朱一明3日增持172万股，持股比例升至7.02%",
+          "point": "在长鑫科技同日公告25亿-50亿元回购之际，兆易创新实控人朱一明连续三日增持172万股将持股比例提至7.02%，向市场释放国产存储生态核心控制人对估值底部与长期治理稳定性的强信心信号，但资本动作本身不直接等同于NOR Flash或利基DRAM基本面价格拐点。"
         }
       ]
     },
@@ -56,6 +63,90 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261216-PM-001",
+      "storyline_cluster_id": "STORY-2026-HR-GIGADEVICE-GOV",
+      "storyline_title": "兆易创新实控人增持与国产存储生态资本治理联动",
+      "captured_date": "2026-12-16",
+      "captured_at_utc8": "2026-12-16 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-16 17:42",
+        "local_str": "2026-12-16 17:42 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-16 17:42 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-16 20:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "兆易创新实控人朱一明3日增持172万股，持股比例升至7.02%",
+      "chief_insight": "在长鑫科技同日公告25亿-50亿元回购之际，兆易创新实控人朱一明连续三日增持172万股将持股比例提至7.02%，向市场释放国产存储生态核心控制人对估值底部与长期治理稳定性的强信心信号，但资本动作本身不直接等同于NOR Flash或利基DRAM基本面价格拐点。",
+      "verified_facts": [
+        "2026年12月16日，兆易创新（603986.SH）最新披露，公司实际控制人朱一明于近3个交易日累计增持公司股份172万股，增持后持股比例升至7.02%（来源：21世纪经济报道、每日经济新闻，2026-12-16 17:42–18:00 UTC+8）。",
+        "据每日经济新闻同日披露背景，此次增持发生于兆易创新股价较年内高点回撤逾七成之后。"
+      ],
+      "planned_guidance": [
+        "【战略影响推演，与事实物理隔离】实控人朱一明同时为国产存储生态关键核心人物，本次增持与同日长鑫科技（25亿-50亿元回购方案）形成国产存储阵营的资本护盘与治理维稳共振；但目前尚未核验上交所正式公告全文，尚无法确认此次增持是否附带后续持续增持计划、具体成交均价、资金来源及是否存在一致行动人联动。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前国产存储生态资本面焦点集中于长鑫科技自身回购（2026-12-16披露拟斥资25亿-50亿元回购）及LPDDR6/G5平台量产进展，兆易创新尚未披露实控人近期集中增持动向。",
+        "what_changed": "2026-12-16 晚盘批捕获兆易创新实控人朱一明3日增持172万股、持股比例升至7.02%的实质公司治理与股权变动信号。",
+        "guardrail_redline": "【铁律红线】严禁将实控人二级市场个人增持直接推演为长鑫科技对兆易创新DRAM代工配额增加、NOR Flash合约价反转或公司短期业绩超预期；在获取上交所603986.SH原件公告前，严禁估算增持金额或假设后续增持上限。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261216-01",
+        "core_question": "核验兆易创新（603986.SH）上交所正式权益变动/增持公告原件，确认本次172万股增持的交易方式、资金总额与是否存在后续分阶段增持计划。",
+        "checklist": [
+          "调取上交所 603986.SH 2026-12-16 正式公告 PDF，核实增持具体起止日期、交易均价区间与总耗资规模",
+          "核查是否披露未来6-12个月后续增持计划及质押比例变化",
+          "核查公告是否提及任何与长鑫科技日常关联交易额度或DRAM代工采购指引的联动更新"
+        ],
+        "next_review_window": "2026-12-17 08:00 (UTC+8) 早盘批定点核验上交所正式公告原件"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-16",
+          "event": "兆易创新实控人朱一明3日增持172万股，持股比例升至7.02%"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbmFseVhrZ00xaE9JVjZiSEVIb0JlNjlZX2d6SFVfWktoTmVmdzIyMXdMcERjaGJSdS1oaGtwdFhFcG1OTlRlUTVQbGFQd3Z1a2ZTWURkUFNkRnZla01CSGFHUFRTdGlUbG5ocnVtRlFwVUFKNWFVNlIyNUNEVzhfN3pKaXRzM2thWlIzeQ?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NOR Flash / 公司治理",
+        "info_form": "事件进展",
+        "info_type": "人事治理",
+        "core_entities": [
+          "兆易创新",
+          "朱一明"
+        ],
+        "related_parties": [
+          "长鑫科技"
+        ],
+        "disclosure_date": "2026-12-16",
+        "occurrence_time": "2026-12-16",
+        "source": "21世纪经济报道",
+        "source_attribute": "具名报道（援引兆易创新上市公司披露，并交叉核对每日经济新闻同日快讯）",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbmFseVhrZ00xaE9JVjZiSEVIb0JlNjlZX2d6SFVfWktoTmVmdzIyMXdMcERjaGJSdS1oaGtwdFhFcG1OTlRlUTVQbGFQd3Z1a2ZTWURkUFNkRnZla01CSGFHUFRTdGlUbG5ocnVtRlFwVUFKNWFVNlIyNUNEVzhfN3pKaXRzM2thWlIzeQ?oc=5",
+        "quote_spec": "3日累计增持172万股，持股比例升至7.02%",
+        "future_milestones": "2026-12-17 核验上交所正式公告原件及后续增持进展",
+        "confidence_level": "中",
+        "confidence_basis": "两家主流财经媒体独立快讯交叉印证上市公司披露结果，待补录上交所原始公告确认完整条款"
+      }
+    },
     {
       "item_id": "INTEL-20261216-AM-001",
       "storyline_cluster_id": "STORY-2026-CXMT-ECOSYSTEM",

@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-16 08:00",
+    "updated_at_utc8": "2026-12-16 20:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -183,6 +183,14 @@
         "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF0OjXi0IOsF3lfOETVVoBaEHPJvn0HxTUi1DiCxUJVMOnCPc3eTjgJBsY1OrMzZMUrA-TifbzfFBfwFXOTpVoxtNlKak6Ij4eJlU2mA3NNDeoCmInW_H4_HHkXjEeLebVHMntBX8g8KtOnnxpQPs56Y08VSkEg_IRYxos0g5nnsRA-xseoRBc-wpsldR3Fa7GtM5MMSGto2tsyv4wcmhdkzaAV6RayS9uJIwfHOHSoW76ypQEELRk=",
         "linked_item_id": "",
         "summary": "路透社（2026-12-15）援引知情人士称，NVIDIA 已通知中国客户正式取消 256 卡 RTX PRO 5500 互联机柜系统（因聚合算力将突破美国出口管制上限），并暂停交付 L20、RTX PRO 5000、RTX PRO 6000D 与 RTX PRO 5500 四款合规 GPU 及取消 12 月小批量出货，未给出恢复时间表；DIGITIMES 此前亦提示该订单停滞令约 8,400 万颗 GDDR7 芯片需求承压，且未见三星/SK海力士因该需求上调 2027H1 GDDR7 投片。但因截至 2026-12-16 NVIDIA 尚未就合规卡停供及机柜取消发布 SEC 8-K（12-09 10-Q 仅覆盖 H200 停供与减值），比亚迪亦无交易所专项公告，依 T0 门禁暂裁定为 DISPUTED（is_t0_official_ruling=false），待官方公告落槌。"
+      },
+      {
+        "date": "2026-12-16",
+        "direction": "CONTRADICT",
+        "source": "Reuters / Tom's Hardware / DigiTimes",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEbW9sHi3JSF82sXxQzGM8eawmhSAsSGZz9Bc5RuQYoiT9dqMCzVLFlDKX-JUlnfHxq7vvmwTZncxfWjh7mkGSPazJkseAEpSlNzeitxwIPk3QFB02r3lUpoOHVwOqKRtsCPNYndnDyBnNmiZwN_0toT3oqmhR6LGXi0K_B5ldiplyphAl-UNSxGHb1lib0qsxL5nlrK-C6_ucouA0XoMUbT8RAY8rLjn2HB2GTZVTdksKGEAp2tORqOMo_Qh9sGBcz5ddPlwPJgQEe4UXDenyuX5ZNtJNZ-X_2zSqIAVpiq55QWWQwhsEy3cXRjPbTlioRNzx8lkS4XlPSMOLsGOAEII20XmyDuxHcdC1ZLEL7BIUvziYY",
+        "linked_item_id": "",
+        "summary": "出现强相悖媒体与供应链证据，但尚未触发T0法定原件终局证伪：1）路透社于2026-12-15披露（Tom's Hardware、Nasdaq/RTTNews同步转载），NVIDIA已通知中国客户因整柜聚合算力超出美国出口管制上限，正式取消256卡RTX PRO 5500服务器机柜项目，同时暂停L20、RTX PRO 5000、RTX PRO 6000D及另一款合规芯片对华供应并取消12月RTX PRO 5500小批量出货；2）供应链侧面交叉（DigiTimes 12-10）显示GDDR7紧缺与3GB颗粒涨至60-70美元系HBM挤占及海外推理产品（如Rubin CPX）驱动，未见对华5500机柜复产带来的2027H1 GDDR7新增投片；3）截至2026-12-16，NVIDIA尚未就此提交SEC Form 8-K，比亚迪（002594.SZ/01211.HK）亦无深港交易所正式公告，依门禁铁律暂标为DISPUTED而非T0 FALSIFIED。"
       }
     ]
   },
