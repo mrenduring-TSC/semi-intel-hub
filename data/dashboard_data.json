@@ -18,51 +18,31 @@
     },
     "last_patrol_status": {
       "run_time_utc8": "2026-12-16 08:00 (UTC+8)",
-      "mode": "ERROR_FALLBACK",
+      "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
       "direct_items_fetched": 40,
-      "tracks_succeeded": "3/5",
+      "tracks_succeeded": "1/5",
       "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-4-neon",
       "retro_woken_baselines": 4,
       "active_rumors_tracked": 2,
-      "rumors_updated_count": 0,
-      "added_clusters_count": 0,
-      "note": "调用异常安全回退: Expecting ',' delimiter: line 118 column 10 (char 5815)",
+      "rumors_updated_count": 1,
+      "added_clusters_count": 1,
+      "note": "多轨巡检完成：新增事实卡 1 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 1
+      "sec_edgar_filings_hit": 1,
+      "quant_updated_count": 0
     },
     "executive_brief": {
       "generated_for": "2026-12-16 08:00 (UTC+8)",
-      "is_today_new": false,
+      "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261214-PM-002",
-          "grade": "A",
+          "item_id": "INTEL-20261216-AM-001",
+          "grade": "B",
           "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "SK海力士确认36GB 12Hi HBM4进入Rubin供货，三星HBM份额追至35%",
-          "point": "SK 海力士通过 Vera Rubin 首供 12Hi HBM4 锁定算力王座，但三星通过 1c DRAM 产能释放与良率追赶已将份额差距收窄至 9 个百分点，HBM 赛道由海力士绝对寡头转向双强均势博弈。"
-        },
-        {
-          "item_id": "INTEL-20261214-PM-003",
-          "grade": "A",
-          "dimension_label": "标准演进与贸易价格合规",
-          "headline": "美MATCH法案拟将混合键合与热压键合设备入规，直指HBM及3D堆叠产线",
-          "point": "MATCH 法案首次将后道键合工具（Hybrid Bonding 与高精度 TCB）纳入穿透审查清单，标志着半导体出口管制正式从前道光刻/刻蚀延伸至后道 3D 堆叠核心工艺，将显著倒逼国产混合键合设备的客户验证与导入速度。"
-        },
-        {
-          "item_id": "INTEL-20261214-PM-004",
-          "grade": "A",
-          "dimension_label": "标准演进与贸易价格合规",
-          "headline": "中方解除对ASML镀膜德国供应商Sindlhauser制裁，光刻机供应链关键堵点化解",
-          "point": "在欧洲多国抵制美国 MATCH 法案外溢管制的背景下，中方精准解禁 ASML 光学反射镜关键涂层商 Sindlhauser，表明中欧在非美成熟与浸没式光刻机维保及零部件链路上达成策略性合规对冲，缓解国内存量晶圆厂维保断链风险。"
-        },
-        {
-          "item_id": "INTEL-20261215-PM-001",
-          "grade": "A",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "SK海力士被曝研议日本宫城建封装厂，官方回应尚无确定事项",
-          "point": "继评估马来西亚后道封测以分散无锡与重庆集中度后，SK海力士再传与韩日政府接触研议日本宫城县后道封装厂，显示其正加速紧贴日本核心设备材料集群布局海外封装备份，但在官方明确“尚无确定事项”前严禁计入已承诺供给。"
+          "headline": "长鑫科技公告拟斥资25亿-50亿元回购股份",
+          "point": "高资本开支属性的头部 DRAM 原厂启动 25亿-50亿元规模股份回购预案，折射本轮存储上行周期下国产 DRAM 龙头现金流与资本运作空间显著改善，但资金来源及对 2027 年扩产 CapEx 的实际排挤效应仍待正式公告原件核验。"
         }
       ]
     },
@@ -76,6 +56,90 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261216-AM-001",
+      "storyline_cluster_id": "STORY-2026-CXMT-ECOSYSTEM",
+      "storyline_title": "长鑫存储盈利爆发、HBM3E 攻坚与端侧 AI 生态绑定",
+      "captured_date": "2026-12-16",
+      "captured_at_utc8": "2026-12-16 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-15 21:55",
+        "local_str": "2026-12-15 21:55 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-15 21:55 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-16 08:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "长鑫科技公告拟斥资25亿-50亿元回购股份",
+      "chief_insight": "高资本开支属性的头部 DRAM 原厂启动 25亿-50亿元规模股份回购预案，折射本轮存储上行周期下国产 DRAM 龙头现金流与资本运作空间显著改善，但资金来源及对 2027 年扩产 CapEx 的实际排挤效应仍待正式公告原件核验。",
+      "verified_facts": [
+        "2026-12-15 晚间，观点网（21:55 UTC+8）与同花顺财经（22:32 UTC+8）同步快讯披露，长鑫科技发布重要公告，拟斥资人民币 25 亿元至 50 亿元回购公司股份。",
+        "截至本批次 2026-12-16 08:00 (UTC+8) 截稿，仅捕获财经媒体标题快讯，尚未直连获取交易所完整公告原件中的回购价格上限、股份用途、实施期限及资金来源明细。"
+      ],
+      "planned_guidance": [
+        "25亿-50亿元回购金额目前处于公司“拟回购”公告规划阶段，实际执行金额、节奏与完成度需以董事会/股东会审议结果及后续回购进展公告为准。",
+        "在核实回购资金系自有现金或专项回购贷款及股份用途（注销减少注册资本 vs 员工持股/股权激励）前，尚不能直接推演其对长鑫存储通用 DRAM 与 HBM 扩产资本开支的边际影响。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "既有基线（2026-12-13）记录长鑫科技首展 LPDDR6 并官宣 G5 平台量产，产能层面追踪其通用 DRAM 月产能爬坡至 30 万片/月。",
+        "what_changed": "2026-12-15 晚间新增资本市场与公司治理维度实质动态，长鑫科技公告拟启动 25亿-50亿元规模股份回购。",
+        "guardrail_redline": "【铁律红线】严禁在未获取交易所正式公告原件前自行补全回购价格上限、回购用途（注销或激励）或资金来源；“拟回购”不等同于已完成回购，亦不得据此倒推公司净现金规模或削减 2027 年 DRAM/HBM 资本开支计划。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261216-01",
+        "core_question": "长鑫科技 25亿-50亿元股份回购正式交易所公告全文条款（用途、资金来源、价格上限、实施期限）及其与 2027 年 DRAM/HBM 扩产 CapEx 的资金协同关系为何？",
+        "checklist": [
+          "补采上交所/深交所长鑫科技 2026-12-15 回购方案正式公告 PDF 原件",
+          "核实回购股份用途（注销 vs 员工持股/股权激励）、资金来源（自有资金 vs 回购专项贷）及价格上限",
+          "交叉比对最新季报现金储备与 2027 年资本开支指引，评估回购对产线扩建的资金占用程度"
+        ],
+        "next_review_window": "2026-12-16 20:00 (UTC+8) 晚盘批次定点补采交易所原件"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-16",
+          "event": "长鑫科技公告拟斥资25亿-50亿元回购股份"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5QYlNVSkpFNklzNVZwRmFzNlNBVFhpN1N6bDdWam03ZnhLeEE3NDc3TWtINWpGNlV5TW41M0tpMzZRZ181S0tXNHBDNEFPaDl3UXgxRnA0dTlVeXlBMXhFYzNn?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "事件进展",
+        "info_type": "财报经营",
+        "core_entities": [
+          "长鑫科技"
+        ],
+        "related_parties": [
+          "长鑫存储"
+        ],
+        "disclosure_date": "2026-12-15",
+        "occurrence_time": "2026-12-15",
+        "source": "观点网 / 同花顺财经",
+        "source_attribute": "具名报道（转引长鑫科技公告，交易所原件待补采）",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5QYlNVSkpFNklzNVZwRmFzNlNBVFhpN1N6bDdWam03ZnhLeEE3NDc3TWtINWpGNlV5TW41M0tpMzZRZ181S0tXNHBDNEFPaDl3UXgxRnA0dTlVeXlBMXhFYzNn?oc=5",
+        "quote_spec": "拟回购股份金额 25亿-50亿元人民币",
+        "future_milestones": "2026-12-16 晚盘核验交易所正式回购方案原件及后续审议/实施进展",
+        "confidence_level": "中",
+        "confidence_basis": "两家境内财经媒体同步快讯指向长鑫科技重要公告，但尚未直连交易所原件核实完整条款，暂评 B 级并挂单深度核查"
+      }
+    },
     {
       "item_id": "INTEL-20261215-PM-003",
       "storyline_cluster_id": "STORY-2026-GDDR7-CHINA-AI",

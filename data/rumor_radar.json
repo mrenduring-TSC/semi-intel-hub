@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-14 20:00",
+    "updated_at_utc8": "2026-12-16 08:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -175,6 +175,14 @@
         "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGWGfX5QfVF0Ays9mR7cbcf838daHSszDl5I2q9VAAbYw7uGxMndbbfxMEQNEuLR5spmCBtBPjAwxDd-QWtPKw6zuIKrTYIEx4acDZaAY_bTXwl3sZEWPn3WbQ7IiEM1aABNzXg0U2nLeZdvcmkD_JApLBTVx78It0K4qj399mXx67w76hywSdCo-KYGDwEGNR3VEI0k2BWtcptkVFMPyciI_r-3WMWbZdr__63frjiFGOsoySfcYd8J",
         "linked_item_id": "",
         "summary": "权威信源爆出 NVIDIA 已向中国客户释放‘目前不太可能交付 RTX PRO 5500’的明确信号，且 11 月美方更新东南亚转口限制后出货受阻，比亚迪等代工厂暂无 256 卡机柜量产备料迹象，原预估上千万元的机柜项目面临实质搁置，8400 万颗 GDDR7 增量排产逻辑受挫。"
+      },
+      {
+        "date": "2026-12-16",
+        "direction": "CONTRADICT",
+        "source": "Reuters / Tom's Hardware / DIGITIMES",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF0OjXi0IOsF3lfOETVVoBaEHPJvn0HxTUi1DiCxUJVMOnCPc3eTjgJBsY1OrMzZMUrA-TifbzfFBfwFXOTpVoxtNlKak6Ij4eJlU2mA3NNDeoCmInW_H4_HHkXjEeLebVHMntBX8g8KtOnnxpQPs56Y08VSkEg_IRYxos0g5nnsRA-xseoRBc-wpsldR3Fa7GtM5MMSGto2tsyv4wcmhdkzaAV6RayS9uJIwfHOHSoW76ypQEELRk=",
+        "linked_item_id": "",
+        "summary": "路透社（2026-12-15）援引知情人士称，NVIDIA 已通知中国客户正式取消 256 卡 RTX PRO 5500 互联机柜系统（因聚合算力将突破美国出口管制上限），并暂停交付 L20、RTX PRO 5000、RTX PRO 6000D 与 RTX PRO 5500 四款合规 GPU 及取消 12 月小批量出货，未给出恢复时间表；DIGITIMES 此前亦提示该订单停滞令约 8,400 万颗 GDDR7 芯片需求承压，且未见三星/SK海力士因该需求上调 2027H1 GDDR7 投片。但因截至 2026-12-16 NVIDIA 尚未就合规卡停供及机柜取消发布 SEC 8-K（12-09 10-Q 仅覆盖 H200 停供与减值），比亚迪亦无交易所专项公告，依 T0 门禁暂裁定为 DISPUTED（is_t0_official_ruling=false），待官方公告落槌。"
       }
     ]
   },
