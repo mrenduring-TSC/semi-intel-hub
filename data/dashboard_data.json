@@ -20,18 +20,18 @@
       "run_time_utc8": "2026-12-17 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 40,
+      "direct_items_fetched": 41,
       "tracks_succeeded": "2/5",
       "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-3.8-flash",
-      "retro_woken_baselines": 2,
+      "retro_woken_baselines": 4,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 1,
-      "added_clusters_count": 4,
-      "note": "多轨巡检完成：新增事实卡 4 条，更新传闻求证轨迹 1 条",
+      "added_clusters_count": 2,
+      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 1,
-      "quant_updated_count": 0
+      "sec_edgar_filings_hit": 2,
+      "quant_updated_count": 1
     },
     "executive_brief": {
       "generated_for": "2026-12-17 08:00 (UTC+8)",
@@ -52,18 +52,18 @@
           "point": "实控人朱一明连续两日通过二级市场增持近130万股，与长鑫回购及入股中兴形成“合肥系/兆易系”存储资本闭环互锁，向二级市场释放强烈的估值防御与业绩底线信号。"
         },
         {
+          "item_id": "INTEL-20261217-AM-002-2",
+          "grade": "S",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "苹果与美光达成85亿美元长约，弗吉尼亚厂本土量产1α LPDDR5X",
+          "point": "苹果通过85亿美元直接财务承诺锁定美光美国本土先进制程端侧存力，标志着美系科技巨头加速将关键高带宽移动内存向美国本土制造迁移。"
+        },
+        {
           "item_id": "INTEL-20261217-AM-003",
           "grade": "S",
           "dimension_label": "存储原厂供给与商业基本面",
           "headline": "长鑫科技出资26.44亿港元认购中兴通讯新发H股建立深度算存协同",
           "point": "长鑫科技以26.44亿港元持股中兴约3%建立资本与产业纽带，标志着国产通用DRAM与端侧/服务器存储原厂从单纯器件供应升级为“整机网络算力-存力协同定制”的深度生态捆绑。"
-        },
-        {
-          "item_id": "INTEL-20261217-AM-004",
-          "grade": "S",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "苹果与美光达成85亿美元美国本土制造存储芯片长约协议",
-          "point": "苹果以85亿美元大单锁定美光本土产能，实质性对冲CHIPS法案供应链回流与潜在关税风险，大幅抬高美光CY2027端侧LPDDR/NAND在手SCA底价覆盖率。"
         }
       ]
     },
@@ -77,6 +77,160 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261217-AM-002-2",
+      "storyline_cluster_id": "STORY-2026-MICRON-APPLE-LTA",
+      "storyline_title": "美光长约锁单与美系端侧存力本土供应链重塑",
+      "captured_date": "2026-12-17",
+      "captured_at_utc8": "2026-12-17 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-17 03:17",
+        "local_str": "2026-12-16 14:17 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-17 03:17 北京时间（当地时间 2026-12-16 14:17 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-17 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "苹果与美光达成85亿美元长约，弗吉尼亚厂本土量产1α LPDDR5X",
+      "chief_insight": "苹果通过85亿美元直接财务承诺锁定美光美国本土先进制程端侧存力，标志着美系科技巨头加速将关键高带宽移动内存向美国本土制造迁移。",
+      "verified_facts": [
+        "苹果与美光科技于美东时间2026年12月16日正式签署约85亿美元直接财务承诺协议，锁定美国本土制造存储芯片长期供给。（原文锚点：\"Apple announces $8.5 billion deal with Micron for memory... expand partnership with American-made memory\"；原文时间：2026-12-16 14:17 EST）",
+        "供应芯片将由美光位于弗吉尼亚州马纳萨斯（Manassas）晶圆厂基于1α制程节点制造，主要为苹果自研5G基带芯片配套量产移动端LPDDR5X内存。",
+        "美光宣布向马纳萨斯基地追加超过10亿美元资本开支用于洁净室与产能扩张，使其在弗吉尼亚州累计投资总额超过35亿美元。"
+      ],
+      "planned_guidance": [
+        "首批本土制造LPDDR5X预计于2028年正式投产，长约供货周期将持续至2030年以后。",
+        "美光管理层指引该合作将进一步支撑其CY2027至CY2028年移动存储产品线的高确定性营收与现金流表现。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前基线仅确认马纳萨斯厂进行1α DDR4首批投片核验，并未披露先进制程LPDDR5X大规模量产计划及美系单一客户百亿级LTA绑定。",
+        "what_changed": "2026-12-17 08:00批次确认苹果正式注资锁定85亿美元LPDDR5X长约，马纳萨斯厂确认切入先进制程移动内存并追加10亿美元投资。",
+        "guardrail_redline": "【铁律红线】严禁将2028年预定投产的85亿美元长期意向协议计入美光FY2027已实现出货；严禁将弗吉尼亚厂1α LPDDR5X产能与美光新加坡HBM先进封装厂混淆。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-17",
+          "event": "苹果与美光达成85亿美元长约，弗吉尼亚厂本土量产1α LPDDR5X"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "事件进展",
+        "info_type": "客户订单",
+        "core_entities": [
+          "美光",
+          "苹果"
+        ],
+        "related_parties": [
+          "台积电",
+          "高通"
+        ],
+        "disclosure_date": "2026-12-17",
+        "occurrence_time": "2026-12-16",
+        "source": "Apple Newsroom",
+        "source_attribute": "一手官方",
+        "url": "https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/",
+        "quote_spec": "85亿美元长约协议，1α制程LPDDR5X，追加投资超10亿美元",
+        "future_milestones": "2026-12-17美东盘后美光FY2027 Q1财报电话会定点复核指引细节",
+        "confidence_level": "高",
+        "confidence_basis": "苹果与美光官方一手联合公告"
+      }
+    },
+    {
+      "item_id": "INTEL-20261217-AM-001-1",
+      "storyline_cluster_id": "STORY-2026-TECH-UFS5",
+      "storyline_title": "端侧 AI 闪存标准演进与超高速存储接口放量",
+      "captured_date": "2026-12-17",
+      "captured_at_utc8": "2026-12-17 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-16 23:58",
+        "local_str": "2026-12-16 15:58 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-16 23:58 北京时间（当地时间 2026-12-16 15:58 UTC）"
+      },
+      "batch": "08:00",
+      "dimension": "TECH",
+      "dimension_label": "前沿存储器件与系统架构",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-17 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "三星电子公开UFS 5.0技术架构，双通道速率突破10GB/s",
+      "chief_insight": "三星在端侧AI对高速本地参数加载需求激增背景下抢先披露UFS 5.0，通过接口带宽翻倍有效缓解端侧大模型加载时的存算墙瓶颈。",
+      "verified_facts": [
+        "三星电子于2026年12月16日正式解密其UFS 5.0技术路线图及物理层技术细节。（原文锚点：\"Samsung uncloaks its UFS 5.0 tech\"；原文时间：2026-12-16 15:58 UTC）",
+        "UFS 5.0标准基于新一代MIPI M-PHY v6.0规范，单通道带宽较UFS 4.0翻倍，在双通道（2-lane）配置下连续读取速度突破10 GB/s大关。",
+        "产品针对端侧大语言模型（On-device LLM）的低延迟冷启动与长上下文多轮对话缓存读取进行了针对性协议栈优化。"
+      ],
+      "planned_guidance": [
+        "三星计划于2027年上半年完成相关主控芯片流片并向头部智能手机客户提供评估样品，规模量产节点锁定在2027年末或2028年初。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前移动闪存基线停留在UFS 4.0及部分原厂改进版4.0+，JEDEC JC-64工作组仅就UFS 5.0愿景进行闭门探索。",
+        "what_changed": "2026-12-17 08:00批次确认三星电子成为首个公布具体实现架构与10 GB/s性能指标的存储原厂。",
+        "guardrail_redline": "【铁律红线】严格区分三星原厂技术路线图公开与JEDEC正式发布JESD220x标准；标准定稿与工程样片不等于商用智能手机已搭载量产。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-17",
+          "event": "三星电子公开UFS 5.0技术架构，双通道速率突破10GB/s"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.blocksandfiles.com/flash/2026/12/16/samsung-uncloaks-its-ufs-50-tech/5317023",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "NAND",
+        "info_form": "技术产品",
+        "info_type": "技术产品",
+        "core_entities": [
+          "三星电子"
+        ],
+        "related_parties": [
+          "JEDEC",
+          "MIPI联盟"
+        ],
+        "disclosure_date": "2026-12-16",
+        "occurrence_time": "2026-12-16",
+        "source": "Blocks and Files",
+        "source_attribute": "具名报道",
+        "url": "https://www.blocksandfiles.com/flash/2026/12/16/samsung-uncloaks-its-ufs-50-tech/5317023",
+        "quote_spec": "UFS 5.0，双通道连续读带宽超10 GB/s，MIPI M-PHY v6.0",
+        "future_milestones": "2027H1主控工程样片与JEDEC定稿",
+        "confidence_level": "中",
+        "confidence_basis": "原厂公开技术披露"
+      }
+    },
     {
       "item_id": "INTEL-20261217-AM-004",
       "storyline_cluster_id": "STORY-2026-MICRON-APPLE-LTA",

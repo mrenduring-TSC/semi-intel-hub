@@ -199,6 +199,14 @@
         "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
         "linked_item_id": "",
         "summary": "触及反向证伪红线：路透社最新独家核实，因整柜混插总算力触及美国出口管制性能红线，NVIDIA已正式通知中国大厂客户全面取消256卡RTX PRO 5500机柜级系统项目，并暂停向中国交付4款对华合规GPU。比亚迪代工机柜重启及逾1000万颗意向订单预期彻底落空，GDDR7大额排产增量假设被证伪。"
+      },
+      {
+        "date": "2026-12-17",
+        "direction": "CONTRADICT",
+        "source": "Reuters",
+        "url": "https://www.reuters.com",
+        "linked_item_id": "",
+        "summary": "路透社于2026年12月15日报道，知情人士透露NVIDIA已通知中国客户取消原计划互联256颗RTX PRO 5500的机柜服务器，并暂停出货4款合规芯片，对华小批量交付取消。由于尚未命中NVIDIA SEC法定8-K或商务部BIS官方正式裁定原件，按宪法门禁标记为DISPUTED（疑似相悖/反向证伪信号强烈），is_t0_official_ruling保持false。"
       }
     ]
   },

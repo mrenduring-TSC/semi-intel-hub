@@ -374,10 +374,10 @@
     "entities": [
       "美光"
     ],
-    "latest_value": "320 亿美元",
-    "delta_badge": "26份长约延展至 2031+",
-    "source": "美光财报 / UBS 大会 T0",
-    "updated_at": "2026-12-02",
+    "latest_value": "405 亿美元",
+    "delta_badge": "+85亿美元 (苹果新签本土制造LTA)",
+    "source": "Apple / Micron 官方联合声明",
+    "updated_at": "2026-12-17",
     "guardrail_note": "320 亿美元为客户现金定金与金融承诺（非合约总营收），合约底价利润率高于历史周期高点。",
     "series": [
       {
@@ -395,6 +395,10 @@
       {
         "period": "最新披露",
         "value": 320
+      },
+      {
+        "period": "CY2026",
+        "value": 405.0
       }
     ]
   },
