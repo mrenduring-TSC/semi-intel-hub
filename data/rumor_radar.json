@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-17 08:00",
+    "updated_at_utc8": "2026-12-18 08:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -207,6 +207,14 @@
         "url": "https://www.reuters.com",
         "linked_item_id": "",
         "summary": "路透社于2026年12月15日报道，知情人士透露NVIDIA已通知中国客户取消原计划互联256颗RTX PRO 5500的机柜服务器，并暂停出货4款合规芯片，对华小批量交付取消。由于尚未命中NVIDIA SEC法定8-K或商务部BIS官方正式裁定原件，按宪法门禁标记为DISPUTED（疑似相悖/反向证伪信号强烈），is_t0_official_ruling保持false。"
+      },
+      {
+        "date": "2026-12-18",
+        "direction": "CONTRADICT",
+        "source": "Reuters",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
+        "linked_item_id": "",
+        "summary": "权威多源媒体证实NVIDIA已通知中国客户取消原计划256卡RTX PRO 5500互联机柜系统项目，并暂停四款合规GPU供货，直接击穿传闻预期。但因NVIDIA尚未发布专门SEC 8-K公告，依宪法门禁将状态裁定为DISPUTED（侧面相悖证伪），暂未转为T0终裁。"
       }
     ]
   },

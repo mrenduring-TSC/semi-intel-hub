@@ -4,23 +4,23 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-17",
+    "current_date": "2026-12-18",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-17 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-18 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
       "today_am_tokens": 51400,
       "today_pm_tokens_est": 46200,
-      "active_baselines_count": 12,
-      "dormant_baselines_count": 9,
-      "saved_context_ratio": "42.9%"
+      "active_baselines_count": 14,
+      "dormant_baselines_count": 7,
+      "saved_context_ratio": "33.3%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-17 08:00 (UTC+8)",
+      "run_time_utc8": "2026-12-18 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 41,
+      "direct_items_fetched": 42,
       "tracks_succeeded": "2/5",
       "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-3.8-flash",
@@ -30,40 +30,26 @@
       "added_clusters_count": 2,
       "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 2,
+      "sec_edgar_filings_hit": 3,
       "quant_updated_count": 1
     },
     "executive_brief": {
-      "generated_for": "2026-12-17 08:00 (UTC+8)",
+      "generated_for": "2026-12-18 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261217-AM-001",
-          "grade": "S",
-          "dimension_label": "逻辑底座与先进封测",
-          "headline": "台积电提交SEC 6-K法定文件，亚利桑那Fab 21股东大会通过重要治理案",
-          "point": "台积电通过SEC 6-K硬核法定披露确认亚利桑那子公司TSMC Arizona股东大会决议，确保Fab 21在2027年4nm/3nm向Base Die及高端算力芯片供货的合规法理基础牢固。"
-        },
-        {
-          "item_id": "INTEL-20261217-AM-002",
-          "grade": "S",
-          "dimension_label": "关键人事与组织治理",
-          "headline": "兆易创新实控人朱一明2日再增持129.09万股强化治理与持股信心",
-          "point": "实控人朱一明连续两日通过二级市场增持近130万股，与长鑫回购及入股中兴形成“合肥系/兆易系”存储资本闭环互锁，向二级市场释放强烈的估值防御与业绩底线信号。"
-        },
-        {
-          "item_id": "INTEL-20261217-AM-002-2",
+          "item_id": "INTEL-20261218-AM-001",
           "grade": "S",
           "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "苹果与美光达成85亿美元长约，弗吉尼亚厂本土量产1α LPDDR5X",
-          "point": "苹果通过85亿美元直接财务承诺锁定美光美国本土先进制程端侧存力，标志着美系科技巨头加速将关键高带宽移动内存向美国本土制造迁移。"
+          "headline": "WSTS秋季预测全球半导体2026年增126.6%，存储首破万亿美元",
+          "point": "WSTS最新神户会议终版预测确立全球半导体进入超级周期，存储销售额在AI爆发拉动下史上首次突破万亿美元大关，成为绝对增长引擎。"
         },
         {
-          "item_id": "INTEL-20261217-AM-003",
+          "item_id": "INTEL-20261218-AM-002",
           "grade": "S",
           "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "长鑫科技出资26.44亿港元认购中兴通讯新发H股建立深度算存协同",
-          "point": "长鑫科技以26.44亿港元持股中兴约3%建立资本与产业纽带，标志着国产通用DRAM与端侧/服务器存储原厂从单纯器件供应升级为“整机网络算力-存力协同定制”的深度生态捆绑。"
+          "headline": "美光宣布投资250亿美元在纽约州奥奈达县新建半导体先进封装厂",
+          "point": "美光在纽约州前置布局250亿美元独立先进封装厂，旨在与克莱市百亿美元晶圆超级工厂形成本土制造与封装闭环，加速美系HBM与高端存储供应链本土化。"
         }
       ]
     },
@@ -77,6 +63,156 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261218-AM-002",
+      "storyline_cluster_id": "STORY-2026-MICRON-PACKAGING-EXPANSION",
+      "storyline_title": "美光全球先进封装扩张与纽约州基地布局",
+      "captured_date": "2026-12-18",
+      "captured_at_utc8": "2026-12-18 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-18 04:00",
+        "local_str": "2026-12-17 15:00 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-18 04:00 北京时间（当地时间 2026-12-17 15:00 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-18 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "美光宣布投资250亿美元在纽约州奥奈达县新建半导体先进封装厂",
+      "chief_insight": "美光在纽约州前置布局250亿美元独立先进封装厂，旨在与克莱市百亿美元晶圆超级工厂形成本土制造与封装闭环，加速美系HBM与高端存储供应链本土化。",
+      "verified_facts": [
+        "纽约州州长Kathy Hochul与帝国州发展局（Empire State Development）正式宣布，美光科技（Micron）将投资250亿美元在纽约州奥奈达县（Oneida County）设立半导体先进封装设施（原文锚点：\"Governor Hochul Announces Micron to Establish $25 Billion Semiconductor Advanced Packaging Facility in Oneida County\"；原文时间：2026-12-17 15:00 EST）。",
+        "该先进封装基地为美光在纽约州克莱市（Clay）规划的千亿美元级MegaFab晶圆制造园区之外的第二处关键基础设施，预计直接创造约3,000个高科技就业岗位。"
+      ],
+      "planned_guidance": [
+        "美光规划将奥奈达先进封装基地打造为美国本土最重要的存储芯片异构整合枢纽，承接未来美系前道晶圆产出的先进封测与模块集成需求。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前美光全球先进封装重点集中于中国台湾台中与新加坡（新加坡HBM封装厂于2026年11月19日首台设备进场，规划2027年初首批产出）。",
+        "what_changed": "美光首次官宣在美国本土斥资250亿美元建设大规模独立先进封装厂，将本土先进封测能力提升至战略级高度。",
+        "guardrail_redline": "【铁律红线】250亿美元为长期投资规划总额，不得计入当前已建成的封装实绩，亦不可与新加坡HBM封装厂或克莱市前道晶圆厂投资额混同相加。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-18",
+          "event": "美光宣布投资250亿美元在纽约州奥奈达县新建半导体先进封装厂"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWVNqaGJ1Z2RNY1V5ZFJvNTByTFpfRC01TFhnWXZrQlRLeGFnaXFEOEZGT1lhY1VTUVIzTnJPM0NGbWk0LWpJY3hNQl9BX1I2bGV5ZXA3MzI3aTdLZDNHTWdCMVV6a0p2VUN3dkNYS0VqN0k5VzFwREJnT1prOUpzMGtpbktkWDR4WWFaUnlMN2VRZ2VvNmZyM2o1ejNfdjRlSlYzSXdGekg3QmRYVmRnYV9R?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "美光"
+        ],
+        "related_parties": [
+          "Empire State Development",
+          "New York State"
+        ],
+        "disclosure_date": "2026-12-18",
+        "occurrence_time": "2026-12-18",
+        "source": "Empire State Development",
+        "source_attribute": "一手官方",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWVNqaGJ1Z2RNY1V5ZFJvNTByTFpfRC01TFhnWXZrQlRLeGFnaXFEOEZGT1lhY1VTUVIzTnJPM0NGbWk0LWpJY3hNQl9BX1I2bGV5ZXA3MzI3aTdLZDNHTWdCMVV6a0p2VUN3dkNYS0VqN0k5VzFwREJnT1prOUpzMGtpbktkWDR4WWFaUnlMN2VRZ2VvNmZyM2o1ejNfdjRlSlYzSXdGekg3QmRYVmRnYV9R?oc=5",
+        "quote_spec": "总投资额250亿美元，预计新增3,000个就业岗位",
+        "future_milestones": "奥奈达先进封装厂土地审批与土建破土时间表",
+        "confidence_level": "高",
+        "confidence_basis": "纽约州政府官方一手公告"
+      }
+    },
+    {
+      "item_id": "INTEL-20261218-AM-001",
+      "storyline_cluster_id": "STORY-2026-WSTS-ANNUAL-FORECAST",
+      "storyline_title": "WSTS 全球半导体与存储市场预测序列更新",
+      "captured_date": "2026-12-18",
+      "captured_at_utc8": "2026-12-18 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-18 01:20",
+        "local_str": "2026-12-17 17:20 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-18 01:20 北京时间（当地时间 2026-12-17 17:20 UTC）"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-18 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "WSTS秋季预测全球半导体2026年增126.6%，存储首破万亿美元",
+      "chief_insight": "WSTS最新神户会议终版预测确立全球半导体进入超级周期，存储销售额在AI爆发拉动下史上首次突破万亿美元大关，成为绝对增长引擎。",
+      "verified_facts": [
+        "WSTS正式发布神户会议终版秋季预测报告，2026年全球半导体市场规模预计同比增长126.6%达到1.803万亿美元，较春季预测大幅上修约2,920亿美元（原文锚点：\"Global Semiconductor Market More Than Doubles to $1.8T in 2026, Projected to Reach $2.6T in 2027\"；原文时间：2026-12-17 17:20:15 GMT）。",
+        "存储芯片（Memory）细分市场在2026年同比暴增约345%至1.023万亿美元，历史上首次跨越1万亿美元关口；逻辑芯片增长55%至4,640亿美元。",
+        "WSTS预测2027年全球半导体总规模将进一步增长44.1%至2.599万亿美元，其中存储芯片预计达到1.535万亿美元。"
+      ],
+      "planned_guidance": [
+        "机构模型假设AI基础设施投资持续维持高强度，HBM与服务器高密度DRAM及企业级SSD供给紧张贯穿整个2027年。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前基线记录为WSTS秋季初版及春季预测，春季预测半导体规模显著保守。",
+        "what_changed": "WSTS神户会议最终定稿数据落地，确立2026年存储细分市场规模为1.023万亿美元（增速+345%），2027年预测推高至1.535万亿美元。",
+        "guardrail_redline": "【铁律红线】WSTS销售额增长严禁直接转换为DRAM或NAND的ASP涨幅或物理bit出货增幅，三者分母与统计口径完全不同。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-18",
+          "event": "WSTS秋季预测全球半导体2026年增126.6%，存储首破万亿美元"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.wsts.org/135/263/Global-WSTS-Meeting---Kobe---November-2026",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "财报经营",
+        "info_type": "价格行情",
+        "core_entities": [
+          "WSTS"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-18",
+        "occurrence_time": "2026-12-18",
+        "source": "WSTS",
+        "source_attribute": "一手官方",
+        "url": "https://www.wsts.org/135/263/Global-WSTS-Meeting---Kobe---November-2026",
+        "quote_spec": "2026年全球半导体1.803万亿美元(+126.6%)，存储1.023万亿美元(+345%)",
+        "future_milestones": "2027年春季预测发布窗口（2027年5-6月）",
+        "confidence_level": "高",
+        "confidence_basis": "全球半导体贸易统计组织一手终版发布"
+      }
+    },
     {
       "item_id": "INTEL-20261217-AM-002-2",
       "storyline_cluster_id": "STORY-2026-MICRON-APPLE-LTA",
