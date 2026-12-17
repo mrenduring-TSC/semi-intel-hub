@@ -2,7 +2,10 @@
 <html lang="zh-CN" data-theme="newsprint">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#161514" id="metaThemeColor" />
   <title>算存一体 · 全球半导体与存储高价值情报联动监控中枢</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2225,6 +2228,806 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* ==========================================================================
+       11. IPHONE & MOBILE ADAPTATION (<= 820PX): NATIVE MASTER-DETAIL & SAFE AREA
+       ========================================================================== */
+    .mobile-band-title,
+    .mobile-bottom-nav,
+    .mobile-filter-toggle-btn,
+    .mobile-active-filter-bar,
+    .mobile-detail-bar,
+    .mobile-detail-footer {
+      display: none;
+    }
+
+    @media (max-width: 820px) {
+      :root {
+        --band-h: 44px;
+        --outer-pad: 12px;
+      }
+
+      html,
+      body {
+        overflow-x: clip;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        padding-top: calc(var(--band-h) + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+      }
+
+      button,
+      a,
+      .index-item,
+      .index-item--compact,
+      .dossier-nav-item,
+      .kpi-cell,
+      .takeaway-item {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* 1. Top Band: Compact Brand + Unclipped Action Buttons */
+      .masthead-band {
+        height: calc(var(--band-h) + env(safe-area-inset-top, 0px));
+        padding: env(safe-area-inset-top, 0px) 10px 0;
+        gap: 6px;
+      }
+
+      .band-nav,
+      .band-folio,
+      .band-sep,
+      .band-brand,
+      .band-status-pill,
+      #btnZenMode {
+        display: none !important;
+      }
+
+      .band-left {
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 6px;
+      }
+
+      .mobile-band-title {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: var(--band-ink);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+      .mobile-band-view-chip {
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        font-weight: 600;
+        padding: 1px 5px;
+        border: 1px solid var(--band-rule);
+        color: var(--band-ink);
+        opacity: 0.92;
+      }
+
+      .band-right {
+        gap: 5px;
+      }
+      .band-btn {
+        height: 30px;
+        padding: 0 7px;
+        font-size: 11.5px;
+      }
+      #btnReportCompiler .band-btn-label,
+      #btnQuickNight .band-btn-label,
+      #btnControlPanel .band-btn-label {
+        display: none;
+      }
+      #btnQuickNight,
+      #btnControlPanel {
+        padding: 0 8px;
+        font-size: 13px;
+      }
+
+      /* 2. Fixed Bottom iOS Tab Bar (6 Labelled Modules) */
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 320;
+        background: var(--paper-raised);
+        border-top: 1.5px solid var(--ink);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+      }
+
+      .mobile-tab-btn {
+        appearance: none;
+        background: transparent;
+        border: none;
+        border-right: 1px solid var(--rule);
+        color: var(--ink-3);
+        height: 52px;
+        padding: 4px 2px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        cursor: pointer;
+        transition: background 0.12s ease, color 0.12s ease;
+      }
+      .mobile-tab-btn:last-child {
+        border-right: none;
+      }
+      .mobile-tab-num {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1;
+        opacity: 0.75;
+      }
+      .mobile-tab-label {
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1.15;
+        white-space: nowrap;
+      }
+      .mobile-tab-btn.active {
+        background: var(--ink);
+        color: var(--paper-raised);
+      }
+      .mobile-tab-btn.active .mobile-tab-num {
+        opacity: 0.85;
+      }
+
+      /* 3. Rescue First-Screen Space: Ultra-Compact Masthead & Single-Row KPI Strip */
+      .shell-container {
+        padding: 0 10px;
+      }
+
+      .pub-masthead {
+        padding: 7px 0 6px;
+        gap: 6px;
+      }
+      .pub-left {
+        width: 100%;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 4px 8px;
+      }
+      .pub-title {
+        font-size: 15.5px;
+        line-height: 1.25;
+      }
+      .pub-batch-meta {
+        font-size: 10.5px;
+        gap: 5px;
+      }
+      .pub-batch-meta .mobile-hide-meta {
+        display: none;
+      }
+
+      .kpi-strip {
+        width: 100%;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border-left: none;
+        border-top: 1px solid var(--rule);
+        padding-top: 5px;
+      }
+      .kpi-cell {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1px;
+        padding: 2px 6px;
+      }
+      .kpi-cell:first-child {
+        padding-left: 0;
+      }
+      .kpi-label {
+        font-size: 9.5px;
+      }
+      .kpi-num {
+        font-size: 14px;
+        line-height: 1.2;
+      }
+
+      /* 4. Single-Row Horizontal Scrollable Time Window + Collapsible Filter Drawer */
+      .date-toolbar {
+        padding: 6px 0;
+        gap: 6px;
+        flex-wrap: nowrap;
+        align-items: center;
+      }
+      .date-toolbar-left {
+        flex: 1 1 auto;
+        min-width: 0;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        padding-bottom: 1px;
+      }
+      .date-toolbar-left::-webkit-scrollbar {
+        display: none;
+      }
+      .date-toolbar .toolbar-label,
+      .date-toolbar .date-status-hint {
+        display: none;
+      }
+      #datePresetGroup {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+      }
+      #datePresetGroup .seg-btn {
+        height: 30px;
+        padding: 0 9px;
+        font-size: 12px;
+      }
+      .date-toolbar .filter-controls-right {
+        display: none;
+      }
+
+      .mobile-filter-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        height: 30px;
+        padding: 0 9px;
+        flex-shrink: 0;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 600;
+        background: var(--paper-raised);
+        color: var(--ink);
+        border: 1px solid var(--ink);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .mobile-filter-toggle-btn.has-active,
+      body.mobile-filters-open .mobile-filter-toggle-btn {
+        background: var(--ink);
+        color: var(--paper-raised);
+      }
+
+      .custom-range-box.visible {
+        display: flex;
+        width: 100%;
+        padding-top: 6px;
+      }
+
+      /* Collapsible Mobile Secondary Filters (Dimensions + Batch + Date Basis + Search) */
+      .filter-bar {
+        display: none;
+        padding: 10px 0;
+        gap: 9px;
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--paper-raised);
+        margin: 0 -10px;
+        padding-left: 10px;
+        padding-right: 10px;
+        border-bottom: 1.5px solid var(--ink);
+      }
+      body.mobile-filters-open .filter-bar {
+        display: flex;
+      }
+      body.mobile-filters-open .date-toolbar {
+        flex-wrap: wrap;
+      }
+      body.mobile-filters-open .date-toolbar .filter-controls-right {
+        display: flex;
+        width: 100%;
+        padding-top: 4px;
+        justify-content: space-between;
+      }
+      body.mobile-filters-open .date-toolbar .date-status-hint {
+        display: inline;
+        font-size: 11px;
+      }
+
+      #dimensionSegGroup {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      #dimensionSegGroup::-webkit-scrollbar {
+        display: none;
+      }
+      #dimensionSegGroup .seg-btn,
+      #batchSegGroup .seg-btn,
+      #dateBasisGroup .seg-btn {
+        height: 32px;
+        padding: 0 10px;
+        font-size: 12.5px;
+      }
+
+      .filter-bar .filter-controls-right {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      #batchSegGroup {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+      }
+      #batchSegGroup .seg-btn {
+        text-align: center;
+      }
+      .search-box-wrap {
+        width: 100%;
+      }
+      .search-input {
+        width: 100%;
+        height: 38px;
+        font-size: 16px;
+        padding: 0 32px 0 10px;
+      }
+      .search-clear-btn {
+        font-size: 18px;
+        right: 8px;
+      }
+
+      .mobile-active-filter-bar.visible {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 5px 0;
+        border-bottom: 1px solid var(--rule);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--accent);
+      }
+
+      /* 5. Compact 30S Executive Brief */
+      .exec-brief-collapsed-bar {
+        padding: 7px 10px;
+        font-size: 11.5px;
+        gap: 8px;
+      }
+      .exec-brief-collapsed-bar > span:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+      }
+      .exec-brief-collapsed-bar > span:last-child {
+        flex-shrink: 0;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .exec-takeaways-col {
+        padding: 10px;
+      }
+      .takeaway-list {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+      .takeaway-item {
+        font-size: 13.5px;
+        padding: 6px 6px;
+      }
+      .exec-pulse-col {
+        padding: 8px 10px;
+      }
+
+      /* 6. Native iOS Master-Detail Flow (Zero Nested Scrollbars!) */
+      body.mobile-reader-active .chrome-collapsible {
+        display: none !important;
+      }
+
+      .editorial-spread {
+        display: block;
+        border-bottom: none;
+        min-height: auto;
+        margin: 0 -10px;
+      }
+
+      .editorial-spread:not(.mobile-detail-open) .index-pane {
+        max-height: none;
+        overflow-y: visible;
+        border-right: none;
+        border-bottom: none;
+      }
+      .editorial-spread:not(.mobile-detail-open) .article-pane {
+        display: none;
+      }
+
+      .editorial-spread.mobile-detail-open .index-pane {
+        display: none;
+      }
+      .editorial-spread.mobile-detail-open .article-pane {
+        display: block;
+        max-height: none;
+        overflow-y: visible;
+        padding: 0 14px 28px;
+        min-height: calc(100dvh - 110px);
+      }
+
+      /* Same Master-Detail Flow for View 06 Dossier */
+      .dossier-spread {
+        display: block;
+        border-bottom: none;
+        min-height: auto;
+        margin: 0 -10px;
+      }
+      .dossier-spread:not(.mobile-detail-open) .dossier-nav-pane {
+        max-height: none;
+        overflow-y: visible;
+        border-right: none;
+        border-bottom: none;
+      }
+      .dossier-spread:not(.mobile-detail-open) .dossier-main-pane {
+        display: none;
+      }
+      .dossier-spread.mobile-detail-open .dossier-nav-pane {
+        display: none;
+      }
+      .dossier-spread.mobile-detail-open .dossier-main-pane {
+        display: block;
+        max-height: none;
+        overflow-y: visible;
+        padding: 0 14px 28px;
+        min-height: calc(100dvh - 110px);
+      }
+
+      /* Sticky Mobile Reader Navigation Bar (Inside Article & Dossier Detail) */
+      .mobile-detail-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        position: sticky;
+        top: calc(var(--band-h) + env(safe-area-inset-top, 0px));
+        z-index: 50;
+        background: var(--paper);
+        border-bottom: 1.5px solid var(--ink);
+        margin: 0 -14px 14px;
+        padding: 8px 12px;
+      }
+      .mobile-detail-back-btn {
+        height: 32px;
+        padding: 0 10px;
+        font-size: 13px;
+        font-weight: 600;
+        background: var(--ink);
+        color: var(--paper-raised);
+        border: 1px solid var(--ink);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .mobile-detail-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+      .mobile-detail-icon-btn {
+        height: 32px;
+        min-width: 32px;
+        padding: 0 8px;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: 600;
+        background: var(--paper-raised);
+        color: var(--ink);
+        border: 1px solid var(--rule);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mobile-detail-icon-btn.active {
+        border-color: var(--signal);
+        color: var(--signal);
+        background: var(--signal-soft);
+      }
+      .mobile-detail-progress {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        color: var(--ink-3);
+        white-space: nowrap;
+      }
+
+      .mobile-detail-footer {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 8px;
+        margin-top: 24px;
+        padding-top: 14px;
+        border-top: 1.5px solid var(--ink);
+      }
+      .mobile-detail-footer .ed-btn {
+        height: 38px;
+        justify-content: center;
+        font-size: 13px;
+      }
+
+      /* 7. List Pane & Card Touch Ergonomics */
+      .index-pane-toolbar {
+        position: sticky;
+        top: calc(var(--band-h) + env(safe-area-inset-top, 0px));
+        padding: 7px 10px;
+        gap: 6px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        background: var(--paper);
+        border-bottom: 1px solid var(--ink);
+      }
+      .index-pane-toolbar::-webkit-scrollbar {
+        display: none;
+      }
+      .index-pane-toolbar > div {
+        flex-wrap: nowrap !important;
+        flex-shrink: 0;
+      }
+      .mini-seg-btn {
+        height: 28px;
+        padding: 0 8px;
+        font-size: 11.5px;
+      }
+
+      .index-item {
+        padding: 14px 12px;
+      }
+      .index-item-title {
+        font-size: 15.5px;
+        line-height: 1.46;
+        margin-bottom: 5px;
+      }
+      .index-item-pub {
+        font-size: 11px;
+        line-height: 1.45;
+      }
+      .index-item-excerpt {
+        font-size: 13.4px;
+        line-height: 1.56;
+        color: var(--ink-2);
+      }
+      .index-item--compact {
+        padding: 11px 10px;
+        grid-template-columns: 8px 22px 24px 24px 1fr auto;
+      }
+      .compact-title {
+        font-size: 14px;
+      }
+      .star-btn {
+        font-size: 16px;
+        padding: 2px 4px;
+      }
+
+      .dossier-track-bar {
+        position: sticky;
+        top: calc(var(--band-h) + env(safe-area-inset-top, 0px));
+        padding: 8px 10px;
+      }
+      .dossier-track-btn {
+        height: 34px;
+        font-size: 13px;
+      }
+      .dossier-nav-item {
+        padding: 12px 12px;
+      }
+
+      /* 8. Article Reading Typography on iPhone */
+      .article-kicker-row {
+        gap: 6px;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+      }
+      .article-title {
+        font-size: 20px;
+        line-height: 1.38;
+        margin-bottom: 8px;
+      }
+      .article-subtitle-bar {
+        font-size: 11.5px;
+        line-height: 1.55;
+        gap: 4px 10px;
+      }
+      .insight-lede-text {
+        font-size: 15.8px;
+        line-height: 1.72;
+      }
+      .insight-lede-block .section-kicker > span:last-child {
+        display: none;
+      }
+      .numbered-list li {
+        grid-template-columns: 24px 1fr;
+        gap: 7px;
+        font-size: 15px;
+        line-height: 1.74;
+        padding: 10px 0;
+        word-break: break-word;
+      }
+      .guardrail-strip,
+      .guidance-block,
+      .ticket-frame {
+        padding: 12px 13px;
+      }
+      .guardrail-text,
+      .ticket-question,
+      .ticket-checklist li {
+        font-size: 14.5px;
+        line-height: 1.65;
+      }
+
+      /* Storyline Evolution Thread Cards on Mobile */
+      .storyline-thread-box {
+        padding: 10px 11px;
+      }
+      .storyline-node-btn {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 8px;
+        padding: 9px 10px;
+      }
+      .storyline-node-btn > span:nth-child(4) {
+        flex-basis: 100%;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        font-size: 13.5px !important;
+        line-height: 1.45;
+        margin-top: 2px;
+      }
+      .storyline-node-status {
+        display: inline !important;
+        margin-left: auto;
+      }
+
+      .timeline-strip {
+        grid-template-columns: 1fr;
+      }
+      .timeline-step {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .timeline-step:last-child {
+        border-bottom: none;
+      }
+
+      .link-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .vault-strip {
+        padding: 12px;
+      }
+      .vault-strip > div {
+        min-width: 0 !important;
+        width: 100%;
+      }
+      .swiss-table-wrap {
+        -webkit-overflow-scrolling: touch;
+      }
+      .swiss-table {
+        font-size: 13px;
+      }
+      .swiss-table th,
+      .swiss-table td {
+        padding: 8px 9px;
+      }
+
+      /* 9. Views 02-05 Polish on Mobile */
+      .full-view-section {
+        padding: 14px 0 32px;
+      }
+      .view-h2 {
+        font-size: 18px;
+      }
+      .view-desc {
+        font-size: 13px;
+      }
+      .fab-stage-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .fab-stage-cell {
+        border-bottom: 1px solid var(--rule);
+        padding: 6px 4px;
+        font-size: 10.5px;
+      }
+      .fab-stage-cell:nth-child(4n) {
+        border-right: none;
+      }
+      .fab-stage-cell:nth-child(n+5) {
+        border-bottom: none;
+      }
+      .quant-spark-row {
+        grid-template-columns: 1fr 112px;
+      }
+      .rumor-card,
+      .warroom-card {
+        padding: 14px 12px;
+      }
+      .dossier-kpi-cell {
+        border-bottom: 1px solid var(--rule);
+      }
+      .dossier-kpi-cell:nth-child(2n) {
+        border-right: none;
+      }
+      .dossier-kpi-cell:nth-child(n+3) {
+        border-bottom: none;
+      }
+
+      /* 10. Prevent iOS Safari Auto-Zoom & Full-Width Bottom-Sheet Modals */
+      input[type="text"],
+      input[type="password"],
+      input[type="date"],
+      textarea,
+      select,
+      .field-input,
+      .code-textarea,
+      .date-input {
+        font-size: 16px !important;
+      }
+
+      .ed-btn {
+        height: 34px;
+        padding: 0 11px;
+        font-size: 13px;
+      }
+
+      .modal-backdrop {
+        padding: 0;
+        align-items: flex-end;
+      }
+      .modal-sheet {
+        max-width: 100% !important;
+        width: 100%;
+        max-height: 92dvh;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        padding: 14px 14px calc(22px + env(safe-area-inset-bottom, 0px));
+        -webkit-overflow-scrolling: touch;
+      }
+      .modal-sheet h2 {
+        font-size: 16px !important;
+        line-height: 1.38;
+      }
+      .control-drawer {
+        width: 100vw;
+        border-left: none;
+      }
+      .drawer-band {
+        height: calc(var(--band-h) + env(safe-area-inset-top, 0px));
+        padding: env(safe-area-inset-top, 0px) 14px 0;
+      }
+      .drawer-body {
+        padding: 14px 14px calc(28px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .toast-notice {
+        bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 24px);
+        text-align: center;
+        white-space: normal;
+        line-height: 1.4;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2237,6 +3040,10 @@
       <span class="band-folio" id="bandFolioLabel">01 / EDITORIAL BRIEF</span>
       <span class="band-sep"></span>
       <a class="band-brand" href="https://github.com/mrenduring-TSC/semi-intel-hub" target="_blank" rel="noopener" title="打开 GitHub 仓库 mrenduring-TSC/semi-intel-hub">算存一体 · SEMI-INTEL ↗</a>
+      <span class="mobile-band-title" onclick="handleMobileTopBrandTap()">
+        <span>算存一体</span>
+        <span class="mobile-band-view-chip" id="mobileBandViewChip">01 精读</span>
+      </span>
     </div>
 
     <nav class="band-nav" aria-label="核心模块导航">
@@ -2263,10 +3070,10 @@
 
     <div class="band-right">
       <button class="band-btn" id="btnReportCompiler" onclick="openReportCompilerModal()" title="打开周报/专题纪要一键汇编工作台">
-        ★ 纪要汇编
+        ★ <span class="band-btn-label">纪要汇编</span><span id="btnReportCompilerCount"></span>
       </button>
       <button class="band-btn" id="btnNewRumor" onclick="openRumorModal()" title="10秒录入线下初步传闻并纳入云端求证雷达 (快捷键 R)" style="border-color:var(--band-ink);font-weight:600;">
-        + 录入传闻
+        + <span class="band-btn-label">录入</span>传闻
       </button>
       <button class="band-status-pill" id="bandPlanAPill" onclick="togglePlanA()" title="点击切换方案 A 云端定时巡检 (08:00/20:00)">
         <span class="status-dot" id="bandPlanADot"></span>
@@ -2276,10 +3083,10 @@
         ⤢ 专注
       </button>
       <button class="band-btn" id="btnQuickNight" onclick="toggleQuickNight()" title="日间纸感 / 深夜琥珀切换">
-        ☾ 夜间
+        <span id="btnQuickNightIcon">☾</span><span class="band-btn-label" id="btnQuickNightText"> 夜间</span>
       </button>
-      <button class="band-btn" id="btnControlPanel" onclick="toggleControlDrawer()">
-        ◐ 控制台
+      <button class="band-btn" id="btnControlPanel" onclick="toggleControlDrawer()" title="打开控制台与主题面板">
+        ◐<span class="band-btn-label"> 控制台</span>
       </button>
     </div>
   </header>
@@ -2294,8 +3101,8 @@
         <h1 class="pub-title">全球半导体与存储高价值情报监控中枢</h1>
         <span class="pub-batch-meta">
           <span id="currentBatchDate">2026-12-04 08:00 (UTC+8)</span>
-          <span>·</span>
-          <span id="statusPlanAText">08:00/20:00 巡检开启</span>
+          <span class="mobile-hide-meta">·</span>
+          <span class="mobile-hide-meta" id="statusPlanAText">08:00/20:00 巡检开启</span>
           <span id="statusKeyText" style="display:none;"></span>
         </span>
       </div>
@@ -2343,6 +3150,10 @@
         <span class="date-status-hint" id="dateWindowHint"></span>
       </div>
 
+      <button type="button" class="mobile-filter-toggle-btn" id="mobileFilterToggleBtn" onclick="toggleMobileFilters()" aria-expanded="false">
+        筛选 ▾
+      </button>
+
       <div class="filter-controls-right">
         <div class="seg-group" id="dateBasisGroup" title="切换按系统抓取入库日期或事件原始披露日期过滤">
           <button class="seg-btn active" data-basis="CAPTURED" onclick="setDateBasis('CAPTURED')">按抓取日</button>
@@ -2350,6 +3161,11 @@
         </div>
       </div>
     </section>
+
+    <div class="mobile-active-filter-bar chrome-collapsible" id="mobileActiveFilterBar">
+      <span id="mobileActiveFilterSummary"></span>
+      <button type="button" class="mini-seg-btn" onclick="resetMobileSecondaryFilters()">清除筛选 ×</button>
+    </div>
 
     <!-- Row 2: Dimension + Batch + Search -->
     <section class="filter-bar chrome-collapsible" aria-label="维度与批次筛选栏">
@@ -2782,6 +3598,34 @@
 
   <div id="toastNotice" class="toast-notice"></div>
 
+  <!-- Mobile Fixed iOS Bottom Tab Navigation (visible <= 820px) -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="移动端模块导航">
+    <button type="button" class="mobile-tab-btn active" id="mtab-LAYOUT_SPLIT" onclick="switchLayout('LAYOUT_SPLIT')">
+      <span class="mobile-tab-num">01</span>
+      <span class="mobile-tab-label">精读</span>
+    </button>
+    <button type="button" class="mobile-tab-btn" id="mtab-LAYOUT_VISUAL" onclick="switchLayout('LAYOUT_VISUAL')">
+      <span class="mobile-tab-num">02</span>
+      <span class="mobile-tab-label">产能</span>
+    </button>
+    <button type="button" class="mobile-tab-btn" id="mtab-LAYOUT_DEEPDIVE" onclick="switchLayout('LAYOUT_DEEPDIVE')">
+      <span class="mobile-tab-num">03</span>
+      <span class="mobile-tab-label">求证</span>
+    </button>
+    <button type="button" class="mobile-tab-btn" id="mtab-LAYOUT_SWIMLANE" onclick="switchLayout('LAYOUT_SWIMLANE')">
+      <span class="mobile-tab-num">04</span>
+      <span class="mobile-tab-label">沙盘</span>
+    </button>
+    <button type="button" class="mobile-tab-btn" id="mtab-LAYOUT_BASELINES" onclick="switchLayout('LAYOUT_BASELINES')">
+      <span class="mobile-tab-num">05</span>
+      <span class="mobile-tab-label">基线</span>
+    </button>
+    <button type="button" class="mobile-tab-btn" id="mtab-LAYOUT_DOSSIER" onclick="switchLayout('LAYOUT_DOSSIER')">
+      <span class="mobile-tab-num">06</span>
+      <span class="mobile-tab-label">档案</span>
+    </button>
+  </nav>
+
   <script>
     const memoryStore = {};
     function safeGetItem(key) {
@@ -2830,66 +3674,66 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-14",
+    "current_date": "2026-12-17",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-14 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-17 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
       "today_am_tokens": 51400,
       "today_pm_tokens_est": 46200,
-      "active_baselines_count": 11,
-      "dormant_baselines_count": 10,
-      "saved_context_ratio": "47.6%"
+      "active_baselines_count": 12,
+      "dormant_baselines_count": 9,
+      "saved_context_ratio": "42.9%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-14 20:00 (UTC+8)",
+      "run_time_utc8": "2026-12-17 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 45,
-      "tracks_succeeded": "3/5",
-      "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
+      "direct_items_fetched": 40,
+      "tracks_succeeded": "2/5",
+      "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-3.8-flash",
-      "retro_woken_baselines": 6,
+      "retro_woken_baselines": 2,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 1,
       "added_clusters_count": 4,
       "note": "多轨巡检完成：新增事实卡 4 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 6,
-      "quant_updated_count": 1
+      "sec_edgar_filings_hit": 1,
+      "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-14 20:00 (UTC+8)",
+      "generated_for": "2026-12-17 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261214-PM-001",
-          "grade": "A",
+          "item_id": "INTEL-20261217-AM-001",
+          "grade": "S",
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "台积电提交SEC 6-K法定文件，亚利桑那Fab 21股东大会通过重要治理案",
+          "point": "台积电通过SEC 6-K硬核法定披露确认亚利桑那子公司TSMC Arizona股东大会决议，确保Fab 21在2027年4nm/3nm向Base Die及高端算力芯片供货的合规法理基础牢固。"
+        },
+        {
+          "item_id": "INTEL-20261217-AM-002",
+          "grade": "S",
           "dimension_label": "关键人事与组织治理",
-          "headline": "前CEO杨士宁正式退出长江存储董事会，长存治理结构完成代际平稳交接",
-          "point": "杨士宁正式退出长存董事会标志着长存第一阶段技术开创期核心元老治理闭环完成，当前管理与研发架构全面由陈南翔及新一代技术梯队掌控，不影响武汉三期及 300 层以上 Xtacking 工艺扩产既定节奏。"
+          "headline": "兆易创新实控人朱一明2日再增持129.09万股强化治理与持股信心",
+          "point": "实控人朱一明连续两日通过二级市场增持近130万股，与长鑫回购及入股中兴形成“合肥系/兆易系”存储资本闭环互锁，向二级市场释放强烈的估值防御与业绩底线信号。"
         },
         {
-          "item_id": "INTEL-20261214-PM-002",
-          "grade": "A",
+          "item_id": "INTEL-20261217-AM-003",
+          "grade": "S",
           "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "SK海力士确认36GB 12Hi HBM4进入Rubin供货，三星HBM份额追至35%",
-          "point": "SK 海力士通过 Vera Rubin 首供 12Hi HBM4 锁定算力王座，但三星通过 1c DRAM 产能释放与良率追赶已将份额差距收窄至 9 个百分点，HBM 赛道由海力士绝对寡头转向双强均势博弈。"
+          "headline": "长鑫科技出资26.44亿港元认购中兴通讯新发H股建立深度算存协同",
+          "point": "长鑫科技以26.44亿港元持股中兴约3%建立资本与产业纽带，标志着国产通用DRAM与端侧/服务器存储原厂从单纯器件供应升级为“整机网络算力-存力协同定制”的深度生态捆绑。"
         },
         {
-          "item_id": "INTEL-20261214-PM-003",
-          "grade": "A",
-          "dimension_label": "标准演进与贸易价格合规",
-          "headline": "美MATCH法案拟将混合键合与热压键合设备入规，直指HBM及3D堆叠产线",
-          "point": "MATCH 法案首次将后道键合工具（Hybrid Bonding 与高精度 TCB）纳入穿透审查清单，标志着半导体出口管制正式从前道光刻/刻蚀延伸至后道 3D 堆叠核心工艺，将显著倒逼国产混合键合设备的客户验证与导入速度。"
-        },
-        {
-          "item_id": "INTEL-20261214-PM-004",
-          "grade": "A",
-          "dimension_label": "标准演进与贸易价格合规",
-          "headline": "中方解除对ASML镀膜德国供应商Sindlhauser制裁，光刻机供应链关键堵点化解",
-          "point": "在欧洲多国抵制美国 MATCH 法案外溢管制的背景下，中方精准解禁 ASML 光学反射镜关键涂层商 Sindlhauser，表明中欧在非美成熟与浸没式光刻机维保及零部件链路上达成策略性合规对冲，缓解国内存量晶圆厂维保断链风险。"
+          "item_id": "INTEL-20261217-AM-004",
+          "grade": "S",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "苹果与美光达成85亿美元美国本土制造存储芯片长约协议",
+          "point": "苹果以85亿美元大单锁定美光本土产能，实质性对冲CHIPS法案供应链回流与潜在关税风险，大幅抬高美光CY2027端侧LPDDR/NAND在手SCA底价覆盖率。"
         }
       ]
     },
@@ -2903,6 +3747,767 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261217-AM-004",
+      "storyline_cluster_id": "STORY-2026-MICRON-APPLE-LTA",
+      "storyline_title": "美光长约锁单与美系端侧存力本土供应链重塑",
+      "captured_date": "2026-12-17",
+      "captured_at_utc8": "2026-12-17 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-17 05:33",
+        "local_str": "2026-12-16 16:33 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-17 05:33 北京时间（当地时间 2026-12-16 16:33 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-17 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "苹果与美光达成85亿美元美国本土制造存储芯片长约协议",
+      "chief_insight": "苹果以85亿美元大单锁定美光本土产能，实质性对冲CHIPS法案供应链回流与潜在关税风险，大幅抬高美光CY2027端侧LPDDR/NAND在手SCA底价覆盖率。",
+      "verified_facts": [
+        "美光科技与苹果公司正式宣布扩大长期战略合作，签署价值85亿美元的采购协议，由美光在美国本土晶圆厂为苹果制造并供应存储芯片（原文锚点：\"Micron, Apple expand partnership with $8.5 billion deal for US-made memory chips\"；原文时间：2026-12-16 16:33 EST）。",
+        "该笔协议覆盖苹果移动设备所需的先进移动存储（主要为LPDDR与NAND），美光将依托其纽约州及爱达荷州扩建基地提供合规本土产能。"
+      ],
+      "planned_guidance": [
+        "两家公司规划在未来数年内随着美国晶圆制造基地的爬坡逐步释放出货，美光重申到2028年前后实现美国本土DRAM先进晶圆产出的目标。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前美光公开在手长约现金定金与金融承诺总额为320亿美元（QM-MICRON-LTA-DEPOSIT），且端侧长约主要由韩系双雄主导。",
+        "what_changed": "苹果单笔敲定85亿美元排他性/本土采购协议，直接向美光注水高确定性LTA，美光在美系顶级终端客户的存力采购份额显著提升。",
+        "guardrail_redline": "【铁律红线】严禁将85亿美元合约总金额直接折算为当期已交付物理位元出货量，亦不得混同于数据中心HBM专有合约。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-17",
+          "event": "苹果与美光达成85亿美元美国本土制造存储芯片长约协议"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 128,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTE9MR1dLNUFDN2xOWlVQMTRMdld6a25TcTZjaDRldkhJWGxCaDBGcWpaeEloc0tsbnVURDA1VXVNVnhMb2xfQ3VLQVIzMmVQamxYbkttTk5yWmRRTk5KMjdHWXNvMVpSWTBtTnotOVF3UVR6elhnLUl6TmlOTmRON1FsaTlJSG9nQjk0SEExQmZrUEt2OWFlcjdncHh0dHdVdFpRblpyV2ZvaGVyZWl6TkJ0N3NWdw?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "财报经营",
+        "info_type": "客户订单",
+        "core_entities": [
+          "美光",
+          "苹果"
+        ],
+        "related_parties": [
+          "美国商务部"
+        ],
+        "disclosure_date": "2026-12-17",
+        "occurrence_time": "2026-12-17",
+        "source": "路透社",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQTE9MR1dLNUFDN2xOWlVQMTRMdld6a25TcTZjaDRldkhJWGxCaDBGcWpaeEloc0tsbnVURDA1VXVNVnhMb2xfQ3VLQVIzMmVQamxYbkttTk5yWmRRTk5KMjdHWXNvMVpSWTBtTnotOVF3UVR6elhnLUl6TmlOTmRON1FsaTlJSG9nQjk0SEExQmZrUEt2OWFlcjdncHh0dHdVdFpRblpyV2ZvaGVyZWl6TkJ0N3NWdw?oc=5",
+        "quote_spec": "85亿美元长约合同",
+        "future_milestones": "2026-12-18 05:30 美光FY27Q1电话会复核SCA增量及本土交付排期",
+        "confidence_level": "高",
+        "confidence_basis": "路透社与CNBC多源一手交叉核实"
+      }
+    },
+    {
+      "item_id": "INTEL-20261217-AM-003",
+      "storyline_cluster_id": "STORY-2026-CXMT-ECOSYSTEM",
+      "storyline_title": "长鑫存储盈利爆发、HBM3E 攻坚与端侧 AI 生态绑定",
+      "captured_date": "2026-12-17",
+      "captured_at_utc8": "2026-12-17 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-16 21:19",
+        "local_str": "2026-12-16 21:19 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-16 21:19 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-17 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "长鑫科技出资26.44亿港元认购中兴通讯新发H股建立深度算存协同",
+      "chief_insight": "长鑫科技以26.44亿港元持股中兴约3%建立资本与产业纽带，标志着国产通用DRAM与端侧/服务器存储原厂从单纯器件供应升级为“整机网络算力-存力协同定制”的深度生态捆绑。",
+      "verified_facts": [
+        "中兴通讯（000063.SZ / 0763.HK）发布法定公告，拟向长鑫科技集团股份有限公司配售1.48亿股新H股，募集资金净额约26.44亿港元，长鑫科技认购后将持有中兴通讯约3%股权（原文锚点：\"中兴通讯向长鑫科技配售募资26.44亿港元 用于算力产品研发\"；原文时间：2026-12-16 21:19 GMT+8）。",
+        "募集资金将专项用于算力产品研发及软硬件生态构建，两家公司将在服务器DRAM、通信设备存储及端侧AI硬件展开联合技术攻关。"
+      ],
+      "planned_guidance": [
+        "长鑫科技与中兴通讯规划通过资本绑定强化供应链自主韧性，推进新一代LPDDR5X/6及高带宽服务器内存模组在国产算力基础设施中的导入放量。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前长鑫科技动态主要集中于25亿-50亿元股份回购（2026-12-16）及端侧手机生态绑定（豆包手机合作）。",
+        "what_changed": "长鑫首次跨界向国内一线ICT算力通信设备龙头进行大额对外战略股权投资（26.44亿港元），算存垂直一体化生态从终端向智算基础设施纵深推进。",
+        "guardrail_redline": "【铁律红线】本次入股主体为长鑫科技集团股份有限公司，不得将认购金额与此前长鑫自身的回购计划相混淆，亦不得跨口径推断其已向中兴出货HBM。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-17",
+          "event": "长鑫科技出资26.44亿港元认购中兴通讯新发H股建立深度算存协同"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 95,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAyT3FrU2N2TU8wbmp0VmFGZHJDTUlEUTVMelVmZUNxNmk5S2JLZmRJODJ1Wml3YnBneTJPM1U1THdlT2Iwa05udQ?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "事件进展",
+        "info_type": "客户订单",
+        "core_entities": [
+          "长鑫科技",
+          "中兴通讯"
+        ],
+        "related_parties": [
+          "香港联合交易所"
+        ],
+        "disclosure_date": "2026-12-16",
+        "occurrence_time": "2026-12-16",
+        "source": "财联社",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAyT3FrU2N2TU8wbmp0VmFGZHJDTUlEUTVMelVmZUNxNmk5S2JLZmRJODJ1Wml3YnBneTJPM1U1THdlT2Iwa05udQ?oc=5",
+        "quote_spec": "26.44亿港元配售总额，发行1.48亿股新H股（持股约3%）",
+        "future_milestones": "中兴通讯股东大会审议配股及监管备案落地",
+        "confidence_level": "高",
+        "confidence_basis": "上市公司公告披露确凿事实"
+      }
+    },
+    {
+      "item_id": "INTEL-20261217-AM-002",
+      "storyline_cluster_id": "STORY-2026-HR-GIGADEVICE-GOV",
+      "storyline_title": "兆易创新实控人增持与国产存储生态资本治理联动",
+      "captured_date": "2026-12-17",
+      "captured_at_utc8": "2026-12-17 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-16 20:01",
+        "local_str": "2026-12-16 20:01 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-16 20:01 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-17 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "兆易创新实控人朱一明2日再增持129.09万股强化治理与持股信心",
+      "chief_insight": "实控人朱一明连续两日通过二级市场增持近130万股，与长鑫回购及入股中兴形成“合肥系/兆易系”存储资本闭环互锁，向二级市场释放强烈的估值防御与业绩底线信号。",
+      "verified_facts": [
+        "兆易创新（603986.SH）法定信息披露显示，公司实际控制人、董事长朱一明于2026年12月15日至12月16日通过集中竞价交易增持公司股份合计129.09万股（原文锚点：\"兆易创新：12月15日至12月16日董事朱一明增持股份合计129.09万股\"；原文时间：2026-12-16 20:01 GMT+8）。",
+        "此为朱一明继此前12月上旬增持172万股后的连续二级市场买入动作，其实际直接及间接持股比例进一步上升。"
+      ],
+      "planned_guidance": [
+        "实控人增持计划仍在既定履行区间内推进，公司明确表示增持系基于对国产存储长远发展前景的认可与公司治理价值的维护。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "截至2026-12-16，已记录基线为朱一明此前3日增持172万股，持股比例升至7.02%。",
+        "what_changed": "12月15-16日新增增持129.09万股，增持节奏密集且无减持对冲，进一步刷新实控人个人净持股水位。",
+        "guardrail_redline": "【铁律红线】将朱一明个人二级市场增持事实与兆易创新上市公司本身的NOR/NAND业务基本面严格隔离，严禁将个人增持直接等同于业绩超预期预告。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-17",
+          "event": "兆易创新实控人朱一明2日再增持129.09万股强化治理与持股信心"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 80,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9OUWFMdmpKVUxMUzBLOUhvZ2F5bTNkSExkLThtRU81aGFQU0wwN05ZXy1FSUZrNmcxTWhJdE1MNVh5UG0tOGQzWUpkVV9Tc2MyQ2FVNm1CU0V1UFVDZDlzU1Bn?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "事件进展",
+        "info_type": "人事治理",
+        "core_entities": [
+          "兆易创新",
+          "朱一明"
+        ],
+        "related_parties": [
+          "上海证券交易所"
+        ],
+        "disclosure_date": "2026-12-16",
+        "occurrence_time": "2026-12-16",
+        "source": "证券之星",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9OUWFMdmpKVUxMUzBLOUhvZ2F5bTNkSExkLThtRU81aGFQU0wwN05ZXy1FSUZrNmcxTWhJdE1MNVh5UG0tOGQzWUpkVV9Tc2MyQ2FVNm1CU0V1UFVDZDlzU1Bn?oc=5",
+        "quote_spec": "129.09万股增持数量",
+        "future_milestones": "增持计划实施期限届满公告",
+        "confidence_level": "高",
+        "confidence_basis": "法定董监高增持备案数据"
+      }
+    },
+    {
+      "item_id": "INTEL-20261217-AM-001",
+      "storyline_cluster_id": "STORY-2026-TSMC-AZ-EXPANSION",
+      "storyline_title": "台积电全球先进代工与亚利桑那晶圆厂扩张推进",
+      "captured_date": "2026-12-17",
+      "captured_at_utc8": "2026-12-17 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-17 00:08",
+        "local_str": "2026-12-16 11:08 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-17 00:08 北京时间（当地时间 2026-12-16 11:08 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-17 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "台积电提交SEC 6-K法定文件，亚利桑那Fab 21股东大会通过重要治理案",
+      "chief_insight": "台积电通过SEC 6-K硬核法定披露确认亚利桑那子公司TSMC Arizona股东大会决议，确保Fab 21在2027年4nm/3nm向Base Die及高端算力芯片供货的合规法理基础牢固。",
+      "verified_facts": [
+        "台积电向美国证券交易委员会（SEC）提交最新Form 6-K法定报告，正式归档TSMC Arizona Corporation股东大会通过的治理与法案决议文件（原文锚点：\"tsmcazagm20261216.htm\"；原文时间：2026-12-16 11:08 EST）。",
+        "文件确认亚利桑那基地的建设推进与公司法定治理结构平稳运行，继续为美系客户高端先进制程（包括N4/N3）及先进封装枢轴提供合规产能支撑。"
+      ],
+      "planned_guidance": [
+        "台积电维持此前规划，亚利桑那第一期晶圆厂稳步量产，二期3nm厂房依序推进设备进场评估，全球在建晶圆厂总数仍维持19座高位。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前台积电亚利桑那基地累计投资规划基准为2,650亿美元（QM-TSMC-AZ-INV），市场关注美国补贴协议与治理审核进展。",
+        "what_changed": "美东时间12月16日SEC EDGAR官方披露正式文件落地，形成T0法定硬核证据链闭环，无治理或法律障碍阻滞。",
+        "guardrail_redline": "【铁律红线】SEC 6-K公告核验严禁推测未披露的良率或月产片数（WSPM），不得把公司治理决议外推为当期已实现量产产值。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-17",
+          "event": "台积电提交SEC 6-K法定文件，亚利桑那Fab 21股东大会通过重要治理案"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": true,
+        "doc_type": "SEC_EDGAR_6K",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "26-12-17_[底座-HBM]_台积电_SEC_EDGAR_6K_台积电提交SEC_6-K法定文件，亚利桑那Fab_21股.htm",
+        "download_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/tsmcazagm20261216.htm",
+        "filter_reason": "✅ 通过完备性校验：法定交易所/监管机构完整披露原件 (SEC_EDGAR_6K, 45KB)。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "台积电",
+          "TSMC Arizona"
+        ],
+        "related_parties": [
+          "SEC"
+        ],
+        "disclosure_date": "2026-12-17",
+        "occurrence_time": "2026-12-17",
+        "source": "SEC EDGAR",
+        "source_attribute": "一手官方",
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000876/tsmcazagm20261216.htm",
+        "quote_spec": "TSMC Arizona AGM 决议案法定归档",
+        "future_milestones": "2027年1月中旬台积电Q4法说会更新海外资本开支与晶圆交付进度",
+        "confidence_level": "高",
+        "confidence_basis": "SEC监管申报文件一手事实"
+      }
+    },
+    {
+      "item_id": "INTEL-20261216-PM-001",
+      "storyline_cluster_id": "STORY-2026-HR-GIGADEVICE-GOV",
+      "storyline_title": "兆易创新实控人增持与国产存储生态资本治理联动",
+      "captured_date": "2026-12-16",
+      "captured_at_utc8": "2026-12-16 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-16 17:42",
+        "local_str": "2026-12-16 17:42 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-16 17:42 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-16 20:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "兆易创新实控人朱一明3日增持172万股，持股比例升至7.02%",
+      "chief_insight": "在长鑫科技同日公告25亿-50亿元回购之际，兆易创新实控人朱一明连续三日增持172万股将持股比例提至7.02%，向市场释放国产存储生态核心控制人对估值底部与长期治理稳定性的强信心信号，但资本动作本身不直接等同于NOR Flash或利基DRAM基本面价格拐点。",
+      "verified_facts": [
+        "2026年12月16日，兆易创新（603986.SH）最新披露，公司实际控制人朱一明于近3个交易日累计增持公司股份172万股，增持后持股比例升至7.02%（来源：21世纪经济报道、每日经济新闻，2026-12-16 17:42–18:00 UTC+8）。",
+        "据每日经济新闻同日披露背景，此次增持发生于兆易创新股价较年内高点回撤逾七成之后。"
+      ],
+      "planned_guidance": [
+        "【战略影响推演，与事实物理隔离】实控人朱一明同时为国产存储生态关键核心人物，本次增持与同日长鑫科技（25亿-50亿元回购方案）形成国产存储阵营的资本护盘与治理维稳共振；但目前尚未核验上交所正式公告全文，尚无法确认此次增持是否附带后续持续增持计划、具体成交均价、资金来源及是否存在一致行动人联动。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前国产存储生态资本面焦点集中于长鑫科技自身回购（2026-12-16披露拟斥资25亿-50亿元回购）及LPDDR6/G5平台量产进展，兆易创新尚未披露实控人近期集中增持动向。",
+        "what_changed": "2026-12-16 晚盘批捕获兆易创新实控人朱一明3日增持172万股、持股比例升至7.02%的实质公司治理与股权变动信号。",
+        "guardrail_redline": "【铁律红线】严禁将实控人二级市场个人增持直接推演为长鑫科技对兆易创新DRAM代工配额增加、NOR Flash合约价反转或公司短期业绩超预期；在获取上交所603986.SH原件公告前，严禁估算增持金额或假设后续增持上限。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261216-01",
+        "core_question": "核验兆易创新（603986.SH）上交所正式权益变动/增持公告原件，确认本次172万股增持的交易方式、资金总额与是否存在后续分阶段增持计划。",
+        "checklist": [
+          "调取上交所 603986.SH 2026-12-16 正式公告 PDF，核实增持具体起止日期、交易均价区间与总耗资规模",
+          "核查是否披露未来6-12个月后续增持计划及质押比例变化",
+          "核查公告是否提及任何与长鑫科技日常关联交易额度或DRAM代工采购指引的联动更新"
+        ],
+        "next_review_window": "2026-12-17 08:00 (UTC+8) 早盘批定点核验上交所正式公告原件"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-16",
+          "event": "兆易创新实控人朱一明3日增持172万股，持股比例升至7.02%"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbmFseVhrZ00xaE9JVjZiSEVIb0JlNjlZX2d6SFVfWktoTmVmdzIyMXdMcERjaGJSdS1oaGtwdFhFcG1OTlRlUTVQbGFQd3Z1a2ZTWURkUFNkRnZla01CSGFHUFRTdGlUbG5ocnVtRlFwVUFKNWFVNlIyNUNEVzhfN3pKaXRzM2thWlIzeQ?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NOR Flash / 公司治理",
+        "info_form": "事件进展",
+        "info_type": "人事治理",
+        "core_entities": [
+          "兆易创新",
+          "朱一明"
+        ],
+        "related_parties": [
+          "长鑫科技"
+        ],
+        "disclosure_date": "2026-12-16",
+        "occurrence_time": "2026-12-16",
+        "source": "21世纪经济报道",
+        "source_attribute": "具名报道（援引兆易创新上市公司披露，并交叉核对每日经济新闻同日快讯）",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPbmFseVhrZ00xaE9JVjZiSEVIb0JlNjlZX2d6SFVfWktoTmVmdzIyMXdMcERjaGJSdS1oaGtwdFhFcG1OTlRlUTVQbGFQd3Z1a2ZTWURkUFNkRnZla01CSGFHUFRTdGlUbG5ocnVtRlFwVUFKNWFVNlIyNUNEVzhfN3pKaXRzM2thWlIzeQ?oc=5",
+        "quote_spec": "3日累计增持172万股，持股比例升至7.02%",
+        "future_milestones": "2026-12-17 核验上交所正式公告原件及后续增持进展",
+        "confidence_level": "中",
+        "confidence_basis": "两家主流财经媒体独立快讯交叉印证上市公司披露结果，待补录上交所原始公告确认完整条款"
+      }
+    },
+    {
+      "item_id": "INTEL-20261216-AM-001",
+      "storyline_cluster_id": "STORY-2026-CXMT-ECOSYSTEM",
+      "storyline_title": "长鑫存储盈利爆发、HBM3E 攻坚与端侧 AI 生态绑定",
+      "captured_date": "2026-12-16",
+      "captured_at_utc8": "2026-12-16 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-15 21:55",
+        "local_str": "2026-12-15 21:55 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-15 21:55 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-16 08:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "长鑫科技公告拟斥资25亿-50亿元回购股份",
+      "chief_insight": "高资本开支属性的头部 DRAM 原厂启动 25亿-50亿元规模股份回购预案，折射本轮存储上行周期下国产 DRAM 龙头现金流与资本运作空间显著改善，但资金来源及对 2027 年扩产 CapEx 的实际排挤效应仍待正式公告原件核验。",
+      "verified_facts": [
+        "2026-12-15 晚间，观点网（21:55 UTC+8）与同花顺财经（22:32 UTC+8）同步快讯披露，长鑫科技发布重要公告，拟斥资人民币 25 亿元至 50 亿元回购公司股份。",
+        "截至本批次 2026-12-16 08:00 (UTC+8) 截稿，仅捕获财经媒体标题快讯，尚未直连获取交易所完整公告原件中的回购价格上限、股份用途、实施期限及资金来源明细。"
+      ],
+      "planned_guidance": [
+        "25亿-50亿元回购金额目前处于公司“拟回购”公告规划阶段，实际执行金额、节奏与完成度需以董事会/股东会审议结果及后续回购进展公告为准。",
+        "在核实回购资金系自有现金或专项回购贷款及股份用途（注销减少注册资本 vs 员工持股/股权激励）前，尚不能直接推演其对长鑫存储通用 DRAM 与 HBM 扩产资本开支的边际影响。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "既有基线（2026-12-13）记录长鑫科技首展 LPDDR6 并官宣 G5 平台量产，产能层面追踪其通用 DRAM 月产能爬坡至 30 万片/月。",
+        "what_changed": "2026-12-15 晚间新增资本市场与公司治理维度实质动态，长鑫科技公告拟启动 25亿-50亿元规模股份回购。",
+        "guardrail_redline": "【铁律红线】严禁在未获取交易所正式公告原件前自行补全回购价格上限、回购用途（注销或激励）或资金来源；“拟回购”不等同于已完成回购，亦不得据此倒推公司净现金规模或削减 2027 年 DRAM/HBM 资本开支计划。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261216-01",
+        "core_question": "长鑫科技 25亿-50亿元股份回购正式交易所公告全文条款（用途、资金来源、价格上限、实施期限）及其与 2027 年 DRAM/HBM 扩产 CapEx 的资金协同关系为何？",
+        "checklist": [
+          "补采上交所/深交所长鑫科技 2026-12-15 回购方案正式公告 PDF 原件",
+          "核实回购股份用途（注销 vs 员工持股/股权激励）、资金来源（自有资金 vs 回购专项贷）及价格上限",
+          "交叉比对最新季报现金储备与 2027 年资本开支指引，评估回购对产线扩建的资金占用程度"
+        ],
+        "next_review_window": "2026-12-16 20:00 (UTC+8) 晚盘批次定点补采交易所原件"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-16",
+          "event": "长鑫科技公告拟斥资25亿-50亿元回购股份"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5QYlNVSkpFNklzNVZwRmFzNlNBVFhpN1N6bDdWam03ZnhLeEE3NDc3TWtINWpGNlV5TW41M0tpMzZRZ181S0tXNHBDNEFPaDl3UXgxRnA0dTlVeXlBMXhFYzNn?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "事件进展",
+        "info_type": "财报经营",
+        "core_entities": [
+          "长鑫科技"
+        ],
+        "related_parties": [
+          "长鑫存储"
+        ],
+        "disclosure_date": "2026-12-15",
+        "occurrence_time": "2026-12-15",
+        "source": "观点网 / 同花顺财经",
+        "source_attribute": "具名报道（转引长鑫科技公告，交易所原件待补采）",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5QYlNVSkpFNklzNVZwRmFzNlNBVFhpN1N6bDdWam03ZnhLeEE3NDc3TWtINWpGNlV5TW41M0tpMzZRZ181S0tXNHBDNEFPaDl3UXgxRnA0dTlVeXlBMXhFYzNn?oc=5",
+        "quote_spec": "拟回购股份金额 25亿-50亿元人民币",
+        "future_milestones": "2026-12-16 晚盘核验交易所正式回购方案原件及后续审议/实施进展",
+        "confidence_level": "中",
+        "confidence_basis": "两家境内财经媒体同步快讯指向长鑫科技重要公告，但尚未直连交易所原件核实完整条款，暂评 B 级并挂单深度核查"
+      }
+    },
+    {
+      "item_id": "INTEL-20261215-PM-003",
+      "storyline_cluster_id": "STORY-2026-GDDR7-CHINA-AI",
+      "storyline_title": "中国云厂合规工作站 GPU 集群替代、256卡混插机柜与 GDDR7 存力传导",
+      "captured_date": "2026-12-15",
+      "captured_at_utc8": "2026-12-15 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-15",
+        "local_str": "2026-12-15 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-15 北京时间（当地时间 2026-12-15 UTC）"
+      },
+      "batch": "20:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-15 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "路透：NVIDIA取消256卡RTX PRO 5500机柜并暂停四款芯片",
+      "chief_insight": "256卡高密混插机柜因整柜聚合算力触及美国出口管制红线而遭取消、叠加多款原合规芯片暂停对华交付，意味着市场此前博弈的百万级RTX PRO 5500所对应的GDDR7存力拉货增量预期大幅证伪，中国云厂资本开支与存力需求将加速向国产超节点集群迁移。",
+      "verified_facts": [
+        "2026年12月15日，路透社援引两位知情人士独家披露，NVIDIA已通知中国客户，原计划推出的集成256颗RTX PRO 5500显卡的机柜级服务器系统已被取消，直接原因是整柜聚合算力将超出美国出口管制上限（原文锚点：\"rack-level systems linking 256 RTX Pro 5500 cards\", \"cancelled\", \"aggregate computing power\"；原文时间：2026-12-15）。",
+        "同日路透社报道称，NVIDIA已通知中国客户暂停交付4款原本符合美国出口管制规定的对华AI芯片（包括L20、RTX Pro 5000、RTX Pro 6000D），并取消了新款RTX PRO 5500原定于2026年12月进行的小批量出货计划；目前NVIDIA尚未说明暂停持续时间，亦未回应置评请求或发布专项SEC 8-K公告。",
+        "结合NVIDIA于2026年12月9日补交的FY27 Q3（截至2026年10月25日）SEC Form 10-Q及8-K法定原件，公司披露正接受美国SEC、司法部及商务部调查（涉及内控重大缺陷及芯片经第三方违规转运至中国），警示出口管制罚款具有合理可能性且金额可能重大，当季中国大陆及香港营收达110.5亿美元（去年同期29.7亿美元）。",
+        "存力传导核验：RTX PRO 5500单卡搭载84GB GDDR7（既定追踪基线），截至2026年12月15日三星、SK海力士与美光均未出现2027H1 24Gb/32Gb GDDR7投片或合约报价上调印证；本次路透报道未披露L20、RTX Pro 5000、RTX Pro 6000D及RTX PRO 5500的最新显存供应商份额、封装形态及整机eSSD配比。"
+      ],
+      "planned_guidance": [
+        "此前媒体报道的2026年10月字节跳动、阿里巴巴、腾讯合计逾300万张意向订单（标价超350亿美元）及11月彭博所称总计约600万张意向订单（预计4个月内仅约1%获批交付）、原定2027年Q1大规模商用交付均为前期市场传闻与意向指引，不得计入实际出货。",
+        "2026年12月9日中国电信253亿元智算超节点服务器集采（预估5,248台）落地，反映国内算力采购加速向国产超节点方案倾斜，但具体替代海外合规GPU的量化比例尚待后续订单核验。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前12月11日基线仅确认NVIDIA在延迟10-Q中停止对华交付H200并计提4亿美元减值，市场仍处于观望256卡RTX PRO 5500机柜能否获政策放行及12月小批量出货窗口阶段。",
+        "what_changed": "2026年12月15日路透社独家披露256卡RTX PRO 5500机柜取消、12月小批量出货取消及L20/RTX Pro 5000/6000D暂停交付，出口合规收紧已从高端算力芯片外溢至此前合规的工作站GPU与机柜集成形态。",
+        "guardrail_redline": "【铁律红线】路透社信源属两位知情人士具名媒体独家报道，在NVIDIA发布SEC 8-K/官方声明或比亚迪等代工方发布交易所公告前，不可按T0法定公告口径定性；严禁凭空外推GDDR7具体减产片数。"
+      },
+      "discrepancy_matrix": [
+        {
+          "topic": "NVIDIA对华合规芯片暂停及256卡机柜取消的官方定性",
+          "source_a": "路透社2026-12-15援引两位知情人士：确认取消256卡机柜与12月小批量出货，暂停四款芯片交付",
+          "source_b": "NVIDIA SEC EDGAR及官方IR / 比亚迪交易所公告：截至2026-12-15尚未发布任何专项8-K或官方置评",
+          "status": "待T0官方公告或财报电话会正式确认"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261215-01",
+        "core_question": "NVIDIA是否会通过SEC 8-K或官方声明正式确认取消256卡RTX PRO 5500机柜及暂停L20/RTX Pro 5000/6000D对华供货？该举措对2027H1全球GDDR7晶圆投片与渠道库存的具体冲击幅度有多大？",
+        "checklist": [
+          "监测NVIDIA SEC EDGAR 8-K披露及官方新闻稿回应",
+          "核查美国商务部BIS是否针对工作站GPU多卡聚合算力密度发布正式补充禁令",
+          "跟踪比亚迪电子/工业富联等服务器ODM厂商及三星/海力士/美光2027H1 GDDR7排产指引变化"
+        ],
+        "next_review_window": "2026-12-16 至 2026-12-22（重点监测美股盘后8-K及美光12月18日财报电话会口径）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-15",
+          "event": "路透：NVIDIA取消256卡RTX PRO 5500机柜并暂停四款芯片"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "NVIDIA",
+          "RTX PRO 5500"
+        ],
+        "related_parties": [
+          "比亚迪",
+          "字节跳动",
+          "阿里巴巴",
+          "腾讯",
+          "美国商务部BIS"
+        ],
+        "disclosure_date": "2026-12-15",
+        "occurrence_time": "2026-12-15",
+        "source": "Reuters",
+        "source_attribute": "具名报道（路透社独家，Euronext转载全文，结合NVIDIA 10-Q法定背景）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
+        "quote_spec": "取消256卡RTX PRO 5500（84GB GDDR7/卡）整机柜及12月小批量出货；暂停L20、RTX Pro 5000、RTX Pro 6000D交付",
+        "future_milestones": "跟踪NVIDIA官方8-K/回应、BIS出口细则及2027H1 GDDR7上游报价",
+        "confidence_level": "高",
+        "confidence_basis": "路透社双知情信源独家披露，与NVIDIA 12月9日10-Q披露的监管调查及出口合规风险高度吻合"
+      }
+    },
+    {
+      "item_id": "INTEL-20261215-PM-002",
+      "storyline_cluster_id": "STORY-2026-BASEDIE-FOUNDRY",
+      "storyline_title": "晶圆代工格局与 HBM4 逻辑底座商业放量",
+      "captured_date": "2026-12-15",
+      "captured_at_utc8": "2026-12-15 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-15",
+        "local_str": "2026-12-14 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-15 北京时间（当地时间 2026-12-14 KST）"
+      },
+      "batch": "20:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-15 20:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "三星传2027年3月量产HBM4E，半数4nm代工产能划拨BaseDie",
+      "chief_insight": "三星正尝试把内部4nm（SF4）代工资源与HBM4E高速定制底座深度绑定以抢跑2027年3月量产窗口，意在借助IDM垂直整合优势绕开台积电逻辑底座排队瓶颈，正面抢夺NVIDIA下一代定制HBM（含NVHBM）份额。",
+      "verified_facts": [
+        "2026年12月14日韩媒SE Daily、TechPowerUp及12月15日DIGITIMES报道，三星电子已将原定2027年6月启动的HBM4E大规模量产时间表提前约3个月至2027年3月（原文锚点：\"HBM4E\", \"March 2027\", \"SF4\", \"NVHBM\"；原文时间：2026-12-14/15）。",
+        "报道披露三星HBM4E采用2048-DQ（2048 pins）接口架构，当前设计单针速率14 Gbps/pin（对应单堆栈理论峰值带宽3.6 TB/s），在16 Gbps/pin模式下单堆栈峰值带宽可达4 TB/s。",
+        "报道称三星电子已将旗下4nm（SF4）晶圆代工节点的半数产能划拨用于HBM4E逻辑底座（Base Die）制造，以满足包括NVHBM在内的高度定制化底座需求。"
+      ],
+      "planned_guidance": [
+        "媒体援引产业链口径称，三星HBM4与HBM4E合计月产能预计在2026年底达到约2万片晶圆，2027年进一步扩产至5万片/月（原文表述为“翻倍至5万片/月”，需核实具体基数与口径）。",
+        "报道同时提及三星此前已于2026年10月通过NVIDIA Vera Rubin NVL72机架认证——上述量产节点提前、产能爬坡数字及认证范围均属韩媒产业链报道口径，尚未获三星电子官方IR公告确认，不得计入已装机量产实绩。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前12月13日基线确认三星4nm HBM4逻辑底座已开始拉动Q3代工营收，且12月11日三星任命朴振表主导下一代cHBM/zHBM研发，但HBM4E原预期量产时点位于2027年年中（6月）。",
+        "what_changed": "本批韩媒披露三星将HBM4E量产目标大幅提前3个月至2027年3月，并首次量化披露4nm（SF4）代工产能有高达50%划拨专供HBM4E逻辑底座，同时给出14~16 Gbps/pin（3.6~4.0 TB/s单栈）速率目标。",
+        "guardrail_redline": "【铁律红线】韩媒报道的2027年3月量产及2万→5万片/月产能目标属于规划与媒体指引，尚未经三星官方证实；在核清“2026年10月通过Vera Rubin NVL72认证”系HBM4还是HBM4E早期样片前，严禁将HBM4E定性为已通过NVIDIA量产终验。"
+      },
+      "discrepancy_matrix": [
+        {
+          "topic": "HBM4/HBM4E 产能爬坡口径与晶圆分母",
+          "source_a": "SE Daily / TechPowerUp 报道称“2026年底约2万片/月，2027年翻倍至5万片/月”",
+          "source_b": "数学上2万至5万为2.5倍，且报道未明确该月产能系指DRAM TSV投片口径还是SF4 Base Die代工晶圆口径",
+          "status": "待后续核实晶圆口径分母与三星官方指引"
+        },
+        {
+          "topic": "2026年10月通过 NVIDIA Vera Rubin NVL72 认证的产品代际",
+          "source_a": "报道将“2026年10月通过Vera Rubin NVL72机架认证”与HBM4E提前量产并列陈述",
+          "source_b": "行业既有进度显示2026年Q4主流认证集中在HBM4 12Hi量产供货，HBM4E量产窗口在2027年",
+          "status": "待核实10月认证对象究竟为HBM4抑或HBM4E工程样片"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261215-02",
+        "core_question": "三星2027年3月量产HBM4E及划拨50% SF4产能用于Base Die是否获官方证实？“2万→5万片/月”究竟为DRAM TSV产能还是4nm逻辑底座晶圆产能？",
+        "checklist": [
+          "回溯SE Daily 2026-12-14韩文原稿及DIGITIMES 12-15原文核对晶圆产能分母定义",
+          "核实2026年10月NVIDIA Vera Rubin NVL72认证的具体HBM代际（HBM4 vs HBM4E）",
+          "核查三星SF4总月产能基数以测算50%划拨对应的逻辑底座实际产出上限与客户（含NVHBM）归属"
+        ],
+        "next_review_window": "2026-12-16 至 2027-01-31（三星2026 Q4财报业绩说明会）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-15",
+          "event": "三星传2027年3月量产HBM4E，半数4nm代工产能划拨BaseDie"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.techpowerup.com",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "三星电子",
+          "HBM4E",
+          "SF4 Base Die"
+        ],
+        "related_parties": [
+          "NVIDIA",
+          "SK海力士",
+          "台积电"
+        ],
+        "disclosure_date": "2026-12-15",
+        "occurrence_time": "2026-12-14",
+        "source": "SE Daily",
+        "source_attribute": "具名报道（韩媒SE Daily首报，TechPowerUp与DIGITIMES转述）",
+        "url": "https://www.techpowerup.com",
+        "quote_spec": "HBM4E 2048-DQ，14 Gbps/pin（3.6 TB/s）至16 Gbps/pin（4 TB/s）；SF4半数产能供Base Die；量产目标提前至2027-03",
+        "future_milestones": "2027年1月三星财报会口径核验；2027年3月HBM4E量产节点追踪",
+        "confidence_level": "中",
+        "confidence_basis": "多家中韩台科技媒体跟进报道，但尚未获三星电子T0官方证实且存在认证代际与产能分母待核实悬念"
+      }
+    },
+    {
+      "item_id": "INTEL-20261215-PM-001",
+      "storyline_cluster_id": "STORY-2026-SKHYNIX-GLOBAL-FAB",
+      "storyline_title": "SK海力士全球晶圆扩产、海外厂址调整与先进封装推进",
+      "captured_date": "2026-12-15",
+      "captured_at_utc8": "2026-12-15 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-15 07:47",
+        "local_str": "2026-12-14 23:47 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-15 07:47 北京时间（当地时间 2026-12-14 23:47 UTC）"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-15 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "SK海力士被曝研议日本宫城建封装厂，官方回应尚无确定事项",
+      "chief_insight": "继评估马来西亚后道封测以分散无锡与重庆集中度后，SK海力士再传与韩日政府接触研议日本宫城县后道封装厂，显示其正加速紧贴日本核心设备材料集群布局海外封装备份，但在官方明确“尚无确定事项”前严禁计入已承诺供给。",
+      "verified_facts": [
+        "2026年12月15日北京时间07:47（当地时间2026年12月14日23:47 GMT），路透社转引《日本经济新闻》（Nikkei Asia）报道称，SK海力士已开始与韩日政府沟通，研究在日本东北部宫城县建设半导体后道工序（封装）工厂的可行性（原文锚点：\"SK Hynix to build semiconductor facility in Japan, Nikkei reports\"；原文时间：2026-12-14 23:47 GMT）。",
+        "2026年12月15日，SK海力士官方就日本建厂报道作出正式回应，表示公司正在研究建设新增生产基地等多种方案，但目前尚无确定事项。"
+      ],
+      "planned_guidance": [
+        "《日本经济新闻》报道提及的潜在投资规模或达数千亿日元、拟于2026年12月下旬启动选址谈判、具体方案或于2027年公布，以及贴近宫城县及周边日本半导体设备与材料供应商集群的选址考量，均属媒体披露的早期可行性研究信息，尚未进入环评、土建或正式资本开支承诺阶段。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "依据BL-SKHYNIX-GLOBAL-FAB-009基线，SK海力士已通过6-K否认推进俄亥俄DRAM厂，印第安纳封装厂维持2028-10洁净室与2029H2量产计划，Solidigm美国NAND厂扩产未定，12月10日另传评估马来西亚传统后道厂，原计划于12月17日至21日定点复核日本基地传闻。",
+        "what_changed": "日本基地传闻提前落地为《日经》具名披露的宫城县后道封装厂与数千亿日元潜在投资意向，且SK海力士于12月15日快速给出“正在研究多种方案，尚无确定事项”的官方回应。",
+        "guardrail_redline": "【铁律红线】严格遵守BL-SKHYNIX-GLOBAL-FAB-009防错红线：日本宫城封装厂目前处于媒体报道的早期研究阶段且官方尚未拍板，严禁计入已承诺产能或CapEx底表，亦严禁与印第安纳HBM封装厂或马来西亚后道评估案混同合并。"
+      },
+      "discrepancy_matrix": [
+        {
+          "topic": "SK海力士日本宫城县半导体后道封装厂推进状态",
+          "source_a": "《日本经济新闻》/ 路透社：已与韩日政府沟通，拟12月下旬启动选址谈判，潜在投资数千亿日元",
+          "source_b": "SK海力士2026-12-15官方回应：正在研究建设新增生产基地等多种方案，目前尚无确定事项",
+          "status": "处于早期选址评估期，尚未形成董事会正式投资决议"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261215-03",
+        "core_question": "SK海力士是否会在2026年12月下旬按《日经》所述启动宫城县选址实质谈判，并在KRX发布正式澄清或投资公告？其拟建后道工艺究竟面向先进HBM封装还是常规封测？",
+        "checklist": [
+          "在12月17日至21日原定复核窗口及12月下旬监测KRX（韩国交易所）SK海力士正式公告（6-K/公平披露）",
+          "核查日本经产省（METI）及宫城县地方政府补贴与土地对接官方文件",
+          "厘清日本潜在基地与马来西亚传统封测评估、重庆封测重组三者之间的工艺定位分工"
+        ],
+        "next_review_window": "2026-12-17 至 2026-12-31（对应BL-SKHYNIX-GLOBAL-FAB-009日本基地复核窗口）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-15",
+          "event": "SK海力士被曝研议日本宫城建封装厂，官方回应尚无确定事项"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPM0JNaFdCaGxnMXRpbzBRbTd6Q1Fpc2ZXanNBNmZ2UTF0bTViYUllckRYWlpCSEZPSWx6WmxQaFRLNzE1NUpGVGwzbk55TER4dG0zdUloc2N6UzBNd2o2aG5fS2VLbVoyWFFfVURNY0NINFdKS3UyQnJPNHNlMUI3SFdzbGRvczlPWDBCZHdwRmVTQzBKTzBRS1RQdjMxeXptbUVEd1pramJKZHZ4SzFuc2tKbw?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "SK海力士",
+          "日本宫城县封装厂"
+        ],
+        "related_parties": [
+          "韩国政府",
+          "日本政府",
+          "日本半导体设备与材料供应链"
+        ],
+        "disclosure_date": "2026-12-15",
+        "occurrence_time": "2026-12-15",
+        "source": "Nikkei Asia",
+        "source_attribute": "具名报道（日经亚洲首报、路透社转引，并含SK海力士官方回应）",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPM0JNaFdCaGxnMXRpbzBRbTd6Q1Fpc2ZXanNBNmZ2UTF0bTViYUllckRYWlpCSEZPSWx6WmxQaFRLNzE1NUpGVGwzbk55TER4dG0zdUloc2N6UzBNd2o2aG5fS2VLbVoyWFFfVURNY0NINFdKS3UyQnJPNHNlMUI3SFdzbGRvczlPWDBCZHdwRmVTQzBKTzBRS1RQdjMxeXptbUVEd1pramJKZHZ4SzFuc2tKbw?oc=5",
+        "quote_spec": "潜在投资数千亿日元（可行性研究阶段，官方称尚无确定事项）；拟2026年12月下旬启动选址谈判、2027年公布方案",
+        "future_milestones": "2026年12月下旬选址谈判进展及KRX正式公告核查",
+        "confidence_level": "高",
+        "confidence_basis": "日经与路透社具名报道叠加SK海力士官方12月15日直接回应，状态边界清晰"
+      }
+    },
     {
       "item_id": "INTEL-20261214-PM-004",
       "storyline_cluster_id": "STORY-2026-MATCH-XTACKING",
@@ -10794,7 +12399,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-14 20:00",
+    "updated_at_utc8": "2026-12-17 08:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -10967,6 +12572,30 @@
         "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGWGfX5QfVF0Ays9mR7cbcf838daHSszDl5I2q9VAAbYw7uGxMndbbfxMEQNEuLR5spmCBtBPjAwxDd-QWtPKw6zuIKrTYIEx4acDZaAY_bTXwl3sZEWPn3WbQ7IiEM1aABNzXg0U2nLeZdvcmkD_JApLBTVx78It0K4qj399mXx67w76hywSdCo-KYGDwEGNR3VEI0k2BWtcptkVFMPyciI_r-3WMWbZdr__63frjiFGOsoySfcYd8J",
         "linked_item_id": "",
         "summary": "权威信源爆出 NVIDIA 已向中国客户释放‘目前不太可能交付 RTX PRO 5500’的明确信号，且 11 月美方更新东南亚转口限制后出货受阻，比亚迪等代工厂暂无 256 卡机柜量产备料迹象，原预估上千万元的机柜项目面临实质搁置，8400 万颗 GDDR7 增量排产逻辑受挫。"
+      },
+      {
+        "date": "2026-12-16",
+        "direction": "CONTRADICT",
+        "source": "Reuters / Tom's Hardware / DIGITIMES",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF0OjXi0IOsF3lfOETVVoBaEHPJvn0HxTUi1DiCxUJVMOnCPc3eTjgJBsY1OrMzZMUrA-TifbzfFBfwFXOTpVoxtNlKak6Ij4eJlU2mA3NNDeoCmInW_H4_HHkXjEeLebVHMntBX8g8KtOnnxpQPs56Y08VSkEg_IRYxos0g5nnsRA-xseoRBc-wpsldR3Fa7GtM5MMSGto2tsyv4wcmhdkzaAV6RayS9uJIwfHOHSoW76ypQEELRk=",
+        "linked_item_id": "",
+        "summary": "路透社（2026-12-15）援引知情人士称，NVIDIA 已通知中国客户正式取消 256 卡 RTX PRO 5500 互联机柜系统（因聚合算力将突破美国出口管制上限），并暂停交付 L20、RTX PRO 5000、RTX PRO 6000D 与 RTX PRO 5500 四款合规 GPU 及取消 12 月小批量出货，未给出恢复时间表；DIGITIMES 此前亦提示该订单停滞令约 8,400 万颗 GDDR7 芯片需求承压，且未见三星/SK海力士因该需求上调 2027H1 GDDR7 投片。但因截至 2026-12-16 NVIDIA 尚未就合规卡停供及机柜取消发布 SEC 8-K（12-09 10-Q 仅覆盖 H200 停供与减值），比亚迪亦无交易所专项公告，依 T0 门禁暂裁定为 DISPUTED（is_t0_official_ruling=false），待官方公告落槌。"
+      },
+      {
+        "date": "2026-12-16",
+        "direction": "CONTRADICT",
+        "source": "Reuters / Tom's Hardware / DigiTimes",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEbW9sHi3JSF82sXxQzGM8eawmhSAsSGZz9Bc5RuQYoiT9dqMCzVLFlDKX-JUlnfHxq7vvmwTZncxfWjh7mkGSPazJkseAEpSlNzeitxwIPk3QFB02r3lUpoOHVwOqKRtsCPNYndnDyBnNmiZwN_0toT3oqmhR6LGXi0K_B5ldiplyphAl-UNSxGHb1lib0qsxL5nlrK-C6_ucouA0XoMUbT8RAY8rLjn2HB2GTZVTdksKGEAp2tORqOMo_Qh9sGBcz5ddPlwPJgQEe4UXDenyuX5ZNtJNZ-X_2zSqIAVpiq55QWWQwhsEy3cXRjPbTlioRNzx8lkS4XlPSMOLsGOAEII20XmyDuxHcdC1ZLEL7BIUvziYY",
+        "linked_item_id": "",
+        "summary": "出现强相悖媒体与供应链证据，但尚未触发T0法定原件终局证伪：1）路透社于2026-12-15披露（Tom's Hardware、Nasdaq/RTTNews同步转载），NVIDIA已通知中国客户因整柜聚合算力超出美国出口管制上限，正式取消256卡RTX PRO 5500服务器机柜项目，同时暂停L20、RTX PRO 5000、RTX PRO 6000D及另一款合规芯片对华供应并取消12月RTX PRO 5500小批量出货；2）供应链侧面交叉（DigiTimes 12-10）显示GDDR7紧缺与3GB颗粒涨至60-70美元系HBM挤占及海外推理产品（如Rubin CPX）驱动，未见对华5500机柜复产带来的2027H1 GDDR7新增投片；3）截至2026-12-16，NVIDIA尚未就此提交SEC Form 8-K，比亚迪（002594.SZ/01211.HK）亦无深港交易所正式公告，依门禁铁律暂标为DISPUTED而非T0 FALSIFIED。"
+      },
+      {
+        "date": "2026-12-17",
+        "direction": "CONTRADICT",
+        "source": "路透社",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
+        "linked_item_id": "",
+        "summary": "触及反向证伪红线：路透社最新独家核实，因整柜混插总算力触及美国出口管制性能红线，NVIDIA已正式通知中国大厂客户全面取消256卡RTX PRO 5500机柜级系统项目，并暂停向中国交付4款对华合规GPU。比亚迪代工机柜重启及逾1000万颗意向订单预期彻底落空，GDDR7大额排产增量假设被证伪。"
       }
     ]
   },
@@ -11745,6 +13374,15 @@
       LAYOUT_DOSSIER: '06 / ENTITY & TECH DOSSIER'
     };
 
+    const LAYOUT_MOBILE_CHIP_MAP = {
+      LAYOUT_SPLIT: '01 精读',
+      LAYOUT_VISUAL: '02 产能',
+      LAYOUT_DEEPDIVE: '03 求证',
+      LAYOUT_SWIMLANE: '04 沙盘',
+      LAYOUT_BASELINES: '05 基线',
+      LAYOUT_DOSSIER: '06 档案'
+    };
+
     const DIM_SHORT_LABELS = [
       { key: 'SUPPLY', label: '1·供给' },
       { key: 'BASEDIE', label: '2·封测' },
@@ -11785,6 +13423,149 @@
     let isBriefCollapsed = (safeGetItem('semi_brief_collapsed') === 'true');
     let showAllAnchors = (safeGetItem('semi_show_all_anchors') === 'true');
     let isZenMode = false;
+    let mobileReaderOpen = false;
+    let mobileDossierOpen = false;
+    let mobileFiltersOpen = false;
+    let mobileListScrollY = 0;
+    let mobileDossierScrollY = 0;
+
+    function isMobileViewport() {
+      return typeof window !== 'undefined' && typeof window.innerWidth === 'number' && window.innerWidth <= 820;
+    }
+
+    function safeScrollWindowTop(y) {
+      if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+        try {
+          window.scrollTo(0, y || 0);
+        } catch (e) {}
+      }
+    }
+
+    function getMobileActiveFilterChips() {
+      const chips = [];
+      if (currentDimFilter !== 'ALL') {
+        const found = DIM_SHORT_LABELS.find(d => d.key === currentDimFilter);
+        chips.push(found ? found.label : currentDimFilter);
+      }
+      if (currentBatchFilter !== 'ALL') {
+        chips.push(currentBatchFilter === '08:00' ? '早盘08:00' : '晚盘20:00');
+      }
+      if (currentDateBasis === 'DISCLOSURE') {
+        chips.push('按披露日');
+      }
+      if (currentSearchQuery) {
+        chips.push('搜:' + currentSearchQuery.slice(0, 12));
+      }
+      return chips;
+    }
+
+    function syncMobileChromeState() {
+      const isMob = isMobileViewport();
+      const inDetail = isMob && (
+        (currentLayout === 'LAYOUT_SPLIT' && mobileReaderOpen) ||
+        (currentLayout === 'LAYOUT_DOSSIER' && mobileDossierOpen)
+      );
+      if (document && document.body && document.body.classList) {
+        document.body.classList.toggle('mobile-reader-active', inDetail);
+        document.body.classList.toggle('mobile-filters-open', isMob && mobileFiltersOpen);
+      }
+
+      const chipEl = document.getElementById('mobileBandViewChip');
+      if (chipEl) {
+        chipEl.innerText = LAYOUT_MOBILE_CHIP_MAP[currentLayout] || '01 精读';
+      }
+
+      document.querySelectorAll('.mobile-bottom-nav .mobile-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.id === ('mtab-' + currentLayout));
+      });
+
+      const activeChips = getMobileActiveFilterChips();
+      const toggleBtn = document.getElementById('mobileFilterToggleBtn');
+      if (toggleBtn) {
+        toggleBtn.classList.toggle('has-active', activeChips.length > 0);
+        toggleBtn.setAttribute('aria-expanded', String(mobileFiltersOpen));
+        toggleBtn.innerText = mobileFiltersOpen
+          ? '收起 ▴'
+          : (activeChips.length > 0 ? `筛选(${activeChips.length}) ▾` : '筛选 ▾');
+      }
+
+      const activeBar = document.getElementById('mobileActiveFilterBar');
+      const activeSummary = document.getElementById('mobileActiveFilterSummary');
+      if (activeBar && activeSummary) {
+        const showSummary = isMob && !mobileFiltersOpen && activeChips.length > 0;
+        activeBar.classList.toggle('visible', showSummary);
+        if (showSummary) {
+          activeSummary.innerText = '已筛选: ' + activeChips.join(' · ');
+        }
+      }
+    }
+
+    function toggleMobileFilters() {
+      mobileFiltersOpen = !mobileFiltersOpen;
+      syncMobileChromeState();
+    }
+
+    function resetMobileSecondaryFilters() {
+      currentDimFilter = 'ALL';
+      currentBatchFilter = 'ALL';
+      currentDateBasis = 'CAPTURED';
+      currentSearchQuery = '';
+      const searchIn = document.getElementById('searchInput');
+      if (searchIn) searchIn.value = '';
+      const clearBtn = document.getElementById('searchClearBtn');
+      if (clearBtn) clearBtn.classList.remove('visible');
+      document.querySelectorAll('#dimensionSegGroup .seg-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-dim') === 'ALL'));
+      document.querySelectorAll('#batchSegGroup .seg-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-batch') === 'ALL'));
+      syncSelectedAfterFilter();
+      updateDateToolbarUI();
+      updateKpiStrip();
+      renderExecBriefStrip();
+      window._resetSplitIndexScroll = true;
+      renderCurrentView();
+      syncMobileChromeState();
+    }
+
+    function handleMobileTopBrandTap() {
+      if (isMobileViewport()) {
+        if (currentLayout === 'LAYOUT_SPLIT' && mobileReaderOpen) {
+          closeMobileArticleDetail();
+          return;
+        }
+        if (currentLayout === 'LAYOUT_DOSSIER' && mobileDossierOpen) {
+          closeMobileDossierDetail();
+          return;
+        }
+      }
+      safeScrollWindowTop(0);
+    }
+
+    function closeMobileArticleDetail() {
+      mobileReaderOpen = false;
+      syncMobileChromeState();
+      renderCurrentView();
+      safeScrollWindowTop(mobileListScrollY);
+    }
+
+    function closeMobileDossierDetail() {
+      mobileDossierOpen = false;
+      syncMobileChromeState();
+      renderCurrentView();
+      safeScrollWindowTop(mobileDossierScrollY);
+    }
+
+    function stepMobileArticle(delta) {
+      const entries = buildDisplayIndexEntries(getFilteredClusters());
+      if (entries.length < 2) return;
+      const curObj = appData.clusters.find(x => x.item_id === selectedClusterId);
+      const curSid = curObj ? curObj.storyline_cluster_id : '';
+      let idx = entries.findIndex(en =>
+        en.head.item_id === selectedClusterId ||
+        (indexGroupMode === 'STORYLINE' && curSid && en.head.storyline_cluster_id === curSid)
+      );
+      if (idx < 0) idx = 0;
+      const nextIdx = (idx + delta + entries.length) % entries.length;
+      selectCluster(entries[nextIdx].head.item_id, { fromMobileStep: true });
+    }
 
     let currentDossierTrack = 'COMPANY'; // 'COMPANY' | 'TECH'
     let selectedDossierId = 'ENT-SKH';
@@ -14694,7 +16475,10 @@
       currentDossierTrack = matched.track;
       selectedDossierId = matched.id;
       window._ensureActiveDossierVisible = true;
-      switchLayout('LAYOUT_DOSSIER');
+      if (isMobileViewport()) {
+        mobileDossierOpen = true;
+      }
+      switchLayout('LAYOUT_DOSSIER', { keepMobileDetail: true });
     }
 
     function returnFromDossier() {
@@ -14716,9 +16500,18 @@
     }
 
     function selectDossier(dossierId) {
+      const wasClosedOnMobile = isMobileViewport() && !mobileDossierOpen;
+      if (wasClosedOnMobile) {
+        mobileDossierScrollY = (typeof window !== 'undefined' && typeof window.scrollY === 'number') ? window.scrollY : 0;
+        mobileDossierOpen = true;
+      }
       selectedDossierId = dossierId;
       window._ensureActiveDossierVisible = false;
+      syncMobileChromeState();
       renderCurrentView();
+      if (isMobileViewport()) {
+        safeScrollWindowTop(0);
+      }
     }
 
     function setDossierScope(mode) {
@@ -14787,6 +16580,9 @@
       window._ensureActiveIndexVisible = true;
       renderExecBriefStrip();
       renderCurrentView();
+      if (isMobileViewport() && mobileReaderOpen) {
+        safeScrollWindowTop(0);
+      }
     }
 
     // ========================================================================
@@ -15015,6 +16811,7 @@
       updateKpiStrip();
       renderExecBriefStrip();
       window._resetSplitIndexScroll = true;
+      syncMobileChromeState();
       renderCurrentView();
     }
 
@@ -15035,6 +16832,7 @@
       updateKpiStrip();
       renderExecBriefStrip();
       window._resetSplitIndexScroll = true;
+      syncMobileChromeState();
       renderCurrentView();
     }
 
@@ -15045,6 +16843,7 @@
       updateKpiStrip();
       renderExecBriefStrip();
       window._resetSplitIndexScroll = true;
+      syncMobileChromeState();
       renderCurrentView();
     }
 
@@ -15124,14 +16923,24 @@
         } catch (err) {}
       }
 
+      if (safeGetItem('semi_brief_collapsed') === null && isMobileViewport()) {
+        isBriefCollapsed = true;
+      }
+
       syncSelectedAfterFilter();
-      if (selectedClusterId) markClusterRead(selectedClusterId);
+      if (selectedClusterId && !isMobileViewport()) markClusterRead(selectedClusterId);
       updateDateToolbarUI();
       updateEngineHeaderUI();
       renderThemeOptions();
       renderExecBriefStrip();
+      syncMobileChromeState();
       renderCurrentView();
       setupKeyboardShortcuts();
+      if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('resize', () => {
+          syncMobileChromeState();
+        });
+      }
     }
 
     // ========================================================================
@@ -15147,12 +16956,18 @@
       document.documentElement.setAttribute('data-theme', themeId);
       safeSetItem('semi_editorial_theme', themeId);
 
-      const quickBtn = document.getElementById('btnQuickNight');
-      if (quickBtn) quickBtn.innerText = (themeId === 'night') ? '☀ 日间' : '☾ 夜间';
+      const quickIcon = document.getElementById('btnQuickNightIcon');
+      const quickText = document.getElementById('btnQuickNightText');
+      if (quickIcon) quickIcon.innerText = (themeId === 'night') ? '☀' : '☾';
+      if (quickText) quickText.innerText = (themeId === 'night') ? ' 日间' : ' 夜间';
+      const foundTheme = EDITORIAL_THEMES.find(t => t.id === themeId);
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme && foundTheme && metaTheme.setAttribute) {
+        metaTheme.setAttribute('content', foundTheme.band);
+      }
       renderThemeOptions();
       if (notify) {
-        const found = EDITORIAL_THEMES.find(t => t.id === themeId);
-        showToast('已切换纸张主题: ' + (found ? found.name : themeId));
+        showToast('已切换纸张主题: ' + (foundTheme ? foundTheme.name : themeId));
       }
     }
 
@@ -15269,8 +17084,13 @@
       return filtered;
     }
 
-    function switchLayout(layoutName) {
+    function switchLayout(layoutName, opts) {
+      const keepMobileDetail = Boolean(opts && opts.keepMobileDetail);
       currentLayout = layoutName;
+      if (!keepMobileDetail) {
+        mobileReaderOpen = false;
+        mobileDossierOpen = false;
+      }
       document.querySelectorAll('.band-nav .pager-btn').forEach(btn => btn.classList.remove('active'));
       const activeBtn = document.getElementById('tab-' + layoutName);
       if (activeBtn) activeBtn.classList.add('active');
@@ -15278,8 +17098,12 @@
       const folioEl = document.getElementById('bandFolioLabel');
       if (folioEl) folioEl.innerText = LAYOUT_FOLIO_MAP[layoutName] || '01 / EDITORIAL BRIEF';
 
+      syncMobileChromeState();
       renderExecBriefStrip();
       renderCurrentView();
+      if (isMobileViewport()) {
+        safeScrollWindowTop(0);
+      }
     }
 
     function filterDimension(dim) {
@@ -15291,6 +17115,7 @@
       updateKpiStrip();
       renderExecBriefStrip();
       window._resetSplitIndexScroll = true;
+      syncMobileChromeState();
       renderCurrentView();
     }
 
@@ -15303,6 +17128,7 @@
       updateKpiStrip();
       renderExecBriefStrip();
       window._resetSplitIndexScroll = true;
+      syncMobileChromeState();
       renderCurrentView();
     }
 
@@ -15314,6 +17140,7 @@
       updateKpiStrip();
       renderExecBriefStrip();
       window._resetSplitIndexScroll = true;
+      syncMobileChromeState();
       renderCurrentView();
     }
 
@@ -15350,6 +17177,8 @@
 
     function selectCluster(itemId, opts) {
       const fromIndexList = Boolean(opts && opts.fromIndexList);
+      const isMob = isMobileViewport();
+      const wasListOnMobile = isMob && !mobileReaderOpen;
       const inFiltered = getFilteredClusters().some(c => c.item_id === itemId);
       if (!inFiltered && appData.clusters.some(c => c.item_id === itemId)) {
         currentDatePreset = 'ALL';
@@ -15361,14 +17190,24 @@
         updateDateToolbarUI();
         updateKpiStrip();
       }
+      if (wasListOnMobile) {
+        mobileListScrollY = (typeof window !== 'undefined' && typeof window.scrollY === 'number') ? window.scrollY : 0;
+      }
+      if (isMob) {
+        mobileReaderOpen = true;
+      }
       selectedClusterId = itemId;
       markClusterRead(itemId);
       window._ensureActiveIndexVisible = !fromIndexList;
       if (currentLayout !== 'LAYOUT_SPLIT') {
-        switchLayout('LAYOUT_SPLIT');
+        switchLayout('LAYOUT_SPLIT', { keepMobileDetail: isMob });
       } else {
+        syncMobileChromeState();
         renderExecBriefStrip();
         renderCurrentView();
+        if (isMob) {
+          safeScrollWindowTop(0);
+        }
       }
     }
 
@@ -15538,10 +17377,10 @@
         btnBl.innerText = `查看动态基线库 (${appData.meta.token_stats.active_baselines_count}唤醒 / ${appData.meta.token_stats.dormant_baselines_count}休眠) →`;
       }
 
-      const compBtn = document.getElementById('btnReportCompiler');
-      if (compBtn) {
+      const compCountEl = document.getElementById('btnReportCompilerCount');
+      if (compCountEl) {
         const basketSet = new Set([...starredClusterIds, ...Object.keys(loadAnalystNotesMap()).filter(k => hasAnalystNote(k))]);
-        compBtn.innerText = basketSet.size > 0 ? `★ 纪要汇编 (${basketSet.size})` : '★ 纪要汇编';
+        compCountEl.innerText = basketSet.size > 0 ? ` (${basketSet.size})` : '';
       }
 
       const unsyncedBadge = document.getElementById('unsyncedRumorBadge');
@@ -15637,7 +17476,9 @@
       }
       if (!currentItem) currentItem = clusters[0];
       selectedClusterId = currentItem.item_id;
-      markClusterRead(currentItem.item_id);
+      if (!isMobileViewport() || mobileReaderOpen) {
+        markClusterRead(currentItem.item_id);
+      }
       const todayStr = getTodayUtc8Str();
 
       // 计算当前时间窗下的未读数、星标数与批注数（用于左栏工具条角标）
@@ -15883,8 +17724,15 @@
       const prevRenderedItemId = prevArticlePane ? (prevArticlePane.getAttribute('data-rendered-item-id') || '') : '';
       const prevArticleScrollTop = (prevArticlePane && prevRenderedItemId === currentItem.item_id) ? prevArticlePane.scrollTop : 0;
 
+      const curEntryIdx = Math.max(0, displayEntries.findIndex(en =>
+        en.head.item_id === currentItem.item_id ||
+        (indexGroupMode === 'STORYLINE' && currentItem.storyline_cluster_id && en.head.storyline_cluster_id === currentItem.storyline_cluster_id)
+      ));
+      const mobileProgressLabel = `${pad2(curEntryIdx + 1)}/${pad2(displayEntries.length)}`;
+      const mobileHasMulti = displayEntries.length > 1;
+
       container.innerHTML = `
-        <div class="editorial-spread">
+        <div class="editorial-spread ${mobileReaderOpen ? 'mobile-detail-open' : ''}" id="splitSpread">
           <aside class="index-pane" id="splitIndexPane" aria-label="当期情报目录">
             <div class="index-pane-toolbar">
               <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
@@ -15918,6 +17766,16 @@
           </aside>
 
           <article class="article-pane" id="articleReadingPane" data-rendered-item-id="${escapeHtml(currentItem.item_id)}">
+            <div class="mobile-detail-bar" aria-label="移动端精读导航栏">
+              <button type="button" class="mobile-detail-back-btn" onclick="closeMobileArticleDetail()">← 返回目录</button>
+              <span class="mobile-detail-progress">${mobileProgressLabel}</span>
+              <div class="mobile-detail-actions">
+                ${mobileHasMulti ? `<button type="button" class="mobile-detail-icon-btn" onclick="stepMobileArticle(-1)" aria-label="上一篇">‹</button>` : ''}
+                ${mobileHasMulti ? `<button type="button" class="mobile-detail-icon-btn" onclick="stepMobileArticle(1)" aria-label="下一篇">›</button>` : ''}
+                <button type="button" class="mobile-detail-icon-btn ${isCurStarred ? 'active' : ''}" onclick="toggleStarCluster(event, '${escapeHtml(currentItem.item_id)}')" aria-label="标星收藏">${isCurStarred ? '★' : '☆'}</button>
+                <button type="button" class="mobile-detail-icon-btn" onclick="focusAnalystNoteBox()" aria-label="撰写批注">✎</button>
+              </div>
+            </div>
             <div class="article-inner">
               <div class="article-kicker-row">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -16098,6 +17956,12 @@
                   <div class="spec-cell"><span class="spec-key">11 未来节点</span><span>${escapeHtml(f15.future_milestones)}</span></div>
                   <div class="spec-cell"><span class="spec-key">12 置信评级</span><span>${escapeHtml(f15.confidence_level)} (${escapeHtml(f15.confidence_basis)})</span></div>
                 </div>
+              </div>
+
+              <div class="mobile-detail-footer" aria-label="移动端篇尾翻阅栏">
+                <button type="button" class="ed-btn" ${mobileHasMulti ? '' : 'disabled style="opacity:0.45;"'} onclick="stepMobileArticle(-1)">← 上一篇</button>
+                <button type="button" class="ed-btn ed-btn--solid" onclick="closeMobileArticleDetail()">返回目录</button>
+                <button type="button" class="ed-btn" ${mobileHasMulti ? '' : 'disabled style="opacity:0.45;"'} onclick="stepMobileArticle(1)">下一篇 →</button>
               </div>
             </div>
           </article>
@@ -16883,7 +18747,7 @@
       const prevDossierMainScrollTop = (prevDossierMain && prevRenderedDossierId === currentDossier.id) ? prevDossierMain.scrollTop : 0;
 
       container.innerHTML = `
-        <div class="dossier-spread">
+        <div class="dossier-spread ${mobileDossierOpen ? 'mobile-detail-open' : ''}" id="dossierSpread">
           <aside class="dossier-nav-pane" id="dossierNavPane" aria-label="双轨全景档案目录">
             <div class="dossier-track-bar">
               <button type="button" class="dossier-track-btn ${currentDossierTrack === 'COMPANY' ? 'active' : ''}" onclick="setDossierTrack('COMPANY')">核心公司 (${companyEntries.length})</button>
@@ -16893,6 +18757,14 @@
           </aside>
 
           <section class="dossier-main-pane" id="dossierMainPane" data-rendered-dossier-id="${escapeHtml(currentDossier.id)}">
+            <div class="mobile-detail-bar" aria-label="移动端档案导航栏">
+              <button type="button" class="mobile-detail-back-btn" onclick="closeMobileDossierDetail()">← 档案目录</button>
+              <span class="mobile-detail-progress" style="overflow:hidden;text-overflow:ellipsis;max-width:140px;color:var(--ink);font-weight:600;">${escapeHtml(currentDossier.title)}</span>
+              <div class="mobile-detail-actions">
+                ${dossierReturnClusterId ? `<button type="button" class="mobile-detail-icon-btn" onclick="returnFromDossier()" style="font-size:11.5px;padding:0 7px;">↩ 研报</button>` : ''}
+                <button type="button" class="mobile-detail-icon-btn" onclick="openRumorModal('${escapeHtml(currentDossier.title)}')" style="font-size:11.5px;padding:0 7px;">+ 传闻</button>
+              </div>
+            </div>
             <div style="max-width:980px;">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:12px;">
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
