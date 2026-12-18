@@ -1,4 +1,64 @@
-<!-- 采集窗口：2026-12-18 08:00 (北京时间) | 活跃基线：14项 | 累计条目数：90 -->
+<!-- 采集窗口：2026-12-18 08:00 (北京时间) | 活跃基线：14项 | 累计条目数：93 -->
+
+## 标题：美光发布FY27Q1财报：营收636亿美元，HBM4E首度送样，2027年HBM产能售罄
+- 发布时间：2026-12-18 10:02 北京时间（当地时间 2026-12-17 21:02 EST）
+- 抓取入库日：2026-12-18
+- 小类：HBM
+- 信息形态：财报经营
+- 信息类型：技术产品
+- 核心主体：美光科技 (Micron)
+- 关联方：台积电 (TSMC), NVIDIA
+- 披露日期：2026-12-18
+- 发生时间：2026-12-18
+- 来源：SEC EDGAR
+- 信源属性：一手官方
+- 链接：https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/mu-20261217.htm
+- 报价规格：营收636.1亿美元，HBM4E 16Gbps，回购增360亿美元
+- 未来节点：2027年初HBM4出货反超HBM3E；2027Q2核验HBM4E验证结果
+- 置信度：高
+- 置信依据：SEC法定8-K文件及原厂官方新闻稿
+
+【💡首席洞察】美光单季净利逼近460亿美元并锁定2027全年HBM配额，HBM4E基于1γ制程以16Gbps引脚速率直面韩厂竞争，标志美系存力在先进制程与本土先进封测形成闭环。 【✅已证实事实】美光向美国SEC提交Form 8-K及FY2027 Q1（截至自然月2026年12月3日）业绩：单季营收达636.1亿美元，GAAP净利润472.1亿美元（EPS $41.19），Non-GAAP净利润459.0亿美元（EPS $39.93），经营活动现金流482.5亿美元（原文锚点：'Micron Technology, Inc. Reports Results for the First Quarter of Fiscal 2027'；原文时间：2026-12-17 21:02 EST）。 董事会批准新增360亿美元普通股回购授权，使总回购授权额度大幅扩张（原文锚点：'Board of Directors has authorized a $36.0 billion increase to its common stock share repurchase authorization'；原文时间：2026-12-17）。 已正式向多家核心客户交付HBM4E样品：基于自研1γ（1-gamma）EUV DRAM制程与32Gb单Die规格，搭配晶圆代工厂高级逻辑底座，引脚速率最高达16 Gbps；确认基于1δ（1-delta）DRAM制程的HBM5进入研发（原文锚点：'sampling customer HBM4E chips built with 1-gamma DRAM and TSMC advanced logic base dies... pin speed up to 16 Gbps'；原文时间：2026-12-17）。 美光确认日历年2027（CY2027）全年HBM产能已完全预订售罄，供应量与合约价格均已锁定；预计HBM4位元出货量将在2027年初反超HBM3E（原文锚点：'our entire calendar 2027 HBM output is sold out with pricing and volumes finalized'；原文时间：2026-12-17）。 【🔵规划与指引】管理层预计2027年全球HBM潜在市场规模（TAM）将同比翻三倍逼近2000亿美元；面向处理器3D垂直堆叠的vHBM以及面向边缘端大模型推理的vEIM架构正协同客户推进研发规划。 【🛡️防错红线】【铁律红线】美光CY2027 HBM售罄为公司自身配额与订单锁定，严禁外推为行业总体或其他原厂HBM全额售罄；HBM4E送样不等于商业放量。
+
+## 标题：三星追加960亿美元投资德州泰勒基地，总额达1330亿美元投建2nm与HBM Base Die
+- 发布时间：2026-12-17 17:30 北京时间（当地时间 2026-12-17 18:30 KST）
+- 抓取入库日：2026-12-18
+- 小类：逻辑与封测
+- 信息形态：事件进展
+- 信息类型：产能扩产
+- 核心主体：三星电子 (Samsung Electronics)
+- 关联方：NVIDIA, AMD
+- 披露日期：2026-12-17
+- 发生时间：2026-12-17
+- 来源：Tom's Hardware
+- 信源属性：权威研调
+- 链接：https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExroI4K8GyoCWqrdq9HhPnmZoIA_JdRc1iq86l_DV974wbObMsal5V44br9UYEAsP5HvKWzsuO2SxjAjBDmajPpETVrvsWd1JSzPUcFP8zdFPQXGeiJsG7VmHGSfEqXYhIRxK2RWY9oGTf4-6Ax92egUha25H_WSkeyPqiztD2_CmOqttY510G7cikuS0foDPm2WJDMsQXP3UF6n86aSkRB1eENCzN5FewuKmubp1N3wM0hkGwcPAcwH485Rgr2F8Nuxpurkosi8FaGKKOrOO4asucM_0mWHPP9EHAcqzPLpflZiimyk5_3N0CrphtlTKxnHw2F0U5ZIE=
+- 报价规格：总额最高1330亿美元，新增3座厂，2nm GAA Base Die
+- 未来节点：2027年设备搬入节点核验与补贴法案审查
+- 置信度：高
+- 置信依据：原厂官方通报及多家头部科技商业外媒交叉核验
+
+【💡首席洞察】三星在美追加巨资锁定2nm逻辑晶圆与下一代HBM Base Die本地化制造，直接同台积电亚利桑那及美光纽约封测基地形成全美先进制程与定制化算存底座三强竞争。 【✅已证实事实】三星电子确认将其在美国德克萨斯州泰勒（Taylor）的半导体综合基地总投资额大幅追加960亿美元，使其在美长期投资承诺上限提升至1,330亿美元（原文锚点：'Samsung Electronics increases its total planned investment in Taylor, Texas to up to $133 billion'；原文时间：2026-12-17）。 扩产项目明确在泰勒新增3座先进晶圆制造与封装厂房，全面导入2nm及以下环绕栅极（GAA Nanosheet）先进逻辑制程，专门涵盖下一代超高速HBM逻辑底座（Base Die）的制造与先进封装集成（原文锚点：'including 2nm advanced logic foundry, dedicated HBM base die production and advanced packaging facilities'；原文时间：2026-12-17）。 【🔵规划与指引】三星规划在泰勒基地建成后向美系头部算力客户（英伟达、AMD等）直接供应本地制造的2nm Base Die及合封服务，下一代HBM5因引脚速率较HBM4E提升超50%，计划全面转向2nm逻辑底座。 【🛡️防错红线】【铁律红线】1330亿美元为多阶段长期规划投资总额，非当期已进场设备与实装产能；不得将2nm Base Die规划等同于已商业投产。
+
+## 标题：JEDEC与SNIA扩大联盟协议，成立JC-42.6低功耗持久性内存任务组
+- 发布时间：2026-12-18 05:18 北京时间（当地时间 2026-12-17 21:18 UTC）
+- 抓取入库日：2026-12-18
+- 小类：DRAM
+- 信息形态：标准核验
+- 信息类型：政策贸易
+- 核心主体：JEDEC, SNIA
+- 关联方：Everspin
+- 披露日期：2026-12-18
+- 发生时间：2026-12-18
+- 来源：JEDEC Official
+- 信源属性：一手官方
+- 链接：https://www.jedec.org/news/pressreleases/snia-and-jedec%C2%AE-expand-alliance-support-lpddr-persistent-memory
+- 报价规格：JC-42.6 LPDDR-PMEM任务组，覆盖MRAM/ReRAM/FRAM/PCM
+- 未来节点：2027H1核验LPDDR-PMEM公开技术草案发布进度
+- 置信度：高
+- 置信依据：JEDEC官方新闻发布通告
+
+【💡首席洞察】JEDEC与SNIA将LPDDR接口协议向MRAM、ReRAM等新兴非易失性介质实质扩展，为边缘AI设备即时唤醒与端侧低功耗存内/近存推理构建首个跨产业底层接口标准。 【✅已证实事实】JEDEC固态技术协会与SNIA（全球存储网络工业协会）于官方新闻稿宣布扩大双方长期战略联盟协议，重点赋能低功耗设备上的持久性内存架构标准化（原文锚点：'SNIA and JEDEC Expand Alliance to Support LPDDR Persistent Memory'；原文时间：2026-12-17 21:18 UTC）。 本次合作具体落实在JEDEC JC-42.6低功耗内存分委会下正式设立全新的持久性内存任务组（Task Group），专注于制定基于低功耗DDR接口（LPDDR-PMEM）的规范，旨在为端侧与边缘AI系统提供兼具DRAM高速度与非易失特性的通用接口（原文锚点：'establishing a new task group under JEDEC's JC-42.6 subcommittee... developing standards for LPDDR persistent memory'；原文时间：2026-12-17）。 任务组覆盖的物理器件包括STT-MRAM、ReRAM、FRAM及PCM；Everspin企业战略与业务拓展副总裁Steffen Hellmold被正式任命为该任务组主席（原文锚点：'chaired by Steffen Hellmold, Vice President of Corporate Strategy at Everspin'；原文时间：2026-12-17）。 【🔵规划与指引】任务组计划于2027年内完成首份LPDDR-PMEM规范草案并提交JEDEC董事会审议，引导移动平台与边缘计算加速器采用标准化非易失性工作内存。 【🛡️防错红线】【铁律红线】标准组织成立任务组不等于标准正式定稿，标准定稿亦不等于商业量产出货，严禁将标准组工作外推为已有商用LPDDR-PMEM芯片量产。
 
 ## 标题：美光宣布投资250亿美元在纽约州奥奈达县新建半导体先进封装厂
 - 发布时间：2026-12-18 04:00 北京时间（当地时间 2026-12-17 15:00 EST）

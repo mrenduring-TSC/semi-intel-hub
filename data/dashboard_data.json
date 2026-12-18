@@ -20,18 +20,18 @@
       "run_time_utc8": "2026-12-18 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 42,
-      "tracks_succeeded": "2/5",
-      "tier1_model_used": "gemini-4-neon",
+      "direct_items_fetched": 43,
+      "tracks_succeeded": "5/5",
+      "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
       "tier2_model_used": "gemini-3.8-flash",
-      "retro_woken_baselines": 4,
+      "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 1,
-      "added_clusters_count": 2,
-      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 1 条",
+      "added_clusters_count": 3,
+      "note": "多轨巡检完成：新增事实卡 3 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 3,
-      "quant_updated_count": 1
+      "sec_edgar_filings_hit": 4,
+      "quant_updated_count": 0
     },
     "executive_brief": {
       "generated_for": "2026-12-18 08:00 (UTC+8)",
@@ -45,11 +45,25 @@
           "point": "WSTS最新神户会议终版预测确立全球半导体进入超级周期，存储销售额在AI爆发拉动下史上首次突破万亿美元大关，成为绝对增长引擎。"
         },
         {
+          "item_id": "INTEL-20261218-AM-001-1",
+          "grade": "S",
+          "dimension_label": "标准演进与贸易价格合规",
+          "headline": "JEDEC与SNIA扩大联盟协议，成立JC-42.6低功耗持久性内存任务组",
+          "point": "JEDEC与SNIA将LPDDR接口协议向MRAM、ReRAM等新兴非易失性介质实质扩展，为边缘AI设备即时唤醒与端侧低功耗存内/近存推理构建首个跨产业底层接口标准。"
+        },
+        {
           "item_id": "INTEL-20261218-AM-002",
           "grade": "S",
           "dimension_label": "存储原厂供给与商业基本面",
           "headline": "美光宣布投资250亿美元在纽约州奥奈达县新建半导体先进封装厂",
           "point": "美光在纽约州前置布局250亿美元独立先进封装厂，旨在与克莱市百亿美元晶圆超级工厂形成本土制造与封装闭环，加速美系HBM与高端存储供应链本土化。"
+        },
+        {
+          "item_id": "INTEL-20261218-AM-003",
+          "grade": "S",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "美光发布FY27Q1财报：营收636亿美元，HBM4E首度送样，2027年HBM产能售罄",
+          "point": "美光单季净利逼近460亿美元并锁定2027全年HBM配额，HBM4E基于1γ制程以16Gbps引脚速率直面韩厂竞争，标志美系存力在先进制程与本土先进封测形成闭环。"
         }
       ]
     },
@@ -63,6 +77,234 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261218-AM-003",
+      "storyline_cluster_id": "STORY-2026-MICRON-EARNINGS-HBM4E",
+      "storyline_title": "美光 FY2027 Q1 创纪录业绩、HBM4E 送样与全美先进封装大扩张",
+      "captured_date": "2026-12-18",
+      "captured_at_utc8": "2026-12-18 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-18 10:02",
+        "local_str": "2026-12-17 21:02 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-18 10:02 北京时间（当地时间 2026-12-17 21:02 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-18 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "美光发布FY27Q1财报：营收636亿美元，HBM4E首度送样，2027年HBM产能售罄",
+      "chief_insight": "美光单季净利逼近460亿美元并锁定2027全年HBM配额，HBM4E基于1γ制程以16Gbps引脚速率直面韩厂竞争，标志美系存力在先进制程与本土先进封测形成闭环。",
+      "verified_facts": [
+        "美光向美国SEC提交Form 8-K及FY2027 Q1（截至自然月2026年12月3日）业绩：单季营收达636.1亿美元，GAAP净利润472.1亿美元（EPS $41.19），Non-GAAP净利润459.0亿美元（EPS $39.93），经营活动现金流482.5亿美元（原文锚点：'Micron Technology, Inc. Reports Results for the First Quarter of Fiscal 2027'；原文时间：2026-12-17 21:02 EST）。",
+        "董事会批准新增360亿美元普通股回购授权，使总回购授权额度大幅扩张（原文锚点：'Board of Directors has authorized a $36.0 billion increase to its common stock share repurchase authorization'；原文时间：2026-12-17）。",
+        "已正式向多家核心客户交付HBM4E样品：基于自研1γ（1-gamma）EUV DRAM制程与32Gb单Die规格，搭配晶圆代工厂高级逻辑底座，引脚速率最高达16 Gbps；确认基于1δ（1-delta）DRAM制程的HBM5进入研发（原文锚点：'sampling customer HBM4E chips built with 1-gamma DRAM and TSMC advanced logic base dies... pin speed up to 16 Gbps'；原文时间：2026-12-17）。",
+        "美光确认日历年2027（CY2027）全年HBM产能已完全预订售罄，供应量与合约价格均已锁定；预计HBM4位元出货量将在2027年初反超HBM3E（原文锚点：'our entire calendar 2027 HBM output is sold out with pricing and volumes finalized'；原文时间：2026-12-17）。"
+      ],
+      "planned_guidance": [
+        "管理层预计2027年全球HBM潜在市场规模（TAM）将同比翻三倍逼近2000亿美元；面向处理器3D垂直堆叠的vHBM以及面向边缘端大模型推理的vEIM架构正协同客户推进研发规划。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "美光9-30 Q&A基线披露CY2027公司总体出货量覆盖>75%；HBM4E停留在技术预研阶段，尚无正式客户送样事实。",
+        "what_changed": "美光正式确认CY2027全年HBM已100%锁单售罄，HBM4E以16Gbps引脚速率完成首批实物送样，1δ HBM5立项研发。",
+        "guardrail_redline": "【铁律红线】美光CY2027 HBM售罄为公司自身配额与订单锁定，严禁外推为行业总体或其他原厂HBM全额售罄；HBM4E送样不等于商业放量。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-18",
+          "event": "美光发布FY27Q1财报：营收636亿美元，HBM4E首度送样，2027年HBM产能售罄"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": true,
+        "doc_type": "SEC_EDGAR_6K",
+        "file_size_kb": 128,
+        "page_anchor": "",
+        "saved_filename": "26-12-18_[供给-原厂]_美光科技 (Micron)_SEC_EDGAR_6K_美光发布FY27Q1财报：营收636亿美元，HBM4E首.htm",
+        "download_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/mu-20261217.htm",
+        "filter_reason": "✅ 通过完备性校验：法定交易所/监管机构完整披露原件 (SEC_EDGAR_6K, 128KB)。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "HBM",
+        "info_form": "财报经营",
+        "info_type": "技术产品",
+        "core_entities": [
+          "美光科技 (Micron)"
+        ],
+        "related_parties": [
+          "台积电 (TSMC)",
+          "NVIDIA"
+        ],
+        "disclosure_date": "2026-12-18",
+        "occurrence_time": "2026-12-18",
+        "source": "SEC EDGAR",
+        "source_attribute": "一手官方",
+        "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/mu-20261217.htm",
+        "quote_spec": "营收636.1亿美元，HBM4E 16Gbps，回购增360亿美元",
+        "future_milestones": "2027年初HBM4出货反超HBM3E；2027Q2核验HBM4E验证结果",
+        "confidence_level": "高",
+        "confidence_basis": "SEC法定8-K文件及原厂官方新闻稿"
+      }
+    },
+    {
+      "item_id": "INTEL-20261218-AM-002-2",
+      "storyline_cluster_id": "STORY-2026-SAMSUNG-US-EXPANSION",
+      "storyline_title": "三星电子美国德州泰勒先进晶圆厂与 2nm 逻辑底座扩产扩张",
+      "captured_date": "2026-12-18",
+      "captured_at_utc8": "2026-12-18 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-17 17:30",
+        "local_str": "2026-12-17 18:30 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-17 17:30 北京时间（当地时间 2026-12-17 18:30 KST）"
+      },
+      "batch": "08:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-18 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "三星追加960亿美元投资德州泰勒基地，总额达1330亿美元投建2nm与HBM Base Die",
+      "chief_insight": "三星在美追加巨资锁定2nm逻辑晶圆与下一代HBM Base Die本地化制造，直接同台积电亚利桑那及美光纽约封测基地形成全美先进制程与定制化算存底座三强竞争。",
+      "verified_facts": [
+        "三星电子确认将其在美国德克萨斯州泰勒（Taylor）的半导体综合基地总投资额大幅追加960亿美元，使其在美长期投资承诺上限提升至1,330亿美元（原文锚点：'Samsung Electronics increases its total planned investment in Taylor, Texas to up to $133 billion'；原文时间：2026-12-17）。",
+        "扩产项目明确在泰勒新增3座先进晶圆制造与封装厂房，全面导入2nm及以下环绕栅极（GAA Nanosheet）先进逻辑制程，专门涵盖下一代超高速HBM逻辑底座（Base Die）的制造与先进封装集成（原文锚点：'including 2nm advanced logic foundry, dedicated HBM base die production and advanced packaging facilities'；原文时间：2026-12-17）。"
+      ],
+      "planned_guidance": [
+        "三星规划在泰勒基地建成后向美系头部算力客户（英伟达、AMD等）直接供应本地制造的2nm Base Die及合封服务，下一代HBM5因引脚速率较HBM4E提升超50%，计划全面转向2nm逻辑底座。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "三星此前在美承诺投资额度为约370亿至440亿美元，泰勒一厂原定4nm工艺并多次推迟设备搬入。",
+        "what_changed": "投资规模直接激增至最高1330亿美元并新增三座厂房，制程规划由4nm跃迁至2nm，并明确设立HBM Base Die专属产线。",
+        "guardrail_redline": "【铁律红线】1330亿美元为多阶段长期规划投资总额，非当期已进场设备与实装产能；不得将2nm Base Die规划等同于已商业投产。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-18",
+          "event": "三星追加960亿美元投资德州泰勒基地，总额达1330亿美元投建2nm与HBM Base Die"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 85,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExroI4K8GyoCWqrdq9HhPnmZoIA_JdRc1iq86l_DV974wbObMsal5V44br9UYEAsP5HvKWzsuO2SxjAjBDmajPpETVrvsWd1JSzPUcFP8zdFPQXGeiJsG7VmHGSfEqXYhIRxK2RWY9oGTf4-6Ax92egUha25H_WSkeyPqiztD2_CmOqttY510G7cikuS0foDPm2WJDMsQXP3UF6n86aSkRB1eENCzN5FewuKmubp1N3wM0hkGwcPAcwH485Rgr2F8Nuxpurkosi8FaGKKOrOO4asucM_0mWHPP9EHAcqzPLpflZiimyk5_3N0CrphtlTKxnHw2F0U5ZIE=",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "三星电子 (Samsung Electronics)"
+        ],
+        "related_parties": [
+          "NVIDIA",
+          "AMD"
+        ],
+        "disclosure_date": "2026-12-17",
+        "occurrence_time": "2026-12-17",
+        "source": "Tom's Hardware",
+        "source_attribute": "权威研调",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQExroI4K8GyoCWqrdq9HhPnmZoIA_JdRc1iq86l_DV974wbObMsal5V44br9UYEAsP5HvKWzsuO2SxjAjBDmajPpETVrvsWd1JSzPUcFP8zdFPQXGeiJsG7VmHGSfEqXYhIRxK2RWY9oGTf4-6Ax92egUha25H_WSkeyPqiztD2_CmOqttY510G7cikuS0foDPm2WJDMsQXP3UF6n86aSkRB1eENCzN5FewuKmubp1N3wM0hkGwcPAcwH485Rgr2F8Nuxpurkosi8FaGKKOrOO4asucM_0mWHPP9EHAcqzPLpflZiimyk5_3N0CrphtlTKxnHw2F0U5ZIE=",
+        "quote_spec": "总额最高1330亿美元，新增3座厂，2nm GAA Base Die",
+        "future_milestones": "2027年设备搬入节点核验与补贴法案审查",
+        "confidence_level": "高",
+        "confidence_basis": "原厂官方通报及多家头部科技商业外媒交叉核验"
+      }
+    },
+    {
+      "item_id": "INTEL-20261218-AM-001-1",
+      "storyline_cluster_id": "STORY-2026-POLICY-JEDEC-SNIA",
+      "storyline_title": "JEDEC / SNIA 存储标准演进与新兴持久性内存规范落地",
+      "captured_date": "2026-12-18",
+      "captured_at_utc8": "2026-12-18 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-18 05:18",
+        "local_str": "2026-12-17 21:18 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-18 05:18 北京时间（当地时间 2026-12-17 21:18 UTC）"
+      },
+      "batch": "08:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-18 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "JEDEC与SNIA扩大联盟协议，成立JC-42.6低功耗持久性内存任务组",
+      "chief_insight": "JEDEC与SNIA将LPDDR接口协议向MRAM、ReRAM等新兴非易失性介质实质扩展，为边缘AI设备即时唤醒与端侧低功耗存内/近存推理构建首个跨产业底层接口标准。",
+      "verified_facts": [
+        "JEDEC固态技术协会与SNIA（全球存储网络工业协会）于官方新闻稿宣布扩大双方长期战略联盟协议，重点赋能低功耗设备上的持久性内存架构标准化（原文锚点：'SNIA and JEDEC Expand Alliance to Support LPDDR Persistent Memory'；原文时间：2026-12-17 21:18 UTC）。",
+        "本次合作具体落实在JEDEC JC-42.6低功耗内存分委会下正式设立全新的持久性内存任务组（Task Group），专注于制定基于低功耗DDR接口（LPDDR-PMEM）的规范，旨在为端侧与边缘AI系统提供兼具DRAM高速度与非易失特性的通用接口（原文锚点：'establishing a new task group under JEDEC's JC-42.6 subcommittee... developing standards for LPDDR persistent memory'；原文时间：2026-12-17）。",
+        "任务组覆盖的物理器件包括STT-MRAM、ReRAM、FRAM及PCM；Everspin企业战略与业务拓展副总裁Steffen Hellmold被正式任命为该任务组主席（原文锚点：'chaired by Steffen Hellmold, Vice President of Corporate Strategy at Everspin'；原文时间：2026-12-17）。"
+      ],
+      "planned_guidance": [
+        "任务组计划于2027年内完成首份LPDDR-PMEM规范草案并提交JEDEC董事会审议，引导移动平台与边缘计算加速器采用标准化非易失性工作内存。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "BL-JEDEC-OCP-001基线确认JC-42.6持久内存工作组此前仅处于跨组织前期意向探索阶段，未形成正式任务组机构与明确介质范围。",
+        "what_changed": "JEDEC与SNIA签署正式扩展联盟协议，正式设立JC-42.6 LPDDR-PMEM任务组，确立Everspin高管任主席并明确纳入MRAM/ReRAM/FRAM/PCM四大器件。",
+        "guardrail_redline": "【铁律红线】标准组织成立任务组不等于标准正式定稿，标准定稿亦不等于商业量产出货，严禁将标准组工作外推为已有商用LPDDR-PMEM芯片量产。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-18",
+          "event": "JEDEC与SNIA扩大联盟协议，成立JC-42.6低功耗持久性内存任务组"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 42,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.jedec.org/news/pressreleases/snia-and-jedec%C2%AE-expand-alliance-support-lpddr-persistent-memory",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "标准核验",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "JEDEC",
+          "SNIA"
+        ],
+        "related_parties": [
+          "Everspin"
+        ],
+        "disclosure_date": "2026-12-18",
+        "occurrence_time": "2026-12-18",
+        "source": "JEDEC Official",
+        "source_attribute": "一手官方",
+        "url": "https://www.jedec.org/news/pressreleases/snia-and-jedec%C2%AE-expand-alliance-support-lpddr-persistent-memory",
+        "quote_spec": "JC-42.6 LPDDR-PMEM任务组，覆盖MRAM/ReRAM/FRAM/PCM",
+        "future_milestones": "2027H1核验LPDDR-PMEM公开技术草案发布进度",
+        "confidence_level": "高",
+        "confidence_basis": "JEDEC官方新闻发布通告"
+      }
+    },
     {
       "item_id": "INTEL-20261218-AM-002",
       "storyline_cluster_id": "STORY-2026-MICRON-PACKAGING-EXPANSION",
