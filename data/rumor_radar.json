@@ -2,7 +2,7 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-19 08:00",
+    "updated_at_utc8": "2026-12-20 08:00",
     "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
@@ -231,6 +231,14 @@
         "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
         "linked_item_id": "",
         "summary": "路透社及多家外媒独家披露英伟达已正式通知中国大客户，取消原定销售的256卡RTX PRO 5500互联机柜，并暂停包含RTX PRO 5500在内的4款合规AI芯片发运；虽美英伟达SEC尚未披露专项8-K（非T0法定证实），但商业侧面证据强烈证伪整柜出货假设，重挫84GB GDDR7供应链排产预期。"
+      },
+      {
+        "date": "2026-12-20",
+        "direction": "CONTRADICT",
+        "source": "路透社 / 美国参议院银行委员会听证记录",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
+        "linked_item_id": "",
+        "summary": "美国商务部长在参议院银行委员会就 RTX 芯片对华出口接受严厉质询，且路透社确认 NVIDIA 已主动通知中国客户暂停 L20、RTX PRO 5500 等 4 款芯片交付并彻底取消 256 卡混插机柜方案。因尚未检索到 NVIDIA 正式 8-K 或商务部 BIS 正式修改出口管制清单的 T0 法定原件，门禁维持 is_t0_official_ruling=false，状态评定为 DISPUTED（实质性相悖/重度阻滞）。"
       }
     ]
   },

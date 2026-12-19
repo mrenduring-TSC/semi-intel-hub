@@ -4,52 +4,59 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-19",
+    "current_date": "2026-12-20",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-19 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-20 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
       "today_am_tokens": 51400,
       "today_pm_tokens_est": 46200,
-      "active_baselines_count": 14,
-      "dormant_baselines_count": 7,
-      "saved_context_ratio": "33.3%"
+      "active_baselines_count": 15,
+      "dormant_baselines_count": 6,
+      "saved_context_ratio": "28.6%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-19 08:00 (UTC+8)",
+      "run_time_utc8": "2026-12-20 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 44,
-      "tracks_succeeded": "3/5",
-      "tier1_model_used": "gemini-4-neon",
+      "direct_items_fetched": 45,
+      "tracks_succeeded": "2/5",
+      "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
       "tier2_model_used": "gemini-3.8-flash",
-      "retro_woken_baselines": 4,
+      "retro_woken_baselines": 2,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 1,
-      "added_clusters_count": 2,
-      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 1 条",
+      "added_clusters_count": 3,
+      "note": "多轨巡检完成：新增事实卡 3 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 6,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-19 08:00 (UTC+8)",
+      "generated_for": "2026-12-20 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261219-AM-002",
-          "grade": "S",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "美光提交FY27Q1季报Form 10-Q，详列HBM4E量产节点与长约递延负债",
-          "point": "美光通过法定10-Q文件将HBM4E量产时间表与客户预付款合同负债形成会计级背书，确立了2027日历年HBM全线售罄与先进制程供给紧俏的法律约束力。"
-        },
-        {
-          "item_id": "INTEL-20261219-AM-001",
+          "item_id": "INTEL-20261220-AM-002",
           "grade": "A",
           "dimension_label": "核心设备与材料交付验证",
-          "headline": "长鑫旗下直投平台斥资5000万元入股联讯仪器子公司加码存储测试",
-          "point": "长鑫科技通过产业链直投方式穿透式控股测试机台关键供应商，意在加速国产高频DDR5及新一代LPDDR6/HBM3E晶圆级与模组级高速测试设备的自主交付链闭环。"
+          "headline": "拓荆科技拟出资25亿元收购无锡尚积加码薄膜沉积与键合设备",
+          "point": "拓荆科技通过外延并购补齐原子层沉积 (ALD) 与先进封装键合核心技术拼图，推动国产半导体前道薄膜与后道 3D 堆叠/混合键合平台化协同布局。"
+        },
+        {
+          "item_id": "INTEL-20261220-AM-003",
+          "grade": "A",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "南亚科技董事会核准2027年资本支出预算302.8亿新台币创新高",
+          "point": "南亚科以历史新高 CapEx 加速向第二代 10nm 级（1B/1C nm）制程升级，主攻服务器与端侧 DDR5/LPDDR5 替代，意在承接三大原厂产能向 HBM 倾斜后外溢的通用型利基 DRAM 市场份额。"
+        },
+        {
+          "item_id": "INTEL-20261220-AM-001",
+          "grade": "B",
+          "dimension_label": "算力与终端需求传导",
+          "headline": "阿里腾讯字节等国内云巨头传拟缩减多年长约并压制服务器DRAM涨价",
+          "point": "国内互联网 CSP 在完成首波 AI 大模型基础设施集中预囤货后，面对高企的服务器内存合约价开始收缩多年长约敞口并加大压价博弈，将直接传导至 2027H1 通用服务器 DDR5 的涨价持续性。"
         }
       ]
     },
@@ -63,6 +70,253 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261220-AM-003",
+      "storyline_cluster_id": "STORY-2026-SUPPLY-NANYA-CAPEX",
+      "storyline_title": "南亚科 2027 年资本支出预算核准与 1B/1C nm 产能演进",
+      "captured_date": "2026-12-20",
+      "captured_at_utc8": "2026-12-20 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-19 15:27",
+        "local_str": "2026-12-19 15:27 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-19 15:27 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-20 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "南亚科技董事会核准2027年资本支出预算302.8亿新台币创新高",
+      "chief_insight": "南亚科以历史新高 CapEx 加速向第二代 10nm 级（1B/1C nm）制程升级，主攻服务器与端侧 DDR5/LPDDR5 替代，意在承接三大原厂产能向 HBM 倾斜后外溢的通用型利基 DRAM 市场份额。",
+      "verified_facts": [
+        "南亚科技正式通过 2027 年资本支出预算案，总额达新台币 302.8 亿元（约合 9.4 亿美元），创下公司年度资本支出历史最高纪录（原文锚点：\"Nanya Technology approves record NT$302.8 billion capex budget for 2027\"；原文时间：2026-12-19 15:27 UTC+8）。",
+        "该项资本开支主要用于新厂房洁净室无尘设备扩充、1B nm 制程量产规模爬坡以及 1C nm 试产线研发机台购置。"
+      ],
+      "planned_guidance": [
+        "管理层规划 2027 年上半年将 1B nm 制程月投片占比提升至 30% 以上，并推动首批 16Gb DDR5 及 LPDDR5 模组进入主流云服务商与工业终端客户验证队列。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "南亚科此前 2026 年资本支出指引约为 200 亿新台币，制程主要以 1A nm 及 20nm 旧节点为主，DDR5 占比极低。",
+        "what_changed": "2027 年 CapEx 预算激增超 50% 突破 300 亿新台币大关，标志其正式进入 1B/1C nm 高密集资本投入与制程追赶周期。",
+        "guardrail_redline": "【铁律红线】资本支出预算核准不等于实际现金流支出已完成；302.8 亿新台币为全年度上限额度，严禁与当期已装机设备投资额混同。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-20",
+          "event": "南亚科技董事会核准2027年资本支出预算302.8亿新台币创新高"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 120,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE92R3JWdHQ5b3psalhtd0I4aHZneFg3MmQ2MC1NNnFSbzMzTXlnalJlRmZNcXI3YUxGdDZhYWlSeWp4VmlfV1dHQmZ1UGhudWEtTkpzaURLaUVkaHJEdUZ0dU55QkczZS1Vcy1lVnB2NGFoLWtzeTJLVg?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "南亚科技"
+        ],
+        "related_parties": [
+          "台塑集团"
+        ],
+        "disclosure_date": "2026-12-19",
+        "occurrence_time": "2026-12-19",
+        "source": "Crypto Briefing",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE92R3JWdHQ5b3psalhtd0I4aHZneFg3MmQ2MC1NNnFSbzMzTXlnalJlRmZNcXI3YUxGdDZhYWlSeWp4VmlfV1dHQmZ1UGhudWEtTkpzaURLaUVkaHJEdUZ0dU55QkczZS1Vcy1lVnB2NGFoLWtzeTJLVg?oc=5",
+        "quote_spec": "302.8 亿新台币 CapEx",
+        "future_milestones": "2027Q1 追踪 1B nm 晶圆投片占比及 DDR5 出货进展",
+        "confidence_level": "高",
+        "confidence_basis": "上市公司董事会预算核准正式决议"
+      }
+    },
+    {
+      "item_id": "INTEL-20261220-AM-002",
+      "storyline_cluster_id": "STORY-2026-EQUIP-KINGSEMI-MNA",
+      "storyline_title": "国内半导体薄膜与键合设备整合并购与平台化演进",
+      "captured_date": "2026-12-20",
+      "captured_at_utc8": "2026-12-20 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-19 12:46",
+        "local_str": "2026-12-19 12:46 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-19 12:46 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-20 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "拓荆科技拟出资25亿元收购无锡尚积加码薄膜沉积与键合设备",
+      "chief_insight": "拓荆科技通过外延并购补齐原子层沉积 (ALD) 与先进封装键合核心技术拼图，推动国产半导体前道薄膜与后道 3D 堆叠/混合键合平台化协同布局。",
+      "verified_facts": [
+        "拓荆科技宣布拟以约 25 亿元人民币并购无锡尚积等标的资产，进一步扩大在前驱体传输、高端薄膜沉积及相关半导体专用装备领域的业务整合（原文锚点：\"拓荆科技拟25亿元收购无锡尚积等公司\"；原文时间：2026-12-19 12:46 UTC+8）。",
+        "交易方案仍需通过资产评估、董事会审议以及监管层备案合规审核流程。"
+      ],
+      "planned_guidance": [
+        "标的资产完成并表后，预计将协同拓荆科技既有 PECVD、ALD 及晶圆对晶圆 (W2W) 键合机台，加速面向高堆叠 3D NAND 及 3D DRAM 的国产产线验证。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "国内前道薄膜设备厂商主要依赖内生研发，并购重组案例集中在材料端，极少发生超 20 亿元量级的设备横向整合。",
+        "what_changed": "2026 年底设备龙头开启 25 亿元级平台化横向并购，标志国产存储关键设备由单机点突破转向整线成套解决方案竞争。",
+        "guardrail_redline": "【铁律红线】收购意向及框架预案不等于资产交割完成；严禁将标的公司产品直接列为国内存储原厂规模化采购订单。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-20",
+          "event": "拓荆科技拟出资25亿元收购无锡尚积加码薄膜沉积与键合设备"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 95,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFA3dFd6cDRBT2p5UGxlWHZRckVRQWZKaEJlWkV0S2ZGaUxoclA1cUtEVkZENkVsSGhGQTJoVmUxU2xMa2ZHMlhENEtyQTVDcEUtdktR?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "拓荆科技"
+        ],
+        "related_parties": [
+          "无锡尚积"
+        ],
+        "disclosure_date": "2026-12-19",
+        "occurrence_time": "2026-12-19",
+        "source": "创业邦",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFA3dFd6cDRBT2p5UGxlWHZRckVRQWZKaEJlWkV0S2ZGaUxoclA1cUtEVkZENkVsSGhGQTJoVmUxU2xMa2ZHMlhENEtyQTVDcEUtdktR?oc=5",
+        "quote_spec": "25 亿元并购总对价",
+        "future_milestones": "2027Q1 跟踪上交所问询函及股东大会审议结果",
+        "confidence_level": "高",
+        "confidence_basis": "上市公司重大资产重组预披露"
+      }
+    },
+    {
+      "item_id": "INTEL-20261220-AM-001",
+      "storyline_cluster_id": "STORY-2026-DEMAND-CSP-PROCURE",
+      "storyline_title": "头部云厂商 AI 算力内存采购策略分化与价格谈判博弈",
+      "captured_date": "2026-12-20",
+      "captured_at_utc8": "2026-12-20 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-19 17:59",
+        "local_str": "2026-12-19 17:59 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-19 17:59 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-20 08:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "阿里腾讯字节等国内云巨头传拟缩减多年长约并压制服务器DRAM涨价",
+      "chief_insight": "国内互联网 CSP 在完成首波 AI 大模型基础设施集中预囤货后，面对高企的服务器内存合约价开始收缩多年长约敞口并加大压价博弈，将直接传导至 2027H1 通用服务器 DDR5 的涨价持续性。",
+      "verified_facts": [
+        "21世纪经济报道及供应链调研指出，包括阿里巴巴、腾讯、字节跳动在内的国内主流云服务巨头正在重新评估其 2027-2028 年度存储器长期采购承诺（LTA），倾向于缩短签约周期并就通用服务器 DDR5 模块的溢价幅度展开严苛谈判（原文锚点：\"AI三巨头转向：阿里、腾讯、字节拟缩减多年内存采购合同并压价\"；原文时间：2026-12-19 17:59 UTC+8）。"
+      ],
+      "planned_guidance": [
+        "云厂商规划提升自研模型算存调度效率与推理架构卸载，通过 CXL 共享池及冷热数据分层技术减少单机高规格 DDR5 冗余配比。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "2026 年初至 Q3，全球 CSP 均采取激进策略与存储原厂签订 2~3 年不可撤销长约（LTA/SCA）锁定晶圆产能并接受 15%~25% 季环比涨幅。",
+        "what_changed": "首次出现头部 CSP 联盟主动抵制多年高价锁约并在合约谈判中寻求折让，多方利益博弈加剧。",
+        "guardrail_redline": "【铁律红线】国内 CSP 采购策略调整属商务博弈阶段，严禁直接断言全球 DRAM 价格崩盘或全面转向供过于求。"
+      },
+      "discrepancy_matrix": [
+        {
+          "parameter": "DRAM 原厂与云巨头合同定价博弈",
+          "conflicting_parties": [
+            "存储原厂 (美光/三星/SK海力士)",
+            "国内主流云服务商 (阿里/腾讯/字节)"
+          ],
+          "claims": {
+            "存储原厂 (美光/三星/SK海力士)": "通用 DRAM 与 HBM 产线切换导致供给高度吃紧，坚持 2027 年长约保量且维持高溢价（美光财报称 2027 产能售罄）",
+            "国内主流云服务商 (阿里/腾讯/字节)": "拒绝接受过度激进的长期锁单定价，主张缩短采购承诺至单季度/半年度并要求 5%~10% 的批采折扣"
+          },
+          "chief_judgment": "双方正处于年末 2027Q1/Q2 合约谈判拉锯期，原厂凭借 HBM 挤占通用产线的供给刚性仍占主导，但长约递延负债的现金定金比率可能面临重构。"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261220-01",
+        "core_question": "国内三大云厂缩减多年采购合同是否会导致长鑫科技或韩系原厂 2027H1 通用 DDR5 合约价出现环比滞涨或松动？",
+        "checklist": [
+          "核对 TrendForce 2027Q1 通用服务器 DRAM 合约价最终指导区间",
+          "追踪长鑫存储、三星中国区销售渠道 2027Q1 企业级 DDR5 签单执行率",
+          "查验阿里、腾讯 2026Q4 财报 CapEx 资本开支中硬件采购结构的拆分口径"
+        ],
+        "next_review_window": "2027-01-10 前后 TrendForce 1月 DRAM 合约价出炉批次"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-20",
+          "event": "阿里腾讯字节等国内云巨头传拟缩减多年长约并压制服务器DRAM涨价"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 110,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNX2h6WjJIOU12eWZ6Z0txTmVGZHdjTmJtUzlrcHV3bm12YjNkZTNnbi1VRmRFVzBxSUpRemg5Uk0wd0I4SDYxc1YwWGNWMlRDOEhCTWlvYi1PZnEzem5KYXdQei10MGxoaXdvR3VYTDR4QmJvR2FVeHJwTy0wOE5GUFpNVHo1OXNzUjNqSA?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "行情报价",
+        "info_type": "价格行情",
+        "core_entities": [
+          "阿里巴巴",
+          "腾讯",
+          "字节跳动"
+        ],
+        "related_parties": [
+          "三星电子",
+          "美光",
+          "SK海力士"
+        ],
+        "disclosure_date": "2026-12-19",
+        "occurrence_time": "2026-12-19",
+        "source": "21世纪经济报道",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNX2h6WjJIOU12eWZ6Z0txTmVGZHdjTmJtUzlrcHV3bm12YjNkZTNnbi1VRmRFVzBxSUpRemg5Uk0wd0I4SDYxc1YwWGNWMlRDOEhCTWlvYi1PZnEzem5KYXdQei10MGxoaXdvR3VYTDR4QmJvR2FVeHJwTy0wOE5GUFpNVHo1OXNzUjNqSA?oc=5",
+        "quote_spec": "多年采购长约面临重议",
+        "future_milestones": "2027-01-15 追踪主流云厂 2027 季度采购协议正式签署口径",
+        "confidence_level": "中",
+        "confidence_basis": "跨多供应链采销渠道深度调研"
+      }
+    },
     {
       "item_id": "INTEL-20261219-AM-002",
       "storyline_cluster_id": "STORY-2026-MICRON-EARNINGS-HBM4E",
