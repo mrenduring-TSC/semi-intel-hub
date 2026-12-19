@@ -2,8 +2,8 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-18 08:00",
-    "status": "CORROBORATING",
+    "updated_at_utc8": "2026-12-19 08:00",
+    "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
     "entities": [
@@ -223,6 +223,14 @@
         "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
         "linked_item_id": "",
         "summary": "权威外媒与行业供应链多方核实证实：NVIDIA已通知中国客户彻底取消原定推出的256卡RTX PRO 5500机架级互联系统，直接原因为整柜聚合算力突破美国出口管制上限；原定12月小批量交付及4款合规芯片（L20/PRO 5000/6000D/5500）交付全面暂停。鉴于NVIDIA与相关客户尚未出具SEC 8-K法定终止文件，依纪律标记为强侧面印证证据（状态标为CORROBORATING，证据方向为CONTRADICT传闻商业落地）。"
+      },
+      {
+        "date": "2026-12-19",
+        "direction": "CONTRADICT",
+        "source": "路透社",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
+        "linked_item_id": "",
+        "summary": "路透社及多家外媒独家披露英伟达已正式通知中国大客户，取消原定销售的256卡RTX PRO 5500互联机柜，并暂停包含RTX PRO 5500在内的4款合规AI芯片发运；虽美英伟达SEC尚未披露专项8-K（非T0法定证实），但商业侧面证据强烈证伪整柜出货假设，重挫84GB GDDR7供应链排产预期。"
       }
     ]
   },

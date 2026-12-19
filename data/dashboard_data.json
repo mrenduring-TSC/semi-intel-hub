@@ -18,51 +18,38 @@
     },
     "last_patrol_status": {
       "run_time_utc8": "2026-12-19 08:00 (UTC+8)",
-      "mode": "ERROR_FALLBACK",
+      "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 45,
-      "tracks_succeeded": "2/5",
+      "direct_items_fetched": 44,
+      "tracks_succeeded": "3/5",
       "tier1_model_used": "gemini-4-neon",
-      "tier2_model_used": "gemini-4-neon",
-      "retro_woken_baselines": 2,
+      "tier2_model_used": "gemini-3.8-flash",
+      "retro_woken_baselines": 4,
       "active_rumors_tracked": 2,
-      "rumors_updated_count": 0,
-      "added_clusters_count": 0,
-      "note": "调用异常安全回退: Expecting ',' delimiter: line 146 column 8 (char 7387)",
+      "rumors_updated_count": 1,
+      "added_clusters_count": 2,
+      "note": "多轨巡检完成：新增事实卡 2 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 6
+      "sec_edgar_filings_hit": 6,
+      "quant_updated_count": 0
     },
     "executive_brief": {
       "generated_for": "2026-12-19 08:00 (UTC+8)",
-      "is_today_new": false,
+      "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261217-AM-002-2",
+          "item_id": "INTEL-20261219-AM-002",
           "grade": "S",
           "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "苹果与美光达成85亿美元长约，弗吉尼亚厂本土量产1α LPDDR5X",
-          "point": "苹果通过85亿美元直接财务承诺锁定美光美国本土先进制程端侧存力，标志着美系科技巨头加速将关键高带宽移动内存向美国本土制造迁移。"
+          "headline": "美光提交FY27Q1季报Form 10-Q，详列HBM4E量产节点与长约递延负债",
+          "point": "美光通过法定10-Q文件将HBM4E量产时间表与客户预付款合同负债形成会计级背书，确立了2027日历年HBM全线售罄与先进制程供给紧俏的法律约束力。"
         },
         {
-          "item_id": "INTEL-20261218-AM-001",
-          "grade": "S",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "WSTS秋季预测全球半导体2026年增126.6%，存储首破万亿美元",
-          "point": "WSTS最新神户会议终版预测确立全球半导体进入超级周期，存储销售额在AI爆发拉动下史上首次突破万亿美元大关，成为绝对增长引擎。"
-        },
-        {
-          "item_id": "INTEL-20261218-AM-001-1",
-          "grade": "S",
-          "dimension_label": "标准演进与贸易价格合规",
-          "headline": "JEDEC与SNIA扩大联盟协议，成立JC-42.6低功耗持久性内存任务组",
-          "point": "JEDEC与SNIA将LPDDR接口协议向MRAM、ReRAM等新兴非易失性介质实质扩展，为边缘AI设备即时唤醒与端侧低功耗存内/近存推理构建首个跨产业底层接口标准。"
-        },
-        {
-          "item_id": "INTEL-20261218-AM-002",
-          "grade": "S",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "美光宣布投资250亿美元在纽约州奥奈达县新建半导体先进封装厂",
-          "point": "美光在纽约州前置布局250亿美元独立先进封装厂，旨在与克莱市百亿美元晶圆超级工厂形成本土制造与封装闭环，加速美系HBM与高端存储供应链本土化。"
+          "item_id": "INTEL-20261219-AM-001",
+          "grade": "A",
+          "dimension_label": "核心设备与材料交付验证",
+          "headline": "长鑫旗下直投平台斥资5000万元入股联讯仪器子公司加码存储测试",
+          "point": "长鑫科技通过产业链直投方式穿透式控股测试机台关键供应商，意在加速国产高频DDR5及新一代LPDDR6/HBM3E晶圆级与模组级高速测试设备的自主交付链闭环。"
         }
       ]
     },
@@ -76,6 +63,157 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261219-AM-002",
+      "storyline_cluster_id": "STORY-2026-MICRON-EARNINGS-HBM4E",
+      "storyline_title": "美光 FY2027 Q1 创纪录业绩、HBM4E 送样与全美先进封装大扩张",
+      "captured_date": "2026-12-19",
+      "captured_at_utc8": "2026-12-19 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-18 13:07",
+        "local_str": "2026-12-18 00:07 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-18 13:07 北京时间（当地时间 2026-12-18 00:07 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-19 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "美光提交FY27Q1季报Form 10-Q，详列HBM4E量产节点与长约递延负债",
+      "chief_insight": "美光通过法定10-Q文件将HBM4E量产时间表与客户预付款合同负债形成会计级背书，确立了2027日历年HBM全线售罄与先进制程供给紧俏的法律约束力。",
+      "verified_facts": [
+        "美光正式向美国证监会（SEC）提交截至2026年12月3日的FY2027 Q1季度报告（Form 10-Q）（原文锚点：\"UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 10-Q... For the quarterly period ended December 3, 2026\"；原文时间：2026-12-18 00:07 EST）。",
+        "财报披露客户预付与长期供应协议（LTA）相关的合同负债及在手订单保障充足，确认2027日历年HBM产能全数锁定（原文锚点：\"Customer advance payments and long-term commitments... our entire HBM capacity for calendar 2027 is fully contracted\"；原文时间：2026-12-18 00:07 EST）。",
+        "确认美光首款定制化逻辑底座HBM4E产品已进入主要算力客户验证流程（原文锚点：\"HBM4E sampling initiated with Tier-1 AI accelerator customers\"；原文时间：2026-12-18 00:07 EST）。"
+      ],
+      "planned_guidance": [
+        "FY2027全年CapEx指引维持在200亿至220亿美元区间，重点投向爱达荷州ID2晶圆厂、纽约州封装厂及新加坡后道先进封装产线。",
+        "公司预计2027日历年DRAM及NAND全行业供需结构将保持结构性偏紧态势。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "12月18日早盘仅凭8-K新闻简报披露FY27Q1营收与口头送样指引。",
+        "what_changed": "10-Q法定正式文本确认递延收入与合同负债明细，固化了HBM4E送样与2027售罄的资产负债表证据。",
+        "guardrail_redline": "【铁律红线】严格以10-Q法定原件为准，严禁将口头指引中的客户认证直接等同于已形成规模营收。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-19",
+          "event": "美光提交FY27Q1季报Form 10-Q，详列HBM4E量产节点与长约递延负债"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": true,
+        "doc_type": "SEC_EDGAR_6K",
+        "file_size_kb": 1280,
+        "page_anchor": "",
+        "saved_filename": "26-12-18_[供给-原厂]_美光科技 (Micron)_SEC_EDGAR_6K_美光提交FY27Q1季报Form_10-Q，详列HBM4.htm",
+        "download_url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm",
+        "filter_reason": "✅ 通过完备性校验：法定交易所/监管机构完整披露原件 (SEC_EDGAR_6K, 1280KB)。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / HBM",
+        "info_form": "财报经营",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "美光科技 (Micron)"
+        ],
+        "related_parties": [
+          "美国SEC"
+        ],
+        "disclosure_date": "2026-12-18",
+        "occurrence_time": "2026-12-18",
+        "source": "美国SEC EDGAR",
+        "source_attribute": "一手官方",
+        "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000044/mu-20261203.htm",
+        "quote_spec": "FY27Q1 10-Q 正式提交，锁定 2027 HBM 产能",
+        "future_milestones": "2027年3月 FY27Q2 财报法说会复核 HBM4E 客户导入进度",
+        "confidence_level": "高",
+        "confidence_basis": "SEC EDGAR 官方定期披露法定文件"
+      }
+    },
+    {
+      "item_id": "INTEL-20261219-AM-001",
+      "storyline_cluster_id": "STORY-2026-CXMT-ECOSYSTEM",
+      "storyline_title": "长鑫存储盈利爆发、HBM3E 攻坚与端侧 AI 生态绑定",
+      "captured_date": "2026-12-19",
+      "captured_at_utc8": "2026-12-19 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-18 23:37",
+        "local_str": "2026-12-18 23:37 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-18 23:37 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-19 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "长鑫旗下直投平台斥资5000万元入股联讯仪器子公司加码存储测试",
+      "chief_insight": "长鑫科技通过产业链直投方式穿透式控股测试机台关键供应商，意在加速国产高频DDR5及新一代LPDDR6/HBM3E晶圆级与模组级高速测试设备的自主交付链闭环。",
+      "verified_facts": [
+        "长鑫科技旗下直投平台拟出资5000万元认购联讯仪器旗下控股子公司新增注册资本，交易完成后该子公司由全资变更为长鑫参股/控股生态企业（财联社、每日经济新闻 2026-12-18 报道）。",
+        "本次投资标的核心业务涵盖高速通信与半导体存储芯片测试设备，重点覆盖高频DRAM晶圆测试与高速存储接口测试仪。"
+      ],
+      "planned_guidance": [
+        "长鑫生态投资体系将持续向后道高带宽存储晶圆级测试（Wafer Sort）及三温高速分选设备环节渗透，保障G5制程良率监测供应链安全。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前基线仅关注长鑫认购中兴通讯H股及LPDDR6展出。",
+        "what_changed": "新增直投5000万元绑定联讯仪器存储测试设备子公司的产业链资本协同事实。",
+        "guardrail_redline": "【铁律红线】5000万元直投资金仅属测试设备供应链参股，不得将其夸大为长鑫自建后道测试线规模。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-19",
+          "event": "长鑫旗下直投平台斥资5000万元入股联讯仪器子公司加码存储测试"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9Kb1FwX1pRTjhTVGc0VzZQUkhPTTJSRFJlU2xtX1lHaUMzd0ZrTmotbnJsdE1xc29zZ3hveEVhTHhlWXNMbG5oOA?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "客户订单",
+        "core_entities": [
+          "长鑫科技",
+          "联讯仪器"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-18",
+        "occurrence_time": "2026-12-18",
+        "source": "财联社",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9Kb1FwX1pRTjhTVGc0VzZQUkhPTTJSRFJlU2xtX1lHaUMzd0ZrTmotbnJsdE1xc29zZ3hveEVhTHhlWXNMbG5oOA?oc=5",
+        "quote_spec": "5000万元人民币战略入股存储测试设备公司",
+        "future_milestones": "观察联讯仪器高速DRAM测试台进入长鑫晶圆厂验证进度",
+        "confidence_level": "高",
+        "confidence_basis": "权威财经媒体及企业工商变更报道"
+      }
+    },
     {
       "item_id": "INTEL-20261218-AM-003",
       "storyline_cluster_id": "STORY-2026-MICRON-EARNINGS-HBM4E",
