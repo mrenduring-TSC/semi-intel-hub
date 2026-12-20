@@ -1,4 +1,64 @@
-<!-- 采集窗口：2026-12-20 08:00 (北京时间) | 活跃基线：15项 | 累计条目数：98 -->
+<!-- 采集窗口：2026-12-20 08:00 (北京时间) | 活跃基线：15项 | 累计条目数：101 -->
+
+## 标题：台积电2028年CoWoS目标22万片/月，英伟达下一代架构转向SoIC
+- 发布时间：2026-12-18 10:30 北京时间
+- 抓取入库日：2026-12-20
+- 小类：逻辑与封测
+- 信息形态：行情报价
+- 信息类型：产能扩产
+- 核心主体：台积电
+- 关联方：NVIDIA, 日月光投控, Amkor
+- 披露日期：2026-12-18
+- 发生时间：2026-12-18
+- 来源：J.P. Morgan
+- 信源属性：权威研调
+- 链接：https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGA9I8Ob-XnSOT1WsL4Ngam7YR4mtIPctJLLNZNiezF8PBRrXoMi44GjAXNXQ7ajdkRmga45HEajVL-56ddojrOkNpMC0q-Fdqtg_0r_RL3GhR4CAY3-UYHzQ8mZA7QFGur
+- 报价规格：2028年底TSMC CoWoS 22万片/月；OSAT 10万片/月；Feynman 2x SoIC(3x A16 Die)
+- 未来节点：2027H2英伟达Rubin Ultra商业放量
+- 置信度：中
+- 置信依据：头部外资大行半导体首席分析师一手供应链追踪模型
+
+【💡首席洞察】台积电先进封装重心加速向SoIC与CoPoS演进，将传统2.5D CoWoS标准产能逐步向日月光/安靠外溢（2028年OSAT达10万片/月），反映出AI算力芯片光罩倍数突破极限倒逼3D真堆叠与面板级封装分流。 【✅已证实事实】摩根大通最新研调修正，台积电CoWoS月产能规划预计于2027年底达约19.5万片/月，2028年底提升至22万片/月（原文锚点："TSMC CoWoS capacity to reach ~195k/m by end-2027 and 220k/m by end-2028"；原文时间：2026-12-18）。 台积电2028年自建先进封装将重心全面倾斜向更大倍数光罩的CoWoS-L、CoPoS以及3D SoIC技术，而OSAT阵营日月光与安靠2028年将合计新增约4万片/月，使OSAT 2.5D总产能达到约10万片/月。 英伟达下一代Feynman架构（规划2028H2）确立将转向SoIC真3D垂直堆叠，采用2个SoIC堆叠、每个堆叠内嵌3颗A16制程逻辑Die的架构，以将底座CoWoS-L尺寸控制在6~7倍光罩以内。 【🔵规划与指引】因Rubin放量斜率及CSP定制芯片受限，机构微调2026-2028年全市场CoWoS总需求4%~6%，但2027/2028需求总量仍高达235.4万片与323.2万片。 【🛡️防错红线】【铁律红线】研调机构预测调整不代表台积电正式削减设备采购合同，严禁将OSAT外包2.5D等同于台积电自身CoWoS产出。
+
+## 标题：日月光旗下矽品精密租用中科后里12.5万平米土地扩充先进封装
+- 发布时间：2026-12-18 18:20 北京时间
+- 抓取入库日：2026-12-20
+- 小类：逻辑与封测
+- 信息形态：事件进展
+- 信息类型：产能扩产
+- 核心主体：矽品精密, 日月光投控
+- 关联方：台积电
+- 披露日期：2026-12-18
+- 发生时间：2026-12-18
+- 来源：日月光投控
+- 信源属性：一手官方
+- 链接：https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGhx4qsSd_5ndSCJEEmcaS2u4xORpMkulNZ4tAvzNbb1BphmBlrd6U3DFQ5UBU_uJ9TVs5D8w99KFA_NzrD7lbIeoDARFzaZkw1xDC3eA4SVFShDSO2EDRYn1xCbKaYdTFWteR86nYnyDK6N2ZzVVJlsRIA4-dnvnbfWRvc8oVdg1BItcDclbnENjtt2duiC6QBrSm2U0ecLxYSqNlzzYaVzdx4yTUZ2OeC
+- 报价规格：中科后里七星基地125,367平方米；总资产金额11.21亿元新台币；租期20年
+- 未来节点：2027年动工建设新厂无尘室
+- 置信度：高
+- 置信依据：上市公司董事会决议与重讯公告
+
+【💡首席洞察】矽品精密斥资11.21亿新台币重金在中科后里锁定逾12万平方米大规模工业用地，确证OSAT龙头正在为承接台积电外溢的2.5D/3D先进封装及HBM后道组装启动实质性土建扩产。 【✅已证实事实】日月光投控（3711.TW）代重要子公司矽品精密工业公告，董事会通过向中科管理局承租台中科学园区后里园区七星基地专2区用地。 承租土地面积达125,367平方米（约3.79万坪），租期为20年，使用权资产总金额约为新台币11.21亿元，正式用途明确为因应先进封装营运与长线扩产需求。 【🔵规划与指引】该基地将配合母公司日月光投控2027-2028年先进封装产能翻倍目标，主要承接CoWoS-S外溢载板级组装及测试。 【🛡️防错红线】【铁律红线】土地取得与厂房租用属于扩产8阶段的土建前期准备，严禁计入已投产装机产能。
+
+## 标题：SK海力士官方表态现货跌价不影响合约价，DRAM长约锁单结构稳固
+- 发布时间：2026-12-20 09:00 北京时间（当地时间 2026-12-20 02:00 CET）
+- 抓取入库日：2026-12-20
+- 小类：DRAM
+- 信息形态：行情报价
+- 信息类型：价格行情
+- 核心主体：SK海力士
+- 关联方：TrendForce
+- 披露日期：2026-12-20
+- 发生时间：2026-12-20
+- 来源：TechPowerUp
+- 信源属性：具名报道
+- 链接：https://news.google.com/rss/articles/CBMisgFBVV95cUxQUXA4QXdMdDVURG9TMy1NR3BWSGhiVDlwelpidmtxMGpIUjhKMXU1cmZaRFJhanlyYk5YZDZkQm9IbEZLLVRrRGNhUlUxcGVvdl9BQ3FPc3lQU3U0cVJTMkRFbWhPbTl1TWNyOXpzV3BqWVVWcXQ3THc5eVBkVGdTNncxVHJTZkg2SFE4SVZwYkdhdllCOG5GajYtUEhhZVJ0Vi1DNjRjUWVTNE5TVEdBSmRn0gG3AUFVX3lxTE8yWFZLVHRGN2RMRGpvaHEyTjdRX25XMXM0cnF1Ql85dWJ4NXdNUE9hTWVva2k5Q053UU9FSy1SR1Nqdnc2bE15MUNiR0pGalFZNjdyT2sxRzBtYm9RTHB6bnFNVHZwM2E2VW43anlqZE14X3ZzbUl1dUpfZ1ZLRml1S2owQlVVdDBGbWlBSUxjOWFTWml1WU45WVFxZlFaWXp5M1FKNnZuaHJCcUdzNnNKc3JCX2xwYw?oc=5
+- 报价规格：合约价格与现货波动脱钩；企业级长约锁单覆盖率维持高位
+- 未来节点：2027年1月中旬TrendForce 1Q27 DRAM合约价初盘调研
+- 置信度：高
+- 置信依据：原厂公开发声辟谣及行业主流报价核验
+
+【💡首席洞察】海力士高管正式切断消费类现货跌价与企业级长约价格的负向关联，印证了存储原厂通过与AI云巨头签订刚性LTA，已使服务器DRAM及HBM价格彻底脱离传统PC/手机消费下行周期的扰动。 【✅已证实事实】SK海力士官方接受行业渠道调研与媒体问询时明确表示，近期现货市场（Spot Market）普通消费级DRAM颗粒的价格波动与走跌，并未对其季度企业级与数据中心长约价格（Contract Prices）产生任何负面冲击（原文锚点："SK hynix Says Its Contract Prices Haven't Been Affected by Falling Spot Prices"；原文时间：2026-12-20 02:00 CET）。 公司重申，其服务器高容量DDR5、LPDDR5X及全部HBM产线均由高比例长期供应协议（LTA）深度覆盖，当前原厂库存极低，供给端结构性紧俏维持原判。 【🔵规划与指引】原厂规划维持高稼动率并优先保障1b/1c nm产线转向高阶服务器内存与HBM生产，抵御消费电子终端去库存冲击。 【🛡️防错红线】【铁律红线】现货市场与合约市场口径物理隔离，现货交易量在总体存储流通中占比不足10%，严禁以现货报价波动替代原厂合约均价走势。
 
 ## 标题：南亚科技董事会核准2027年资本支出预算302.8亿新台币创新高
 - 发布时间：2026-12-19 15:27 北京时间

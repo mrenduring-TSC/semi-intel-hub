@@ -271,10 +271,10 @@
       "日月光投控",
       "矽品"
     ],
-    "latest_value": "20 万片/月 (台积电CoWoS目标)",
-    "delta_badge": "上调至20万片/月",
-    "source": "BusinessKorea (2026-12-07)",
-    "updated_at": "2026-12-08",
+    "latest_value": "32 万片/月 (TSMC 22万 + OSAT 10万)",
+    "delta_badge": "+60.0% 较原基线 (原口径仅台积电20万片/月)",
+    "source": "J.P. Morgan 供应链研报 (2026-12-18)",
+    "updated_at": "2026-12-20",
     "guardrail_note": "46.6 万片为 2027 全年外溢预测；矽品获 NVIDIA 注资建含前段中介层 Turnkey 二供。",
     "series": [
       {
@@ -296,6 +296,10 @@
       {
         "period": "CY2027E",
         "value": 20.0
+      },
+      {
+        "period": "2028E",
+        "value": 32.0
       }
     ]
   },
