@@ -2,8 +2,8 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-20 08:00",
-    "status": "DISPUTED",
+    "updated_at_utc8": "2026-12-21 08:00",
+    "status": "CORROBORATING",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
     "entities": [
@@ -247,6 +247,14 @@
         "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
         "linked_item_id": "",
         "summary": "权威外媒路透社明确报道英伟达已正式废弃/取消（scrapped/canceled）将256颗RTX PRO 5500互联的机柜级系统，原因为综合集群算力触碰美国BIS出口管制红线，原定12月的小批量交付被撤销。虽因英伟达未发8-K使T0法定门禁未触发，但核心整柜传闻已被强力推翻，状态置为DISPUTED。"
+      },
+      {
+        "date": "2026-12-21",
+        "direction": "CONTRADICT",
+        "source": "路透社 (Reuters) 产业调查",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
+        "linked_item_id": "",
+        "summary": "路透社 12 月 15 日独家报道多位知情人士确认，NVIDIA 已正式通知中国客户取消 256 卡 RTX PRO 5500 混插服务器机柜项目（因聚合算力超标），并取消原定 12 月对华小批量芯片出货；截至 12 月 21 日比亚迪等代工厂无任何试产备料迹象，传闻指向的 8400 万颗 GDDR7 增量落空，严重偏向反向证伪，但因缺乏原厂 T0 法定公告暂维持侧面相悖评级。"
       }
     ]
   },

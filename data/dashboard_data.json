@@ -18,51 +18,45 @@
     },
     "last_patrol_status": {
       "run_time_utc8": "2026-12-21 08:00 (UTC+8)",
-      "mode": "ERROR_FALLBACK",
+      "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 45,
-      "tracks_succeeded": "4/5",
+      "direct_items_fetched": 33,
+      "tracks_succeeded": "5/5",
       "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
-      "tier2_model_used": "gemini-4-neon",
-      "retro_woken_baselines": 4,
+      "tier2_model_used": "gemini-3.8-flash",
+      "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
-      "rumors_updated_count": 0,
-      "added_clusters_count": 0,
-      "note": "调用异常安全回退: Expecting ',' delimiter: line 128 column 10 (char 6473)",
+      "rumors_updated_count": 1,
+      "added_clusters_count": 3,
+      "note": "多轨巡检完成：新增事实卡 3 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 6
+      "sec_edgar_filings_hit": 6,
+      "quant_updated_count": 0
     },
     "executive_brief": {
       "generated_for": "2026-12-21 08:00 (UTC+8)",
-      "is_today_new": false,
+      "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261220-AM-002-2",
-          "grade": "S",
-          "dimension_label": "逻辑底座与先进封测",
-          "headline": "日月光旗下矽品精密租用中科后里12.5万平米土地扩充先进封装",
-          "point": "矽品精密斥资11.21亿新台币重金在中科后里锁定逾12万平方米大规模工业用地，确证OSAT龙头正在为承接台积电外溢的2.5D/3D先进封装及HBM后道组装启动实质性土建扩产。"
-        },
-        {
-          "item_id": "INTEL-20261220-AM-001-1",
-          "grade": "A",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "SK海力士官方表态现货跌价不影响合约价，DRAM长约锁单结构稳固",
-          "point": "海力士高管正式切断消费类现货跌价与企业级长约价格的负向关联，印证了存储原厂通过与AI云巨头签订刚性LTA，已使服务器DRAM及HBM价格彻底脱离传统PC/手机消费下行周期的扰动。"
-        },
-        {
-          "item_id": "INTEL-20261220-AM-002",
+          "item_id": "INTEL-20261221-AM-001",
           "grade": "A",
           "dimension_label": "核心设备与材料交付验证",
-          "headline": "拓荆科技拟出资25亿元收购无锡尚积加码薄膜沉积与键合设备",
-          "point": "拓荆科技通过外延并购补齐原子层沉积 (ALD) 与先进封装键合核心技术拼图，推动国产半导体前道薄膜与后道 3D 堆叠/混合键合平台化协同布局。"
+          "headline": "美光纽约250亿美元封装厂带动Hanmi，TC Bonder量产代际延展",
+          "point": "在 Besi 混合键合（Hybrid Bonding）因颗粒污染与成本门槛延后至 HBM5 的窗口期内，韩美半导体借 TC Bonder 4.5 Griffin 量产并设立美国办事处切入美光本土链条，守住了 16-Hi HBM4 周期的高端键合核心基本盘。"
         },
         {
-          "item_id": "INTEL-20261220-AM-003",
+          "item_id": "INTEL-20261221-AM-002",
           "grade": "A",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "南亚科技董事会核准2027年资本支出预算302.8亿新台币创新高",
-          "point": "南亚科以历史新高 CapEx 加速向第二代 10nm 级（1B/1C nm）制程升级，主攻服务器与端侧 DDR5/LPDDR5 替代，意在承接三大原厂产能向 HBM 倾斜后外溢的通用型利基 DRAM 市场份额。"
+          "dimension_label": "算力与终端需求传导",
+          "headline": "NVIDIA下修Rubin理论内存，HBM4实测19.2TB/s转向eSSD分级卸载",
+          "point": "HBM 昂贵产能与超高层良率瓶颈倒逼系统级架构重构，NVIDIA 将 KV Cache 进一步向 PCIe 5.0/6.0 eSSD 存储池剥离，加速了 AI 服务器从纯堆叠 HBM 向高性能企业级 NAND 分层卸载的结构性转变。"
+        },
+        {
+          "item_id": "INTEL-20261221-AM-003",
+          "grade": "A",
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "台积电应客户要求评估内存代工新模式，依托SoIC布局3D DRAM/SRAM",
+          "point": "台积电将先进封装 SoIC 向上延伸至 3D 存储堆叠制造，试图突破纯逻辑代工边界并封堵美光与韩系双雄在垂直堆叠近存层面的护城河，标志着晶圆代工与存储 IDM 领地从 Base Die 互补走向深水区博弈。"
         }
       ]
     },
@@ -76,6 +70,244 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261221-AM-003",
+      "storyline_cluster_id": "STORY-2026-TSMC-MEMORY-FOUNDRY",
+      "storyline_title": "台积电 SoIC 3D 堆叠切入内存代工与 3D DRAM/SRAM 蓝图",
+      "captured_date": "2026-12-21",
+      "captured_at_utc8": "2026-12-21 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-21 03:00",
+        "local_str": "2026-12-21 03:00 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-21 03:00 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-21 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "台积电应客户要求评估内存代工新模式，依托SoIC布局3D DRAM/SRAM",
+      "chief_insight": "台积电将先进封装 SoIC 向上延伸至 3D 存储堆叠制造，试图突破纯逻辑代工边界并封堵美光与韩系双雄在垂直堆叠近存层面的护城河，标志着晶圆代工与存储 IDM 领地从 Base Die 互补走向深水区博弈。",
+      "verified_facts": [
+        "台积电 2029 年 AI 内存技术蓝图曝光，评估通过 SoIC（System-on-Integrated-Chips）3D 堆叠技术，将 3D DRAM 与 3D SRAM 直接垂直堆叠于逻辑运算芯片之上。",
+        "评估项目由台积电先进封装副总经理徐国晋主导，技术研发方向涵盖无电容架构（Capacitorless）、三维通道薄膜晶体管（3D-channel TFT）以及增益单元存储器（Gain-Cell Memory）。",
+        "台积电官方重申专注专业晶圆代工模式，否认跨足标准型 DRAM 存储芯片制造，定位为客户负责设计、台积电负责异构整合代工。"
+      ],
+      "planned_guidance": [
+        "内部针对生产路径正在评估新建专用特种晶圆厂或收购改造现有成熟厂房两种方案。",
+        "台积电技术蓝图设定 2029 年为关键量产节点，目标填补片上大容量 SRAM 与高带宽 HBM 之间的带宽与功耗断层。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "台积电在 HBM 产业链主要作为第三方代工厂为 SK 海力士及美光提供 3nm/4nm 逻辑底座（Base Die），自身不涉足任何 DRAM 阵列制造与堆叠代工。",
+        "what_changed": "首度确认应英伟达等头部 AI 客户定制需求，台积电正式启动利用 SoIC 开展 3D DRAM 与 3D SRAM 阵列晶圆键合生产的代工模式可行性评估，并公布技术路线图与主管副总。",
+        "guardrail_redline": "【铁律红线】严禁将台积电探索 3D DRAM 堆叠制造误读为台积电入局标准通用型 Commodity DRAM 颗粒竞争；路线图规划 2029 年量产不等于已有量产线或确定建厂投资。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261221-01",
+        "core_question": "台积电 3D DRAM 代工模式下晶圆键合 DRAM 阵列与电容层来源是自行研发无电容 3D TFT 还是与第三方原厂/设计公司合作？",
+        "checklist": [
+          "核查台积电在 2027 年 1 月法人生存说明会是否回应内存代工及 CapEx 专项预算",
+          "追踪台积电先进封装竹南 AP6 与嘉义 AP7/8 厂区内 SoIC 与晶圆键合设备采购机台类型（如 Besi 混合键合机）"
+        ],
+        "next_review_window": "2027-01-16 台积电 Q4 法人说明会"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-21",
+          "event": "台积电应客户要求评估内存代工新模式，依托SoIC布局3D DRAM/SRAM"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.ctee.com.tw/news/20261221700015-430501",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "台积电"
+        ],
+        "related_parties": [
+          "NVIDIA",
+          "SK海力士"
+        ],
+        "disclosure_date": "2026-12-21",
+        "occurrence_time": "2026-12-21",
+        "source": "工商时报",
+        "source_attribute": "具名报道",
+        "url": "https://www.ctee.com.tw/news/20261221700015-430501",
+        "quote_spec": "3D DRAM / 3D SRAM, SoIC, 无电容架构 / 3D-channel TFT, 目标 2029 年",
+        "future_milestones": "2027-01-16 台积电法说会口径复核",
+        "confidence_level": "高",
+        "confidence_basis": "台湾核心半导体产业一线媒体具名独家引述技术路线图及高管信息"
+      }
+    },
+    {
+      "item_id": "INTEL-20261221-AM-002",
+      "storyline_cluster_id": "STORY-2026-DEMAND-NV-RUBIN-TIER",
+      "storyline_title": "NVIDIA Vera Rubin 存力架构微调与 eSSD 卸载传导",
+      "captured_date": "2026-12-21",
+      "captured_at_utc8": "2026-12-21 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-21 07:00",
+        "local_str": "2026-12-20 18:00 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-21 07:00 北京时间（当地时间 2026-12-20 18:00 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-21 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "NVIDIA下修Rubin理论内存，HBM4实测19.2TB/s转向eSSD分级卸载",
+      "chief_insight": "HBM 昂贵产能与超高层良率瓶颈倒逼系统级架构重构，NVIDIA 将 KV Cache 进一步向 PCIe 5.0/6.0 eSSD 存储池剥离，加速了 AI 服务器从纯堆叠 HBM 向高性能企业级 NAND 分层卸载的结构性转变。",
+      "verified_facts": [
+        "产业链最新跟踪确认，受制于先进 DRAM 晶圆产出瓶颈与 HBM4 12-Hi/16-Hi 堆叠工程难度，NVIDIA Vera Rubin Ultra 早期规划的单封装 1TB HBM4E 目标已重新调整，主流出货 SKU 转为 8-Hi 堆叠、192GB 规格；Rubin 标配则维持 12-Hi 288GB。",
+        "单 GPU 的 HBM4 持续带宽从理论 22 TB/s 修正为 19.2 TB/s 稳态水平，NVLink 6 互联带宽维持 3 TB/s。",
+        "系统架构层面，NVIDIA 依托 BlueField-4 DPU 与高速网络，确立将长上下文长文本的 KV Cache 从 HBM4 卸载至本地 PCIe 5.0/6.0 NVMe eSSD 与 NAND 池的分级存储（Tiering）策略。"
+      ],
+      "planned_guidance": [
+        "三星电子正推动将配套 Rubin Ultra 的 HBM4E 商业量产时间表提速至 2027 年 3 月，以图在 SK 海力士（主导 12-Hi）与美光（产能基本售罄）之间争取更多份额。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "市场普遍预期 Rubin Ultra 全面标配 1TB HBM4E 并追求单卡 >22 TB/s 极限带宽，KV Cache 主要依赖 HBM 与 SRAM 近存缓冲。",
+        "what_changed": "确认单卡 HBM 理论容量与带宽指标发生理性回调，确定将 eSSD/NAND 纳为长文本推理 KV Cache 系统级常驻卸载层，形成紧凑 HBM4 + 大容量 eSSD 存力传导组合。",
+        "guardrail_redline": "【铁律红线】强制提取存力传导锚点：Rubin Ultra 搭载 HBM4E（8-Hi 192GB，19.2 TB/s 稳态带宽，NVLink 6 3 TB/s，CoWoS-L 封装，配套高比例 PCIe 5.0/6.0 eSSD KV Cache 卸载）；未确认三大原厂在此 SKU 上的排产分配。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-21",
+          "event": "NVIDIA下修Rubin理论内存，HBM4实测19.2TB/s转向eSSD分级卸载"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/07/nvidia-rubin-gpu.webp",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "NVIDIA"
+        ],
+        "related_parties": [
+          "SK海力士",
+          "三星电子",
+          "美光"
+        ],
+        "disclosure_date": "2026-12-21",
+        "occurrence_time": "2026-12-20",
+        "source": "Substack AI Architecture",
+        "source_attribute": "权威研调",
+        "url": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/07/nvidia-rubin-gpu.webp",
+        "quote_spec": "Rubin Ultra: 8-Hi 192GB HBM4E, 19.2 TB/s 带宽, NVLink 6 3 TB/s, PCIe 5.0/6.0 eSSD KV Cache 卸载",
+        "future_milestones": "2027Q1 三星 HBM4E 送样验证",
+        "confidence_level": "高",
+        "confidence_basis": "权威芯片架构师拆解与华尔街投研研调数据交叉验证"
+      }
+    },
+    {
+      "item_id": "INTEL-20261221-AM-001",
+      "storyline_cluster_id": "STORY-2026-EQUIP-HANMI-BONDER",
+      "storyline_title": "16Hi+ HBM 键合设备战局：韩美半导体 vs 混合键合",
+      "captured_date": "2026-12-21",
+      "captured_at_utc8": "2026-12-21 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-20 16:30",
+        "local_str": "2026-12-20 17:30 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-20 16:30 北京时间（当地时间 2026-12-20 17:30 KST）"
+      },
+      "batch": "08:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-21 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "美光纽约250亿美元封装厂带动Hanmi，TC Bonder量产代际延展",
+      "chief_insight": "在 Besi 混合键合（Hybrid Bonding）因颗粒污染与成本门槛延后至 HBM5 的窗口期内，韩美半导体借 TC Bonder 4.5 Griffin 量产并设立美国办事处切入美光本土链条，守住了 16-Hi HBM4 周期的高端键合核心基本盘。",
+      "verified_facts": [
+        "美光最新财报后详细披露其位于纽约州马西（Marcy）的首座 HBM 先进封装厂方案，总投资达 250 亿美元（约合 33.6 万亿韩元），计划 2028 年建试产线、2031 年形成闭环。",
+        "热压键合（TC Bonder）全球龙头韩美半导体（Hanmi Semiconductor，全球市占 71.2%）已在硅谷设立 Hanmi USA 正式对接美光及 SK 海力士在美产线设备订单。",
+        "针对混合键合量产推迟，韩美半导体全面推进面向 HBM4 的 TC Bonder 4.5 Griffin（单台均价约 30 亿韩元）出货，并加速研发面向 20 层以上堆叠的 Wide TC Bonder。"
+      ],
+      "planned_guidance": [
+        "美光纽约马西先进封装厂计划于 2028 年建立试产线，并在 2031 年与克莱超级晶圆厂前道晶圆产出形成全本土闭环。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "行业预期 16-Hi HBM4 将迅速转向晶圆级混合键合（Besi 主导），韩美半导体热压键合设备面临被替代风险；美光海外封装主要依托中国台湾与新加坡。",
+        "what_changed": "确认混合键合规模化量产延后，热压键合通过 TC Bonder 4.5 Griffin 成功延展生命周期至 16-Hi HBM4，且韩美半导体借本土化实体正式切入美光 250 亿美元封装设备供应链。",
+        "guardrail_redline": "【铁律红线】美光纽约封装厂 2028 年试产线与 2031 年闭环规划严禁记入已装机实绩；韩美半导体设立 Hanmi USA 不等同于美光已敲定排他性批量采购合同。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-21",
+          "event": "美光纽约250亿美元封装厂带动Hanmi，TC Bonder量产代际延展"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://biz.chosun.com/it-science/ict/2026/12/20/micron-hanmi-equipment/",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "客户订单",
+        "core_entities": [
+          "韩美半导体"
+        ],
+        "related_parties": [
+          "美光",
+          "Besi"
+        ],
+        "disclosure_date": "2026-12-20",
+        "occurrence_time": "2026-12-20",
+        "source": "CHOSUNBIZ",
+        "source_attribute": "具名报道",
+        "url": "https://biz.chosun.com/it-science/ict/2026/12/20/micron-hanmi-equipment/",
+        "quote_spec": "TC Bonder 4.5 Griffin 单台约 30 亿韩元, 美光马西封装厂 250 亿美元",
+        "future_milestones": "2027H1 韩美第7工厂完工与出货量核验",
+        "confidence_level": "高",
+        "confidence_basis": "原厂投资方案与设备龙头供应链战略布局交叉印证"
+      }
+    },
     {
       "item_id": "INTEL-20261220-AM-003-3",
       "storyline_cluster_id": "STORY-2026-COWOS-ECOSYSTEM",
