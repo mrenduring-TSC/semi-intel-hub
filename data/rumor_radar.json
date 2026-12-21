@@ -2,8 +2,8 @@
   {
     "rumor_id": "RMR-20261204-005",
     "created_at_utc8": "2026-12-04 15:10",
-    "updated_at_utc8": "2026-12-21 08:00",
-    "status": "CORROBORATING",
+    "updated_at_utc8": "2026-12-22 08:00",
+    "status": "DISPUTED",
     "category": "ORDER_LTA",
     "category_label": "价格异动与长约订单",
     "entities": [
@@ -255,6 +255,14 @@
         "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGmRnFu325Byb4fhGUFpQfv5JTxnCOgjTBQVwhmPzl0Deg2bWl7U8B54JPvmIXcKN0SAzJxku4FcoRHvdmmz2MQlDOIS0DErsL14mX9G--HkkD7z5av6mO_jpWnAzMDEoP_KLCYaGU-Sc8S61vXbRF_Vaq4Vc7_5WHYQvGnwkEjXOMXpvJUpBVJSJwIy9LbRaVX4SBOKu5s_YwhVtIsycoQ2ptbeFFNMHZp96_4jB7bT9nm-NMXYw==",
         "linked_item_id": "",
         "summary": "路透社 12 月 15 日独家报道多位知情人士确认，NVIDIA 已正式通知中国客户取消 256 卡 RTX PRO 5500 混插服务器机柜项目（因聚合算力超标），并取消原定 12 月对华小批量芯片出货；截至 12 月 21 日比亚迪等代工厂无任何试产备料迹象，传闻指向的 8400 万颗 GDDR7 增量落空，严重偏向反向证伪，但因缺乏原厂 T0 法定公告暂维持侧面相悖评级。"
+      },
+      {
+        "date": "2026-12-22",
+        "direction": "CONTRADICT",
+        "source": "路透社 (Reuters) / Tom's Hardware",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF3NGP1WtKcIvVBYDeBZbh6wM6I9Wr22vxxTPmuOet_SoQ1T_9MqikqhaftnrL_ia-7rmNnRFFupe2BscAXRKiPOMoPYikYcGpKkvG02iPY_Vxgd5DT10ygxSDUnrBGbvOcmiWp4Jh5mfndbZoxFXU8q1qRoqdINpfJ",
+        "linked_item_id": "",
+        "summary": "路透社与外电调查披露，NVIDIA已正式通知客户取消原定12月的RTX PRO 5500小批量出货并彻底取消256卡机柜系统研发交付；同时参议院新法案正进一步堵截高性能卡集群；此外阿里、腾讯、字节被曝正寻求缩减与海力士、三星的存储长约采购，未见任何重启备料迹象，实质相悖于千万张采购落地预期。"
       }
     ]
   },

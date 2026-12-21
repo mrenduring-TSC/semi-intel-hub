@@ -1,4 +1,64 @@
-<!-- 采集窗口：2026-12-21 08:00 (北京时间) | 活跃基线：14项 | 累计条目数：104 -->
+<!-- 采集窗口：2026-12-22 08:00 (北京时间) | 活跃基线：14项 | 累计条目数：107 -->
+
+## 标题：群联电子发布多款PQC架构SSD主控，集成自研后量子加密IP
+- 发布时间：2026-12-22 00:48 北京时间（当地时间 2026-12-21 16:48 GMT）
+- 抓取入库日：2026-12-22
+- 小类：NAND
+- 信息形态：事件进展
+- 信息类型：技术产品
+- 核心主体：群联电子
+- 关联方：NIST
+- 披露日期：2026-12-22
+- 发生时间：2026-12-21
+- 来源：TechPowerUp
+- 信源属性：权威研调
+- 链接：https://news.google.com/rss/articles/CBMiwgFBVV95cUxOUndHci1rc1dia3A5SHZNeVFnempCWHlFTzNVeEJhTXNsM0NKamRLLWpxTFQyOGJ3OE1SVWh0UWp5SmVQRjVobEo4bk1yRlVSd285YnpZYTdjUTFSSnlZSmhqb2JHYjZ3YzlReWxpLU1Yd040N1pIYlNOYjh3anhpTnZPV2ZpSkl4eFdYNzU5ekNJVk9GcHV5MWIyRzc1cUtXTUtFelZCcVhIaUlGRWJHNExEbEs0dksyOW5zdkZZaFdoUdIBxwFBVV95cUxObHd1cF9rQmh5ZHBvR3dwb1hPOGdscWllNkF3QWZYaURJYzl2Y0NWQVd4eVBOaTVZa1lOODVzRGtrXzVBY1M0cE4yWXVSRTlzZjg2N2pNdmhWaGFqanhWbTRMRjVVUW1iM1VaeDVPekRFSHI5Sm5odXdxdUpmSjRwM3BZdVZ5M0xRaHFOMzJGNUxxanpKQk95N0JRMUhQNGVHZW0tcGtxcW9Ldmh6MGNMMHpaMDM3UFRiYXBGTnFRUGd4Y3Q2OWxN?oc=5
+- 报价规格：集成自研PQC IP硬化加速引擎
+- 未来节点：2027H1工程样片发放与FIPS合规认证
+- 置信度：高
+- 置信依据：原厂官方技术发布与具名技术媒体报道
+
+【💡首席洞察】固态存储控制器安全架构正从传统AES硬件引擎向后量子密码学（PQC）硬化加速演进，提前构建抗量子计算解密的微架构壁垒，成为企业级eSSD与高安全性存储方案的核心溢价来源。 【✅已证实事实】群联电子（Phison）于2026年12月21日正式推出多款集成自研后量子密码学（Post-Quantum Cryptography, PQC）IP技术的SSD主控芯片系列，针对未来量子计算对传统公钥加密算法的破解威胁实现硬件级安全固化。（原文锚点："Phison Launches Multiple PQC SSD Controllers Powered by Its Proprietary PQC IP Technology"；原文时间：2026-12-21 16:48 GMT） 新主控方案全面支持NIST标准化后量子密码算法，在保障闪存高速读写吞吐（PCIe 5.0/NVMe 2.0接口规范）的同时，大幅降低了安全握手与固件鉴权带来的延迟开销。 【🔵规划与指引】群联计划在2027年上半年向工业、企业级数据中心及政府特种安全应用客户提供工程样片，并推进FIPS 140-3与相关信息安全体系合规认证。 【🛡️防错红线】【铁律红线】主控芯片集成PQC IP不等于搭载该主控的终端SSD已通过全部国家级安全认证或实现规模化量产出货；严禁将主控接口理论带宽外推为实际加密读写吞吐。
+
+## 标题：兆易创新实控人朱一明再增持111.99万股，累计增持逾400万股
+- 发布时间：2026-12-21 20:01 北京时间
+- 抓取入库日：2026-12-22
+- 小类：DRAM
+- 信息形态：财报经营
+- 信息类型：人事治理
+- 核心主体：兆易创新, 朱一明
+- 关联方：长鑫科技
+- 披露日期：2026-12-21
+- 发生时间：2026-12-18
+- 来源：证券之星
+- 信源属性：一手官方
+- 链接：https://news.google.com/rss/articles/CBMiYkFVX3lxTE5CZzI0OHVLVkllTGNfTG04R2lWU3c3RzFSS0pkV0hia1VzdU54UHJHTzBMa01CZzc4VUlCRjlzRzNLeTF5SUhPMmxkbGRzRWVrRzZJZ3dWQ3h1aGNnbGpQLXJB?oc=5
+- 报价规格：增持股份111.99万股
+- 未来节点：增持计划实施期限届满报告
+- 置信度：高
+- 置信依据：证券交易所法定董监高增持备案数据
+
+【💡首席洞察】实控人高频密集的真金白银二级市场增持，持续强化管理层对存储周期底部复苏及多元化产品线布局的治理信心，并与长鑫系资本生态形成深度共振。 【✅已证实事实】据上交所披露及公司公告，兆易创新实控人、董事朱一明于2026年12月18日通过二级市场集中竞价方式增持公司股份111.99万股。 朱一明于12月中旬连续多批次执行增持（此前分别增持172万股、129.09万股），本次增持后其个人持股比例进一步上升，累计增持规模已超过400万股。 【🔵规划与指引】增持计划依前期披露之承诺持续实施，资金来源为自有及自筹资金，不触及要约收购红线。 【🛡️防错红线】【铁律红线】增持股份属于资本市场治理动作，不得外推为兆易创新季度业绩爆发或未公开NOR/DRAM订单规模。
+
+## 标题：美参议院通过新芯片法案，拟立法规制对华算力并收紧海外云通道
+- 发布时间：2026-12-21 16:30 北京时间（当地时间 2026-12-21 08:30 GMT）
+- 抓取入库日：2026-12-22
+- 小类：AI算力
+- 信息形态：事件进展
+- 信息类型：政策贸易
+- 核心主体：美国参议院, 美国商务部BIS
+- 关联方：ASML, NVIDIA
+- 披露日期：2026-12-21
+- 发生时间：2026-12-20
+- 来源：NL Times / Reuters
+- 信源属性：权威研调
+- 链接：https://news.google.com/rss/articles/CBMioAFBVV95cUxPV1RyckluamkwQTRicloyR1BRRHNNNDFZbnpTdmNBSzlzVU5BNHBzZjJaMU1jWlp3OFVENVFFYUxFVVJETW85b2ZFTE5LSHFlUnRTOGVXZHRTM3dRNlJmQlFkenU2c3VZcV9rTTRndEVTQ0N3bm1UUmZzREdzQndrU3BXek0zWnFuZTJuRFRjNEdCU1FrYkxFNDVraFFJR0NC?oc=5
+- 报价规格：拟立法规制对华算力并收紧海外云通道
+- 未来节点：众议院审议及总统签署节点
+- 置信度：中
+- 置信依据：海外主流财经政经外电报道
+
+【💡首席洞察】美国立法机构推动将行政管制升级为法定法案，不仅封堵集群算力合规漏洞，更将限制边界延伸至海外数据中心及云算力租用通道，直接制约国内CSP对搭载前沿HBM/GDDR7算力集群的采购与部署预期。 【✅已证实事实】据路透社等媒体2026年12月21日报道，美国参议院于周末通过一项跨党派芯片出口管制法案修正案，拟将拜登政府现行行政禁令立法化，并扩大对第三方海外数据中心向受限实体提供算力服务的审查。（原文锚点："U.S. Senate approves export restrictions that could cut chipmaker ASML's revenue by 10%"；原文时间：2026-12-21 08:30 GMT） 法案条款同时关注利用工作站GPU横向互联组网规避算力总上限的行为，加大了对高带宽显存芯片跨境流通的穿透式监管。 【🔵规划与指引】该法案尚需送交众议院表决通过并由总统签署方能正式成法，实施细则将由商务部工业与安全局（BIS）进一步制定。 【🛡️防错红线】【铁律红线】参议院通过法案不等于法案已正式生效成法；严禁将潜在条款预期与商务部现行已生效EAR执法细则混为一谈。
 
 ## 标题：台积电应客户要求评估内存代工新模式，依托SoIC布局3D DRAM/SRAM
 - 发布时间：2026-12-21 03:00 北京时间

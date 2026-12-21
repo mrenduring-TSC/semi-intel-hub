@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-21",
+    "current_date": "2026-12-22",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-21 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-22 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,46 +17,46 @@
       "saved_context_ratio": "33.3%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-21 08:00 (UTC+8)",
+      "run_time_utc8": "2026-12-22 08:00 (UTC+8)",
       "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
       "direct_sources_probed": 31,
-      "direct_items_fetched": 33,
-      "tracks_succeeded": "5/5",
-      "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
+      "direct_items_fetched": 43,
+      "tracks_succeeded": "3/5",
+      "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-3.8-flash",
-      "retro_woken_baselines": 5,
+      "retro_woken_baselines": 3,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 1,
       "added_clusters_count": 3,
       "note": "多轨巡检完成：新增事实卡 3 条，更新传闻求证轨迹 1 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 6,
+      "sec_edgar_filings_hit": 4,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-21 08:00 (UTC+8)",
+      "generated_for": "2026-12-22 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261221-AM-001",
-          "grade": "A",
-          "dimension_label": "核心设备与材料交付验证",
-          "headline": "美光纽约250亿美元封装厂带动Hanmi，TC Bonder量产代际延展",
-          "point": "在 Besi 混合键合（Hybrid Bonding）因颗粒污染与成本门槛延后至 HBM5 的窗口期内，韩美半导体借 TC Bonder 4.5 Griffin 量产并设立美国办事处切入美光本土链条，守住了 16-Hi HBM4 周期的高端键合核心基本盘。"
+          "item_id": "INTEL-20261222-AM-002",
+          "grade": "S",
+          "dimension_label": "关键人事与组织治理",
+          "headline": "兆易创新实控人朱一明再增持111.99万股，累计增持逾400万股",
+          "point": "实控人高频密集的真金白银二级市场增持，持续强化管理层对存储周期底部复苏及多元化产品线布局的治理信心，并与长鑫系资本生态形成深度共振。"
         },
         {
-          "item_id": "INTEL-20261221-AM-002",
+          "item_id": "INTEL-20261222-AM-001",
           "grade": "A",
-          "dimension_label": "算力与终端需求传导",
-          "headline": "NVIDIA下修Rubin理论内存，HBM4实测19.2TB/s转向eSSD分级卸载",
-          "point": "HBM 昂贵产能与超高层良率瓶颈倒逼系统级架构重构，NVIDIA 将 KV Cache 进一步向 PCIe 5.0/6.0 eSSD 存储池剥离，加速了 AI 服务器从纯堆叠 HBM 向高性能企业级 NAND 分层卸载的结构性转变。"
+          "dimension_label": "标准演进与贸易价格合规",
+          "headline": "美参议院通过新芯片法案，拟立法规制对华算力并收紧海外云通道",
+          "point": "美国立法机构推动将行政管制升级为法定法案，不仅封堵集群算力合规漏洞，更将限制边界延伸至海外数据中心及云算力租用通道，直接制约国内CSP对搭载前沿HBM/GDDR7算力集群的采购与部署预期。"
         },
         {
-          "item_id": "INTEL-20261221-AM-003",
+          "item_id": "INTEL-20261222-AM-003",
           "grade": "A",
-          "dimension_label": "逻辑底座与先进封测",
-          "headline": "台积电应客户要求评估内存代工新模式，依托SoIC布局3D DRAM/SRAM",
-          "point": "台积电将先进封装 SoIC 向上延伸至 3D 存储堆叠制造，试图突破纯逻辑代工边界并封堵美光与韩系双雄在垂直堆叠近存层面的护城河，标志着晶圆代工与存储 IDM 领地从 Base Die 互补走向深水区博弈。"
+          "dimension_label": "前沿存储器件与系统架构",
+          "headline": "群联电子发布多款PQC架构SSD主控，集成自研后量子加密IP",
+          "point": "固态存储控制器安全架构正从传统AES硬件引擎向后量子密码学（PQC）硬化加速演进，提前构建抗量子计算解密的微架构壁垒，成为企业级eSSD与高安全性存储方案的核心溢价来源。"
         }
       ]
     },
@@ -70,6 +70,231 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261222-AM-003",
+      "storyline_cluster_id": "STORY-2026-TECH-PQC-CONTROLLER",
+      "storyline_title": "群联自研后量子密码 PQC 固态硬盘主控芯片发布与商用演进",
+      "captured_date": "2026-12-22",
+      "captured_at_utc8": "2026-12-22 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-22 00:48",
+        "local_str": "2026-12-21 16:48 GMT",
+        "source_timezone": "GMT",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-22 00:48 北京时间（当地时间 2026-12-21 16:48 GMT）"
+      },
+      "batch": "08:00",
+      "dimension": "TECH",
+      "dimension_label": "前沿存储器件与系统架构",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-22 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "群联电子发布多款PQC架构SSD主控，集成自研后量子加密IP",
+      "chief_insight": "固态存储控制器安全架构正从传统AES硬件引擎向后量子密码学（PQC）硬化加速演进，提前构建抗量子计算解密的微架构壁垒，成为企业级eSSD与高安全性存储方案的核心溢价来源。",
+      "verified_facts": [
+        "群联电子（Phison）于2026年12月21日正式推出多款集成自研后量子密码学（Post-Quantum Cryptography, PQC）IP技术的SSD主控芯片系列，针对未来量子计算对传统公钥加密算法的破解威胁实现硬件级安全固化。（原文锚点：\"Phison Launches Multiple PQC SSD Controllers Powered by Its Proprietary PQC IP Technology\"；原文时间：2026-12-21 16:48 GMT）",
+        "新主控方案全面支持NIST标准化后量子密码算法，在保障闪存高速读写吞吐（PCIe 5.0/NVMe 2.0接口规范）的同时，大幅降低了安全握手与固件鉴权带来的延迟开销。"
+      ],
+      "planned_guidance": [
+        "群联计划在2027年上半年向工业、企业级数据中心及政府特种安全应用客户提供工程样片，并推进FIPS 140-3与相关信息安全体系合规认证。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "SSD主控安全机制以TCG Opal与AES-256硬件加密为主流，PQC主要停留在服务器主机软件层或通用协处理器中。",
+        "what_changed": "群联首次在量产级SSD主控芯片内原生集成专用PQC硬件加速IP核，将抗量子加密下沉至物理存储介质控制器层面。",
+        "guardrail_redline": "【铁律红线】主控芯片集成PQC IP不等于搭载该主控的终端SSD已通过全部国家级安全认证或实现规模化量产出货；严禁将主控接口理论带宽外推为实际加密读写吞吐。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-22",
+          "event": "群联电子发布多款PQC架构SSD主控，集成自研后量子加密IP"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOUndHci1rc1dia3A5SHZNeVFnempCWHlFTzNVeEJhTXNsM0NKamRLLWpxTFQyOGJ3OE1SVWh0UWp5SmVQRjVobEo4bk1yRlVSd285YnpZYTdjUTFSSnlZSmhqb2JHYjZ3YzlReWxpLU1Yd040N1pIYlNOYjh3anhpTnZPV2ZpSkl4eFdYNzU5ekNJVk9GcHV5MWIyRzc1cUtXTUtFelZCcVhIaUlGRWJHNExEbEs0dksyOW5zdkZZaFdoUdIBxwFBVV95cUxObHd1cF9rQmh5ZHBvR3dwb1hPOGdscWllNkF3QWZYaURJYzl2Y0NWQVd4eVBOaTVZa1lOODVzRGtrXzVBY1M0cE4yWXVSRTlzZjg2N2pNdmhWaGFqanhWbTRMRjVVUW1iM1VaeDVPekRFSHI5Sm5odXdxdUpmSjRwM3BZdVZ5M0xRaHFOMzJGNUxxanpKQk95N0JRMUhQNGVHZW0tcGtxcW9Ldmh6MGNMMHpaMDM3UFRiYXBGTnFRUGd4Y3Q2OWxN?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "NAND",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "群联电子"
+        ],
+        "related_parties": [
+          "NIST"
+        ],
+        "disclosure_date": "2026-12-22",
+        "occurrence_time": "2026-12-21",
+        "source": "TechPowerUp",
+        "source_attribute": "权威研调",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOUndHci1rc1dia3A5SHZNeVFnempCWHlFTzNVeEJhTXNsM0NKamRLLWpxTFQyOGJ3OE1SVWh0UWp5SmVQRjVobEo4bk1yRlVSd285YnpZYTdjUTFSSnlZSmhqb2JHYjZ3YzlReWxpLU1Yd040N1pIYlNOYjh3anhpTnZPV2ZpSkl4eFdYNzU5ekNJVk9GcHV5MWIyRzc1cUtXTUtFelZCcVhIaUlGRWJHNExEbEs0dksyOW5zdkZZaFdoUdIBxwFBVV95cUxObHd1cF9rQmh5ZHBvR3dwb1hPOGdscWllNkF3QWZYaURJYzl2Y0NWQVd4eVBOaTVZa1lOODVzRGtrXzVBY1M0cE4yWXVSRTlzZjg2N2pNdmhWaGFqanhWbTRMRjVVUW1iM1VaeDVPekRFSHI5Sm5odXdxdUpmSjRwM3BZdVZ5M0xRaHFOMzJGNUxxanpKQk95N0JRMUhQNGVHZW0tcGtxcW9Ldmh6MGNMMHpaMDM3UFRiYXBGTnFRUGd4Y3Q2OWxN?oc=5",
+        "quote_spec": "集成自研PQC IP硬化加速引擎",
+        "future_milestones": "2027H1工程样片发放与FIPS合规认证",
+        "confidence_level": "高",
+        "confidence_basis": "原厂官方技术发布与具名技术媒体报道"
+      }
+    },
+    {
+      "item_id": "INTEL-20261222-AM-002",
+      "storyline_cluster_id": "STORY-2026-HR-GIGADEVICE-GOV",
+      "storyline_title": "兆易创新实控人增持与国产存储生态资本治理联动",
+      "captured_date": "2026-12-22",
+      "captured_at_utc8": "2026-12-22 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-21 20:01",
+        "local_str": "2026-12-21 20:01 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-21 20:01 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-22 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "兆易创新实控人朱一明再增持111.99万股，累计增持逾400万股",
+      "chief_insight": "实控人高频密集的真金白银二级市场增持，持续强化管理层对存储周期底部复苏及多元化产品线布局的治理信心，并与长鑫系资本生态形成深度共振。",
+      "verified_facts": [
+        "据上交所披露及公司公告，兆易创新实控人、董事朱一明于2026年12月18日通过二级市场集中竞价方式增持公司股份111.99万股。",
+        "朱一明于12月中旬连续多批次执行增持（此前分别增持172万股、129.09万股），本次增持后其个人持股比例进一步上升，累计增持规模已超过400万股。"
+      ],
+      "planned_guidance": [
+        "增持计划依前期披露之承诺持续实施，资金来源为自有及自筹资金，不触及要约收购红线。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "截至2026年12月17日已核实朱一明累计增持至7.02%以上股份。",
+        "what_changed": "12月21日晚盘正式披露12月18日单日再增持111.99万股新批次，增持动作持续兑现。",
+        "guardrail_redline": "【铁律红线】增持股份属于资本市场治理动作，不得外推为兆易创新季度业绩爆发或未公开NOR/DRAM订单规模。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-22",
+          "event": "兆易创新实控人朱一明再增持111.99万股，累计增持逾400万股"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5CZzI0OHVLVkllTGNfTG04R2lWU3c3RzFSS0pkV0hia1VzdU54UHJHTzBMa01CZzc4VUlCRjlzRzNLeTF5SUhPMmxkbGRzRWVrRzZJZ3dWQ3h1aGNnbGpQLXJB?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "财报经营",
+        "info_type": "人事治理",
+        "core_entities": [
+          "兆易创新",
+          "朱一明"
+        ],
+        "related_parties": [
+          "长鑫科技"
+        ],
+        "disclosure_date": "2026-12-21",
+        "occurrence_time": "2026-12-18",
+        "source": "证券之星",
+        "source_attribute": "一手官方",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5CZzI0OHVLVkllTGNfTG04R2lWU3c3RzFSS0pkV0hia1VzdU54UHJHTzBMa01CZzc4VUlCRjlzRzNLeTF5SUhPMmxkbGRzRWVrRzZJZ3dWQ3h1aGNnbGpQLXJB?oc=5",
+        "quote_spec": "增持股份111.99万股",
+        "future_milestones": "增持计划实施期限届满报告",
+        "confidence_level": "高",
+        "confidence_basis": "证券交易所法定董监高增持备案数据"
+      }
+    },
+    {
+      "item_id": "INTEL-20261222-AM-001",
+      "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",
+      "storyline_title": "美立法机构收紧涉华 AI 算力与存储芯片出口合规限制",
+      "captured_date": "2026-12-22",
+      "captured_at_utc8": "2026-12-22 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-21 16:30",
+        "local_str": "2026-12-21 08:30 GMT",
+        "source_timezone": "GMT",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-21 16:30 北京时间（当地时间 2026-12-21 08:30 GMT）"
+      },
+      "batch": "08:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-22 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "美参议院通过新芯片法案，拟立法规制对华算力并收紧海外云通道",
+      "chief_insight": "美国立法机构推动将行政管制升级为法定法案，不仅封堵集群算力合规漏洞，更将限制边界延伸至海外数据中心及云算力租用通道，直接制约国内CSP对搭载前沿HBM/GDDR7算力集群的采购与部署预期。",
+      "verified_facts": [
+        "据路透社等媒体2026年12月21日报道，美国参议院于周末通过一项跨党派芯片出口管制法案修正案，拟将拜登政府现行行政禁令立法化，并扩大对第三方海外数据中心向受限实体提供算力服务的审查。（原文锚点：\"U.S. Senate approves export restrictions that could cut chipmaker ASML's revenue by 10%\"；原文时间：2026-12-21 08:30 GMT）",
+        "法案条款同时关注利用工作站GPU横向互联组网规避算力总上限的行为，加大了对高带宽显存芯片跨境流通的穿透式监管。"
+      ],
+      "planned_guidance": [
+        "该法案尚需送交众议院表决通过并由总统签署方能正式成法，实施细则将由商务部工业与安全局（BIS）进一步制定。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前管制主要基于BIS行政出口管制条例（EAR）动态清单与临时最终规则（IFR）。",
+        "what_changed": "参议院通过法定法案推动对华AI算力与云通道封锁法制化，增加了未来政策调整的制度刚性。",
+        "guardrail_redline": "【铁律红线】参议院通过法案不等于法案已正式生效成法；严禁将潜在条款预期与商务部现行已生效EAR执法细则混为一谈。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-22",
+          "event": "美参议院通过新芯片法案，拟立法规制对华算力并收紧海外云通道"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPV1RyckluamkwQTRicloyR1BRRHNNNDFZbnpTdmNBSzlzVU5BNHBzZjJaMU1jWlp3OFVENVFFYUxFVVJETW85b2ZFTE5LSHFlUnRTOGVXZHRTM3dRNlJmQlFkenU2c3VZcV9rTTRndEVTQ0N3bm1UUmZzREdzQndrU3BXek0zWnFuZTJuRFRjNEdCU1FrYkxFNDVraFFJR0NC?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "美国参议院",
+          "美国商务部BIS"
+        ],
+        "related_parties": [
+          "ASML",
+          "NVIDIA"
+        ],
+        "disclosure_date": "2026-12-21",
+        "occurrence_time": "2026-12-20",
+        "source": "NL Times / Reuters",
+        "source_attribute": "权威研调",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPV1RyckluamkwQTRicloyR1BRRHNNNDFZbnpTdmNBSzlzVU5BNHBzZjJaMU1jWlp3OFVENVFFYUxFVVJETW85b2ZFTE5LSHFlUnRTOGVXZHRTM3dRNlJmQlFkenU2c3VZcV9rTTRndEVTQ0N3bm1UUmZzREdzQndrU3BXek0zWnFuZTJuRFRjNEdCU1FrYkxFNDVraFFJR0NC?oc=5",
+        "quote_spec": "拟立法规制对华算力并收紧海外云通道",
+        "future_milestones": "众议院审议及总统签署节点",
+        "confidence_level": "中",
+        "confidence_basis": "海外主流财经政经外电报道"
+      }
+    },
     {
       "item_id": "INTEL-20261221-AM-003",
       "storyline_cluster_id": "STORY-2026-TSMC-MEMORY-FOUNDRY",
