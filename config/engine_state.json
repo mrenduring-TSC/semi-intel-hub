@@ -15,7 +15,7 @@
     "env_var_name": "GEMINI_API_KEY",
     "local_key_placeholder": "",
     "tier1_filter_model": "gemini-4-neon",
-    "tier1_thinking_level": "medium",
+    "tier1_thinking_level": "low",
     "tier2_verify_model": "gemini-4-neon",
     "tier2_thinking_level": "high",
     "dry_run_when_key_missing": true

@@ -14,7 +14,7 @@
 3. **前沿存储器件与系统级架构 (TECH)**：晶圆键合DRAM、4F² VCT、3D DRAM、IGZO 2T0C、高堆叠TLC/QLC/PLC、KV Cache三级硬件卸载（SRAM/PIM近存解码 + CXL内存池化/DDR4复用 + HBF/GPU直连闪存层）、MRAM/ReRAM/PCM/FeRAM。
 4. **算力与终端需求传导 (DEMAND)**：AI GPU/TPU/ASIC、智算中心、Server/PC/Mobile/Auto/Robot。**强制提取存力传导锚点**（搭载HBM代际、堆栈×层数、容量GB、带宽TB/s、供应商份额、CoWoS形态、eSSD配比；未披露须在正文末句注明）。
 5. **【交叉验证锚点 A】核心设备与材料交付 (EQUIP)**：ASML/AMAT/Lam/TEL/北方华创/中微/拓荆、Hanmi/Besi/韩华/ASMPT（TC Bonder vs Hybrid Bonder）、Advantest/Teradyne/Techwing、MUF/NCF/玻璃基板。用设备订单与交机反推原厂真实扩产进度。
-6. **【交叉验证锚点 B】关键人事与组织治理 (HR)**：影响技术路线、产品策略、CapEx与产能执行的CEO、存储主管、CTO/研发、Base Die逻辑团队、制造与封装关键任免。**必须将「已证实事实」与「战略影响推演」物理隔离**。
+6. **【交叉验证锚点 B】关键人事与组织治理 (HR)**：影响技术路线、产品策略、CapEx与产能执行的CEO、存储主管、CTO/研发、Base Die逻辑团队、制造与封装关键任免，**以及核心外资/国产在华晶圆厂与封测厂法人主体（如三星西安/苏州、SK海力士无锡/大连/重庆、美光西安、台积电南京、长鑫/长存/晋华/昇维旭/盛合晶微等）的工商变更、法定代表人/董事/总经理更替、注册资本增资与股东股权变动**。**必须将「已证实事实」与「战略影响推演」物理隔离**。
 7. **【外部约束层】JEDEC/OCP标准与贸易合规 (POLICY)**：JEDEC/OCP/UCIe/CXL标准演进（严格区分委员会探索、公开草案与正式定稿；标准定稿≠量产）、BIS管制、USTR关税（精确到8位HTS税号）。
 
 ## 三、 四色事实隔离、首席洞察与「🔬 需深入研究」标注铁律

@@ -12,7 +12,7 @@
     "token_stats": {
       "today_am_tokens": 51400,
       "today_pm_tokens_est": 46200,
-      "active_baselines_count": 14,
+      "active_baselines_count": 15,
       "dormant_baselines_count": 7,
       "saved_context_ratio": "33.3%"
     },
@@ -56,6 +56,13 @@
           "dimension_label": "前沿存储器件与系统架构",
           "headline": "群联电子发布多款PQC架构SSD主控，集成自研后量子加密IP",
           "point": "固态存储控制器安全架构正从传统AES硬件引擎向后量子密码学（PQC）硬化加速演进，提前构建抗量子计算解密的微架构壁垒，成为企业级eSSD与高安全性存储方案的核心溢价来源。"
+        },
+        {
+          "item_id": "INTEL-20261222-AM-004",
+          "grade": "A",
+          "dimension_label": "关键人事与组织治理",
+          "headline": "三星（中国）半导体变更法定代表人，KWEON GI DUCK 接替 PARK SUNG WOOK 出任法人兼总经理",
+          "point": "三星西安 NAND 晶圆厂法人主体（注册资本约 86.2 亿美元）完成法定代表人兼总经理交接，标志着三星电子 2026 年末 DS 事业部高管人事调整正式落地至在华核心制造基地；在美对华 VEU 豁免与西安 V9 产线升级窗口下，新任法人后续的设备升级与产能策略值得持续跟踪。"
         }
       ]
     },
@@ -69,6 +76,85 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261222-AM-004",
+      "storyline_cluster_id": "STORY-2026-CHINA-FAB-NAND",
+      "storyline_title": "三星西安二厂 V9 与海力士大连厂在华 NAND 升级",
+      "captured_date": "2026-12-22",
+      "captured_at_utc8": "2026-12-22 13:45",
+      "published_time": {
+        "utc8_str": "2026-12-21",
+        "local_str": "2026-12-21 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-21 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "工商变更落盘 · 补录核验",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "三星（中国）半导体变更法定代表人，KWEON GI DUCK 接替 PARK SUNG WOOK 出任法人兼总经理",
+      "chief_insight": "三星西安 NAND 晶圆厂法人主体（注册资本约 86.2 亿美元）完成法定代表人兼总经理交接，标志着三星电子 2026 年末 DS 事业部高管人事调整正式落地至在华核心制造基地；在美对华 VEU 豁免与西安 V9 产线升级窗口下，新任法人后续的设备升级与产能策略值得持续跟踪。",
+      "verified_facts": [
+        "据国家企业信用信息公示系统及天眼查 App 工商变更记录（金十数据、财联社、第一财经 2026-12-21 披露），三星（中国）半导体有限公司近日发生核心高管与法定代表人工商变更。",
+        "PARK SUNG WOOK（朴圣旭/原三星西安生产法人长）卸任法定代表人、执行董事兼总经理；KWEON GI DUCK（权起德/三星 DS 事业部新晋副社长）接任法定代表人、总经理并担任董事。",
+        "工商登记信息显示，三星（中国）半导体有限公司成立于 2012 年 9 月，注册资本约 86.2 亿美元，由三星电子株式会社 100% 全资持股，经营范围涵盖电子信息技术研发、软件产品开发、仓储与自有房屋租赁等。"
+      ],
+      "planned_guidance": [
+        "【战略影响推演·非已证实计划】本次换帅与三星电子年末例行高管人事轮换节奏相吻合，属于在华核心制造子公司（西安 V-NAND 生产基地）的正常治理交接；在未获三星电子官方公告或设备招标/环评佐证前，暂不据此推断西安厂 V9 扩产节奏、产线技改或对华投资战略发生方向性转向。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "三星（中国）半导体有限公司此前由 PARK SUNG WOOK 担任法定代表人、执行董事兼总经理（西安基地为三星全球核心 NAND 制造枢纽）。",
+        "what_changed": "2026-12-21 工商登记正式披露法人主体换帅：PARK SUNG WOOK 卸任，由三星 DS 事业部高管 KWEON GI DUCK 接任法定代表人、总经理及董事。",
+        "guardrail_redline": "【铁律红线】工商变更属于已证实治理事实，严禁在无原厂公告或产能/设备证据前将其外推为减产、撤资或额外扩产定论。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "工商变更",
+          "date": "2026-12-21",
+          "event": "三星（中国）半导体变更法定代表人及总经理（PARK SUNG WOOK → KWEON GI DUCK）"
+        }
+      ],
+      "cross_domain_links": [
+        "BL-CN-FAB-CORP-GOV-022"
+      ],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.cls.cn/telegraph",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为工商变更快讯来源，仅保留核查链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "NAND / 在华晶圆厂治理",
+        "info_form": "工商变更与人事任免",
+        "info_type": "人事治理",
+        "core_entities": [
+          "三星电子",
+          "三星（中国）半导体有限公司"
+        ],
+        "related_parties": [
+          "KWEON GI DUCK",
+          "PARK SUNG WOOK"
+        ],
+        "disclosure_date": "2026-12-21",
+        "occurrence_time": "2026-12",
+        "source": "金十数据 / 天眼查",
+        "source_attribute": "工商登记一手变更（财经快讯转述）",
+        "url": "https://www.cls.cn/telegraph",
+        "quote_spec": "注册资本约86.2亿美元，三星电子株式会社全资持股",
+        "future_milestones": "持续跟踪新任法人接棒后西安厂 V9 技改、设备进场及 VEU 合规口径",
+        "confidence_level": "高",
+        "confidence_basis": "天眼查工商变更记录及金十数据、财联社、第一财经多源交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261222-AM-003",
       "storyline_cluster_id": "STORY-2026-TECH-PQC-CONTROLLER",

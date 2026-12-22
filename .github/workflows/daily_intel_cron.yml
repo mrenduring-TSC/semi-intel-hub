@@ -2,10 +2,10 @@ name: Semi-Intel-Hub Daily 08:00 & 20:00 (UTC+8) Auto-Patrol
 
 on:
   schedule:
-    # 错峰防丢包：北京时间 07:47 (UTC 23:47) 启动早盘 08:00 批，避开 GitHub 整点队列拥堵，08:00 准点看盘时已落盘
-    - cron: '47 23 * * *'
-    # 错峰防丢包：北京时间 19:47 (UTC 11:47) 启动晚盘 20:00 批，避开 GitHub 整点队列拥堵，20:00 准点看盘时已落盘
-    - cron: '47 11 * * *'
+    # 错峰防丢包：北京时间 07:13 (UTC 23:13) 启动早盘 08:00 批，预留 GitHub Actions 队列缓冲，08:00 看盘前稳定落盘
+    - cron: '13 23 * * *'
+    # 错峰防丢包：北京时间 19:13 (UTC 11:13) 启动晚盘 20:00 批，预留 GitHub Actions 队列缓冲，20:00 看盘前稳定落盘
+    - cron: '13 11 * * *'
   workflow_dispatch:
     inputs:
       batch_slot:
@@ -33,7 +33,7 @@ permissions:
 jobs:
   patrol_and_update_dashboard:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: 1. 检出仓库代码 (Checkout Repository)
@@ -65,9 +65,18 @@ jobs:
         run: |
           CURRENT_DATE_UTC8=$(TZ='Asia/Shanghai' date +'%Y-%m-%d')
           CURRENT_HOUR_UTC8=$(TZ='Asia/Shanghai' date +'%H')
+          SCHED_EXPR="${{ github.event.schedule }}"
           if [ -n "${{ github.event.inputs.batch_slot }}" ]; then
             BATCH_SLOT="${{ github.event.inputs.batch_slot }}"
-          elif [ "$CURRENT_HOUR_UTC8" -lt 14 ]; then
+          elif [ "$SCHED_EXPR" = "13 11 * * *" ] || [ "$SCHED_EXPR" = "47 11 * * *" ]; then
+            BATCH_SLOT="20:00"
+            # 若晚盘批因 GitHub 队列排队跨过了午夜 (00:00~05:59 UTC+8)，仍将批次日期归属为前一日晚盘，避免与次日早盘混淆
+            if [ "$((10#$CURRENT_HOUR_UTC8))" -lt 6 ]; then
+              CURRENT_DATE_UTC8=$(TZ='Asia/Shanghai' date -d 'yesterday' +'%Y-%m-%d')
+            fi
+          elif [ "$SCHED_EXPR" = "13 23 * * *" ] || [ "$SCHED_EXPR" = "47 23 * * *" ]; then
+            BATCH_SLOT="08:00"
+          elif [ "$((10#$CURRENT_HOUR_UTC8))" -lt 14 ]; then
             BATCH_SLOT="08:00"
           else
             BATCH_SLOT="20:00"
@@ -78,7 +87,7 @@ jobs:
             OVERRIDE_ARG="--override-plan-a ${{ github.event.inputs.override_plan_a }}"
           fi
 
-          echo "🕒 当前北京时间: $CURRENT_DATE_UTC8 | 执行批次: $BATCH_SLOT"
+          echo "🕒 当前北京时间: $(TZ='Asia/Shanghai' date +'%Y-%m-%d %H:%M') | 归属批次: $CURRENT_DATE_UTC8 $BATCH_SLOT | 触发源: ${SCHED_EXPR:-manual}"
           python scripts/run_daily_intel.py --date "$CURRENT_DATE_UTC8" --batch "$BATCH_SLOT" $OVERRIDE_ARG
 
       - name: 5. 自动将整理好的目录与最新情报写回仓库触发 GitHub Pages 热更新
