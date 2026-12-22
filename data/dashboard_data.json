@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-22",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-22 14:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-22 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -14,78 +14,81 @@
       "today_pm_tokens_est": 46200,
       "active_baselines_count": 15,
       "dormant_baselines_count": 7,
-      "saved_context_ratio": "33.3%"
+      "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-22 14:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-22 14:00 (UTC+8)",
-      "mode": "V5_MANUAL_AUDIT_BACKFILL",
-      "direct_sources_probed": 25,
-      "direct_items_fetched": 52,
+      "run_time_utc8": "2026-12-22 20:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-23 00:55 (UTC+8)",
+      "mode": "ACTIVE_6TRACK_V5_RADAR",
+      "direct_sources_probed": 37,
+      "direct_items_fetched": 127,
       "tracks_succeeded": "6/6",
       "track_details": [
         {
-          "track": "Track-A 供给报价",
+          "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
-          "model": "manual-audit",
-          "elapsed_sec": 4.0,
-          "chars": 1200,
+          "model": "gemini-4-neon",
+          "elapsed_sec": 49.7,
+          "chars": 2411,
           "error": ""
         },
         {
-          "track": "Track-B BaseDie封测",
+          "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
-          "model": "manual-audit",
-          "elapsed_sec": 4.0,
-          "chars": 1200,
+          "model": "gemini-4-neon",
+          "elapsed_sec": 47.1,
+          "chars": 3760,
           "error": ""
         },
         {
-          "track": "Track-C 算力设备",
+          "track": "Track-C AI算力存力传导/设备交机/招标",
           "status": "OK",
-          "model": "manual-audit",
-          "elapsed_sec": 4.0,
-          "chars": 1200,
+          "model": "gemini-4-neon",
+          "elapsed_sec": 54.8,
+          "chars": 3607,
           "error": ""
         },
         {
-          "track": "Track-D1 基线政策",
+          "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
-          "model": "manual-audit",
-          "elapsed_sec": 4.0,
-          "chars": 1200,
+          "model": "gemini-4-neon",
+          "elapsed_sec": 42.7,
+          "chars": 3602,
           "error": ""
         },
         {
-          "track": "Track-D2 东亚人事工商",
+          "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
-          "model": "manual-audit",
-          "elapsed_sec": 4.0,
-          "chars": 1200,
+          "model": "gemini-4-neon",
+          "elapsed_sec": 41.8,
+          "chars": 3893,
           "error": ""
         },
         {
-          "track": "Track-E 勘误核验",
+          "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
-          "model": "manual-audit",
-          "elapsed_sec": 4.0,
-          "chars": 1200,
+          "model": "gemini-4-neon",
+          "elapsed_sec": 50.3,
+          "chars": 3366,
           "error": ""
         }
       ],
       "failed_tracks": [],
-      "tier1_model_used": "V5-Audit",
-      "tier2_model_used": "V5-Audit",
+      "tier1_model_used": "gemini-4-neon",
+      "tier2_model_used": "gemini-4-neon",
       "json_repaired": false,
-      "retro_woken_baselines": 0,
+      "retro_woken_baselines": 6,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 10,
-      "dedup_skipped_count": 1,
-      "note": "已完成 V5 人工全景核验补录：修正南亚科 3,028 亿 CapEx（原错录 302.8 亿），补录三星中国换帅及 BIS BSPD/台积电德州2nm/韩厂3623亿设备单/美光车规LPDDR6/江波龙LPDIMM等 10 条高价值情报，并拦截 1 条旧闻炒冷饭。"
+      "added_clusters_count": 4,
+      "dedup_skipped_count": 0,
+      "note": "V5多语种全景巡检完成：新增事实卡 4 条（去重拦截 0 条），更新传闻 0 条",
+      "sec_edgar_ciks_probed": 14,
+      "sec_edgar_filings_hit": 4,
+      "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-22 14:00 (UTC+8)",
+      "generated_for": "2026-12-22 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
@@ -128,6 +131,367 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261222-PM-004",
+      "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",
+      "storyline_title": "美立法机构收紧涉华 AI 算力与存储芯片出口合规限制",
+      "captured_date": "2026-12-22",
+      "captured_at_utc8": "2026-12-22 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-22 17:14",
+        "local_str": "2026-12-22 09:14 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-22 17:14 北京时间（当地时间 2026-12-22 09:14 UTC）"
+      },
+      "batch": "20:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-22 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": true,
+      "title": "美两院通过含MATCH法案芯片管制立法待签，欧盟荷兰反对、ASML称扩产照旧",
+      "chief_insight": "美国国会以立法形式将HBM热压键合/混合键合设备及已售机台运维纳入盟友150天同步管制倒计时，直接威胁ASML、Besi及韩美半导体对华业务，并令三星/SK海力士在华既有晶圆厂2027年年度许可续签面临高压博弈。",
+      "verified_facts": [
+        "继美国参议院于2026年12月20日全票通过后，美国众议院于12月21日晚表决通过《2026年出口管制现代化法案》（含MATCH Act），现已呈交美国总统签署（原文锚点：“US House Passes China Chip Export Control Bill, Awaits Trump Signature”；原文时间：2026-12-22）。",
+        "法案要求荷兰、日本、韩国等盟友在150天内对华实施同等设备出口管制，明确覆盖HBM热压键合机（TC Bonder，涉及韩美半导体、韩华精密）、混合键合机（Hybrid Bonder，涉及Besi）、TSV沉积/刻蚀设备及浸没式DUV光刻机（涉及ASML），并限制对已售设备的维修、软件更新、远程技术支持与工艺参数调整。",
+        "法案豁免外资在华既有晶圆厂（三星西安NAND厂、SK海力士无锡DRAM厂及大连NAND厂），但现有工厂2026年年度许可将于12月底到期，2027年许可仍在谈判中。",
+        "12月22日欧盟（冯德莱恩）及荷兰政府对美方新限令表示反对；ASML向路透社确认尽管面临新法案仍将继续既定扩产计划（原文锚点：“ASML to continue expansion plans despite new US bill on China sales”；原文时间：2026-12-22 09:14 GMT）。"
+      ],
+      "planned_guidance": [
+        "瑞银（UBS）研报测算ASML约30%至50%的中国区营收面临潜在风险，并将其目标价由2,400欧元下调至1,800欧元；市场担忧触发12月22日全球半导体设备及存储股普跌（SK海力士收跌5.21%、三星收跌3.61%、Teradyne盘中跌约9%、Besi跌2.6%至3.8%）。",
+        "中国国家发改委据英国《金融时报》披露于上周召集长鑫存储与长江存储评估新一轮设备管制潜在冲击，具体应对方案尚未公开。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "2026-12-14及12-22早盘已入库MATCH法案拟入规键合设备及参议院表决通过动态。",
+        "what_changed": "众议院正式通过完成两院立法程序并送交总统签署，明确150天盟友同步期限与已售设备运维禁令；欧盟与荷兰官方反弹，ASML公开表态维持扩产，三星/海力士在华厂年底许可续签窗口风险显性化。",
+        "guardrail_redline": "【铁律红线】法案目前处于等待总统签署生效阶段，尚未转化为BIS最终执行细则及盟国国内法；严禁将瑞银30%至50%风险测算或150天盟友磋商条款直接等同于ASML/Besi对华全线断供或外资在华既有厂停产。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261222-01",
+        "core_question": "总统签署时间、荷日韩150天同步清单豁免边界，以及三星西安/SK海力士无锡大连厂2027年许可续签结果如何落地？",
+        "checklist": [
+          "跟踪白宫是否签署法案及最终生效文本中的ECCN/设备技术参数阈值",
+          "核实2026年12月31日前后三星电子与SK海力士在华工厂2027年美方设备许可续签进展",
+          "监测荷兰与日本政府针对浸没式DUV及已售设备售后维护的正式外交与监管表态"
+        ],
+        "next_review_window": "2026-12-25 至 2027-01-10"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-22",
+          "event": "美两院通过含MATCH法案芯片管制立法待签，欧盟荷兰反对、ASML称扩产照旧"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOVDRHYTlNLVJGX25CZkZ4V09JLWNCNVg0ZkZ1cUM1b0xhZ2ZlamZpM25KbWpkcjA2T3RQQ0FyVEVvQmFvd3BITmlHQk5CcVd1eFlobjg0ejNaV0JBZjVCdU5UbEFaN2hObE43MmNrbUtWSmxSTmpRbWs0d1hlRk1rcjdhSzFwbENHRk9aNHlJclhZSlJ1WEhGeE5WX29kMGs?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "美国国会",
+          "ASML",
+          "Besi",
+          "韩美半导体"
+        ],
+        "related_parties": [
+          "三星电子",
+          "SK海力士",
+          "长鑫存储",
+          "长江存储",
+          "欧盟委员会",
+          "韩华精密"
+        ],
+        "disclosure_date": "2026-12-22",
+        "occurrence_time": "2026-12-21",
+        "source": "Reuters",
+        "source_attribute": "具名报道（综合The Elec、AP News与Reuters报道）",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOVDRHYTlNLVJGX25CZkZ4V09JLWNCNVg0ZkZ1cUM1b0xhZ2ZlamZpM25KbWpkcjA2T3RQQ0FyVEVvQmFvd3BITmlHQk5CcVd1eFlobjg0ejNaV0JBZjVCdU5UbEFaN2hObE43MmNrbUtWSmxSTmpRbWs0d1hlRk1rcjdhSzFwbENHRk9aNHlJclhZSlJ1WEhGeE5WX29kMGs?oc=5",
+        "quote_spec": "150天盟友同步期；涵盖TC Bonder、Hybrid Bonder、TSV刻蚀/沉积、浸没式DUV及运维服务",
+        "future_milestones": "2026年12月底三星/SK海力士在华厂年度许可到期续签；法案签署后150天盟友同步窗口",
+        "confidence_level": "高",
+        "confidence_basis": "美国两院表决公开记录叠加Reuters、AP News及The Elec多源交叉印证"
+      }
+    },
+    {
+      "item_id": "INTEL-20261222-PM-003",
+      "storyline_cluster_id": "STORY-2026-GDDR7-CHINA-AI",
+      "storyline_title": "中国云厂合规工作站 GPU 集群替代、256卡混插机柜与 GDDR7 存力传导",
+      "captured_date": "2026-12-22",
+      "captured_at_utc8": "2026-12-22 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-22",
+        "local_str": "2026-12-22 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-22 北京时间（当地时间 2026-12-22 UTC）"
+      },
+      "batch": "20:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-22 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "字节阿里腾讯传转向Intel承诺采购逾200万颗Crescent Island芯片替代RTX PRO 5500",
+      "chief_insight": "NVIDIA对华四款合规卡停运及256卡机柜取消后，中国三大云厂迅速向Intel Crescent Island倾斜逾200万颗采购意向，原预期由RTX PRO 5500拉动的84GB/卡GDDR7排产增量实质受挫，存力需求正重新向Intel D系列配套存储链迁移。",
+      "verified_facts": [
+        "据路透社12月22日披露，字节跳动、阿里巴巴和腾讯在NVIDIA暂停对华出货L20、RTX PRO 5000、RTX PRO 5500及RTX PRO 6000D四款芯片并取消256卡专用机柜后，已转而向Intel承诺采购超过200万颗Crescent Island（GPU D-Series）AI芯片（原文锚点：“Intel wins China AI chip commitments as Nvidia stalls”；原文时间：2026-12-22）。",
+        "报道指出，Intel Crescent Island芯片单价约8,000至11,000美元，对应潜在总采购金额约160亿至220亿美元；Intel销售团队正私下将其直接作为RTX PRO 5500的替代方案向中国客户推介。",
+        "上述三家云厂此前在2026年10月合计对NVIDIA RTX PRO 5500提出逾300万颗意向订单（按约11,400美元/颗计逾350亿美元），但随着NVIDIA停运及取消12月小批量试产交付，相关订单实质受阻。",
+        "存力传导锚点核查：本批报道未披露Intel Crescent Island（GPU D-Series）搭载的HBM或GDDR代际、堆栈层数、单卡显存容量（GB）、内存带宽（TB/s）、存储原厂供应商份额、先进封装形态及配套eSSD配比。"
+      ],
+      "planned_guidance": [
+        "报道称Intel Crescent Island（GPU D-Series）计划于2027年第二季度实现量产；上述超200万颗采购承诺属意向性质，尚未见Intel或三家云厂发布SEC 8-K或交易所约束性合同公告。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "2026-12-15已入库路透社报道NVIDIA取消256卡RTX PRO 5500机柜并暂停四款对华芯片，待求证传闻RMR-20261204-005追踪机柜是否重启及GDDR7排产影响。",
+        "what_changed": "中国三大云厂未等待RTX PRO 5500重启，而是直接转向Intel Crescent Island并给出超200万颗、160亿至220亿美元级采购承诺，显著削弱原GDDR7大单重启概率。",
+        "guardrail_redline": "【铁律红线】采购承诺并非已确认收入或已装机实绩，且在美国国会刚通过新对华出口管制法案背景下，Intel Crescent Island 2027Q2实际对华出货许可存在高度政策不确定性；严禁在缺乏官方规格书前将RTX PRO 5500的84GB GDDR7配置套用于Crescent Island。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261222-02",
+        "core_question": "Intel Crescent Island（GPU D-Series）的具体显存架构（LPDDR5X/GDDR7/HBM）、单卡容量带宽与供应商归属为何，是否受美新出口法案制约？",
+        "checklist": [
+          "检索Intel官方技术简报或Hot Chips/ISSCC资料确认Crescent Island显存类型、容量及带宽规格",
+          "核查Intel在FY2026 Q4财报电话会中对GPU D-Series在华订单及合规审查的表态",
+          "追踪三大原厂2027H1 24Gb/32Gb GDDR7投片计划是否因RTX PRO 5500受阻而下修"
+        ],
+        "next_review_window": "2027-01-15 至 2027-02-05"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-22",
+          "event": "字节阿里腾讯传转向Intel承诺采购逾200万颗Crescent Island芯片替代RTX PRO 5500"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGECutZpWt-lsTVmDCBY7hZ3scM2umuCMS4dhRxaXO_tBKIOStI3w7GXUuOLjJXLgGhUHLGpX2zBbw5rHWyobgnHRC8Y43yLYBfWWTIvBCs_kbj8slkYDv6pnGOXfN-Z62y-CgO7BBu_1RpHOc35AZ-Hp4VITxC4px5UBP98rm68k2oakbLU-zaIxOhzFczVliCweoNWUTS",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "事件进展",
+        "info_type": "客户订单",
+        "core_entities": [
+          "Intel",
+          "字节跳动",
+          "阿里巴巴",
+          "腾讯"
+        ],
+        "related_parties": [
+          "NVIDIA",
+          "三星电子",
+          "SK海力士",
+          "美光"
+        ],
+        "disclosure_date": "2026-12-22",
+        "occurrence_time": "2026-12-22",
+        "source": "Reuters",
+        "source_attribute": "具名报道（TNW与联合早报援引Reuters独家披露）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGECutZpWt-lsTVmDCBY7hZ3scM2umuCMS4dhRxaXO_tBKIOStI3w7GXUuOLjJXLgGhUHLGpX2zBbw5rHWyobgnHRC8Y43yLYBfWWTIvBCs_kbj8slkYDv6pnGOXfN-Z62y-CgO7BBu_1RpHOc35AZ-Hp4VITxC4px5UBP98rm68k2oakbLU-zaIxOhzFczVliCweoNWUTS",
+        "quote_spec": "Crescent Island（GPU D-Series）超200万颗意向，单价8,000-11,000美元，总值160-220亿美元；显存规格未披露",
+        "future_milestones": "2027年Q2 Intel Crescent Island计划量产节点及美方对华合规审核结果",
+        "confidence_level": "中高",
+        "confidence_basis": "路透社具名信源报道，但涉事企业尚未发布法定正式公告"
+      }
+    },
+    {
+      "item_id": "INTEL-20261222-PM-002",
+      "storyline_cluster_id": "STORY-2026-SUPPLY-2027-CYCLE",
+      "storyline_title": "2027年DRAM/NAND供需拐点多空分歧与原厂盈利结构分化",
+      "captured_date": "2026-12-22",
+      "captured_at_utc8": "2026-12-22 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-22 11:51",
+        "local_str": "2026-12-22 11:51 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-22 11:51 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-22 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "TrendForce下调2027年DRAM/NAND位元需求预警小幅过剩，与美光紧缺口径现剧烈分歧",
+      "chief_insight": "第三方研调机构与存储原厂就2027年通用DRAM周期拐点出现正面交锋，若通用DRAM转入小幅过剩而HBM继续满载，2026年靠传统DRAM贡献约70%营业利润的三星盈利弹性将首当其冲承压。",
+      "verified_facts": [
+        "集邦咨询（TrendForce）于2026年12月22日发布最新研究报告，下调2027年全球DRAM与NAND Flash位元需求（bit demand）预测，预计DRAM市场可能从供不应求转向小幅过剩（原文锚点：“DRAM market could shift to a slight surplus”；原文时间：2026-12-22）。",
+        "同日TrendForce估算三星电子2026年总营业利润约378万亿韩元，其中传统DRAM贡献约70%（约267万亿韩元）、NAND贡献约23%（88.6万亿韩元），而HBM营业利润约26.5万亿韩元（占比低于10%）。",
+        "受存储供需预期松动消息及美芯片法案双重催化，12月22日港股AI硬件及存储相关板块普遍走弱，多股跌幅超10%。"
+      ],
+      "planned_guidance": [
+        "美光CEO Sanjay Mehrotra于12月22日重申，公司2027自然年HBM产能已100%售罄且合约价于2027年1月1日大幅上调，所有HBM客户均提出超额加单并愿支付高于2027年合约价的价格；美光新增晶圆与封装产出须待2027年中（爱达荷厂首片晶圆及新加坡封装厂投产）释放，增量业绩主要兑现于FY2028。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前基线以美光FY27Q1财报（2027年HBM售罄、供给紧张延续）与SK海力士表态现货跌价不影响长约合约价为主导多头叙事。",
+        "what_changed": "TrendForce正式下修2027年DRAM及NAND位元需求并给出DRAM小幅过剩预警，同时揭示三星2026年营业利润超七成依赖传统DRAM而非HBM的结构特征，引发资本市场对通用存储周期见顶的激烈重估。",
+        "guardrail_redline": "【铁律红线】必须严格隔离“通用DRAM整体位元供需”与“HBM高端细分产能”两个独立口径；TrendForce对2027年DRAM小幅过剩的预判与三星378万亿韩元分项利润均为第三方研调模型估算，不得当作原厂已实现的财务实绩或长约违约证据。"
+      },
+      "discrepancy_matrix": [
+        {
+          "topic": "2027年DRAM市场供需平衡方向",
+          "source_a": "TrendForce（2026-12-22）：下调2027年DRAM/NAND位元需求预测，认为DRAM市场可能转向小幅过剩（slight surplus）",
+          "source_b": "美光科技管理层（2026-12-22）：2027年HBM产能100%售罄且客户愿溢价加单，预计2027至2028年整体供应依然偏紧",
+          "reconciliation_note": "分歧核心在于通用消费/服务器DRAM（受云厂压价与扩产放量影响）与HBM4/4E（受TSV/先进封装物理瓶颈约束）的结构性割裂"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261222-03",
+        "core_question": "TrendForce下修2027年DRAM/NAND位元需求的具体终端拖累项（PC/手机/通用服务器/CSP长约缩量）及1Q27合约价跌幅测算为何？",
+        "checklist": [
+          "获取TrendForce完整2027年DRAM/NAND位元供需充足率（Sufficiency Ratio）季度拆解表",
+          "交叉比对SK海力士与三星在2027年1月下旬4Q26财报电话会中对1Q27传统DRAM合约价指引",
+          "核验国内及北美头部云厂商2027年Q1服务器DDR5 RDIMM议价结果"
+        ],
+        "next_review_window": "2027-01-15 至 2027-02-05"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-22",
+          "event": "TrendForce下调2027年DRAM/NAND位元需求预警小幅过剩，与美光紧缺口径现剧烈分歧"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1PR1fPO-jZI-Kyxbz21WfmZxwws8Dq73tfNYyWQyUpXdEKOHd9qLgk24YxzTOF4Q3uXgIskAGPSl99lj6EJK6HENsF-AmfmutymdqKGa5QXgsHxuUGqZTk7B3fVF48lPLUYBmX_pLFxl23L6pCPPMZ_b_oTlTFlFrdRZIFpXnO1zqGwf5Pt5JAOZw3yf9lzKVZf00ma64",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "行情报价",
+        "info_type": "价格行情",
+        "core_entities": [
+          "TrendForce",
+          "三星电子",
+          "美光"
+        ],
+        "related_parties": [
+          "SK海力士",
+          "闪迪"
+        ],
+        "disclosure_date": "2026-12-22",
+        "occurrence_time": "2026-12-22",
+        "source": "TrendForce",
+        "source_attribute": "权威研调（东方财富、财联社、VLSI Korea与KuCoin综合援引）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG1PR1fPO-jZI-Kyxbz21WfmZxwws8Dq73tfNYyWQyUpXdEKOHd9qLgk24YxzTOF4Q3uXgIskAGPSl99lj6EJK6HENsF-AmfmutymdqKGa5QXgsHxuUGqZTk7B3fVF48lPLUYBmX_pLFxl23L6pCPPMZ_b_oTlTFlFrdRZIFpXnO1zqGwf5Pt5JAOZw3yf9lzKVZf00ma64",
+        "quote_spec": "2027年DRAM或转小幅过剩；估算三星2026年营业利润378万亿韩元（传统DRAM约70%、NAND约23%、HBM约26.5万亿韩元）",
+        "future_milestones": "2027年1月下旬三星电子与SK海力士4Q26财报电话会对1Q27合约价及全年位元增速指引",
+        "confidence_level": "高",
+        "confidence_basis": "权威存储研调机构TrendForce发布并获中韩英文多源财经媒体同步印证"
+      }
+    },
+    {
+      "item_id": "INTEL-20261222-PM-001",
+      "storyline_cluster_id": "STORY-2026-SAMSUNG-P5-SUPPLY",
+      "storyline_title": "三星平泽 P5 扩产提速与原厂 DRAM 供给博弈",
+      "captured_date": "2026-12-22",
+      "captured_at_utc8": "2026-12-22 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-22",
+        "local_str": "2026-12-21 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-22 北京时间（当地时间 2026-12-21 KST）"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-22 20:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "三星传拟砸超20万亿韩元扩建HBM4E专用1c DRAM产线，平泽P3/P4/P5目标月产16万片",
+      "chief_insight": "三星正通过平泽P4/P5新建叠加P3旧线技改双轨突进1c DRAM（目标占总DRAM产能21%），以单节点史上最大投资豪赌HBM4E与自研逻辑底座垂直整合，试图在2027至2028年彻底扭转HBM产能与份额格局。",
+      "verified_facts": [
+        "据《韩国经济日报》及DIGITIMES于2026年12月21日至22日报道，三星电子正在筹划投入超过20万亿韩元（约合140亿至150亿美元）建设第7代高带宽内存（HBM4E）专用产线，创下其单一工艺节点历史最高投资规模（原文锚点：“Samsung plans to invest over 20 trillion won in HBM4E 1c DRAM lines”；原文时间：2026-12-21）。",
+        "《先驱报》（The Korea Herald）同期披露，行业预计2026年三星与SK海力士半导体"
+      ],
+      "planned_guidance": [
+        "后续将按动态基线窗口持续跟踪实质交付与官方公告。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "既有动态基线库已核实口径",
+        "what_changed": "2026-12-22 20:00 批次最新巡检增量与状态确认",
+        "guardrail_redline": "【铁律红线】严格区分已证实实绩与规划指引，严禁跨口径外推。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261222-01",
+        "core_question": "需进一步核查 三星传拟砸超20万亿韩元扩建HBM4E专用1c DRAM产线，平泽P3/P4/P5目标月产16万片 的后续一手实测或监管披露细节",
+        "checklist": [
+          "核查官方一手公告原文与数字分母",
+          "比对上下游设备或代工交叉证据"
+        ],
+        "next_review_window": "2026-12-22 起常态激活窗口"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-22",
+          "event": "三星传拟砸超20万亿韩元扩建HBM4E专用1c DRAM产线，平泽P3/P4/P5目标月产16万片"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "RSS_METADATA_CATALOG",
+        "file_size_kb": 22,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.jedec.org/feeds/rss.xml",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为 XML/RSS 标准元数据目录。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-22",
+        "occurrence_time": "2026-12",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261222-BF-001",
       "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",
