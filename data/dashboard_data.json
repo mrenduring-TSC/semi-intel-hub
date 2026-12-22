@@ -18,20 +18,19 @@
     },
     "last_patrol_status": {
       "run_time_utc8": "2026-12-22 08:00 (UTC+8)",
-      "mode": "ACTIVE_5TRACK_EDGAR_RADAR",
+      "mode": "ERROR_FALLBACK",
       "direct_sources_probed": 31,
       "direct_items_fetched": 43,
       "tracks_succeeded": "3/5",
       "tier1_model_used": "gemini-4-neon",
-      "tier2_model_used": "gemini-3.8-flash",
-      "retro_woken_baselines": 3,
+      "tier2_model_used": "gemini-4-neon",
+      "retro_woken_baselines": 4,
       "active_rumors_tracked": 2,
-      "rumors_updated_count": 1,
-      "added_clusters_count": 3,
-      "note": "多轨巡检完成：新增事实卡 3 条，更新传闻求证轨迹 1 条",
+      "rumors_updated_count": 0,
+      "added_clusters_count": 0,
+      "note": "调用异常安全回退: Expecting ',' delimiter: line 121 column 10 (char 6161)",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 4,
-      "quant_updated_count": 0
+      "sec_edgar_filings_hit": 4
     },
     "executive_brief": {
       "generated_for": "2026-12-22 08:00 (UTC+8)",
