@@ -3155,9 +3155,9 @@
       </button>
 
       <div class="filter-controls-right">
-        <div class="seg-group" id="dateBasisGroup" title="切换按系统抓取入库日期或事件原始披露日期过滤">
-          <button class="seg-btn active" data-basis="CAPTURED" onclick="setDateBasis('CAPTURED')">按抓取日</button>
-          <button class="seg-btn" data-basis="DISCLOSURE" onclick="setDateBasis('DISCLOSURE')">按披露日</button>
+        <div class="seg-group" id="dateBasisGroup" title="切换按信息原始发布日期（默认）或系统抓取入库日期过滤">
+          <button class="seg-btn active" data-basis="DISCLOSURE" onclick="setDateBasis('DISCLOSURE')">按发布日</button>
+          <button class="seg-btn" data-basis="CAPTURED" onclick="setDateBasis('CAPTURED')">按入库日</button>
         </div>
       </div>
     </section>
@@ -5279,11 +5279,11 @@
       "captured_date": "2026-12-20",
       "captured_at_utc8": "2026-12-20 08:00",
       "published_time": {
-        "utc8_str": "2026-12-19 15:27",
-        "local_str": "2026-12-19 15:27 UTC+8",
+        "utc8_str": "2026-12-18",
+        "local_str": "2026-12-18 UTC+8",
         "source_timezone": "UTC+8",
         "is_beijing_native": true,
-        "subtitle_display": "2026-12-19 15:27 北京时间"
+        "subtitle_display": "2026-12-18 北京时间"
       },
       "batch": "08:00",
       "dimension": "SUPPLY",
@@ -15990,7 +15990,7 @@
     let currentBaselineStatusFilter = 'ALL';
 
     let currentDatePreset = 'TODAY';
-    let currentDateBasis = 'CAPTURED';
+    let currentDateBasis = 'DISCLOSURE';
     let customDateStart = '';
     let customDateEnd = '';
 
@@ -16029,8 +16029,8 @@
       if (currentBatchFilter !== 'ALL') {
         chips.push(currentBatchFilter === '08:00' ? '早盘08:00' : '晚盘20:00');
       }
-      if (currentDateBasis === 'DISCLOSURE') {
-        chips.push('按披露日');
+      if (currentDateBasis === 'CAPTURED') {
+        chips.push('按入库日');
       }
       if (currentSearchQuery) {
         chips.push('搜:' + currentSearchQuery.slice(0, 12));
@@ -16087,7 +16087,7 @@
     function resetMobileSecondaryFilters() {
       currentDimFilter = 'ALL';
       currentBatchFilter = 'ALL';
-      currentDateBasis = 'CAPTURED';
+      currentDateBasis = 'DISCLOSURE';
       currentSearchQuery = '';
       const searchIn = document.getElementById('searchInput');
       if (searchIn) searchIn.value = '';
@@ -19098,15 +19098,15 @@
       renderCurrentView();
     }
 
-    // 获取某条 storyline_cluster_id 在全库中的完整跨期节点（按日期从旧到新排列用于演进链）
+    // 获取某条 storyline_cluster_id 在全库中的完整跨期节点（按信息发布时间从旧到新排列用于演进链）
     function getStorylineThreadGlobal(storylineId) {
       if (!storylineId) return [];
       return appData.clusters
         .filter(c => c.storyline_cluster_id === storylineId)
         .slice()
         .sort((a, b) => {
-          const da = resolveCapturedDate(a) + ' ' + (a.batch || '');
-          const db = resolveCapturedDate(b) + ' ' + (b.batch || '');
+          const da = getPublishedSortKey(a) + '|' + resolveCapturedDate(a);
+          const db = getPublishedSortKey(b) + '|' + resolveCapturedDate(b);
           return da.localeCompare(db);
         });
     }
@@ -19281,6 +19281,25 @@
       return `${d} 北京时间`;
     }
 
+    function getPublishedSortKey(cluster) {
+      const discDate = resolveDisclosureDate(cluster);
+      const utc8 = String((cluster.published_time && cluster.published_time.utc8_str) || '').trim();
+      const m = utc8.match(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2})/);
+      if (m && m[1] === discDate) return `${discDate} ${m[2]}`;
+      return `${discDate} 00:00`;
+    }
+
+    function getClusterEffectiveSortKey(cluster) {
+      if (currentDateBasis === 'CAPTURED') {
+        const capAt = String(cluster.captured_at_utc8 || '').trim();
+        const capKey = /^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(capAt)
+          ? capAt.slice(0, 16)
+          : `${resolveCapturedDate(cluster)} ${cluster.batch || '00:00'}`;
+        return `${capKey}|${getPublishedSortKey(cluster)}`;
+      }
+      return `${getPublishedSortKey(cluster)}|${resolveCapturedDate(cluster)}`;
+    }
+
     function getClusterEffectiveDate(cluster) {
       return currentDateBasis === 'DISCLOSURE'
         ? resolveDisclosureDate(cluster)
@@ -19351,12 +19370,13 @@
 
       const hintEl = document.getElementById('dateWindowHint');
       if (hintEl) {
-        const basisLabel = currentDateBasis === 'CAPTURED' ? '抓取日' : '披露日';
+        const basisLabel = currentDateBasis === 'CAPTURED' ? '入库日' : '发布日';
+        const actionWord = currentDateBasis === 'CAPTURED' ? '入库' : '发布';
         if (currentDatePreset === 'TODAY') {
           if (stats.strictTodayCount > 0) {
-            hintEl.innerText = `● 已锁定今日 (${stats.todayStr}) 新增 ${stats.strictTodayCount} 条`;
+            hintEl.innerText = `● 已锁定今日 (${stats.todayStr}) ${actionWord} ${stats.strictTodayCount} 条`;
           } else if (stats.isUsingFallback) {
-            hintEl.innerText = `○ 今日 (${stats.todayStr}) 暂无新入库 · 已定位最近新增日 ${stats.latestDate} (${stats.latestBatchCount}条)`;
+            hintEl.innerText = `○ 今日 (${stats.todayStr}) 暂无新${actionWord} · 已定位最近${basisLabel} ${stats.latestDate} (${stats.latestBatchCount}条)`;
           } else {
             hintEl.innerText = `● 当前日期 ${stats.todayStr}`;
           }
@@ -19369,7 +19389,7 @@
         } else if (currentDatePreset === 'CUSTOM') {
           hintEl.innerText = `${basisLabel}区间生效`;
         } else {
-          hintEl.innerText = `全库 ${stats.earliestDate} ~ ${stats.latestDate}`;
+          hintEl.innerText = `全库${basisLabel} ${stats.earliestDate} ~ ${stats.latestDate}`;
         }
       }
     }
@@ -19657,8 +19677,10 @@
         filtered.sort((a, b) => {
           const diff = (gRank[a.confidence_grade] ?? 2) - (gRank[b.confidence_grade] ?? 2);
           if (diff !== 0) return diff;
-          return resolveCapturedDate(b).localeCompare(resolveCapturedDate(a));
+          return getClusterEffectiveSortKey(b).localeCompare(getClusterEffectiveSortKey(a));
         });
+      } else {
+        filtered.sort((a, b) => getClusterEffectiveSortKey(b).localeCompare(getClusterEffectiveSortKey(a)));
       }
       return filtered;
     }
@@ -20125,7 +20147,8 @@
         const isStarred = entry.windowMembers.some(m => starredClusterIds.has(m.item_id));
         const isNoted = entry.windowMembers.some(m => hasAnalystNote(m.item_id));
         const capDate = resolveCapturedDate(c);
-        const isTodayNew = (capDate === todayStr);
+        const effDate = getClusterEffectiveDate(c);
+        const isTodayNew = (effDate === todayStr);
         const hasMultiUnread = (indexGroupMode === 'STORYLINE' && entry.windowMembers.length > 1 && unreadMemberCount > 0);
         const dotTitle = isRead
           ? '已读'
@@ -20147,7 +20170,7 @@
               <span class="compact-title">${isNoted ? '✎ ' : ''}${escapeHtml(c.title)}</span>
               <span style="display:inline-flex;align-items:center;gap:4px;">
                 ${threadTotal > 1 ? `<span class="storyline-count-badge" title="${hasMultiUnread ? `当前窗口尚有 ${unreadMemberCount} 期未读` : `全库共 ${threadTotal} 期`}">×${threadTotal}${hasMultiUnread ? `·${unreadMemberCount}未读` : ''}</span>` : ''}
-                <span class="index-item-date">${escapeHtml(capDate.slice(5))}</span>
+                <span class="index-item-date">${escapeHtml(effDate.slice(5))}</span>
               </span>
             </article>
           `;
@@ -20296,7 +20319,7 @@
         const nodesHtml = threadNodes.map((node, nIdx) => {
           const isCurNode = (node.item_id === currentItem.item_id);
           const isNodeRead = readClusterIds.has(node.item_id);
-          const nDate = resolveCapturedDate(node);
+          const nDate = resolveDisclosureDate(node);
           const statusTxt = isCurNode ? '● 当前阅读' : (isNodeRead ? '已读 · 对比 →' : '未读 · 切换 →');
           const statusColor = (isCurNode || !isNodeRead) ? 'var(--accent)' : 'var(--ink-3)';
           return `
@@ -20401,7 +20424,7 @@
             <div class="article-inner">
               <div class="article-kicker-row">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  ${curCapDate === todayStr ? '<span class="meta-tag meta-tag--new">今日新抓</span>' : ''}
+                  ${resolveDisclosureDate(currentItem) === todayStr ? '<span class="meta-tag meta-tag--new">今日发布</span>' : (curCapDate === todayStr ? '<span class="meta-tag meta-tag--new">今日入库</span>' : '')}
                   <span class="meta-tag meta-tag--grade-${escapeHtml(currentItem.confidence_grade)}">${escapeHtml(currentItem.confidence_grade)}级置信度</span>
                   <span class="meta-tag">${escapeHtml(currentItem.dimension_label)}</span>
                   <span class="meta-tag">${escapeHtml((currentItem.lifecycle_label || '').replace(/^[^\w\u4e00-\u9fa5]+/, ''))}</span>

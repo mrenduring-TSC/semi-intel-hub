@@ -1609,11 +1609,11 @@
       "captured_date": "2026-12-20",
       "captured_at_utc8": "2026-12-20 08:00",
       "published_time": {
-        "utc8_str": "2026-12-19 15:27",
-        "local_str": "2026-12-19 15:27 UTC+8",
+        "utc8_str": "2026-12-18",
+        "local_str": "2026-12-18 UTC+8",
         "source_timezone": "UTC+8",
         "is_beijing_native": true,
-        "subtitle_display": "2026-12-19 15:27 北京时间"
+        "subtitle_display": "2026-12-18 北京时间"
       },
       "batch": "08:00",
       "dimension": "SUPPLY",
