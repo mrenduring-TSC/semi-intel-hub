@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-23",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-23 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-23 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,59 +17,59 @@
       "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-23 08:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-23 10:34 (UTC+8)",
+      "run_time_utc8": "2026-12-23 20:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-24 00:43 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
-      "direct_items_fetched": 123,
+      "direct_items_fetched": 126,
       "tracks_succeeded": "6/6",
       "track_details": [
         {
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 45.2,
-          "chars": 3047,
+          "elapsed_sec": 41.2,
+          "chars": 3510,
           "error": ""
         },
         {
           "track": "Track-C AI算力存力传导/设备交机/招标",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 49.3,
-          "chars": 2609,
+          "elapsed_sec": 49.6,
+          "chars": 3745,
           "error": ""
         },
         {
           "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 53.6,
-          "chars": 2726,
+          "elapsed_sec": 50.0,
+          "chars": 3012,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 46.6,
-          "chars": 5814,
+          "elapsed_sec": 42.7,
+          "chars": 4890,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 52.0,
-          "chars": 4032,
+          "elapsed_sec": 43.4,
+          "chars": 3847,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 68.8,
-          "chars": 2616,
+          "elapsed_sec": 48.3,
+          "chars": 3476,
           "error": ""
         }
       ],
@@ -80,15 +80,15 @@
       "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 1,
+      "added_clusters_count": 2,
       "dedup_skipped_count": 0,
-      "note": "V5多语种全景巡检完成：新增事实卡 1 条（去重拦截 0 条），更新传闻 0 条",
+      "note": "V5多语种全景巡检完成：新增事实卡 2 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 2,
+      "sec_edgar_filings_hit": 3,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-23 08:00 (UTC+8)",
+      "generated_for": "2026-12-23 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
@@ -97,6 +97,20 @@
           "dimension_label": "标准演进与贸易价格合规",
           "headline": "美BIS实体清单新增47个实体正式刊发，严控跨国AI算力与服务器转移",
           "point": "美方出口管制正从单一晶圆厂延伸至亚太与中东跨国云算力及服务器渠道商，43家涉AI算力转移实体被纳入推定拒绝审查，将直接收紧海外转口AI服务器对HBM与企业级SSD的合规分销路径。"
+        },
+        {
+          "item_id": "INTEL-20261223-PM-001",
+          "grade": "A",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "TrendForce：DRAM现货抛压加剧，DDR5 2Gx8月内累跌16%",
+          "point": "通用DRAM现货市场12月内16%的急跌与原厂7年长约锁单形成剧烈冰火割裂，渠道去库压力正成为2027Q1通用服务器及消费级DRAM合约价谈判的最大筹码。"
+        },
+        {
+          "item_id": "INTEL-20261223-PM-002",
+          "grade": "A",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "三星、SK海力士与美光将存储长约延至7年，美光RPO升至1,720亿美元",
+          "point": "存储原厂商业模式正从强周期季度议价加速切换至类晶圆代工的7年超长周期锁单（锁定至2033-2034年），三大原厂通过长约与预收保证金对冲2027年潜在周期波动风险。"
         }
       ]
     },
@@ -110,6 +124,181 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261223-PM-002",
+      "storyline_cluster_id": "STORY-2026-SUPPLY-7YR-LTA",
+      "storyline_title": "三大原厂存储长约期限延至7年与超长周期锁单演进",
+      "captured_date": "2026-12-23",
+      "captured_at_utc8": "2026-12-23 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-23 17:26",
+        "local_str": "2026-12-23 17:26 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-23 17:26 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-23 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "三星、SK海力士与美光将存储长约延至7年，美光RPO升至1,720亿美元",
+      "chief_insight": "存储原厂商业模式正从强周期季度议价加速切换至类晶圆代工的7年超长周期锁单（锁定至2033-2034年），三大原厂通过长约与预收保证金对冲2027年潜在周期波动风险。",
+      "verified_facts": [
+        "据《首尔经济日报》2026年12月23日报道，应全球大型科技企业要求，三星电子与SK海力士已将内存芯片（涵盖HBM与传统DRAM）长期供应协议（LTA）最长期限由5年延长至7年，提前锁定供应至2033-2034年（原文锚点：‘Samsung Electronics and SK hynix extended the maximum duration of memory chip LTA from 5 years to 7 years’；原文时间：2026-12-23 KST）。",
+        "美光科技于2026年12月18日向美国SEC提交的FY27 Q1（截至2026年12月3日）Form 10-Q法定原件交叉印证，其剩余履约义务（RPO）确认周期已由5年延长至7年以内，RPO总额由上季度的1,340亿美元增至1,720亿美元，客户履约保证金预计退还窗口由2029-2031年扩大至2028-2033年（原文锚点：‘Remaining performance obligations increased from $134 billion to $172 billion with recognition period extended within 7 years’；原文时间：2026-12-18 EST）。"
+      ],
+      "planned_guidance": [
+        "市场分析指出，7年期超长协议将大幅提升三星、SK海力士及美光中长期盈利可见度与资本开支回报确定性，但协议内具体年度调价机制与违约约束条款尚未公开披露。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前美光12-01 UBS会议仅提及部分新增SCA延至2031+，三星与SK海力士主流LTA上限普遍维持在3-5年区间，美光前季RPO为1,340亿美元。",
+        "what_changed": "2026-12-23 晚盘批确认韩美三大存储原厂全面将LTA最长期限拉长至7年（覆盖至2033-2034年），且美光10-Q法定数据核实RPO单季跃升380亿美元至1,720亿美元。",
+        "guardrail_redline": "【铁律红线】美光RPO（1,720亿美元）属于未来履约收入口径，严禁与在手长约现金定金（405亿美元）混为一谈；7年LTA亦不等于未来7年价格刚性锁定，需核查动态调价条款。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261223-01",
+        "core_question": "三星与SK海力士7年期LTA的绑定占比、预付款比例及年度价格浮动机制如何设定？",
+        "checklist": [
+          "核查三星电子与SK海力士2026年年报及4Q26电话会是否披露对标美光RPO的合同负债与预收保证金明细",
+          "核查7年LTA中HBM与通用服务器DRAM各自的锁量/锁价边界以及Take-or-Pay违约条款"
+        ],
+        "next_review_window": "2027-01-25 至 2027-02-05（三星与SK海力士4Q26财报电话会）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-23",
+          "event": "三星、SK海力士与美光将存储长约延至7年，美光RPO升至1,720亿美元"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWMZDqYvlVQ5TTEHmWUU-Zvm0a75-8kkVLovcbVvqSLfF4jBFftlfp3CgrONHSOkA4i32B2iVq1jgqo-rlgrpInjDUk5dJOobywpmZjrbTlWnt1wP8A7LwCSkXzzjh9m-2Dk3DDQkPbnI7fDlEl6rih4KRPg==",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / HBM",
+        "info_form": "事件进展",
+        "info_type": "客户订单",
+        "core_entities": [
+          "三星电子",
+          "SK海力士",
+          "美光"
+        ],
+        "related_parties": [
+          "北美头部云厂商"
+        ],
+        "disclosure_date": "2026-12-23",
+        "occurrence_time": "2026-12-23",
+        "source": "首尔经济日报",
+        "source_attribute": "具名报道（智通财经/观点网转述，并经美光SEC 10-Q交叉验证）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFWMZDqYvlVQ5TTEHmWUU-Zvm0a75-8kkVLovcbVvqSLfF4jBFftlfp3CgrONHSOkA4i32B2iVq1jgqo-rlgrpInjDUk5dJOobywpmZjrbTlWnt1wP8A7LwCSkXzzjh9m-2Dk3DDQkPbnI7fDlEl6rih4KRPg==",
+        "quote_spec": "LTA最长期限5年延至7年（至2033-2034年）；美光FY27Q1 RPO达1,720亿美元",
+        "future_milestones": "2027年1月下旬三星与SK海力士4Q26财报说明会",
+        "confidence_level": "高",
+        "confidence_basis": "韩国主流财经媒体报道与美光SEC Form 10-Q法定数据高度吻合"
+      }
+    },
+    {
+      "item_id": "INTEL-20261223-PM-001",
+      "storyline_cluster_id": "STORY-2026-SUPPLY-2027-CYCLE",
+      "storyline_title": "2027年DRAM/NAND供需拐点多空分歧与原厂盈利结构分化",
+      "captured_date": "2026-12-23",
+      "captured_at_utc8": "2026-12-23 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-23",
+        "local_str": "2026-12-23 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-23 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-23 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "TrendForce：DRAM现货抛压加剧，DDR5 2Gx8月内累跌16%",
+      "chief_insight": "通用DRAM现货市场12月内16%的急跌与原厂7年长约锁单形成剧烈冰火割裂，渠道去库压力正成为2027Q1通用服务器及消费级DRAM合约价谈判的最大筹码。",
+      "verified_facts": [
+        "TrendForce于2026年12月23日发布的内存现货价周报披露，自2026年12月初至12月22日，主流DDR5 2Gx8颗粒现货价格累计下跌16%，渠道端抛售压力持续攀升（原文锚点：‘DRAM selling pressure mounts as DDR5 2Gx8 prices slide 16% since early December’；原文时间：2026-12-23）。"
+      ],
+      "planned_guidance": [
+        "结合TrendForce前一日将2027年全球DRAM供需预期修正为小幅过剩3%的研判，消费电子终端受高价压制叠加现货急跌，可能对2027年上半年非HBM类通用DRAM合约价形成向下牵引。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前SK海力士在12月20日强调现货跌价不影响合约价，TrendForce在12月22日预警2027年DRAM小幅过剩3%，但尚未披露12月现货具体累计跌幅。",
+        "what_changed": "2026-12-23 TrendForce首次给出精确现货跌幅数据：DDR5 2Gx8颗粒在不到三周时间内累计下挫16%，坐实渠道抛压加速。",
+        "guardrail_redline": "【铁律红线】现货市场仅反映模组厂与贸易商渠道的通用DDR5颗粒边际成交，严禁将DDR5 2Gx8现货跌幅直接外推至原厂HBM4/HBM4E或数据中心长约合约价。"
+      },
+      "discrepancy_matrix": [
+        {
+          "topic": "DRAM现货急跌是否传导至2027Q1原厂合约价",
+          "source_a": "TrendForce（现货DDR5 2Gx8月内跌16%，预警2027年DRAM过剩3%）",
+          "source_b": "SK海力士与美光（重申长约稳固、2027年HBM售罄且供应紧缺）",
+          "resolution_note": "分化核心在于AI HBM/高端服务器长约与消费级渠道现货的双轨割裂，待2027年1月合约定盘核验传导幅度。"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261223-02",
+        "core_question": "DDR5 2Gx8现货16%急跌是否引发1Q27 PC/Mobile及通用服务器DRAM合约价转跌？",
+        "checklist": [
+          "追踪2027年1月中旬TrendForce 1Q27 DRAM合约价定盘调查，区分HBM、Server RDIMM与PC/Mobile DRAM涨幅",
+          "交叉比对模组厂（金士顿、威刚、江波龙等）12月底库存周转与减值指引"
+        ],
+        "next_review_window": "2027-01-10 至 2027-01-20（1Q27合约价谈判窗口）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-23",
+          "event": "TrendForce：DRAM现货抛压加剧，DDR5 2Gx8月内累跌16%"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.trendforce.com/news/2026/12/23/insights-memory-spot-price-update-dram-selling-pressure-mounts-as-ddr5-2gx8-prices-slide-16-since-early-december/",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "行情报价",
+        "info_type": "价格行情",
+        "core_entities": [
+          "TrendForce"
+        ],
+        "related_parties": [
+          "三星电子",
+          "SK海力士",
+          "美光",
+          "长鑫存储"
+        ],
+        "disclosure_date": "2026-12-23",
+        "occurrence_time": "2026-12-22",
+        "source": "TrendForce",
+        "source_attribute": "权威研调",
+        "url": "https://www.trendforce.com/news/2026/12/23/insights-memory-spot-price-update-dram-selling-pressure-mounts-as-ddr5-2gx8-prices-slide-16-since-early-december/",
+        "quote_spec": "DDR5 2Gx8颗粒现货价2026年12月初至12月22日累计下跌16%",
+        "future_milestones": "2027年1月中旬1Q27 DRAM合约价定盘",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261223-AM-001",
       "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",
