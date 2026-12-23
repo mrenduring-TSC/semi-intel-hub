@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-22",
+    "current_date": "2026-12-23",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-22 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-23 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,59 +17,59 @@
       "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-22 20:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-23 00:55 (UTC+8)",
+      "run_time_utc8": "2026-12-23 08:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-23 10:34 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
-      "direct_items_fetched": 127,
+      "direct_items_fetched": 123,
       "tracks_succeeded": "6/6",
       "track_details": [
         {
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 49.7,
-          "chars": 2411,
-          "error": ""
-        },
-        {
-          "track": "Track-B BaseDie/先进封测/前沿器件/标准",
-          "status": "OK",
-          "model": "gemini-4-neon",
-          "elapsed_sec": 47.1,
-          "chars": 3760,
+          "elapsed_sec": 45.2,
+          "chars": 3047,
           "error": ""
         },
         {
           "track": "Track-C AI算力存力传导/设备交机/招标",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 54.8,
-          "chars": 3607,
+          "elapsed_sec": 49.3,
+          "chars": 2609,
+          "error": ""
+        },
+        {
+          "track": "Track-B BaseDie/先进封测/前沿器件/标准",
+          "status": "OK",
+          "model": "gemini-4-neon",
+          "elapsed_sec": 53.6,
+          "chars": 2726,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 42.7,
-          "chars": 3602,
+          "elapsed_sec": 46.6,
+          "chars": 5814,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 41.8,
-          "chars": 3893,
+          "elapsed_sec": 52.0,
+          "chars": 4032,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 50.3,
-          "chars": 3366,
+          "elapsed_sec": 68.8,
+          "chars": 2616,
           "error": ""
         }
       ],
@@ -77,47 +77,26 @@
       "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-4-neon",
       "json_repaired": false,
-      "retro_woken_baselines": 6,
+      "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 4,
+      "added_clusters_count": 1,
       "dedup_skipped_count": 0,
-      "note": "V5多语种全景巡检完成：新增事实卡 4 条（去重拦截 0 条），更新传闻 0 条",
+      "note": "V5多语种全景巡检完成：新增事实卡 1 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 4,
+      "sec_edgar_filings_hit": 2,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-22 20:00 (UTC+8)",
+      "generated_for": "2026-12-23 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261222-AM-002",
-          "grade": "S",
-          "dimension_label": "关键人事与组织治理",
-          "headline": "兆易创新实控人朱一明再增持111.99万股，累计增持逾400万股",
-          "point": "实控人高频密集的真金白银二级市场增持，持续强化管理层对存储周期底部复苏及多元化产品线布局的治理信心，并与长鑫系资本生态形成深度共振。"
-        },
-        {
-          "item_id": "INTEL-20261222-BF-001",
+          "item_id": "INTEL-20261223-AM-001",
           "grade": "S",
           "dimension_label": "标准演进与贸易价格合规",
-          "headline": "美国BIS临时最终规则生效：新增4项ECCN，首次管制背面供电BSPD软件与技术（3D007/3E005）",
-          "point": "美国商务部 BIS 首次将 2nm 以下核心微缩杠杆——背面供电网络（BSPD）专用 EDA 软件与技术纳入全球许可管制，精准卡位台积电 A16、英特尔 PowerVia 及未来定制 HBM 先进逻辑底座演进路径。"
-        },
-        {
-          "item_id": "INTEL-20261222-BF-002",
-          "grade": "S",
-          "dimension_label": "逻辑底座与先进封测",
-          "headline": "台积电官宣226亿美元投建美国德州Brazos County 2nm先进晶圆厂一期",
-          "point": "继亚利桑那集群之后，台积电以 226 亿美元落子德州 Brazos County 建设 2nm 晶圆厂，与同期三星德州泰勒基地追加投资至 1,330 亿美元形成正面对垒，美国本土 2nm 先进逻辑与 AI/定制 HBM 底座供给双极格局正式成型。"
-        },
-        {
-          "item_id": "INTEL-20261222-BF-003",
-          "grade": "S",
-          "dimension_label": "核心设备与材料交付验证",
-          "headline": "三星与SK海力士12月密集下达3,623亿韩元本土设备单，加速平泽P4/P5及龙仁Y1搬机",
-          "point": "韩系两大存储原厂单月集中落地 14 笔、逾 3,600 亿韩元本土前道/测试设备订单，从设备交机侧硬核印证三星平泽 P4 1c DRAM/P5 备货与海力士龙仁 Y1（2027-02 洁净室搬机）已从土建切实迈入设备采购落地阶段。"
+          "headline": "美BIS实体清单新增47个实体正式刊发，严控跨国AI算力与服务器转移",
+          "point": "美方出口管制正从单一晶圆厂延伸至亚太与中东跨国云算力及服务器渠道商，43家涉AI算力转移实体被纳入推定拒绝审查，将直接收紧海外转口AI服务器对HBM与企业级SSD的合规分销路径。"
         }
       ]
     },
@@ -131,6 +110,87 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261223-AM-001",
+      "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",
+      "storyline_title": "美立法机构收紧涉华 AI 算力与存储芯片出口合规限制",
+      "captured_date": "2026-12-23",
+      "captured_at_utc8": "2026-12-23 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-23",
+        "local_str": "2026-12-21 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-23 北京时间（当地时间 2026-12-21 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-23 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": true,
+      "title": "美BIS实体清单新增47个实体正式刊发，严控跨国AI算力与服务器转移",
+      "chief_insight": "美方出口管制正从单一晶圆厂延伸至亚太与中东跨国云算力及服务器渠道商，43家涉AI算力转移实体被纳入推定拒绝审查，将直接收紧海外转口AI服务器对HBM与企业级SSD的合规分销路径。",
+      "verified_facts": [
+        "美国商务部工业与安全局（BIS）修订《出口管理条例》（EAR）并正式刊登联邦公报（Federal Register），新增47个实体至实体清单，并修改马来西亚2项、新加坡1项既有条目"
+      ],
+      "planned_guidance": [
+        "后续将按动态基线窗口持续跟踪实质交付与官方公告。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "既有动态基线库已核实口径",
+        "what_changed": "2026-12-23 08:00 批次最新巡检增量与状态确认",
+        "guardrail_redline": "【铁律红线】严格区分已证实实绩与规划指引，严禁跨口径外推。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261223-01",
+        "core_question": "需进一步核查 美BIS实体清单新增47个实体正式刊发，严控跨国AI算力与服务器转移 的后续一手实测或监管披露细节",
+        "checklist": [
+          "核查官方一手公告原文与数字分母",
+          "比对上下游设备或代工交叉证据"
+        ],
+        "next_review_window": "2026-12-23 起常态激活窗口"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-23",
+          "event": "美BIS实体清单新增47个实体正式刊发，严控跨国AI算力与服务器转移"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "RSS_METADATA_CATALOG",
+        "file_size_kb": 22,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.jedec.org/feeds/rss.xml",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为 XML/RSS 标准元数据目录。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-23",
+        "occurrence_time": "2026-12",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261222-PM-004",
       "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",
