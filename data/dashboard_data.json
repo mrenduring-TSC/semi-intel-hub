@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-23",
+    "current_date": "2026-12-24",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-23 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-24 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,59 +17,59 @@
       "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-23 20:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-24 00:43 (UTC+8)",
+      "run_time_utc8": "2026-12-24 08:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-24 10:44 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
-      "direct_items_fetched": 126,
+      "direct_items_fetched": 123,
       "tracks_succeeded": "6/6",
       "track_details": [
         {
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 41.2,
-          "chars": 3510,
-          "error": ""
-        },
-        {
-          "track": "Track-C AI算力存力传导/设备交机/招标",
-          "status": "OK",
-          "model": "gemini-4-neon",
-          "elapsed_sec": 49.6,
-          "chars": 3745,
+          "elapsed_sec": 56.8,
+          "chars": 2470,
           "error": ""
         },
         {
           "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 50.0,
-          "chars": 3012,
+          "elapsed_sec": 41.2,
+          "chars": 3241,
+          "error": ""
+        },
+        {
+          "track": "Track-C AI算力存力传导/设备交机/招标",
+          "status": "OK",
+          "model": "gemini-4-neon",
+          "elapsed_sec": 49.8,
+          "chars": 3155,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 42.7,
-          "chars": 4890,
+          "elapsed_sec": 43.2,
+          "chars": 4623,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 43.4,
-          "chars": 3847,
+          "elapsed_sec": 42.4,
+          "chars": 3538,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 48.3,
-          "chars": 3476,
+          "elapsed_sec": 34.8,
+          "chars": 4957,
           "error": ""
         }
       ],
@@ -77,40 +77,40 @@
       "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-4-neon",
       "json_repaired": false,
-      "retro_woken_baselines": 5,
+      "retro_woken_baselines": 6,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 2,
+      "added_clusters_count": 3,
       "dedup_skipped_count": 0,
-      "note": "V5多语种全景巡检完成：新增事实卡 2 条（去重拦截 0 条），更新传闻 0 条",
+      "note": "V5多语种全景巡检完成：新增事实卡 3 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 3,
+      "sec_edgar_filings_hit": 1,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-23 20:00 (UTC+8)",
+      "generated_for": "2026-12-24 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261223-AM-001",
+          "item_id": "INTEL-20261224-AM-001",
           "grade": "S",
-          "dimension_label": "标准演进与贸易价格合规",
-          "headline": "美BIS实体清单新增47个实体正式刊发，严控跨国AI算力与服务器转移",
-          "point": "美方出口管制正从单一晶圆厂延伸至亚太与中东跨国云算力及服务器渠道商，43家涉AI算力转移实体被纳入推定拒绝审查，将直接收紧海外转口AI服务器对HBM与企业级SSD的合规分销路径。"
+          "dimension_label": "关键人事与组织治理",
+          "headline": "华虹宏力董事会批75.01亿元增资华力微与华虹制造两子公司",
+          "point": "华虹宏力将75.01亿元配套募资精准注入上海华力微与华虹宏力制造，强化12英寸特色工艺升级与日常营运资本，凸显国内成熟与特色制程晶圆主体在外部管制高压下的内生资本闭环。"
         },
         {
-          "item_id": "INTEL-20261223-PM-001",
-          "grade": "A",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "TrendForce：DRAM现货抛压加剧，DDR5 2Gx8月内累跌16%",
-          "point": "通用DRAM现货市场12月内16%的急跌与原厂7年长约锁单形成剧烈冰火割裂，渠道去库压力正成为2027Q1通用服务器及消费级DRAM合约价谈判的最大筹码。"
+          "item_id": "INTEL-20261224-AM-003",
+          "grade": "S",
+          "dimension_label": "关键人事与组织治理",
+          "headline": "SK海力士董事会批出资100亿美元投向AI及半导体外部基金",
+          "point": "SK海力士将高达13.4万亿韩元的充沛自由现金流导入外部管理的AI与半导体生态基金，既借资本杠杆绑定下游算力需求，又通过独立于HYAICO和现有分红政策的架构隔离财务与治理波动。"
         },
         {
-          "item_id": "INTEL-20261223-PM-002",
+          "item_id": "INTEL-20261224-AM-002",
           "grade": "A",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "三星、SK海力士与美光将存储长约延至7年，美光RPO升至1,720亿美元",
-          "point": "存储原厂商业模式正从强周期季度议价加速切换至类晶圆代工的7年超长周期锁单（锁定至2033-2034年），三大原厂通过长约与预收保证金对冲2027年潜在周期波动风险。"
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "三星与博通推进面板级封装验证，2.3D Cube-E支持12颗HBM",
+          "point": "博通在三星天安C5厂验证面向3.5D XDSiP的矩形面板级封装（PLP），意在以嵌入式硅桥方案突破晶圆级CoWoS尺寸与面积利用率极限，有望为大尺寸12栈HBM定制ASIC开辟第二先进封装供给极。"
         }
       ]
     },
@@ -124,6 +124,252 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261224-AM-003",
+      "storyline_cluster_id": "STORY-2026-SKHYNIX-AI-FUND",
+      "storyline_title": "SK海力士百亿美元级AI与半导体生态资本布局",
+      "captured_date": "2026-12-24",
+      "captured_at_utc8": "2026-12-24 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-24 06:44",
+        "local_str": "2026-12-24 07:44 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-24 06:44 北京时间（当地时间 2026-12-24 07:44 KST）"
+      },
+      "batch": "08:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-24 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": true,
+      "title": "SK海力士董事会批出资100亿美元投向AI及半导体外部基金",
+      "chief_insight": "SK海力士将高达13.4万亿韩元的充沛自由现金流导入外部管理的AI与半导体生态基金，既借资本杠杆绑定下游算力需求，又通过独立于HYAICO和现有分红政策的架构隔离财务与治理波动。",
+      "verified_facts": [
+        "SK海力士董事会于2026年12月23日正式批准并经监管披露，决定向新设立的外部管理AI及半导体投资基金出资13.4万亿韩元（约100亿美元），用于拓宽AI产业生态并实现充沛现金资产的多元化运作（原文锚点：‘SK하이닉스, 내년 AI·반도체 펀드에 13조4천억 출자 결정’；原文时间：2026-12-24 07:44 KST）。",
+        "该笔100亿美元资金计划于2027年1月至12月期间按季度以现金方式分期缴付，由公司遴选外部专业资产管理机构负责运作（原文锚点：‘SK Hynix says it will invest $10 billion in AI, semiconductors’；原文时间：2026-12-24 00:52 GMT）。",
+        "SK海力士明确此次出资独立于其美国投资平台HYAICO，且不会改变公司既有的2026年股东回报政策。"
+      ],
+      "planned_guidance": [
+        "外部受托资产管理机构的最终遴选、具体投向细分领域（AI芯片、数据中心基础设施或半导体上下游）及季度出资节奏仍有待2027年执行阶段进一步披露。",
+        "【战略推演】高额冗余现金投向外部生态基金而非全部砸向新增晶圆产能，侧面印证头部原厂在本轮超级周期中仍刻意维持供给扩产纪律。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前SK海力士对外资本支出聚焦于韩国龙仁/清州晶圆厂、美国印第安纳封装厂及HYAICO等既有主体，未有百亿美元级外部管理AI产业基金决议。",
+        "what_changed": "2026-12-24早盘批确认董事会于12月23日正式通过13.4万亿韩元（约100亿美元）外部AI与半导体基金出资决议，并明确2027年按季现金出资安排。",
+        "guardrail_redline": "【铁律红线】该100亿美元属金融与产业生态基金出资，严禁计入SK海力士2027年晶圆厂设备资本开支（CapEx）或直接折算为新增HBM/DRAM产能。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261224-01",
+        "core_question": "外部受托资管机构名单、基金具体标的范围（是否定向投资核心AI算力客户或键合/先进封装供应链）及对2027年扩产CapEx的资金分配影响待解。",
+        "checklist": [
+          "追踪SK海力士韩国DART正式公告原文，核验出资条款、锁定期及收益归属",
+          "复核2026 Q4财报电话会管理层对100亿美元基金与2027年资本开支预算的协同口径",
+          "核查基金是否定向锚定北美CSP、AI ASIC初创公司或关键存储设备/材料商"
+        ],
+        "next_review_window": "2027-01-20 至 2027-02-05（FY2026 Q4财报及DART后续披露窗口）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-24",
+          "event": "SK海力士董事会批出资100亿美元投向AI及半导体外部基金"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE90VDdtanBXSm9WYWRzRU41WnJOS2V5b0s1Uk1yVmp5bmhIYzFNVFhXdkpFQ0lramV3cy1rd3BMVmhXZ3RmMUlqUWNORDJtZHJ5SlJ2ZXo4SUl4Q2fSAWBBVV95cUxQY1g2LUQzak9YTnlIcnFyTHNENFdaT21jczd5ZjhQNGNRcktxUHVsSTFZMFo1VGhqNDgxRjdPdWlJZXFRSlRjXzhyT21DVU9Bak83Unpyekk0R3o1dlNxM2I?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / HBM",
+        "info_form": "事件进展",
+        "info_type": "人事治理",
+        "core_entities": [
+          "SK海力士"
+        ],
+        "related_parties": [
+          "HYAICO"
+        ],
+        "disclosure_date": "2026-12-24",
+        "occurrence_time": "2026-12-23",
+        "source": "韩联社",
+        "source_attribute": "具名报道（引述监管公告与董事会决议）",
+        "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE90VDdtanBXSm9WYWRzRU41WnJOS2V5b0s1Uk1yVmp5bmhIYzFNVFhXdkpFQ0lramV3cy1rd3BMVmhXZ3RmMUlqUWNORDJtZHJ5SlJ2ZXo4SUl4Q2fSAWBBVV95cUxQY1g2LUQzak9YTnlIcnFyTHNENFdaT21jczd5ZjhQNGNRcktxUHVsSTFZMFo1VGhqNDgxRjdPdWlJZXFRSlRjXzhyT21DVU9Bak83Unpyekk0R3o1dlNxM2I?oc=5",
+        "quote_spec": "出资13.4万亿韩元（约100亿美元），2027年1-12月按季现金缴付",
+        "future_milestones": "2027年Q1首期现金缴付及外部资管机构揭晓",
+        "confidence_level": "高",
+        "confidence_basis": "韩国监管公告披露，并获韩联社、路透社、彭博社与华尔街日报交叉印证"
+      }
+    },
+    {
+      "item_id": "INTEL-20261224-AM-002",
+      "storyline_cluster_id": "STORY-2026-SAMSUNG-PLP-XPU",
+      "storyline_title": "三星2.3D Cube-E面板级封装突破大尺寸AI XPU与12栈HBM集成",
+      "captured_date": "2026-12-24",
+      "captured_at_utc8": "2026-12-24 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-23",
+        "local_str": "2026-12-23 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-23 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-24 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "三星与博通推进面板级封装验证，2.3D Cube-E支持12颗HBM",
+      "chief_insight": "博通在三星天安C5厂验证面向3.5D XDSiP的矩形面板级封装（PLP），意在以嵌入式硅桥方案突破晶圆级CoWoS尺寸与面积利用率极限，有望为大尺寸12栈HBM定制ASIC开辟第二先进封装供给极。",
+      "verified_facts": [
+        "TrendForce于2026年12月23日披露，博通（Broadcom）正在三星电子韩国天安5号工厂（C5）产线验证面向下一代AI芯片的面板级封装（PLP）工艺（原文锚点：‘Samsung, Broadcom Reportedly Advance Panel-Level Packaging for AI XPUs With 12 HBM Stacks’；原文时间：2026-12-23）。",
+        "三星正在开发的2.3D Cube-E面板级封装平台用于适配博通的3.5D XDSiP定制AI加速器（XPU），采用矩形面板重布线层（RDL）搭配嵌入式硅桥替代传统大型硅中介层。",
+        "该2.3D Cube-E方案可互连16颗芯片，封装尺寸达95×105 mm，最高支持集成12颗HBM堆栈。"
+      ],
+      "planned_guidance": [
+        "三星正评估在韩国器兴6号线增建第二条PLP产线，以承接后续大尺寸AI封装需求。",
+        "该方案目前处于客户验证阶段，尚无已确认的规模量产（HVM）时间表或绑定订单规模。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前大尺寸多HBM堆栈AI ASIC高度依赖台积电CoWoS-L产能，三星FOPLP主要停留在技术路线图及小规模非AI封装阶段。",
+        "what_changed": "首次披露博通3.5D XDSiP定制XPU在三星天安C5线进入PLP工艺验证，且明确2.3D Cube-E支持95×105 mm大尺寸及最高12颗HBM堆栈。",
+        "guardrail_redline": "【铁律红线】验证阶段不等于通过客户认证或规模量产，严禁将12颗HBM支持上限与台积电CoWoS产能直接等价相加，亦不可推定该方案已绑定三星自家HBM4/4E独家供货。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261224-02",
+        "core_question": "三星2.3D Cube-E在95×105 mm超大尺寸下的翘曲控制与实测良率、博通3.5D XDSiP背后终端CSP客户归属及器兴6号线扩产决策时间待解。",
+        "checklist": [
+          "核查博通3.5D XDSiP项目对应的云厂商ASIC代际及预计流片/量产时间窗",
+          "追踪三星天安C5线PLP设备招标与器兴6号线第二条PLP产线董事会审批动态",
+          "比对2.3D Cube-E与台积电CoWoS-L及日月光FOCoS-B在12栈HBM下的成本与良率差异"
+        ],
+        "next_review_window": "2027-02-01 至 2027-03-15（三星/博通财报及春季封装技术论坛）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-24",
+          "event": "三星与博通推进面板级封装验证，2.3D Cube-E支持12颗HBM"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.trendforce.com/news/2026/12/23/news-samsung-broadcom-reportedly-advance-panel-level-packaging-for-ai-xpus-with-12-hbm-stacks/",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "三星电子",
+          "博通"
+        ],
+        "related_parties": [
+          "台积电"
+        ],
+        "disclosure_date": "2026-12-23",
+        "occurrence_time": "2026-12-23",
+        "source": "TrendForce",
+        "source_attribute": "权威研调（引述供应链报道）",
+        "url": "https://www.trendforce.com/news/2026/12/23/news-samsung-broadcom-reportedly-advance-panel-level-packaging-for-ai-xpus-with-12-hbm-stacks/",
+        "quote_spec": "2.3D Cube-E PLP，封装尺寸95×105 mm，互连16颗芯片，支持最高12颗HBM堆栈",
+        "future_milestones": "天安C5产线验证结果及器兴6号线二线立项评估",
+        "confidence_level": "中高",
+        "confidence_basis": "TrendForce援引韩系供应链技术细节披露，封装架构与产线编号具备高可验证性"
+      }
+    },
+    {
+      "item_id": "INTEL-20261224-AM-001",
+      "storyline_cluster_id": "STORY-2026-HUAHONG-CAP-INJ",
+      "storyline_title": "华虹宏力75亿元募资注入旗下晶圆主体与产线升级",
+      "captured_date": "2026-12-24",
+      "captured_at_utc8": "2026-12-24 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-23 20:46",
+        "local_str": "2026-12-23 20:46 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-23 20:46 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-24 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "华虹宏力董事会批75.01亿元增资华力微与华虹制造两子公司",
+      "chief_insight": "华虹宏力将75.01亿元配套募资精准注入上海华力微与华虹宏力制造，强化12英寸特色工艺升级与日常营运资本，凸显国内成熟与特色制程晶圆主体在外部管制高压下的内生资本闭环。",
+      "verified_facts": [
+        "华虹宏力（688347.SH / 01347.HK）董事会审议通过两项增资议案，拟合计使用75.01286亿元（750,128.60万元）募集配套资金向两家全资晶圆子公司增资。",
+        "公司拟向上海华力微电子有限公司（法定代表人白鹏，原注册资本20.3619亿元）增资38.56286亿元，用于‘华力微技术升级改造项目’（32.95亿元）及‘华力微特色工艺研发及产业化项目’（5.62亿元）；增资后华虹宏力直接持股比例由97.4988%升至99.1357%，间接持股由2.5012%降至0.8643%，合计持股维持100%。",
+        "公司同步拟向上海华虹宏力半导体制造有限公司增资36.45亿元，用于满足日常经营需要。"
+      ],
+      "planned_guidance": [
+        "【战略推演】32.95亿元定向用于上海华力微技术升级改造，后续有望通过设备招标传导至国产刻蚀、薄膜沉积及量检测设备订单。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "依据[BL-CN-FAB-CORP-GOV-022]基线，持续监控在华核心晶圆/封测法人主体的注册资本增资与股权结构变动。",
+        "what_changed": "2026-12-23晚间华虹宏力正式公告董事会通过75.01亿元募资增资上海华力微及上海华虹宏力制造两家全资法人主体，细化项目用途与持股比例微调。",
+        "guardrail_redline": "【铁律红线】子公司注册资本增资与募资拨付属于法定资本治理事实，不等于当期实际设备CapEx支出或晶圆产能落地，须结合后续设备招标与母公司财报交叉核验。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-24",
+          "event": "华虹宏力董事会批75.01亿元增资华力微与华虹制造两子公司"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE4zN1FvWV96SFUxNGtsMDJvSVpQMnlDVXBMRjZzME0zdHp1QUx3UVJ4aWZ6aW9mM0dzYjNfLVBmWHFLOHJITHc0R1JoRE1lTnBzZjdkRlVWTlVMMlBWX0tCODJETlhLSFhuQzJW",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-23",
+        "occurrence_time": "2026-12",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261223-PM-002",
       "storyline_cluster_id": "STORY-2026-SUPPLY-7YR-LTA",
