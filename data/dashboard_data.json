@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-24",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-24 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-24 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,8 +17,8 @@
       "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-24 08:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-24 10:44 (UTC+8)",
+      "run_time_utc8": "2026-12-24 20:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-25 00:36 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
       "direct_items_fetched": 123,
@@ -28,56 +28,56 @@
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 56.8,
-          "chars": 2470,
+          "elapsed_sec": 44.5,
+          "chars": 3302,
           "error": ""
         },
         {
           "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 41.2,
-          "chars": 3241,
+          "elapsed_sec": 47.6,
+          "chars": 3915,
           "error": ""
         },
         {
           "track": "Track-C AI算力存力传导/设备交机/招标",
-          "status": "OK",
-          "model": "gemini-4-neon",
-          "elapsed_sec": 49.8,
-          "chars": 3155,
+          "status": "RETRY_OK",
+          "model": "gemini-3.8-flash",
+          "elapsed_sec": 87.0,
+          "chars": 4143,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 43.2,
-          "chars": 4623,
-          "error": ""
-        },
-        {
-          "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
-          "status": "OK",
-          "model": "gemini-4-neon",
           "elapsed_sec": 42.4,
-          "chars": 3538,
+          "chars": 5207,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 34.8,
-          "chars": 4957,
+          "elapsed_sec": 44.2,
+          "chars": 2446,
+          "error": ""
+        },
+        {
+          "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
+          "status": "OK",
+          "model": "gemini-4-neon",
+          "elapsed_sec": 52.7,
+          "chars": 5578,
           "error": ""
         }
       ],
       "failed_tracks": [],
-      "tier1_model_used": "gemini-4-neon",
+      "tier1_model_used": "gemini-3.8-flash, gemini-4-neon",
       "tier2_model_used": "gemini-4-neon",
       "json_repaired": false,
-      "retro_woken_baselines": 6,
+      "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
       "added_clusters_count": 3,
@@ -88,7 +88,7 @@
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-24 08:00 (UTC+8)",
+      "generated_for": "2026-12-24 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
@@ -104,6 +104,13 @@
           "dimension_label": "关键人事与组织治理",
           "headline": "SK海力士董事会批出资100亿美元投向AI及半导体外部基金",
           "point": "SK海力士将高达13.4万亿韩元的充沛自由现金流导入外部管理的AI与半导体生态基金，既借资本杠杆绑定下游算力需求，又通过独立于HYAICO和现有分红政策的架构隔离财务与治理波动。"
+        },
+        {
+          "item_id": "INTEL-20261224-PM-002",
+          "grade": "S",
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "台积电6-K披露核准409亿美元CapEx，含46.26亿美元先进封装等设备",
+          "point": "台积电通过SEC 6-K法定文件确认董事会核准约409亿美元巨额资本支出（含194.42亿美元先进制程设备与46.26亿美元先进封装及成熟/特殊制程设备），叠加美国德州Brazos County启动税收优惠听证，印证AI算力与HBM4逻辑底座/CoWoS产能需求处于极度紧绷状态。"
         },
         {
           "item_id": "INTEL-20261224-AM-002",
@@ -124,6 +131,251 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261224-PM-003",
+      "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",
+      "storyline_title": "美立法机构收紧涉华 AI 算力与存储芯片出口合规限制",
+      "captured_date": "2026-12-24",
+      "captured_at_utc8": "2026-12-24 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-24 19:58",
+        "local_str": "2026-12-24 11:58 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-24 19:58 北京时间（当地时间 2026-12-24 11:58 UTC）"
+      },
+      "batch": "20:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-24 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "美S.6088法案划定6.5TB/s内存红线，特朗普释否决信号、ASML拟游说",
+      "chief_insight": "美两院全票通过的《2026年出口管制现代化法案》首次以立法形式将6,500 GB/s DRAM带宽设为顶级受限红线，但特朗普12月24日释放否决信号及ASML启动游说，令对华AI芯片与设备盟友对齐条款的最终落地出现重大政治变数。",
+      "verified_facts": [
+        "美国参众两院通过的《2026年出口管制现代化法案》（S. 6088 / ECMA）于2026年12月22日形成正式送签文本（Enrolled Bill），将ECCN 3A090/4A090数据中心AI芯片出口及远程云访问许可法定化，并将总处理性能（TPP）≥21,000或DRAM带宽≥6,500 GB/s划定为顶级受限芯片红线，要求BIS拒绝向D:5国家/澳门及1260H清单实体发证（原文锚点：“Export Controls Modernization Act of 2026, S. 6088 ENR”；原文时间：2026-12-22 EST）。",
+        "法案整合MATCH法案条款，要求荷兰、日本等盟友在150天内对齐对华半导体制造设备管制，否则美方将对含美技术的盟友设备实施单边限制；同时要求法案生效1年内，出口的受控数据中心AI芯片须具备防转移或位置核验机制（原文锚点：“MATCH Act 150-day ally alignment & 1-year anti-diversion requirement”；原文时间：2026-12-23 EST）。",
+        "12月24日最新披露，美国总统特朗普公开批评该法案可能引发大规模贸易战甚至更糟后果，释放出可能行使否决权的信号；同期欧盟、荷兰与日本对法案的域外管辖条款表示强烈反对（原文锚点：“Trump warns bill could trigger massive trade war”；原文时间：2026-12-24 EST）。",
+        "ASML于12月24日计划针对美国AI芯片出口法案启动游说行动，并公开警告该法案可能加速竞争对手芯片制造技术的发展，且短期内不会立刻改变公司运营（原文锚点：“ASML plans lobbying push against U.S. AI chip bill / ASML Warns U.S. Export Bill Could Spur Rival Chipmaking Technology”；原文时间：2026-12-24 11:58 UTC）。"
+      ],
+      "planned_guidance": [
+        "若S. 6088最终签署生效，HBM3E/HBM4高带宽AI加速器对华合规绕道空间及海外云租用通道将被全面封堵；若特朗普动用否决权，国会需两院三分之二多数推翻否决，短期设备链与算力出口博弈仍存反复。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "12月22日已确认美两院通过含MATCH法案的出口管制立法待签、欧盟与荷兰表达反对，但尚未披露法定DRAM带宽红线及白宫签署态度。",
+        "what_changed": "本批核实S. 6088送签文本确凿红线（TPP≥21,000或DRAM带宽≥6,500 GB/s、150天盟友对齐期），并捕获12月24日特朗普批评法案释放否决信号及ASML启动游说、警告催生替代技术的重大反转。",
+        "guardrail_redline": "【铁律红线】法案目前处于Enrolled Bill待总统签署/否决阶段，严禁提前按已生效成文法计入2027年ASML设备禁运或HBM全面断供测算；同时须将S. 6088与既有BIS临时规则及USTR §301关税严格隔离。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261224-01",
+        "core_question": "特朗普是否正式否决S. 6088（或采用口袋否决），以及6,500 GB/s DRAM带宽红线对合规降规版AI加速卡的最终约束范围。",
+        "checklist": [
+          "跟踪白宫在宪法10天签署窗口内对S. 6088的最终动作（签署/否决/口袋否决）",
+          "核查ASML游说进展及荷兰、日本政府是否出台正式外交照会或豁免磋商",
+          "评估6,500 GB/s DRAM带宽阈值对Intel Crescent Island及各类HBM3E/GDDR7合规卡的覆盖边界"
+        ],
+        "next_review_window": "2026-12-25 至 2027-01-05"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-24",
+          "event": "美S.6088法案划定6.5TB/s内存红线，特朗普释否决信号、ASML拟游说"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOckdtbEVudHMyV2VFRkJDYWMzbWRJNHBZTl9yZDI3VUxUaktoUU9JaVRoNDFYcnZiZjVBOXdCRjBMZEZ1TUF2dU5IUmpuNC14QUU5bU5mRmV2Y0x5blh5eTBIRlJtWnpFTDJ0U3JNS1BsMkNkOVRnb2JHU1dpNEg3eTA0OThOUTAzc3Q1X2ZXanV5TWlCajk0UFFSM0FkbFMteHgxVjJ2WWd6SDBhOG1oczVXOEhCN09nUHdF?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "美国国会",
+          "特朗普",
+          "ASML"
+        ],
+        "related_parties": [
+          "BIS",
+          "NVIDIA",
+          "欧盟",
+          "荷兰政府",
+          "日本政府"
+        ],
+        "disclosure_date": "2026-12-24",
+        "occurrence_time": "2026-12-24",
+        "source": "Caixin Global",
+        "source_attribute": "具名报道（交叉核验GovInfo送签文本、Sidley Austin及CNBC）",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOckdtbEVudHMyV2VFRkJDYWMzbWRJNHBZTl9yZDI3VUxUaktoUU9JaVRoNDFYcnZiZjVBOXdCRjBMZEZ1TUF2dU5IUmpuNC14QUU5bU5mRmV2Y0x5blh5eTBIRlJtWnpFTDJ0U3JNS1BsMkNkOVRnb2JHU1dpNEg3eTA0OThOUTAzc3Q1X2ZXanV5TWlCajk0UFFSM0FkbFMteHgxVjJ2WWd6SDBhOG1oczVXOEhCN09nUHdF?oc=5",
+        "quote_spec": "受限芯片法定阈值：TPP ≥ 21,000 或 DRAM 带宽 ≥ 6,500 GB/s；盟友设备管制对齐期限 150 天",
+        "future_milestones": "2027年1月初总统签署或否决截止窗口",
+        "confidence_level": "高",
+        "confidence_basis": "送签法案原文可查，特朗普表态及ASML游说由多路权威财经媒体与律所同步印证"
+      }
+    },
+    {
+      "item_id": "INTEL-20261224-PM-002",
+      "storyline_cluster_id": "STORY-2026-TSMC-CAPEX-6K",
+      "storyline_title": "台积电法定月度资本支出核准与先进制程/封装扩产落地",
+      "captured_date": "2026-12-24",
+      "captured_at_utc8": "2026-12-24 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-24 00:00",
+        "local_str": "2026-12-23 11:00 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-24 00:00 北京时间（当地时间 2026-12-23 11:00 EST）"
+      },
+      "batch": "20:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-24 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "台积电6-K披露核准409亿美元CapEx，含46.26亿美元先进封装等设备",
+      "chief_insight": "台积电通过SEC 6-K法定文件确认董事会核准约409亿美元巨额资本支出（含194.42亿美元先进制程设备与46.26亿美元先进封装及成熟/特殊制程设备），叠加美国德州Brazos County启动税收优惠听证，印证AI算力与HBM4逻辑底座/CoWoS产能需求处于极度紧绷状态。",
+      "verified_facts": [
+        "台积电（TSM）于美东时间2026年12月23日向美国SEC提交月度运营更新Form 6-K（由高级副总裁兼CFO黄仁昭签署），确认董事会核准总额约409亿美元的资本支出预算（原文锚点：“SEC Form 6-K tsm-monthend6kx20261223.htm”；原文时间：2026-12-23 11:00 EST）。",
+        "在细分设备资本预算中，董事会明确核准194.42亿美元用于先进制程设备，另核准46.26亿美元用于先进封装、成熟制程及特殊制程产能的机器设备购置（原文锚点：“$4.626 billion for advanced packaging, mature and specialty node equipment; $19.442 billion for advanced process equipment”；原文时间：2026-12-23 EST）。",
+        "同一份6-K文件同步披露2026年11月高管持股变动与股本治理：副总裁L.C. Lu增持5,000股（持股增至304,891股），副总裁Lipen Yuan增持1,000股（持股增至10,000股）；董事会核准无担保公司债发行并注销5,097股普通股。",
+        "另据美国德州地方媒体KBTX News 3于12月24日报道，德克萨斯州布拉索斯县（Brazos County）已就台积电226亿美元2nm晶圆厂项目的拟议税收优惠协议设定公开听证会日程（原文锚点：“Brazos County sets public hearing on proposed TSMC tax deals”；原文时间：2026-12-24 04:23 UTC）。"
+      ],
+      "planned_guidance": [
+        "Counterpoint Research 12月23日研报指出，CoWoS产能仍是全球AI系统出货的核心瓶颈，预计2026年全行业先进封装产能扩张约80%，台积电此次资本核准将支撑后续2nm及CoWoS产线长交期设备下单。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "12月22日已入库台积电官宣226亿美元德州2nm晶圆厂一期及2028年CoWoS目标22万片/月，但尚缺SEC 6-K层面的最新董事会整体资本支出拆分及高管持股法定文件。",
+        "what_changed": "Stage 0.1 SEC EDGAR直连捕获2026年12月23日Form 6-K法定原件，锁定约409亿美元总核准预算（含194.42亿美元先进制程、46.26亿美元先进封装/成熟/特殊制程设备）及高管增持实绩。",
+        "guardrail_redline": "【铁律红线】46.26亿美元为先进封装、成熟制程与特殊制程设备合并预算口径，严禁将其全额等同于单一CoWoS封装资本开支；董事会核准资本预算亦不等同于单季实际现金流出或当期已装机产能。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-24",
+          "event": "台积电6-K披露核准409亿美元CapEx，含46.26亿美元先进封装等设备"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": true,
+        "doc_type": "SEC_EDGAR_6K",
+        "file_size_kb": 210,
+        "page_anchor": "",
+        "saved_filename": "26-12-24_[底座-HBM]_台积电_SEC_EDGAR_6K_台积电6-K披露核准409亿美元CapEx，含46.26.htm",
+        "download_url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000884/tsm-monthend6kx20261223.htm",
+        "filter_reason": "✅ 通过完备性校验：法定交易所/监管机构完整披露原件 (SEC_EDGAR_6K, 210KB)。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "财报经营",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "台积电"
+        ],
+        "related_parties": [
+          "黄仁昭",
+          "L.C. Lu",
+          "Lipen Yuan",
+          "Brazos County"
+        ],
+        "disclosure_date": "2026-12-24",
+        "occurrence_time": "2026-12-23",
+        "source": "SEC EDGAR",
+        "source_attribute": "一手官方（台积电Form 6-K法定申报文件）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000884/tsm-monthend6kx20261223.htm",
+        "quote_spec": "核准总CapEx约409亿美元；先进制程设备194.42亿美元；先进封装/成熟/特殊制程设备46.26亿美元",
+        "future_milestones": "2027年1月台积电4Q26法说会披露2027全年正式CapEx指引及CoWoS产能细项",
+        "confidence_level": "高",
+        "confidence_basis": "SEC EDGAR T0级法定披露原件"
+      }
+    },
+    {
+      "item_id": "INTEL-20261224-PM-001",
+      "storyline_cluster_id": "STORY-2026-HBM4-SHARE-RACE",
+      "storyline_title": "全球 HBM 份额格局重塑与 HBM4 商业营收放量",
+      "captured_date": "2026-12-24",
+      "captured_at_utc8": "2026-12-24 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-24 15:14",
+        "local_str": "2026-12-24 07:14 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-24 15:14 北京时间（当地时间 2026-12-24 07:14 UTC）"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-24 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "3Q26全球DRAM营收增369%：长鑫份额升至9%，三强均已录得HBM4营收",
+      "chief_insight": "Counterpoint 3Q26实绩确认存储周期爆发下长鑫存储全球DRAM营收份额已攀升至9%稳居第四，同时三星HBM份额回升至35%且三大原厂均已实现HBM4商业营收落地，2027年HBM4放量战全面打响。",
+      "verified_facts": [
+        "Counterpoint Research发布的2026年Q3全球DRAM与HBM市场份额报告显示，3Q26全球DRAM总营收环比增长26%、同比暴增369%（原文锚点：“Q3 global DRAM revenue grew 26% QoQ and 369% YoY”；原文时间：2026-12-22 UTC）。",
+        "按3Q26全球DRAM总营收份额排名，三星以38%位居第一，SK海力士以29%居第二，美光以21%位列第三，国产主力长鑫存储（CXMT）份额进一步上升至9%，稳居全球第四并与美光差距缩窄至12个百分点（原文锚点：“CXMT global DRAM revenue share rose to 9%”；原文时间：2026-12-24 07:14 UTC）。",
+        "在3Q26 HBM细分市场"
+      ],
+      "planned_guidance": [
+        "后续将按动态基线窗口持续跟踪实质交付与官方公告。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "既有动态基线库已核实口径",
+        "what_changed": "2026-12-24 20:00 批次最新巡检增量与状态确认",
+        "guardrail_redline": "【铁律红线】严格区分已证实实绩与规划指引，严禁跨口径外推。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-24",
+          "event": "3Q26全球DRAM营收增369%：长鑫份额升至9%，三强均已录得HBM4营收"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "RSS_METADATA_CATALOG",
+        "file_size_kb": 22,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.jedec.org/feeds/rss.xml",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为 XML/RSS 标准元数据目录。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-24",
+        "occurrence_time": "2026-12",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261224-AM-003",
       "storyline_cluster_id": "STORY-2026-SKHYNIX-AI-FUND",
