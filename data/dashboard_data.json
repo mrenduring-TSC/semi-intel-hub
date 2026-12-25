@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-25",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-25 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-25 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,8 +17,8 @@
       "saved_context_ratio": "36.4%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-25 08:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-25 10:39 (UTC+8)",
+      "run_time_utc8": "2026-12-25 20:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-26 00:39 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
       "direct_items_fetched": 123,
@@ -28,48 +28,48 @@
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 42.8,
-          "chars": 3068,
+          "elapsed_sec": 45.7,
+          "chars": 1096,
           "error": ""
         },
         {
           "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 39.9,
-          "chars": 3665,
+          "elapsed_sec": 36.4,
+          "chars": 3989,
           "error": ""
         },
         {
           "track": "Track-C AI算力存力传导/设备交机/招标",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 43.8,
-          "chars": 3798,
+          "elapsed_sec": 48.3,
+          "chars": 2804,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 47.2,
-          "chars": 5188,
+          "elapsed_sec": 49.8,
+          "chars": 4253,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 49.6,
-          "chars": 3632,
+          "elapsed_sec": 52.5,
+          "chars": 3489,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 37.6,
-          "chars": 2595,
+          "elapsed_sec": 44.6,
+          "chars": 3415,
           "error": ""
         }
       ],
@@ -77,33 +77,47 @@
       "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-4-neon",
       "json_repaired": false,
-      "retro_woken_baselines": 6,
+      "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 2,
+      "added_clusters_count": 4,
       "dedup_skipped_count": 0,
-      "note": "V5多语种全景巡检完成：新增事实卡 2 条（去重拦截 0 条），更新传闻 0 条",
+      "note": "V5多语种全景巡检完成：新增事实卡 4 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 1,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-25 08:00 (UTC+8)",
+      "generated_for": "2026-12-25 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
+        {
+          "item_id": "INTEL-20261225-PM-002",
+          "grade": "S",
+          "dimension_label": "关键人事与组织治理",
+          "headline": "兆易创新实控人朱一明本轮增持收官，累计增持456.48万股耗资10.11亿元",
+          "point": "实控人朱一明在两周内迅速顶格完成逾10亿元真金白银增持，凸显核心管理层对国产利基DRAM/NOR Flash周期韧性与生态协同价值的坚定背书。"
+        },
+        {
+          "item_id": "INTEL-20261225-PM-003",
+          "grade": "S",
+          "dimension_label": "关键人事与组织治理",
+          "headline": "长鑫科技首次实施集中竞价回购1,352.04万股，耗资约5亿元",
+          "point": "长鑫科技继完成增资至678.84亿元及入股测试设备商后迅速落地约5亿元首次股份回购，彰显充沛现金流并强化股权激励与市值治理锚定。"
+        },
+        {
+          "item_id": "INTEL-20261225-PM-004",
+          "grade": "S",
+          "dimension_label": "关键人事与组织治理",
+          "headline": "东芝提交第23号变更报告减持铠侠HD持股至9.40%，跌破10%关口",
+          "point": "东芝对铠侠控股持股正式跌破10%关口，标志原母公司历史包袱加速出清，短期二级市场减持抛压仍存，中长期将重塑铠侠独立股权治理与战略并购弹性。"
+        },
         {
           "item_id": "INTEL-20261225-AM-001",
           "grade": "A",
           "dimension_label": "存储原厂供给与商业基本面",
           "headline": "TrendForce：美远程算力管制致中国云厂砍单，1Q27存储合约谈判陷僵局",
           "point": "美国收紧涉华远程AI GPU访问已通过中国CSP削减服务器与eSSD订单向存储合约端传导，1Q27合约僵局正在动摇此前原厂关于现货回调不波及合约价的防御叙事。"
-        },
-        {
-          "item_id": "INTEL-20261225-AM-002",
-          "grade": "A",
-          "dimension_label": "标准演进与贸易价格合规",
-          "headline": "美S.6088法案纳键合机入盟友管制并禁发通用许可，白宫签署信号突现反转",
-          "point": "法案首次将先进TCB与混合键合机纳入盟友对华同步管制清单并禁用BIS通用许可，若特朗普由释放否决信号反转签署生效，日荷韩光刻与HBM键合设备链的对华增量与存量维护收入将面临法定硬约束。"
         }
       ]
     },
@@ -117,6 +131,310 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261225-PM-004",
+      "storyline_cluster_id": "STORY-2026-KIOXIA-GOVERNANCE",
+      "storyline_title": "东芝持续减持铠侠股权至10%以下与股权治理重构",
+      "captured_date": "2026-12-25",
+      "captured_at_utc8": "2026-12-25 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-25 16:16",
+        "local_str": "2026-12-25 17:16 JST",
+        "source_timezone": "JST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-25 16:16 北京时间（当地时间 2026-12-25 17:16 JST）"
+      },
+      "batch": "20:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-25 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "东芝提交第23号变更报告减持铠侠HD持股至9.40%，跌破10%关口",
+      "chief_insight": "东芝对铠侠控股持股正式跌破10%关口，标志原母公司历史包袱加速出清，短期二级市场减持抛压仍存，中长期将重塑铠侠独立股权治理与战略并购弹性。",
+      "verified_facts": [
+        "日本大额持股变更报告书第23号（変更報告書No.23）及路透社、QUICK Money World于2026年12月25日披露，东芝在公开市场持续部分减持铠侠控股（Kioxia Holdings）股份，持股比例已降至9.40%，正式跌破10%关口（原文锚点：‘東芝、キオクシアHD株の保有比率9.40%に 10%割れ’；原文时间：2026-12-25 18:37 JST / 路透社 2026-12-25 17:16 JST）。"
+      ],
+      "planned_guidance": [
+        "【战略影响推演】东芝持股降至10%以下后，其在铠侠股权结构中的法定大股东话语权进一步弱化；鉴于其采取持续市场内减持路径，剩余9.40%股份的后续处置节奏仍将构成铠侠二级市场供给扰动，但亦为铠侠未来独立资本运作及同闪迪/西部数据等伙伴深化治理协同留出空间。本次减持属于股东股权变动，暂未涉及铠侠晶圆厂产能、BiCS技术路线或四日市/北上工厂运营调整。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "东芝长期为铠侠控股核心存量股东，持股比例此前维持在10%以上并分批减持。",
+        "what_changed": "2026-12-25 东芝提交第23号变更报告书，确认市场内减持后持股比例降至9.40%，正式跌破10%门槛。",
+        "guardrail_redline": "【铁律红线】大股东市场内减持属于股东资本变现与股权治理事实，严禁在无原厂公告前将其外推为铠侠NAND经营基本面恶化、产线减产或合作关系生变。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-25",
+          "event": "东芝提交第23号变更报告减持铠侠HD持股至9.40%，跌破10%关口"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQNjRIaThhQUZFMkFucEtiTGNWSXZCWFVLMEFxTkdHemFoSlhpMEFHS2J3RW1HXzJBWm9fTktXT2tMRjBZaDg2Yjl5TE1mNnQzUkNxaGZ2X2FERzh5S2xRMVlHcmY0M2V3cDJabUpaWnU4OGExMHVlbU8yRUY1THNFNE9rSG84dw?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "NAND",
+        "info_form": "事件进展",
+        "info_type": "人事治理",
+        "core_entities": [
+          "铠侠控股",
+          "东芝"
+        ],
+        "related_parties": [
+          "闪迪"
+        ],
+        "disclosure_date": "2026-12-25",
+        "occurrence_time": "2026-12-25",
+        "source": "Reuters",
+        "source_attribute": "一手官方（援引日本法定变更报告书No.23，并经QUICK Money World交叉印证）",
+        "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQNjRIaThhQUZFMkFucEtiTGNWSXZCWFVLMEFxTkdHemFoSlhpMEFHS2J3RW1HXzJBWm9fTktXT2tMRjBZaDg2Yjl5TE1mNnQzUkNxaGZ2X2FERzh5S2xRMVlHcmY0M2V3cDJabUpaWnU4OGExMHVlbU8yRUY1THNFNE9rSG84dw?oc=5",
+        "quote_spec": "东芝对铠侠HD持股比例降至9.40%（跌破10%关口）",
+        "future_milestones": "持续追踪东芝后续EDINET变更报告书及剩余9.40%股权处置路径",
+        "confidence_level": "高",
+        "confidence_basis": "基于日本法定大额持股变更报告书No.23，路透社与QUICK Money World多源一致确认。"
+      }
+    },
+    {
+      "item_id": "INTEL-20261225-PM-003",
+      "storyline_cluster_id": "STORY-2026-CXMT-ECOSYSTEM",
+      "storyline_title": "长鑫存储盈利爆发、HBM3E 攻坚与端侧 AI 生态绑定",
+      "captured_date": "2026-12-25",
+      "captured_at_utc8": "2026-12-25 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-25 19:30",
+        "local_str": "2026-12-25 19:30 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-25 19:30 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-25 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "长鑫科技首次实施集中竞价回购1,352.04万股，耗资约5亿元",
+      "chief_insight": "长鑫科技继完成增资至678.84亿元及入股测试设备商后迅速落地约5亿元首次股份回购，彰显充沛现金流并强化股权激励与市值治理锚定。",
+      "verified_facts": [
+        "2026年12月25日，长鑫科技披露首次回购公司股份进展：公司当日通过集中竞价交易方式首次回购股份1,352.04万股，占公司总股本的0.02%，成交价格区间为36.53元/股至37.41元/股，累计支付回购金额约5亿元人民币。",
+        "公告明确本次回购股份拟用于减少注册资本、实施员工持股计划或股权激励等用途。"
+      ],
+      "planned_guidance": [
+        "【战略影响推演】在2026年底DRAM现货回落与美方S.6088法案引发板块波动的背景下，长鑫科技首次真金白银落地约5亿元回购，有助于稳定市场信心并为研发与制造核心团队储备股权激励筹码；回购支出不代表晶圆厂扩产资本开支缩减。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "2026年12月22日长鑫科技刚完成工商增资（注册资本由601.93亿元增至678.84亿元），并认购中兴通讯H股及入股武汉联讯仪器。",
+        "what_changed": "2026-12-25 长鑫科技正式落地首次二级市场集中竞价回购，首笔回购1,352.04万股、耗资约5亿元。",
+        "guardrail_redline": "【铁律红线】股份回购属于公司资本配置与治理行为，严禁据此直接推算长鑫DRAM月产能爬坡速度、HBM3E良率或当期盈利实绩。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-25",
+          "event": "长鑫科技首次实施集中竞价回购1,352.04万股，耗资约5亿元"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPYWxfUk9hc0JvcjJOZGo3UTlfZkRERHNRRV90QjFqMURTdzI2d0VwY2FnbTZ2bTRWTGhhcUxjZnNjalY5WWY0S2p0TFBiY2puYXBJRTdXbUNwelA4UzRQRzMyZ2dBek1mcy1zZE5LcXJpTWM5cEZDSVN4dHBkNE4xc2cxRk5faUxPQWxqUw?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "事件进展",
+        "info_type": "人事治理",
+        "core_entities": [
+          "长鑫科技"
+        ],
+        "related_parties": [
+          "长鑫存储"
+        ],
+        "disclosure_date": "2026-12-25",
+        "occurrence_time": "2026-12-25",
+        "source": "21财经",
+        "source_attribute": "一手官方（援引长鑫科技回购公告，证券之星交叉印证）",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPYWxfUk9hc0JvcjJOZGo3UTlfZkRERHNRRV90QjFqMURTdzI2d0VwY2FnbTZ2bTRWTGhhcUxjZnNjalY5WWY0S2p0TFBiY2puYXBJRTdXbUNwelA4UzRQRzMyZ2dBek1mcy1zZE5LcXJpTWM5cEZDSVN4dHBkNE4xc2cxRk5faUxPQWxqUw?oc=5",
+        "quote_spec": "回购1,352.04万股（占总股本0.02%），均价区间36.53-37.41元/股，耗资约5亿元",
+        "future_milestones": "跟踪后续回购总额完成进度及员工持股/注销实施公告",
+        "confidence_level": "高",
+        "confidence_basis": "上市公司法定回购公告披露，21财经与证券之星多源交叉确认。"
+      }
+    },
+    {
+      "item_id": "INTEL-20261225-PM-002",
+      "storyline_cluster_id": "STORY-2026-HR-GIGADEVICE-GOV",
+      "storyline_title": "兆易创新实控人增持与国产存储生态资本治理联动",
+      "captured_date": "2026-12-25",
+      "captured_at_utc8": "2026-12-25 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-25 13:56",
+        "local_str": "2026-12-25 13:56 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-25 13:56 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-25 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "兆易创新实控人朱一明本轮增持收官，累计增持456.48万股耗资10.11亿元",
+      "chief_insight": "实控人朱一明在两周内迅速顶格完成逾10亿元真金白银增持，凸显核心管理层对国产利基DRAM/NOR Flash周期韧性与生态协同价值的坚定背书。",
+      "verified_facts": [
+        "据2026年12月25日公告及21财经披露，兆易创新（603986.SH / 03986.HK）控股股东、实际控制人、董事长兼执行董事朱一明于2026年12月14日至12月24日期间累计增持公司A股4,564,760股，占公司总股本的0.65%，累计耗资10.11亿元人民币，本轮增持计划正式收官。"
+      ],
+      "planned_guidance": [
+        "【战略影响推演】朱一明以高强度自有资金快速完成10.11亿元增持，叠加长鑫科技同步回购，释放国产存储核心阵营强化治理锚定与长期持股信心的信号，但增持行为本身不直接改变兆易创新与长鑫的代工配额或产品出货量。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "截至2026年12月22日，朱一明累计增持逾400万股，增持计划尚在进行中。",
+        "what_changed": "2026-12-25 确认增持计划于12月24日正式收官，最终累计增持4,564,760股（0.65%总股本）、耗资10.11亿元。",
+        "guardrail_redline": "【铁律红线】实控人二级市场增持属于已证实公司治理事实，不得据此直接外推兆易创新4Q26或2027年DRAM代工采购额、NOR售价涨幅或业绩指引。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-25",
+          "event": "兆易创新实控人朱一明本轮增持收官，累计增持456.48万股耗资10.11亿元"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQdzlkREJVaFpKS21oYjl2YUs3YWotV21maWNHOTgxX0JCZUZ4aW01aVh3N1JpS3N1YjRXVnVEN09hNFAzR0JzTGtxdmdJOUU0dU1iTUhtZXMxc1BUWjNsMkM1cFVqcER1V1RFLWFBa3hoN0l0RXd3eF9mQ3ZkUUVBSFBGVWdiRXA0Zm9yeQ?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "事件进展",
+        "info_type": "人事治理",
+        "core_entities": [
+          "兆易创新",
+          "朱一明"
+        ],
+        "related_parties": [
+          "长鑫科技"
+        ],
+        "disclosure_date": "2026-12-25",
+        "occurrence_time": "2026-12-24",
+        "source": "21财经",
+        "source_attribute": "一手官方（援引兆易创新实控人增持结果公告）",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQdzlkREJVaFpKS21oYjl2YUs3YWotV21maWNHOTgxX0JCZUZ4aW01aVh3N1JpS3N1YjRXVnVEN09hNFAzR0JzTGtxdmdJOUU0dU1iTUhtZXMxc1BUWjNsMkM1cFVqcER1V1RFLWFBa3hoN0l0RXd3eF9mQ3ZkUUVBSFBGVWdiRXA0Zm9yeQ?oc=5",
+        "quote_spec": "12月14-24日累计增持4,564,760股A股（占总股本0.65%），耗资10.11亿元",
+        "future_milestones": "关注后续6个月锁定期满后股权变动及长鑫代工关联交易进展",
+        "confidence_level": "高",
+        "confidence_basis": "上市公司法定增持完成公告，数字精确至股数与金额。"
+      }
+    },
+    {
+      "item_id": "INTEL-20261225-PM-001",
+      "storyline_cluster_id": "STORY-2026-HBM4-SHARE-RACE",
+      "storyline_title": "全球 HBM 份额格局重塑与 HBM4 商业营收放量",
+      "captured_date": "2026-12-25",
+      "captured_at_utc8": "2026-12-25 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-24 20:38",
+        "local_str": "2026-12-24 20:38 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-24 20:38 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-25 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "TrendForce：2027年三星HBM营收份额拟升至40%重夺第一，SK海力士降至32%",
+      "chief_insight": "TrendForce将视角由出货量转向营收份额并大幅下修SK海力士2027年预期至32%，揭示长约涨价上限约束正令海力士在HBM4放量周期面临份额与均价双重剪刀差。",
+      "verified_facts": [
+        "2026年12月24日至25日，权威研调机构TrendForce（集邦咨询 / DRAMeXchange）发布最新HBM营收格局预测，获虎嗅网、财闻网及韩国ZDNet Korea等多语种媒体同步引述（原文锚点：‘삼성전자, 새해 HBM 매출 1위’；原文时间：2026-12-25 18:15 KST）。"
+      ],
+      "planned_guidance": [
+        "【研调机构预测，非原厂实绩】TrendForce预测2027年全球HBM营收市占率格局将发生反转：三星电子受益于HBM4性能稳定、更高议价能力，以及NVIDIA Rubin Ultra、AMD MI500放量与Google ASIC对HBM3e的强劲需求，营收份额预计将从2026年的34%攀升至2027年的40%，重夺全球第一。",
+        "【研调机构预测，非原厂实绩】SK海力士受限于与NVIDIA签订的长期供货协议定价涨幅空间受控，HBM营收市占率预计将从2026年的45%大幅下滑至2027年的32%。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "既有动态基线库已核实口径",
+        "what_changed": "2026-12-25 20:00 批次最新巡检增量与状态确认",
+        "guardrail_redline": "【铁律红线】严格区分已证实实绩与规划指引，严禁跨口径外推。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261225-01",
+        "core_question": "需进一步核查 TrendForce：2027年三星HBM营收份额拟升至40%重夺第一，SK海力士降至32% 的后续一手实测或监管披露细节",
+        "checklist": [
+          "核查官方一手公告原文与数字分母",
+          "比对上下游设备或代工交叉证据"
+        ],
+        "next_review_window": "2026-12-25 起常态激活窗口"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-25",
+          "event": "TrendForce：2027年三星HBM营收份额拟升至40%重夺第一，SK海力士降至32%"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "RSS_METADATA_CATALOG",
+        "file_size_kb": 22,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.jedec.org/feeds/rss.xml",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为 XML/RSS 标准元数据目录。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-24",
+        "occurrence_time": "2026-12",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261225-AM-002",
       "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",
