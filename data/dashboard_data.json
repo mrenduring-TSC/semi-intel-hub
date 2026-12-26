@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-25",
+    "current_date": "2026-12-26",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-25 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-26 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,59 +17,59 @@
       "saved_context_ratio": "36.4%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-25 20:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-26 00:39 (UTC+8)",
+      "run_time_utc8": "2026-12-26 08:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-26 10:25 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
-      "direct_items_fetched": 123,
+      "direct_items_fetched": 122,
       "tracks_succeeded": "6/6",
       "track_details": [
         {
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 45.7,
-          "chars": 1096,
+          "elapsed_sec": 42.1,
+          "chars": 798,
           "error": ""
         },
         {
           "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 36.4,
-          "chars": 3989,
+          "elapsed_sec": 40.6,
+          "chars": 4302,
           "error": ""
         },
         {
           "track": "Track-C AI算力存力传导/设备交机/招标",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 48.3,
-          "chars": 2804,
+          "elapsed_sec": 42.2,
+          "chars": 4139,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 49.8,
-          "chars": 4253,
+          "elapsed_sec": 39.1,
+          "chars": 4403,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 52.5,
-          "chars": 3489,
+          "elapsed_sec": 51.2,
+          "chars": 2538,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 44.6,
-          "chars": 3415,
+          "elapsed_sec": 28.2,
+          "chars": 2723,
           "error": ""
         }
       ],
@@ -77,7 +77,7 @@
       "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-4-neon",
       "json_repaired": false,
-      "retro_woken_baselines": 5,
+      "retro_woken_baselines": 6,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
       "added_clusters_count": 4,
@@ -88,36 +88,36 @@
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-25 20:00 (UTC+8)",
+      "generated_for": "2026-12-26 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261225-PM-002",
+          "item_id": "INTEL-20261226-AM-002",
           "grade": "S",
-          "dimension_label": "关键人事与组织治理",
-          "headline": "兆易创新实控人朱一明本轮增持收官，累计增持456.48万股耗资10.11亿元",
-          "point": "实控人朱一明在两周内迅速顶格完成逾10亿元真金白银增持，凸显核心管理层对国产利基DRAM/NOR Flash周期韧性与生态协同价值的坚定背书。"
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "长电科技江阴先进封装子公司B2厂房屋顶突发火情，无人员伤亡",
+          "point": "作为国内领先先进封测核心载体，江阴长电先进封装B2厂房火情虽发生在例行停电检修期间且初步定性影响较小，但后续洁净室烟水次生影响及重点客户交期复核仍需紧盯。"
         },
         {
-          "item_id": "INTEL-20261225-PM-003",
-          "grade": "S",
-          "dimension_label": "关键人事与组织治理",
-          "headline": "长鑫科技首次实施集中竞价回购1,352.04万股，耗资约5亿元",
-          "point": "长鑫科技继完成增资至678.84亿元及入股测试设备商后迅速落地约5亿元首次股份回购，彰显充沛现金流并强化股权激励与市值治理锚定。"
+          "item_id": "INTEL-20261226-AM-001",
+          "grade": "A",
+          "dimension_label": "前沿存储器件与系统架构",
+          "headline": "AMD携手Panmnesia探索机架级CXL 3.2内存池化方案",
+          "point": "AMD将EPYC服务器平台接入韩国Panmnesia的PCIe 6.4/CXL 3.2交换芯片预研生态，加速推动KV Cache与大模型内存池化从单机扩展向机架级演进。"
         },
         {
-          "item_id": "INTEL-20261225-PM-004",
-          "grade": "S",
-          "dimension_label": "关键人事与组织治理",
-          "headline": "东芝提交第23号变更报告减持铠侠HD持股至9.40%，跌破10%关口",
-          "point": "东芝对铠侠控股持股正式跌破10%关口，标志原母公司历史包袱加速出清，短期二级市场减持抛压仍存，中长期将重塑铠侠独立股权治理与战略并购弹性。"
+          "item_id": "INTEL-20261226-AM-003",
+          "grade": "A",
+          "dimension_label": "核心设备与材料交付验证",
+          "headline": "三星电机玻璃基板经台积电封测，率先通过博通成品封装初评",
+          "point": "三星电机成为业内首家在AI芯片完整成品封装态通过博通初评的玻璃基板厂且由台积电操刀封测，标志着玻璃核心层正从样品评估实质迈向超大尺寸AI XPU先进封装生态。"
         },
         {
-          "item_id": "INTEL-20261225-AM-001",
+          "item_id": "INTEL-20261226-AM-004",
           "grade": "A",
           "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "TrendForce：美远程算力管制致中国云厂砍单，1Q27存储合约谈判陷僵局",
-          "point": "美国收紧涉华远程AI GPU访问已通过中国CSP削减服务器与eSSD订单向存储合约端传导，1Q27合约僵局正在动摇此前原厂关于现货回调不波及合约价的防御叙事。"
+          "headline": "SK海力士停投128层V6 NAND新晶圆，M15建375层V10产线",
+          "point": "SK海力士果断出清128层旧制程并把清州M11/M12/M15设备与资本向321层V9、375层V10及HBM倾斜，将结构性收缩中低密度NAND晶圆供给并强化高容量AI eSSD成本优势。"
         }
       ]
     },
@@ -131,6 +131,333 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261226-AM-004",
+      "storyline_cluster_id": "STORY-2026-SKHYNIX-NAND-MIGRATION",
+      "storyline_title": "SK海力士停产旧代NAND并加速向V9与375层V10产线切换",
+      "captured_date": "2026-12-26",
+      "captured_at_utc8": "2026-12-26 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-24",
+        "local_str": "2026-12-24 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-24 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-26 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "SK海力士停投128层V6 NAND新晶圆，M15建375层V10产线",
+      "chief_insight": "SK海力士果断出清128层旧制程并把清州M11/M12/M15设备与资本向321层V9、375层V10及HBM倾斜，将结构性收缩中低密度NAND晶圆供给并强化高容量AI eSSD成本优势。",
+      "verified_facts": [
+        "据韩媒The Bell及行业供应链披露，SK海力士已停止向第六代128层（V6）NAND产线投入新晶圆，待现有在制晶圆完成后将正式结束长达7年的量产周期。",
+        "原承担V6生产的清州M11、M12及M15晶圆厂正同步开展设备迁移工作，其中M15厂区正同步建设375层（V10）先进NAND产线。"
+      ],
+      "planned_guidance": [
+        "SK海力士正推进本季度（4Q26）将321层（V9）NAND占韩国本土NAND总产能的比重提升至过半，并将资本开支与产能向高容量企业级SSD及HBM产品倾斜。",
+        "战略推演：随着M15进入375层V10建线阶段，叠加此前ISSCC 2027 Paper 30.1预告的375层TLC技术路线，SK海力士正加速在高堆叠企业级闪存代际上拉大与二线原厂的密度差。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前已知SK海力士推进321层V9量产并在ISSCC 2027议程披露375层TLC论文（Paper 30.1），但V6老旧产线停投及M15厂区V10建线落地进度尚未明确。",
+        "what_changed": "2026-12-26 08:00批次确认V6（128层）已停止新晶圆投片，M11/M12/M15进入设备迁移，M15正式启动375层V10建线。",
+        "guardrail_redline": "【铁律红线】M15建设375层V10产线目前处于建线/设备导入阶段，严禁将其等同于已通过客户认证或实现规模量产（HVM）；321层占比过半为推进目标，须待季度财报确认实际位元占比。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261226-01",
+        "core_question": "M11/M12/M15在V6停投后的确切净月产能（WSPM）变化，以及M15 375层V10产线的首批设备搬入与投片时间表？",
+        "checklist": [
+          "核查SK海力士4Q26财报电话会中关于V9占比过半的实绩确认及2027年NAND位元增长指引",
+          "交叉验证ISSCC 2027 Paper 30.1（375层TLC）全文参数与M15 V10量产工艺节点的一致性"
+        ],
+        "next_review_window": "2027年1月下旬（SK海力士4Q26财报）至2027年2月下旬（ISSCC 2027）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-26",
+          "event": "SK海力士停投128层V6 NAND新晶圆，M15建375层V10产线"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHvMMDKydqfmBO5ZbqRT6G2wd-wkmIxJkf80CsBQtHU3cR9q42ufN5fL6IS8xygEk-BPivc_V49TeJeKiW7rTUOKiq30HUtew-dkHGlHnZjKmw833B-gRg09Dnx-4SoFOPC",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "NAND",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "SK海力士"
+        ],
+        "related_parties": [
+          "清州M11",
+          "清州M12",
+          "清州M15"
+        ],
+        "disclosure_date": "2026-12-24",
+        "occurrence_time": "2026-12-24",
+        "source": "The Bell",
+        "source_attribute": "具名报道（经Digitimes与CFM闪存市场转述）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHvMMDKydqfmBO5ZbqRT6G2wd-wkmIxJkf80CsBQtHU3cR9q42ufN5fL6IS8xygEk-BPivc_V49TeJeKiW7rTUOKiq30HUtew-dkHGlHnZjKmw833B-gRg09Dnx-4SoFOPC",
+        "quote_spec": "停产128层V6；推进321层V9占韩本土NAND产能过半；M15同步建375层V10产线",
+        "future_milestones": "2027年1月下旬SK海力士4Q26财报核验NAND产能转换与V10进度",
+        "confidence_level": "高",
+        "confidence_basis": "韩国权威产业媒体The Bell首发并获多家存储供应链媒体交叉印证"
+      }
+    },
+    {
+      "item_id": "INTEL-20261226-AM-003",
+      "storyline_cluster_id": "STORY-2026-EQUIP-GLASS-SUBSTRATE",
+      "storyline_title": "玻璃基板切入AI芯片成品封装验证与2028年量产竞速",
+      "captured_date": "2026-12-26",
+      "captured_at_utc8": "2026-12-26 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-24",
+        "local_str": "2026-12-24 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-24 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-26 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "三星电机玻璃基板经台积电封测，率先通过博通成品封装初评",
+      "chief_insight": "三星电机成为业内首家在AI芯片完整成品封装态通过博通初评的玻璃基板厂且由台积电操刀封测，标志着玻璃核心层正从样品评估实质迈向超大尺寸AI XPU先进封装生态。",
+      "verified_facts": [
+        "三星电机（SEMCO）开发的半导体封装用玻璃基板已通过博通（Broadcom）初步可靠性评估，为业内首家在成品封装阶段（已安装AI芯片及被动元件的完整封装状态）通过主要客户验证的企业。",
+        "此次验证的封装与测试环节由台积电负责；该方案以玻璃核心板替代传统FC-BGA覆铜板有机核心层，并在两侧堆叠ABF绝缘材料与铜电路层。"
+      ],
+      "planned_guidance": [
+        "目前该项目仅处于通过初步可靠性评估阶段，距离商业化大规模量产仍需多轮验证，三星电机大规模量产目标维持在2028年。",
+        "战略推演：博通同时在面板级封装（与三星晶圆代工测试2.3D Cube-E）与玻璃基板（三星电机+台积电封测）双轨卡位，旨在突破12栈以上HBM与超大尺寸定制XPU封装的翘曲与互联密度瓶颈。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前玻璃基板多停留在裸板或测试载具级评估，且2026-12-24已入库情报为博通与三星代工合作2.3D Cube-E面板级封装，未涉及三星电机玻璃基板与台积电封测组合。",
+        "what_changed": "2026-12-26 08:00批次首次确认三星电机玻璃基板在完整AI芯片成品封装状态下通过博通初评，且确认封测执行方为台积电。",
+        "guardrail_redline": "【铁律红线】通过初步可靠性评估严禁等同于已获量产认证（Qualification）或批量订单；2028年量产仍为目标指引，且严禁将此与三星代工2.3D Cube-E面板级封装混为同一技术路线。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261226-02",
+        "core_question": "三星电机世宗玻璃基板中试线良率水平、通过博通完整最终认证的时间节点，以及该玻璃基板在台积电CoWoS大封装体系中的具体导入规格？",
+        "checklist": [
+          "追踪三星电机2027年Q1财报电话会对玻璃基板客户验证阶段与CapEx投入的表述",
+          "核查玻璃通孔（TGV）微裂纹可靠性测试进展及SKC Absolics等竞争对手同步客户验证状态"
+        ],
+        "next_review_window": "2027年1月下旬至2月上旬（三星电机及台积电4Q26业绩会）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-26",
+          "event": "三星电机玻璃基板经台积电封测，率先通过博通成品封装初评"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXHXF9QPj7UPikjl-0G-pPjo4wk7B-TFfNF2oSJpOYkbcmpDTKa7dX2LrW4KiAzFFjehrUbp02sNA_2bOWcijDexzbCYZknpJD1DmJdkf1zixcb-nNsjL9J4ue_SuouSMCbhD-ClvDpQlOZJMilDw-DY0mMC_v_17FWNVfVwK7UQ==",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "三星电机",
+          "博通",
+          "台积电"
+        ],
+        "related_parties": [
+          "SKC Absolics"
+        ],
+        "disclosure_date": "2026-12-24",
+        "occurrence_time": "2026-12-24",
+        "source": "供应链行业报道",
+        "source_attribute": "具名报道",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXHXF9QPj7UPikjl-0G-pPjo4wk7B-TFfNF2oSJpOYkbcmpDTKa7dX2LrW4KiAzFFjehrUbp02sNA_2bOWcijDexzbCYZknpJD1DmJdkf1zixcb-nNsjL9J4ue_SuouSMCbhD-ClvDpQlOZJMilDw-DY0mMC_v_17FWNVfVwK7UQ==",
+        "quote_spec": "玻璃核心层+双侧ABF与铜电路层；成品封装态初评通过；量产目标2028年",
+        "future_milestones": "2027年关注最终可靠性认证及2028年规模量产兑现",
+        "confidence_level": "高",
+        "confidence_basis": "多维技术细节与博通、台积电分工明确，与半导体基板产业节奏高度一致"
+      }
+    },
+    {
+      "item_id": "INTEL-20261226-AM-002",
+      "storyline_cluster_id": "STORY-2026-JCET-FAB-INCIDENT",
+      "storyline_title": "长电科技江阴先进封装基地B2厂房火情与复产核查",
+      "captured_date": "2026-12-26",
+      "captured_at_utc8": "2026-12-26 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-25",
+        "local_str": "2026-12-25 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-25 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-26 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": true,
+      "title": "长电科技江阴先进封装子公司B2厂房屋顶突发火情，无人员伤亡",
+      "chief_insight": "作为国内领先先进封测核心载体，江阴长电先进封装B2厂房火情虽发生在例行停电检修期间且初步定性影响较小，但后续洁净室烟水次生影响及重点客户交期复核仍需紧盯。",
+      "verified_facts": [
+        "长电科技发布正式公告确认，2026年12月24日18时50分许，位于江阴城东厂区的全资子公司江阴长电先进封装有限公司B2厂房屋顶发生火情，火势已及时扑灭，无人员伤亡。",
+        "公告说明，事发时B2厂房正按计划进行例行停电检修与施工，初步排查过火范围主要位于屋顶区域。"
+      ],
+      "planned_guidance": [
+        "公司初步判断本次火情对公司营业收入及净利润影响较小，后续损失评估与具体复产安排待进一步排查确认。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "江阴长电先进封装有限公司为长电科技旗下核心晶圆级与先进封装制造主体，此前处于正常生产排程。",
+        "what_changed": "2026-12-26 08:00批次录得2026-12-25上市公司正式火情公告，确认B2厂房屋顶起火及无人员伤亡。",
+        "guardrail_redline": "【铁律红线】在无进一步复产与设备检测公告前，严禁将屋顶过火直接外推为全厂停摆、洁净室报废或2.5D/存储封测大面积断供，亦不可忽视次生烟尘或消防水对楼下产线的潜在影响。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261226-03",
+        "core_question": "江阴长电先进封装B2厂房所承载的具体先进封装工艺类型（如晶圆级封装、Flip-Chip或XDFOI），以及停电检修后何时全面恢复正常投产？",
+        "checklist": [
+          "追踪长电科技后续关于B2厂房受损评估、保险理赔及复工进展的补充公告",
+          "核查下游AI与存储封测客户是否出现短期转单至通富微电或盛合晶微的迹象"
+        ],
+        "next_review_window": "2026年12月28日至2027年1月10日"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-26",
+          "event": "长电科技江阴先进封装子公司B2厂房屋顶突发火情，无人员伤亡"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVlSNAHQftYDyXqeQOCLelcp8TtT_hrikp2Ar8lzzpR6eCt6C9M3UHITVQmaR2EsF6tXmdsvEHJYmvfRuD94LJYzCpxnr7_bI9sIk5dyL2rY9vcWyaf7k=",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "长电科技",
+          "江阴长电先进封装有限公司"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-25",
+        "occurrence_time": "2026-12-24",
+        "source": "长电科技公告",
+        "source_attribute": "一手官方（经财经媒体转述公告正文）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHVlSNAHQftYDyXqeQOCLelcp8TtT_hrikp2Ar8lzzpR6eCt6C9M3UHITVQmaR2EsF6tXmdsvEHJYmvfRuD94LJYzCpxnr7_bI9sIk5dyL2rY9vcWyaf7k=",
+        "quote_spec": "江阴城东厂区B2厂房屋顶火情；事发时例行停电检修施工；无人员伤亡",
+        "future_milestones": "待长电科技披露B2厂房受损核查及复产时间节点",
+        "confidence_level": "高",
+        "confidence_basis": "上市公司正式信息披露公告"
+      }
+    },
+    {
+      "item_id": "INTEL-20261226-AM-001",
+      "storyline_cluster_id": "STORY-2026-TECH-CXL32-SWITCH",
+      "storyline_title": "CXL 3.2机架级内存池化交换芯片生态与AI数据中心适配",
+      "captured_date": "2026-12-26",
+      "captured_at_utc8": "2026-12-26 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-23 22:25",
+        "local_str": "2026-12-23 14:25 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-23 22:25 北京时间（当地时间 2026-12-23 14:25 UTC）"
+      },
+      "batch": "08:00",
+      "dimension": "TECH",
+      "dimension_label": "前沿存储器件与系统架构",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-26 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "AMD携手Panmnesia探索机架级CXL 3.2内存池化方案",
+      "chief_insight": "AMD将EPYC服务器平台接入韩国Panmnesia的PCIe 6.4/CXL 3.2交换芯片预研生态，加速推动KV Cache与大模型内存池化从单机扩展向机架级演进。",
+      "verified_facts": [
+        "韩国芯片设计公司Panmnesia宣布与AMD展开合作，共同探索面向AI数据中心的机架级（rack-scale）CXL内存扩展与池化方案（原文锚点：“AMD joins Panmnesia's CXL bandwagon”；原文时间：2026-12-23 14:25 UTC）。",
+        "双方合作基于Panmnesia尚处预发布阶段的PCIe 6.4 - CXL 3.2 Fusion Switch芯片与AMD EPYC服务器处理器进行架构适配。"
+      ],
+      "planned_guidance": [
+        "目前Panmnesia的PCIe 6.4 - CXL 3.2 Fusion Switch仍处于预发布（pre-release）阶段，双方合作定位于机架级内存扩展与池化方案探索，尚未披露具体商业部署或量产交付时间表。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "基线BL-CXL-POOL-REUSE-013已跟踪三星MD310（CXL 3.2/PCIe 6.0）、美光Abaco及Marvell Structera X等单机/模块侧进展，但机架级CXL 3.2交换芯片与头部CPU原厂联动案例有限。",
+        "what_changed": "2026-12-26 08:00批次新增AMD与Panmnesia合作，将CXL 3.2生态推进至PCIe 6.4 Fusion Switch机架级池化探索。",
+        "guardrail_redline": "【铁律红线】双方合作为预发布芯片的架构探索，严禁等同于已规模商用的机架级产品，亦严禁据此推演对HBM或本地DDR5内存的直接替代比例。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-26",
+          "event": "AMD携手Panmnesia探索机架级CXL 3.2内存池化方案"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.blocksand",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-23",
+        "occurrence_time": "2026-12",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261225-PM-004",
       "storyline_cluster_id": "STORY-2026-KIOXIA-GOVERNANCE",
