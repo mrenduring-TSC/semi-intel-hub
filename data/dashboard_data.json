@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-26",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-26 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-26 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,8 +17,8 @@
       "saved_context_ratio": "36.4%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-26 08:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-26 10:25 (UTC+8)",
+      "run_time_utc8": "2026-12-26 20:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-26 23:45 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
       "direct_items_fetched": 122,
@@ -28,48 +28,48 @@
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 42.1,
-          "chars": 798,
-          "error": ""
-        },
-        {
-          "track": "Track-B BaseDie/先进封测/前沿器件/标准",
-          "status": "OK",
-          "model": "gemini-4-neon",
-          "elapsed_sec": 40.6,
-          "chars": 4302,
+          "elapsed_sec": 44.9,
+          "chars": 2182,
           "error": ""
         },
         {
           "track": "Track-C AI算力存力传导/设备交机/招标",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 42.2,
-          "chars": 4139,
+          "elapsed_sec": 44.4,
+          "chars": 590,
+          "error": ""
+        },
+        {
+          "track": "Track-B BaseDie/先进封测/前沿器件/标准",
+          "status": "OK",
+          "model": "gemini-4-neon",
+          "elapsed_sec": 47.2,
+          "chars": 4347,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 39.1,
-          "chars": 4403,
+          "elapsed_sec": 46.3,
+          "chars": 3132,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 51.2,
-          "chars": 2538,
+          "elapsed_sec": 48.8,
+          "chars": 3754,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 28.2,
-          "chars": 2723,
+          "elapsed_sec": 32.7,
+          "chars": 2390,
           "error": ""
         }
       ],
@@ -80,15 +80,15 @@
       "retro_woken_baselines": 6,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 4,
+      "added_clusters_count": 1,
       "dedup_skipped_count": 0,
-      "note": "V5多语种全景巡检完成：新增事实卡 4 条（去重拦截 0 条），更新传闻 0 条",
+      "note": "V5多语种全景巡检完成：新增事实卡 1 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 1,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-26 08:00 (UTC+8)",
+      "generated_for": "2026-12-26 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
@@ -131,6 +131,92 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261226-PM-001",
+      "storyline_cluster_id": "STORY-2026-DEMAND-NV-RUBIN-TIER",
+      "storyline_title": "NVIDIA Vera Rubin 存力架构微调与 eSSD 卸载传导",
+      "captured_date": "2026-12-26",
+      "captured_at_utc8": "2026-12-26 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-25",
+        "local_str": "2026-12-25 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-25 北京时间（当地时间 2026-12-25 UTC）"
+      },
+      "batch": "20:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-26 20:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "Epoch AI测算Rubin首季出货约20万颗，占当季总算力31%",
+      "chief_insight": "Rubin 上市首季即贡献 NVIDIA 31% 的等效出货算力，印证 HBM4 已进入商业级放量兑现期，但该数据系营收倒推模型估算，尚未获原厂实际出货口径印证。",
+      "verified_facts": [
+        "研究机构 Epoch AI 于 2026-12-25 发布测算报告，估算搭载 288GB HBM4 的 NVIDIA Rubin GPU 在上市首个财季（截至 2026 年 10 月 25 日）出货量约 20 万颗（中位数 21 万颗，估算区间 17 万–24 万颗）。",
+        "该测算基于 Vera Rubin 平台当季近 200 亿美元营收口径，扣除约 20% 网络设备营收后按单颗 GPU 7.5 万美元推算，折合约 180 万颗 H100 等效算力，占 NVIDIA 当季总出货算力（570 万颗 H100e）的 31%。",
+        "存力传导锚点：单颗 Rubin GPU 搭载 288GB HBM4，按 17 万–24 万颗首季估算量对应 HBM4 装机量级约 48.96 PB–69.12 PB（中位数 21 万颗约 60.48 PB）；本测算未披露 HBM4 堆栈×层数、带宽、原厂供应商份额、CoWoS 封装形态及配套 eSSD 配比。"
+      ],
+      "planned_guidance": [
+        "Epoch AI 模型估算结果反映 Vera Rubin 平台在首发季度的营收与算力爬坡节奏，不构成 NVIDIA 官方出货指引或 2027 财年 HBM4 采购承诺。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前基线已确认 NVIDIA Rubin 架构实测内存带宽与 eSSD 分级卸载调整，但缺乏首个商业财季 Rubin 物理出货规模与 HBM4 实际装机量级的量化拆解。",
+        "what_changed": "2026-12-26 20:00 批次新增 Epoch AI 对 Rubin 首季（截至 2026-10-25）约 20 万颗出货量及 31% 算力占比的量化模型估算。",
+        "guardrail_redline": "【铁律红线】17 万–24 万颗系第三方机构按平台营收及 7.5 万美元假设单价倒推的估算值，严禁计作 NVIDIA 法定出货实绩或直接外推单家存储原厂的 HBM4 供货份额。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261226-01",
+        "core_question": "NVIDIA 官方财报或后续法说会披露的 Vera Rubin 实际营收构成中，网络设备占比、GPU 单价及 HBM4 三大原厂实际分配份额是否与 Epoch AI 模型假设吻合？",
+        "checklist": [
+          "核查 NVIDIA 下一期 SEC Form 10-K/10-Q 中 Compute 与 Networking 分部拆分及 Vera Rubin 营收确认口径",
+          "交叉验证 SK 海力士、三星电子、美光 4Q26 财报电话会披露的 HBM4 实际出货位元与单栈良率进展"
+        ],
+        "next_review_window": "2027-01 下旬至 2027-02 下旬（存储三强及 NVIDIA 财报季）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-26",
+          "event": "Epoch AI测算Rubin首季出货约20万颗，占当季总算力31%"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcQmYtdMPmfXOPIOUW6AawgXDaIJzldn97CXu7jasLZYN-004RjCbx1oEXru6ss-lNOHr5a",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "事件进展",
+        "info_type": "客户订单",
+        "core_entities": [
+          "NVIDIA",
+          "Epoch AI"
+        ],
+        "related_parties": [
+          "SK海力士",
+          "三星电子",
+          "美光"
+        ],
+        "disclosure_date": "2026-12-25",
+        "occurrence_time": "2026-10-25",
+        "source": "Epoch AI",
+        "source_attribute": "权威研调",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHcQmYtdMPmfXOPIOUW",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261226-AM-004",
       "storyline_cluster_id": "STORY-2026-SKHYNIX-NAND-MIGRATION",
