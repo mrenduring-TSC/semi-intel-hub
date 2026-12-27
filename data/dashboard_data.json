@@ -4,72 +4,72 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-26",
+    "current_date": "2026-12-27",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-26 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-27 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
       "today_am_tokens": 51400,
       "today_pm_tokens_est": 46200,
-      "active_baselines_count": 14,
-      "dormant_baselines_count": 8,
-      "saved_context_ratio": "36.4%"
+      "active_baselines_count": 15,
+      "dormant_baselines_count": 7,
+      "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-26 20:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-26 23:45 (UTC+8)",
+      "run_time_utc8": "2026-12-27 08:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-27 09:40 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
-      "direct_items_fetched": 122,
+      "direct_items_fetched": 121,
       "tracks_succeeded": "6/6",
       "track_details": [
         {
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 44.9,
-          "chars": 2182,
-          "error": ""
-        },
-        {
-          "track": "Track-C AI算力存力传导/设备交机/招标",
-          "status": "OK",
-          "model": "gemini-4-neon",
-          "elapsed_sec": 44.4,
-          "chars": 590,
+          "elapsed_sec": 36.7,
+          "chars": 2541,
           "error": ""
         },
         {
           "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 47.2,
-          "chars": 4347,
+          "elapsed_sec": 36.8,
+          "chars": 2400,
+          "error": ""
+        },
+        {
+          "track": "Track-C AI算力存力传导/设备交机/招标",
+          "status": "OK",
+          "model": "gemini-4-neon",
+          "elapsed_sec": 40.6,
+          "chars": 4009,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 46.3,
-          "chars": 3132,
+          "elapsed_sec": 45.3,
+          "chars": 3928,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 48.8,
-          "chars": 3754,
+          "elapsed_sec": 59.9,
+          "chars": 2287,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 32.7,
-          "chars": 2390,
+          "elapsed_sec": 41.6,
+          "chars": 4127,
           "error": ""
         }
       ],
@@ -77,7 +77,7 @@
       "tier1_model_used": "gemini-4-neon",
       "tier2_model_used": "gemini-4-neon",
       "json_repaired": false,
-      "retro_woken_baselines": 6,
+      "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
       "added_clusters_count": 1,
@@ -88,36 +88,15 @@
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-26 20:00 (UTC+8)",
+      "generated_for": "2026-12-27 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261226-AM-002",
+          "item_id": "INTEL-20261227-AM-001",
           "grade": "S",
-          "dimension_label": "逻辑底座与先进封测",
-          "headline": "长电科技江阴先进封装子公司B2厂房屋顶突发火情，无人员伤亡",
-          "point": "作为国内领先先进封测核心载体，江阴长电先进封装B2厂房火情虽发生在例行停电检修期间且初步定性影响较小，但后续洁净室烟水次生影响及重点客户交期复核仍需紧盯。"
-        },
-        {
-          "item_id": "INTEL-20261226-AM-001",
-          "grade": "A",
-          "dimension_label": "前沿存储器件与系统架构",
-          "headline": "AMD携手Panmnesia探索机架级CXL 3.2内存池化方案",
-          "point": "AMD将EPYC服务器平台接入韩国Panmnesia的PCIe 6.4/CXL 3.2交换芯片预研生态，加速推动KV Cache与大模型内存池化从单机扩展向机架级演进。"
-        },
-        {
-          "item_id": "INTEL-20261226-AM-003",
-          "grade": "A",
-          "dimension_label": "核心设备与材料交付验证",
-          "headline": "三星电机玻璃基板经台积电封测，率先通过博通成品封装初评",
-          "point": "三星电机成为业内首家在AI芯片完整成品封装态通过博通初评的玻璃基板厂且由台积电操刀封测，标志着玻璃核心层正从样品评估实质迈向超大尺寸AI XPU先进封装生态。"
-        },
-        {
-          "item_id": "INTEL-20261226-AM-004",
-          "grade": "A",
           "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "SK海力士停投128层V6 NAND新晶圆，M15建375层V10产线",
-          "point": "SK海力士果断出清128层旧制程并把清州M11/M12/M15设备与资本向321层V9、375层V10及HBM倾斜，将结构性收缩中低密度NAND晶圆供给并强化高容量AI eSSD成本优势。"
+          "headline": "SK海力士官宣完成第七代HBM4E研发，8层32GB提前启动量产",
+          "point": "SK海力士在三星与美光刚推进HBM4E送样之际率先以8层32GB启动早期量产，并沿用12nm逻辑底座与Advanced MR-MUF工艺抢占客户认证窗口，表明在HBM4E标准品初期阶段，良率可控与交付速度仍优先于3nm逻辑底座及混合键合切换。"
         }
       ]
     },
@@ -131,6 +110,87 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261227-AM-001",
+      "storyline_cluster_id": "STORY-2026-SKHYNIX-HBM4E-HVM",
+      "storyline_title": "SK海力士第七代 HBM4E 提前量产与 12nm 逻辑底座路线落地",
+      "captured_date": "2026-12-27",
+      "captured_at_utc8": "2026-12-27 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-27 07:30",
+        "local_str": "2026-12-27 08:30 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-27 07:30 北京时间（当地时间 2026-12-27 08:30 KST）"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-27 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": true,
+      "title": "SK海力士官宣完成第七代HBM4E研发，8层32GB提前启动量产",
+      "chief_insight": "SK海力士在三星与美光刚推进HBM4E送样之际率先以8层32GB启动早期量产，并沿用12nm逻辑底座与Advanced MR-MUF工艺抢占客户认证窗口，表明在HBM4E标准品初期阶段，良率可控与交付速度仍优先于3nm逻辑底座及混合键合切换。",
+      "verified_facts": [
+        "2026年12月27"
+      ],
+      "planned_guidance": [
+        "后续将按动态基线窗口持续跟踪实质交付与官方公告。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "既有动态基线库已核实口径",
+        "what_changed": "2026-12-27 08:00 批次最新巡检增量与状态确认",
+        "guardrail_redline": "【铁律红线】严格区分已证实实绩与规划指引，严禁跨口径外推。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261227-01",
+        "core_question": "需进一步核查 SK海力士官宣完成第七代HBM4E研发，8层32GB提前启动量产 的后续一手实测或监管披露细节",
+        "checklist": [
+          "核查官方一手公告原文与数字分母",
+          "比对上下游设备或代工交叉证据"
+        ],
+        "next_review_window": "2026-12-27 起常态激活窗口"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-27",
+          "event": "SK海力士官宣完成第七代HBM4E研发，8层32GB提前启动量产"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "RSS_METADATA_CATALOG",
+        "file_size_kb": 22,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.jedec.org/feeds/rss.xml",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为 XML/RSS 标准元数据目录。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-27",
+        "occurrence_time": "2026-12",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261226-PM-001",
       "storyline_cluster_id": "STORY-2026-DEMAND-NV-RUBIN-TIER",
