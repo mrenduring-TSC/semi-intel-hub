@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-28",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-28 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-28 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,8 +17,8 @@
       "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-28 08:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-28 10:13 (UTC+8)",
+      "run_time_utc8": "2026-12-28 20:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-29 04:08 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
       "direct_items_fetched": 118,
@@ -28,48 +28,48 @@
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 41.4,
-          "chars": 3384,
-          "error": ""
-        },
-        {
-          "track": "Track-C AI算力存力传导/设备交机/招标",
-          "status": "OK",
-          "model": "gemini-4-neon",
-          "elapsed_sec": 35.7,
-          "chars": 3357,
+          "elapsed_sec": 33.4,
+          "chars": 3562,
           "error": ""
         },
         {
           "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 36.7,
-          "chars": 3211,
+          "elapsed_sec": 43.1,
+          "chars": 3398,
+          "error": ""
+        },
+        {
+          "track": "Track-C AI算力存力传导/设备交机/招标",
+          "status": "OK",
+          "model": "gemini-4-neon",
+          "elapsed_sec": 46.8,
+          "chars": 3593,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 43.0,
-          "chars": 2950,
+          "elapsed_sec": 43.7,
+          "chars": 2604,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 74.0,
-          "chars": 2942,
+          "elapsed_sec": 52.0,
+          "chars": 3904,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 43.9,
-          "chars": 2769,
+          "elapsed_sec": 56.8,
+          "chars": 3195,
           "error": ""
         }
       ],
@@ -80,17 +80,24 @@
       "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 3,
+      "added_clusters_count": 5,
       "dedup_skipped_count": 0,
-      "note": "V5多语种全景巡检完成：新增事实卡 3 条（去重拦截 0 条），更新传闻 0 条",
+      "note": "V5多语种全景巡检完成：新增事实卡 5 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 1,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-28 08:00 (UTC+8)",
+      "generated_for": "2026-12-28 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
+        {
+          "item_id": "INTEL-20261228-PM-005",
+          "grade": "S",
+          "dimension_label": "标准演进与贸易价格合规",
+          "headline": "美国国防部将长鑫存储（CXMT）移出1260H中国军事企业清单",
+          "point": "美国防部遵循禾赛案司法裁决将长鑫移出1260H名单，短期显著缓解其切入国际消费电子与非联邦商用供应链的声誉与合规顾虑并引发海外存储股承压，但BIS设备出口管制与NDAA 5949联邦采购禁令均未松动。"
+        },
         {
           "item_id": "INTEL-20261228-AM-001",
           "grade": "A",
@@ -106,11 +113,11 @@
           "point": "美国《2026年出口管制现代化法案》（S.6088）正式越过白宫否决悬念并以法定形式落地，6,500 GB/s 内存带宽红线、远程云端访问管制与 MATCH 法案下的浸润式 DUV/TSV/混合键合设备 150 天盟国同步倒计时全面启动，直接重塑 2027 年全球 HBM 后道设备交付与跨境云算力需求格局。"
         },
         {
-          "item_id": "INTEL-20261228-AM-002",
-          "grade": "B",
-          "dimension_label": "逻辑底座与先进封测",
-          "headline": "台积电加速推进CoPoS面板级封装设备选型，锁定2028H2量产",
-          "point": "继三星携手博通验证 2.3D Cube-E 面板级封装后，台积电龙潭测试线正加速推进方形面板级封装 CoPoS 的关键设备选型与供应谈判，意味着突破圆形晶圆面积上限的面板级先进封装（PLP）将在 2028 年成为承接超大尺寸 AI XPU 与多栈 HBM 集成的下一代必争枢轴。"
+          "item_id": "INTEL-20261228-PM-003",
+          "grade": "A",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "TrendForce：2027年三大原厂DRAM资本支出拟增40%至67%，国产服务器份额上看50%",
+          "point": "三大原厂2027年DRAM资本支出大幅加码（三星领跑+67%），叠加国产DRAM在华服务器市场份额剑指40%-50%，从供给扩容与国产替代双重维度解释了TrendForce此前对2027年供需走向小幅过剩的预警逻辑。"
         }
       ]
     },
@@ -124,6 +131,425 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261228-PM-005",
+      "storyline_cluster_id": "STORY-2026-POLICY-CXMT-1260H",
+      "storyline_title": "美防部1260H清单调整与长鑫存储合规边界演进",
+      "captured_date": "2026-12-28",
+      "captured_at_utc8": "2026-12-28 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-28",
+        "local_str": "2026-12-28 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-28 北京时间（当地时间 2026-12-28 EST）"
+      },
+      "batch": "20:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-28 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": true,
+      "title": "美国国防部将长鑫存储（CXMT）移出1260H中国军事企业清单",
+      "chief_insight": "美国防部遵循禾赛案司法裁决将长鑫移出1260H名单，短期显著缓解其切入国际消费电子与非联邦商用供应链的声誉与合规顾虑并引发海外存储股承压，但BIS设备出口管制与NDAA 5949联邦采购禁令均未松动。",
+      "verified_facts": [
+        "美国《联邦公报》（Federal Register）预公开文件显示，美国国防部已决定将中国DRAM原厂长鑫存储（CXMT）从《国防授权法》第1260H条‘中国军事企业’名单中移除，正式公告定于当地时间2026年12月29日刊登（原文锚点：“US removes CXMT from Pentagon's list of Chinese military companies, notice shows”；原文时间：2026-12-28）。",
+        "此次移除系遵循2026年8月18日美国哥伦比亚特区巡回上诉法院在禾赛科技诉国防部案中作出的正当程序裁决。",
+        "文件明确规定，美国国防部保留未来依据新增或补充理由将长鑫存储重新列入清单的权利；且移出1260H名单不影响《2023财年国防授权法》第5949条（Section 5949）对美国联邦政府采购的限制（有效至2027年12月），亦不改变美国商务部BIS针对中国先进DRAM制造设备及技术的出口管制。",
+        "消息披露后，2026年12月28日美股盘前及早盘存储板块显著承压，美光科技（MU）盘前跌4.2%、闪迪（SNDK）跌4.1%、SK海力士相关ADR跌4.3%。"
+      ],
+      "planned_guidance": [
+        "市场分析及外媒推演认为，移出1260H名单有望降低苹果等国际终端OEM评估或导入长鑫存储消费级DRAM的合规摩擦，但中长期高端扩产与1c/HBM演进仍受制于美方BIS设备禁令。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "长鑫存储此前位列美国国防部Section 1260H中国军事企业清单，面临跨国客户合规审慎与二级市场估值折价。",
+        "what_changed": "2026-12-28美国《联邦公报》预公开文件证实国防部正式决定将长鑫存储移出1260H名单，定于12月29日正式生效刊登。",
+        "guardrail_redline": "【铁律红线】严禁将移出国防部1260H清单误读为解除美国商务部BIS先进半导体设备出口管制或解除NDAA Section 5949联邦采购禁令；亦不得直接据此推算长鑫已获苹果等国际大厂正式量产订单。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261228-01",
+        "core_question": "12月29日《联邦公报》正式文本的具体法律附带条件，以及美国防部后续重列风险与国际OEM供应链认证实质进展",
+        "checklist": [
+          "核对2026-12-29《联邦公报》正式刊登编号与原件全文措辞",
+          "追踪美国国会或国防部是否针对长鑫启动新一轮1260H重列程序",
+          "交叉验证苹果、戴尔、惠普等国际OEM针对长鑫LPDDR5X/DDR5认证状态是否出现实质变动"
+        ],
+        "next_review_window": "2026-12-29至2027-01-15"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-28",
+          "event": "美国国防部将长鑫存储（CXMT）移出1260H中国军事企业清单"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHTXFvJdmhO5l1OXeoxGDADVk4nDMYgA6HQ34WEVe5kA3c2Z_aOH0iRxj3bHsmzbqswp7NpXEbv3OrlumdlSOJnZM-hLLHbBTasX62TGoAwW62JZ9Co-jxvYF-M4e-cspMgNem5Y7sXNKABqnc-lIIiRB5X_M1IPEHWIlGximx6ZRcSLGSapUh_ZenWpsUV6MhxTzqjPc8l4xp7a-z4u5H4sIuWM2wAWFzqFaa62Y1RyNl2qp4phtxoAla940QMcBjkyU5BVoxMdF8sNlkvTrWiD-GCsgrUc0vatQM9q_KsVLLhyvByfsE4xZPro7gxaDpNvuA-xLw7spDgNcfzeTc0_hJxh8P0h-2Dog==",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "长鑫存储",
+          "美国国防部"
+        ],
+        "related_parties": [
+          "美光",
+          "SK海力士",
+          "闪迪",
+          "美国商务部BIS"
+        ],
+        "disclosure_date": "2026-12-28",
+        "occurrence_time": "2026-12-28",
+        "source": "Reuters",
+        "source_attribute": "具名报道（援引美国《联邦公报》预公开文件）",
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUXFnSzlNNDFHM3p1WWEzd28tNlFRQndXX1ItT0YyRHlvTWk2dzhFWTRLN0RnaGRESk9QX0NQbUxwUU0xem83VE52R2JXQkNieWpiQk1CdEVjY0VibVhtbl9pMURVS1NaYXYzT2tESlNnQm92dDJuSGEyUFI2aWFpSmx4b1NqRkVDMHhTMUk0S3lDTkZYRnMyV1F2ajZpUkVfT2hQazVnMFZrd2E3aHZxVjBlSnJmbUF2?oc=5",
+        "quote_spec": "移出NDAA Section 1260H清单；不解除Section 5949与BIS出口管制",
+        "future_milestones": "2026-12-29《联邦公报》正式刊登生效",
+        "confidence_level": "高",
+        "confidence_basis": "联邦公报预公开文件获路透社及多家全球财经媒体交叉印证"
+      }
+    },
+    {
+      "item_id": "INTEL-20261228-PM-004",
+      "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",
+      "storyline_title": "美立法机构收紧涉华 AI 算力与存储芯片出口合规限制",
+      "captured_date": "2026-12-28",
+      "captured_at_utc8": "2026-12-28 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-28",
+        "local_str": "2026-12-28 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-28 北京时间（当地时间 2026-12-28 KST）"
+      },
+      "batch": "20:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-28 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "三星西安与SK海力士无锡/大连厂美设备一年期出口许可12月31日到期",
+      "chief_insight": "韩系两大存储原厂在华核心晶圆厂（占全球NAND及传统DRAM关键供给）的美国设备许可恰与美S.6088法案元旦自动生效撞期，若跨年未能及时续期，将直接卡死在华产线制程迭代与美系设备零部件更新节奏。",
+      "verified_facts": [
+        "据韩国媒体与财经快讯于2026年12月28日披露，美国政府针对SK海力士无锡DRAM厂、大连NAND厂以及三星电子西安NAND厂引入美国半导体制造设备的为期一年出口许可将于2026年12月31日到期（原文锚点：“삼성전자·SK하이닉스에 남은 또 다른 시한…31일 끝나는 美 장비 반입 허가”；原文时间：2026-12-28）。",
+        "报道指出，即便许可到期后上述在华晶圆厂现有产线仍可维持日常运转，但是否获得续期以及续期附带条款成为跨年核心不确定性变量；叠加美S.6088芯片法案落地预期，12月28日亚洲时段三星电子与SK海力士股价均出现回调承压。"
+      ],
+      "planned_guidance": [
+        "产业链关注美商务部BIS是否在2026年12月31日前夕对韩系在华晶圆厂给予临时展期或逐案审批替代方案，若许可中断或收紧，将直接倒逼三星西安厂V9及海力士大连厂升级节奏进一步放缓。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前已追踪美S.6088芯片法案将于2027年1月1日自动生效及三星西安厂近期换帅，但尚未单独锁定韩企在华晶圆厂美设备年度许可的年末到期大限。",
+        "what_changed": "明确2026年12月31日为三星西安、SK海力士无锡与大连厂美系设备出口一年期许可的硬性到期时点，引发资本市场跨年避险定价。",
+        "guardrail_redline": "【铁律红线】许可临近到期属于政策窗口期风险事件，在美方BIS或两家原厂出具正式公告前，严禁推定许可必然失效或直接外推为在华工厂停产、减产。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261228-02",
+        "core_question": "三星西安及SK海力士无锡/大连厂美国设备出口许可在2026年12月31日到期后是否获批续期及是否新增制程/层数上限",
+        "checklist": [
+          "核查美国商务部BIS于2026-12-31至2027-01-05是否发布许可展期或修订声明",
+          "核查韩国产业通商资源部（MOTIE）与三星/SK海力士官方回应口径",
+          "核对许可条款是否与2027年1月1日生效的S.6088法案中设备及维护限制存在叠加冲突"
+        ],
+        "next_review_window": "2026-12-31至2027-01-05"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-28",
+          "event": "三星西安与SK海力士无锡/大连厂美设备一年期出口许可12月31日到期"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHrmFxE6VSXFFln-9zJIRcnS8Z45EhPyT_Up0FXQdIBpGn1bchzUBe3fVTUNwGj9uoY-Gl-pzMHpqY4CNRwOuBCkBSyz2eeypsayMtEyTpktMy7HQHYj5bwpCKJP6ZT_Scw5MBlXQNcku-W_WlYYASMc4tyYvI6wSZCApGC-Ddk6usGVDWYktRklRLOF9RhR4T8ucfSUTphNNevS4jpy3bK8GBf72-b6oD5yBOFGPZWQQ==",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "NAND / DRAM",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "三星电子",
+          "SK海力士"
+        ],
+        "related_parties": [
+          "美国商务部BIS",
+          "三星西安厂",
+          "SK海力士无锡厂",
+          "SK海力士大连厂"
+        ],
+        "disclosure_date": "2026-12-28",
+        "occurrence_time": "2026-12-28",
+        "source": "Yahoo Finance",
+        "source_attribute": "具名报道（综合韩媒与市场快讯）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHrmFxE6VSXFFln-9zJIRcnS8Z45EhPyT_Up0FXQdIBpGn1bchzUBe3fVTUNwGj9uoY-Gl-pzMHpqY4CNRwOuBCkBSyz2eeypsayMtEyTpktMy7HQHYj5bwpCKJP6ZT_Scw5MBlXQNcku-W_WlYYASMc4tyYvI6wSZCApGC-Ddk6usGVDWYktRklRLOF9RhR4T8ucfSUTphNNevS4jpy3bK8GBf72-b6oD5yBOFGPZWQQ==",
+        "quote_spec": "三星西安NAND厂、海力士无锡DRAM/大连NAND厂美设备一年期许可2026-12-31到期",
+        "future_milestones": "2026-12-31许可到期日及2027-01-01美S.6088法案生效日",
+        "confidence_level": "高",
+        "confidence_basis": "韩国本土媒体与国际财经媒体同步交叉报道"
+      }
+    },
+    {
+      "item_id": "INTEL-20261228-PM-003",
+      "storyline_cluster_id": "STORY-2026-SUPPLY-2027-CYCLE",
+      "storyline_title": "2027年DRAM/NAND供需拐点多空分歧与原厂盈利结构分化",
+      "captured_date": "2026-12-28",
+      "captured_at_utc8": "2026-12-28 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-28",
+        "local_str": "2026-12-28 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-28 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-28 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "TrendForce：2027年三大原厂DRAM资本支出拟增40%至67%，国产服务器份额上看50%",
+      "chief_insight": "三大原厂2027年DRAM资本支出大幅加码（三星领跑+67%），叠加国产DRAM在华服务器市场份额剑指40%-50%，从供给扩容与国产替代双重维度解释了TrendForce此前对2027年供需走向小幅过剩的预警逻辑。",
+      "verified_facts": [
+        "TrendForce资深分析师许家源在2026年12月下旬接受每日经济新闻等媒体采访时披露，研调机构预计2027年全球三大存储原厂的DRAM资本支出将全面大幅增长，其中三星电子同比增长67%、美光科技同比增长55%、SK海力士同比增长40%。",
+        "在区域供给结构方面，TrendForce预计国产DRAM在中国国内服务器DRAM市场的份额有望由2026年的30%至40%，进一步提升至2027年的40%至50%。"
+      ],
+      "planned_guidance": [
+        "上述2027年三大原厂DRAM资本支出增速及国产服务器DRAM渗透率均为研调机构前瞻模型预测，原厂实际CapEx节奏仍需以2027年初年度财报指引及洁净室装机实绩为准。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前已收录TrendForce下调2027年DRAM/NAND位元需求预警小幅过剩，以及预测2027年三星HBM营收份额升至40%重夺第一。",
+        "what_changed": "新增披露三大原厂2027年分厂别DRAM CapEx同比增速预测（三星+67%、美光+55%、海力士+40%）以及国产DRAM在国内服务器市场2027年40%-50%的份额量化目标。",
+        "guardrail_redline": "【铁律红线】研调预测的DRAM CapEx增速严禁当作原厂董事会已批复实绩；‘国产DRAM在国内服务器市场份额40%-50%’仅限中国境内服务器细分市场口径，严禁外推为全球DRAM或全球服务器DRAM份额。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-28",
+          "event": "TrendForce：2027年三大原厂DRAM资本支出拟增40%至67%，国产服务器份额上看50%"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXa0XQZoY-tIcZZlt1lkvL2-mjmu1SonTJJySLgfFBUmEdteRfFYneB23EJI07N6wlCacV10P6h0Oy988KRdkRmDJSa82TyLlQw_Wrwu5OCiFuKQ4tFU551MBOu3VtCg0IPEcaZZJPOok=",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "三星电子",
+          "SK海力士",
+          "美光"
+        ],
+        "related_parties": [
+          "TrendForce",
+          "长鑫存储"
+        ],
+        "disclosure_date": "2026-12-28",
+        "occurrence_time": "2026-12-28",
+        "source": "每日经济新闻",
+        "source_attribute": "权威研调（援引TrendForce资深分析师许家源受访观点）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGXa0XQZoY-tIcZZlt1lkvL2-mjmu1SonTJJySLgfFBUmEdteRfFYneB23EJI07N6wlCacV10P6h0Oy988KRdkRmDJSa82TyLlQw_Wrwu5OCiFuKQ4tFU551MBOu3VtCg0IPEcaZZJPOok=",
+        "quote_spec": "2027E DRAM CapEx YoY：三星+67%、美光+55%、海力士+40%；国内服务器DRAM国产份额40%-50%",
+        "future_milestones": "2027Q1三大原厂正式公布FY27/CY27年度CapEx指引",
+        "confidence_level": "高",
+        "confidence_basis": "TrendForce核心分析师具名量化研调预测"
+      }
+    },
+    {
+      "item_id": "INTEL-20261228-PM-002",
+      "storyline_cluster_id": "STORY-2026-COWOS-ECOSYSTEM",
+      "storyline_title": "台积电 CoWoS 演进上限与 OSAT 2.5D 外溢扩产",
+      "captured_date": "2026-12-28",
+      "captured_at_utc8": "2026-12-28 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-28",
+        "local_str": "2026-12-28 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-28 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-28 20:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "DIGITIMES：台积电CoWoS月产能拟2027年扩至21万片，Camtek印证封装长景气",
+      "chief_insight": "DIGITIMES将台积电21万片/月CoWoS产能目标大幅前置至2027年（较此前市场流传的2028年22万片节奏提速约一年），配合Camtek给出2031年13% CAGR及2027年超8亿美元营收目标，印证2.5D/混合键合设备端能见度依然极强。",
+      "verified_facts": [
+        "半导体检测与量测设备商Camtek（CAMT）于2026年12月28日发布投资者简报指出，在AI先进封装、HBM、混合键合（Hybrid Bonding）及硅光技术驱动下，预计至2031年先进封装晶圆需求将保持13%的年复合增长率（CAGR），公司据此给出2027年超8亿美元的营收目标。",
+        "同日DIGITIMES披露，受AI芯片需求拉动，台积电2026年底晶圆厂产能利用率预计达97%，CoWoS月产能预计将从2026年的12万片晶圆大幅扩增至2027年的21万片晶圆。"
+      ],
+      "planned_guidance": [
+        "DIGITIMES关于台积电2027年CoWoS月产能达21万片的表述属于供应链研调预估，且Camtek 2027年超8亿美元营收及2031年13% CAGR均为公司前瞻指引，尚待台积电官方财报及设备交机实绩印证。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "2026-12-20市场基线显示台积电2028年CoWoS目标为22万片/月（叠加OSAT外溢10万片/月合计32万片/月）。",
+        "what_changed": "DIGITIMES最新预测将台积电21万片/月CoWoS产能节点显著前移至2027年（较2026年12万片扩增75%），并获检测设备商Camtek同日简报侧面交叉印证。",
+        "guardrail_redline": "【铁律红线】严禁将DIGITIMES预估的21万片/月（2027年）直接写入台积电官方已核准产能实绩，亦需核清该口径是否包含OSAT委外CoWoS-S/oS环节分摊量。"
+      },
+      "discrepancy_matrix": [
+        {
+          "topic": "台积电CoWoS突破20万片/月规模的达产年份与统计口径",
+          "source_a": "此前市场基线（2026-12-20）：台积电2028年CoWoS目标22万片/月，叠加OSAT外溢10万片/月",
+          "source_b": "DIGITIMES（2026-12-28）：台积电CoWoS月产能由2026年12万片扩至2027年21万片",
+          "resolution_status": "待2027年1月台积电Q4法说会核实2027年自有CoWoS月产能上限及是否含委外OSAT口径"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261228-04",
+        "core_question": "台积电2027年CoWoS实际规划月产能上限为多少，21万片口径是否包含日月光/矽品/安靠委外部分",
+        "checklist": [
+          "核查2027年1月中旬台积电4Q26法说会管理层关于2027年CoWoS扩产倍数与OSAT委外表述",
+          "交叉比对2027年CoWoS-L与CoWoS-S各占比例及湿制程/键合设备交机排期"
+        ],
+        "next_review_window": "2027-01-15至2027-01-25"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-28",
+          "event": "DIGITIMES：台积电CoWoS月产能拟2027年扩至21万片，Camtek印证封装长景气"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHoLpgT57Rs7wAzltcGM5UACtTLZ7c3Bf6osN3hoy-bCtXrPlZBDtupEGg1K-UqvX3cALTONk3gjsfyIlnxbrRbbk5Aj-_iEy9zUlZbfxZwau_vBxdJpEksGU898EBDaFCcoLHxzUybysyPhMIhjbc9P2ZPSR_gLj4aqKdftK4VWQgqrhOw9Yzrz1LrZGw=",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "台积电",
+          "Camtek"
+        ],
+        "related_parties": [
+          "日月光",
+          "矽品精密",
+          "NVIDIA"
+        ],
+        "disclosure_date": "2026-12-28",
+        "occurrence_time": "2026-12-28",
+        "source": "DIGITIMES",
+        "source_attribute": "权威研调（叠加Camtek官方投资者简报）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHoLpgT57Rs7wAzltcGM5UACtTLZ7c3Bf6osN3hoy-bCtXrPlZBDtupEGg1K-UqvX3cALTONk3gjsfyIlnxbrRbbk5Aj-_iEy9zUlZbfxZwau_vBxdJpEksGU898EBDaFCcoLHxzUybysyPhMIhjbc9P2ZPSR_gLj4aqKdftK4VWQgqrhOw9Yzrz1LrZGw=",
+        "quote_spec": "CoWoS月产能：2026E 12万片→2027E 21万片；Camtek 2027营收目标>8亿美元（至2031年13% CAGR）",
+        "future_milestones": "2027年1月台积电4Q26法说会",
+        "confidence_level": "中",
+        "confidence_basis": "DIGITIMES供应链估算与上市设备商官方简报指引交叉印证"
+      }
+    },
+    {
+      "item_id": "INTEL-20261228-PM-001",
+      "storyline_cluster_id": "STORY-2026-DEMAND-NV-RUBIN-TIER",
+      "storyline_title": "NVIDIA Vera Rubin 存力架构微调与 eSSD 卸载传导",
+      "captured_date": "2026-12-28",
+      "captured_at_utc8": "2026-12-28 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-28",
+        "local_str": "2026-12-28 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-28 北京时间（当地时间 2026-12-28 EST）"
+      },
+      "batch": "20:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-28 20:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": false,
+      "title": "测算：NVIDIA Rubin单芯EUV曝光升至2.64次，2Q27近六成耗于HBM",
+      "chief_insight": "AI GPU存力向288GB HBM4跃迁正将全球EUV光刻产能瓶颈从逻辑计算裸片转移至存储堆栈本身（HBM占比高达54%-59%），而美光1-beta无EUV路线与韩厂多步EUV路线的成本与光刻机产能弹性差异将显著放大。",
+      "verified_facts": [
+        "据Tom's Hardware于2026年12月28日援引半导体供应链EUV产能模型测算，随着NVIDIA单颗AI GPU搭载显存由H100（80GB HBM3）跃升至B300（288GB HBM3E）及Vera Rubin（288GB HBM4），叠加SK海力士与三星在HBM3E/HBM4制造中需采用4至7层EUV曝光，单颗GPU对应的EUV曝光次数预计从H100的0.31次、B300的平均1.51次大幅攀升至Rubin的2.64次（原文锚点：“Rubin rises to 2.64 EUV exposures per chip, with 54%-59% consumed by HBM”；原文时间：2026-12-28）。",
+        "该测算指出，NVIDIA B300当前HBM3E主力供应商为SK海力士（估算占比约70%至75%），其余主要由美光供应；由于美光1-beta工艺HBM3E/HBM4采用DUV无EUV方案，若单颗B300全部改用三星内存，其EUV曝光次数将升至2.21次。注：该份分析未披露Rubin与B300的CoWoS具体形态及配套企业级eSSD配比。"
+      ],
+      "planned_guidance": [
+        "报告模型预计，到2027年第二季度，NVIDIA全线AI芯片将消耗全球最高9%的总EUV光刻产能，其中54%至59%的EUV曝光产能将直接用于HBM生产，而非GPU逻辑主芯片本身。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前已追踪NVIDIA Vera Rubin首季出货约20万颗、HBM4 288GB及eSSD分层卸载，但尚未量化HBM代际跃迁对全球EUV光刻总产能的挤占比例。",
+        "what_changed": "首次给出H100/B300/Rubin三代单芯EUV曝光次数对比（0.31→1.51→2.64次）以及2Q27 NVIDIA耗用全球9% EUV产能中HBM占比达54%-59%的量化传导模型。",
+        "guardrail_redline": "【铁律红线】上述9%全球EUV占比、70%-75% B300海力士份额及单芯曝光次数均属第三方技术模型测算，严禁当作NVIDIA、ASML或存储原厂官方披露的实测装机数据。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-28",
+          "event": "测算：NVIDIA Rubin单芯EUV曝光升至2.64次，2Q27近六成耗于HBM"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE3-NuxAjh9NRSk12kaJZh2SObH4dK71-dwxUcP5-xmZIuv6k4OOdD7O5QUAkZhc7fn6V0MeR5ibqsZI1ap-LA3QTAa3Ql14sHGrktFZDYDUid_ADVTb9_1bCAONqnEnDW64vgzeJBvtRqsgpkKsADfsQNniHqyvgYVheIucLIp3oL9jOHE3K0i5zuAEtacMvTZS-dWUhYvJ-dV1iM7t5AtuGO-M9V6FC3nzuW-Es0yhvHKD4vNd_suRlxfc9DQOu9QQbmO4pfgabLaYpUE_bzwHZfz_UzDNKdtE7uUTAKiPL8AY",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-28",
+        "occurrence_time": "2026-12",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261228-AM-003",
       "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",
