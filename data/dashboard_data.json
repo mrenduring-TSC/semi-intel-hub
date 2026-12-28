@@ -12631,13 +12631,23 @@
       "next_window": "2026-12-20 ~ 2027-01-15"
     },
     {
-      "fab_name": "深科技 深圳沛顿新桥项目 & 力成 新竹 P11 (FOPLP)",
-      "company": "沛顿 / 力成",
-      "category": "先进封测 OSAT",
+      "fab_name": "深科技 深圳沛顿新桥项目 (高端存储封测 & 2.5D)",
+      "company": "深科技 (沛顿)",
+      "category": "国产存储封测 / 2.5D",
       "current_stage": 2,
-      "stage_name": "2.工程招标 / 初期装机",
-      "status_badge": "⚪ 保留原单位 (万片/月 & 3,000 panels/月)",
-      "verified_detail": "沛顿新桥18.5亿元（2.5D 1万片/月，2028-12建成，11-24处招标准备）；力成新竹P11初期3,000 panels/月，严禁折算HBM颗数。",
+      "stage_name": "2.环评批复与工程招标 (Approval & Bidding)",
+      "status_badge": "🔵 11月下旬完成设计/监理招标，待进场土建",
+      "verified_detail": "总投资18.5亿元（2028-12建成）：新厂房12.2亿元规划传统封测9万片/月+2.5D先进封装1万片/月，研发线6.3亿元（2.5D/3DS各100片/月）；2026-10摘牌、11月下旬完成设计与监理招标，严禁将研发线或2.5D规划折算HBM颗数。",
+      "next_window": "2026-12-27 ~ 2027-01-10"
+    },
+    {
+      "fab_name": "力成 新竹 P11 厂 (FOPLP 面板级封装)",
+      "company": "力成 (PTI)",
+      "category": "台系 OSAT / FOPLP",
+      "current_stage": 5,
+      "stage_name": "5.设备进场与验证试产 (Tool Move-in & Qual)",
+      "status_badge": "🟢 首批 3,000 panels/月 装机调校 (保留面板原单位)",
+      "verified_detail": "新竹 P11 厂采用 510×515mm 方形玻璃基板 FOPLP，受设备交期影响2026年推进首批约3,000 panels/月装机与小量试产验证（目标2027年中放量）；保留 panels/月 原单位，严禁直接折算为12寸晶圆片数或HBM颗数（新加坡XCIP合资单列追踪）。",
       "next_window": "2026-12-27 ~ 2027-01-10"
     }
   ]
