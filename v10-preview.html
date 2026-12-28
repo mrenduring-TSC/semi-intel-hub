@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F5F0" />
+  <title>算存一体 · Semi-Intel OS V10.0 终极构想交互预览</title>
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --card: #FFFFFF;
+      --sidebar: #EFECE4;
+      --border: #DCD8CC;
+      --ink: #121417;
+      --ink-2: #3A3F47;
+      --ink-3: #6B7280;
+      --primary: #1D4ED8;
+      --primary-fg: #FFFFFF;
+      --success: #0E7C5B;
+      --warning: #B45309;
+      --error: #C81E1E;
+      --chart-1: #2563EB;
+      --chart-2: #0284C7;
+      --shadow: 0 1px 2px rgba(18,20,23,0.05);
+    }
+    html.dark {
+      --bg: #0E1116;
+      --card: #161B22;
+      --sidebar: #1C232D;
+      --border: #2B3442;
+      --ink: #E6EDF3;
+      --ink-2: #C0CAD6;
+      --ink-3: #8B98A9;
+      --primary: #58A6FF;
+      --primary-fg: #0B111A;
+      --success: #3FB950;
+      --warning: #E3B341;
+      --error: #F85149;
+      --chart-1: #58A6FF;
+      --chart-2: #38BDF8;
+      --shadow: 0 1px 3px rgba(0,0,0,0.35);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 14px 16px 40px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
+    .section-pad { padding: 16px 18px; }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    /* Header & Masthead */
+    .preview-banner {
+      background: #121417;
+      color: #F6F5F0;
+      font-size: 12px;
+      padding: 7px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    html.dark .preview-banner { background: #010409; border-bottom: 1px solid var(--border); }
+    .preview-banner a { color: #93C5FD; text-decoration: none; font-weight: 600; }
+    .preview-banner a:hover { text-decoration: underline; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--sidebar);
+      color: var(--ink-2);
+    }
+    .badge--primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .badge--success { background: transparent; color: var(--success); border-color: var(--success); }
+    .badge--warning { background: transparent; color: var(--warning); border-color: var(--warning); }
+    .badge--error { background: transparent; color: var(--error); border-color: var(--error); }
+    .badge--solid-err { background: var(--error); color: #fff; border-color: var(--error); }
+    .badge--solid-warn { background: var(--warning); color: #fff; border-color: var(--warning); }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+    button:hover { border-color: var(--primary); }
+    .btn-primary { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-subtle { background: var(--sidebar); }
+
+    /* Workspace Tabs */
+    .ws-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ws-tab {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--bg);
+    }
+    .ws-tab.active, .pill-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .ws-tab.active .badge, .pill-btn.active .badge {
+      border-color: rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.16);
+      color: var(--primary-fg);
+    }
+
+    /* Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .split-grid { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 14px; align-items: start; }
+    @media (max-width: 960px) {
+      .split-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Delta cards */
+    .delta-card {
+      text-align: left;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--sidebar);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .delta-card:hover { transform: translateY(-1px); border-color: var(--primary); }
+
+    /* News list */
+    .news-item {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      padding: 13px 14px;
+      background: var(--card);
+      display: block;
+    }
+    .news-item:last-child { border-bottom: 0; }
+    .news-item:hover { background: var(--sidebar); border-color: var(--border); }
+    .news-item.selected {
+      background: var(--sidebar);
+      box-shadow: inset 4px 0 0 var(--primary);
+    }
+    .news-title { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.4; margin: 4px 0 8px; }
+
+    /* Insight & Impact Box */
+    .insight-box {
+      padding: 13px 15px;
+      border-radius: 9px;
+      background: var(--sidebar);
+      border-left: 4px solid var(--primary);
+    }
+    .impact-panel {
+      padding: 13px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--primary);
+      background: var(--bg);
+    }
+    .impact-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      background: var(--card);
+      margin-top: 7px;
+      font-weight: 500;
+    }
+
+    /* Density chart & 8-stage bar */
+    .density-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 8px;
+      align-items: end;
+      height: 108px;
+      padding-top: 8px;
+    }
+    .density-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 4px;
+    }
+    .density-bar {
+      width: 100%;
+      max-width: 48px;
+      border-radius: 6px 6px 2px 2px;
+      transition: height 0.35s ease;
+    }
+    .stages-8 {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 5px;
+    }
+    @media (max-width: 720px) {
+      .stages-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .stage-cell {
+      text-align: center;
+      padding: 5px 4px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-3);
+      background: var(--card);
+    }
+    .stage-cell.reached { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+    .stage-cell.current { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); font-weight: 700; }
+    .stage-cell.falsified { background: var(--error); color: #fff; border-color: var(--error); font-weight: 700; }
+
+    /* Tables (Gantt & Matrix) */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 12.5px; }
+    th {
+      background: var(--sidebar);
+      color: var(--ink-3);
+      font-weight: 700;
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: 0; }
+    .gantt-row { cursor: pointer; }
+    .gantt-row:hover { background: var(--sidebar); }
+    .gantt-row.selected { background: var(--sidebar); }
+    .g-bar { height: 22px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700; }
+    .g-prep { background: var(--chart-2); opacity: 0.42; }
+    .g-peak { background: var(--warning); color: #fff; }
+    .g-ramp { background: var(--primary); opacity: 0.82; }
+
+    /* Matrix cells */
+    .m-btn {
+      width: 100%;
+      padding: 7px 6px;
+      border-radius: 7px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+    .m-LEAD { border-color: var(--success); color: var(--success); background: rgba(14,124,91,0.09); font-weight: 700; }
+    .m-PROD { border-color: var(--primary); color: var(--primary); background: rgba(29,78,216,0.08); font-weight: 600; }
+    .m-QUAL { border-color: var(--warning); color: var(--warning); background: rgba(180,83,9,0.09); }
+    .m-PLAN { border-color: var(--border); color: var(--ink-3); background: var(--sidebar); font-weight: 500; }
+    .m-NONE { border-color: transparent; color: var(--ink-3); opacity: 0.45; background: transparent; font-weight: 400; }
+
+    /* Bars */
+    .meter-track { width: 100%; height: 9px; border-radius: 999px; background: var(--sidebar); border: 1px solid var(--border); overflow: hidden; }
+    .meter-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    /* Modal */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(0,0,0,0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-mask.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 84vh;
+      overflow-y: auto;
+      padding: 18px 20px;
+    }
+    .pre-box {
+      margin: 0;
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--sidebar);
+      border: 1px solid var(--border);
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+    .muted { color: var(--ink-3); }
+    .kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="preview-banner">
+    <div>✨ <strong>Semi-Intel OS V10.0 终极构想在线交互预览版</strong>（全部采用截至 2026-12-28 真实 146 情报 &amp; 30 厂数据，不影响线上主站）</div>
+    <div class="row-wrap">
+      <a href="./index.html">← 返回现有 V8.6 主站</a>
+    </div>
+  </div>
+
+  <div class="container stack">
+    <!-- ==================== HEADER ==================== -->
+    <header class="card section-pad stack">
+      <div class="row-between">
+        <div>
+          <div class="row-wrap">
+            <span class="badge badge--primary mono">SEMI-INTEL OS V10.0</span>
+            <span class="mono muted" style="font-size:12px;">2026-12-28 10:18 UTC+8 · 146 情报 · 30 座单厂 · 6 核心假设</span>
+            <span class="badge badge--success">● Stage 2.5 活水自动闭环</span>
+          </div>
+          <h1 style="margin:8px 0 0;font-size:19px;letter-spacing:-0.01em;">算存一体 · 半导体首席研究操作系统</h1>
+        </div>
+        <div class="row-wrap">
+          <button class="btn-subtle" onclick="toggleTheme()" id="themeBtn">☾ 夜间</button>
+          <button class="btn-subtle" onclick="openRulesModal()">⚙️ 巡检引擎与基线 (原05收纳)</button>
+          <button class="btn-primary" onclick="switchWorkspace('FACTORY', 'WEEKLY')">⚡ 一键生成本周算存周报</button>
+        </div>
+      </div>
+
+      <nav class="ws-nav" id="workspaceNav">
+        <button data-ws="PULSE" onclick="switchWorkspace('PULSE')" class="ws-tab">
+          <span class="mono" style="opacity:0.75;">01</span>
+          <span>今日脉搏 · 边际冲击</span>
+          <span class="badge badge--solid-err">3 异动</span>
+        </button>
+        <button data-ws="SUPPLY" onclick="switchWorkspace('SUPPLY')" class="ws-tab">
+          <span class="mono" style="opacity:0.75;">02</span>
+          <span>周期与供给沙盘 · 拐点雷达</span>
+          <span class="badge">30 厂</span>
+        </button>
+        <button data-ws="THESIS" onclick="switchWorkspace('THESIS')" class="ws-tab">
+          <span class="mono" style="opacity:0.75;">03</span>
+          <span>假设作战室 · 证伪与传闻</span>
+          <span class="badge badge--solid-warn">2 警报</span>
+        </button>
+        <button data-ws="FACTORY" onclick="switchWorkspace('FACTORY')" class="ws-tab">
+          <span class="mono" style="opacity:0.75;">04</span>
+          <span>标的透视与研报工厂</span>
+          <span class="badge">One-Pager</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== STAGE ==================== -->
+    <main id="mainStage" class="stack"></main>
+  </div>
+
+  <!-- ==================== MODAL ==================== -->
+  <div id="modalMask" class="modal-mask" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box stack" id="modalBox"></div>
+  </div>
+
+  <script>
+    const LIVE_NEWS = [
+      {
+        id: 'N1',
+        date: '2026-12-28 09:40',
+        grade: 'S',
+        dim: '政策合规',
+        title: '特朗普不签亦不否决，美 S.6088 芯片管制法案 2027 年元旦自动生效',
+        source: 'Reuters / 美联邦公报追踪',
+        insight: '键合机（TC/Hybrid Bonder）首次与盟友出口管制绑定并禁发通用许可，标志着美对华封锁正式从前道光刻机向 HBM 后端封装核心设备全面延伸。',
+        facts: [
+          '美国 S.6088 芯片管制法案经白宫既不签署亦不否决程序，将于 2027 年 1 月 1 日自动生效。',
+          '法案核心条款将先进键合机纳入盟友协同管制目录，并禁止颁发简化通用许可（General License）。',
+          '荷兰与欧盟多国对域外管辖提出异议，ASML 维持现有扩产节奏但维保合规摩擦加剧。'
+        ],
+        impacts: [
+          { type: 'THESIS', targetId: 'T5', badge: '+ 强实证', tone: 'success', text: '强化假设 #5：美欧管制正式向键合机/后端延伸，倒逼国产设备加速突破' },
+          { type: 'CYCLE', targetId: 'HBM', badge: '国产替代加速', tone: 'warning', text: '冲击赛道：HBM 键合设备自主化（长存 Fab 3 / 长鑫上海临港）紧迫度拉满' }
+        ]
+      },
+      {
+        id: 'N2',
+        date: '2026-12-28 08:55',
+        grade: 'A',
+        dim: '先进封装',
+        title: '台积电加速推进 CoPoS 面板级封装设备选型，锁定 2028H2 量产',
+        source: '工商时报 / 供应链核验',
+        insight: '310mm×310mm 方形基板 CoPoS 正式进入设备选型定案期，针对 2028 年后 16–24 颗 HBM 超大光罩算力封装面积瓶颈给出路线图答案。',
+        facts: [
+          '台积电加快 310mm 面板级封装（CoPoS）设备选型与验证进度，锚定 2028 年下半年进入规模量产。',
+          '配合此前 IEDM 2026 披露的 9.5× 光罩封装光刻需求，方形面板可大幅提升超大尺寸中介层面积利用率。'
+        ],
+        impacts: [
+          { type: 'MATRIX', targetId: 'TSMC', badge: '矩阵刷新', tone: 'primary', text: '更新技术矩阵：台积电 CoPoS 面板级封装锁定 2028H2 量产节点' },
+          { type: 'THESIS', targetId: 'T4', badge: '+ 强化证据', tone: 'success', text: '强化假设 #4：CoWoS 向面板级封装与 OSAT 外溢成 2027–2028 确定性主线' }
+        ]
+      },
+      {
+        id: 'N3',
+        date: '2026-12-28 08:20',
+        grade: 'A',
+        dim: 'Base Die / 委外',
+        title: 'Counterpoint：台积电扩大 CoWoS 委外，三星受惠定制 Base Die 订单',
+        source: 'Counterpoint Research',
+        insight: '台积电 CoWoS 与 3nm 产能双紧缺催生“逻辑底座分流效应”，三星凭 Memory + Foundry 一体化在定制 HBM4E Base Die 迎来结构性切口。',
+        facts: [
+          'Counterpoint 报告指出台积电 2027 年继续扩大 CoWoS 后段委外（日月光/矽品/Amkor 承接外溢）。',
+          '部分云厂商 ASIC 定制 HBM4E Base Die 评估引入三星代工方案以缓解台积电 N3P 排产拥堵。'
+        ],
+        impacts: [
+          { type: 'THESIS', targetId: 'T3', badge: '? 格局偏移', tone: 'warning', text: '更新假设 #3：Base Die 转向 N3P/2nm 确认，但三星凭一体化分食二供份额' },
+          { type: 'THESIS', targetId: 'T4', badge: '+ 强实证', tone: 'success', text: '强化假设 #4：台积电 CoWoS 持续委外直接验证 OSAT 增量逻辑' }
+        ]
+      },
+      {
+        id: 'N4',
+        date: '2026-12-27 19:30',
+        grade: 'S',
+        dim: '原厂供给 / HBM4E',
+        title: 'SK海力士官宣完成第七代 HBM4E 研发，8 层 32GB 提前启动量产',
+        source: 'SK hynix 官方披露',
+        insight: 'SK海力士再次拉开半代身位差：在对手仍在攻坚 HBM4 良率时率先启动 8Hi HBM4E 量产，配合清州 M15X 放量牢牢锁死顶级 AI 卡首选份额。',
+        facts: [
+          'SK海力士宣布完成第七代 HBM4E 研发并提前启动 8 层 32GB 版本量产，较市场原预期提速逾 1 个季度。',
+          '同步披露停投 128 层 V6 NAND 新晶圆，在清州 M15 启动 375 层 V10 NAND 产线建置，产能向超高毛利节点极致倾斜。'
+        ],
+        impacts: [
+          { type: 'MATRIX', targetId: 'SKH', badge: '身位跃迁', tone: 'success', text: '更新技术矩阵：SK海力士 HBM4E 率先进入量产（领先同行 1-2 季）' },
+          { type: 'FAB', targetId: 'SKH-M15X', badge: '产线印证', tone: 'primary', text: '联动产线：清州 M15X（08 规模量产）成 HBM4/4E 核心产能底座' }
+        ]
+      },
+      {
+        id: 'N5',
+        date: '2026-12-27 14:15',
+        grade: 'A',
+        dim: 'AI 算力需求',
+        title: 'Omdia 预测英伟达 2027 年 HBM 需求份额降至 43%，云厂 ASIC 加速分流',
+        source: 'Omdia',
+        insight: 'HBM 买方格局从“英伟达一家独大”转向“NV + Google TPU + AWS Trainium + Broadcom XPU 多极竞抢”，这实际上强化了原厂底价 LTA 议价权，但对单押 NV 链条估值构成结构性提示。',
+        facts: [
+          'Omdia 测算 2027 年英伟达在全球 HBM 消耗份额将由高点回落至 43%，Google TPU 8i/8tx、AWS Trainium3/4 等自研 ASIC 快速起量。',
+          'Epoch AI 同期测算 Rubin 首季出货约 20 万颗，占当季新增 AI 算力 31%，单卡搭载 8 颗 HBM4（288GB）。'
+        ],
+        impacts: [
+          { type: 'THESIS', targetId: 'T1', badge: '! 结构提示', tone: 'warning', text: '碰撞假设 #1：HBM 总量维持硬紧缺，但客户结构向 ASIC 分散（议价更利原厂）' }
+        ]
+      },
+      {
+        id: 'N6',
+        date: '2026-12-22 10:30',
+        grade: 'S',
+        dim: '国产存储 / 产能',
+        title: '长江存储武汉三期（Fab 3）国产设备破 50%，2026H2 提前进入初步投产',
+        source: 'Omdia / 产业链多源核验',
+        insight: '原定 2027 年投产的长存 Fab 3 提前半年跑通试产，Omdia 预测长存 4Q27 投片冲至 66.6 万片/季反超 SK 海力士，2027H2 消费级 NAND 价格弹性将面临严峻供给考验。',
+        facts: [
+          '长存三期（Fab 3，注册资本 207.2 亿元，设计满产 10 万片/月）采取边建厂边搬机，2026H2 提前进入首批投片与初步试产。',
+          '国产核心刻蚀/沉积/清洗设备占比突破 50%；3Q26 长存 NAND 位元出货同比 +49.8% 蝉联全球第三。'
+        ],
+        impacts: [
+          { type: 'FAB', targetId: 'YMTC-FAB3', badge: 'Stage 3 → 6', tone: 'success', text: '产线跃迁：长存三期（Fab 3）由 03 土建修正升级至 06 首批投片' },
+          { type: 'THESIS', targetId: 'T2', badge: '+ 强实证', tone: 'error', text: '强化假设 #2：2027H2 消费级 NAND 供给洪峰加速逼近' }
+        ]
+      }
+    ];
+
+    const CYCLE_TRACKS = [
+      {
+        id: 'HBM', name: 'HBM4 / HBM4E', score: 92, phase: '极度卖方市场 · 售罄锁价', trend: '+6 ↑ (近14日)', tone: 'error',
+        headline: '美光 2027 全年售罄；SK 海力士 8Hi HBM4E 提前量产；晶圆消耗比升至 4:1',
+        bulls: ['美光 FY27Q1 确认 CY2027 HBM 产能 100% 售罄且量价锁定', 'SK 海力士 8Hi 32GB HBM4E 提前量产，M15X 第二洁净室提前 2 月搬机', 'ASIC (TPU/Trainium) 分流使买方多极竞抢，原厂议价权更硬'],
+        bears: ['三星良率追赶叠加 2027H2 平泽 P5-1/龙仁 Y1 渐次释放，2028 年边际松动需盯紧']
+      },
+      {
+        id: 'OSAT', name: 'CoWoS / 2.5D / FOPLP', score: 88, phase: '物理瓶颈外溢 · 涨价扩容', trend: '+9 ↑ (近14日)', tone: 'error',
+        headline: '台积电 CoWoS 拟冲 20 万片/月并评估涨价 20%；委外 OSAT 与面板级全面提速',
+        bulls: ['台积电扩大 CoWoS 委外，2027 年 OSAT 2.5D 需求激增至 46.6 万片', '台积电加速 CoPoS 设备选型锁定 2028H2；力成 P11 3,000 panels/月 装机调校', 'NVIDIA 数十亿美元注资矽品建 Turnkey CoWoS 二供'],
+        bears: ['先进封测设备交期拉长（力成 P11 初期受设备交期限制微调节奏）']
+      },
+      {
+        id: 'ESSD', name: '企业级 NAND / eSSD', score: 78, phase: '长约高毛利锁单 · 结构强景气', trend: '+4 ↑ (近14日)', tone: 'warning',
+        headline: '闪迪在手 LTA 939 亿美元（底价毛利 ~80%）；AI 推理 KV Cache 催生高 IOPS 需求',
+        bulls: ['闪迪 8 家数据中心客户加权锁单 ≥4 年，FY28 锁单占比升至 ~67%', 'SK 海力士停投 128 层 V6，M15 建 375 层 V10 产线保高端产能', '三星西安 X2 扩 V9 286 层 5× 专供 PM1763 企业级 SSD'],
+        bears: ['铠侠/闪迪北上 K2 正式量产，2027 年中后供给弹性逐步恢复']
+      },
+      {
+        id: 'DRAM', name: '通用 DRAM (DDR5 / LPDDR)', score: 66, phase: 'HBM 挤出效应 · 合约价强势', trend: '+5 ↑ (近14日)', tone: 'warning',
+        headline: '三星服务器 DRAM 库存不足 2 周，Q4 合约价 +20%；苹果 85 亿美元锁美光 1α LPDDR5X',
+        bulls: ['HBM4E/5 晶圆折损率飙升至 4:1–5:1，强力抽干通用 DRAM 晶圆供给', '苹果 85 亿美元锁定美光弗吉尼亚本土 1α LPDDR5X', '南亚科核准 3,028 亿新台币创纪录 CapEx 冲 10nm EUV'],
+        bears: ['2027 年中迎来美光 ID1、美光铜锣、长鑫上海临港、南亚 5A 集中爬坡窗口']
+      },
+      {
+        id: 'CNAND', name: '消费级 NAND / 晶圆合约', score: 34, phase: '分水岭转弱 · 警惕 27H2 供给洪峰', trend: '-11 ↓ (近14日)', tone: 'primary',
+        headline: 'Bernstein 指 11 月非数据中心 NAND 晶圆合约价转跌 4%–8%；长存 Fab 3 提前试产',
+        bulls: ['大厂停投老节点（海力士停 V6），主动收缩低端供给托底'],
+        bears: ['Bernstein 监测 11 月非数据中心 NAND 晶圆合约价已环比转跌 4%–8%', '长存武汉 Fab 3 提前至 2026H2 试产，Omdia 预计 4Q27 投片达 66.6 万片/季反超海力士', 'Omdia 曝海力士含 Solidigm NAND 均价低于行业 8.8%，低端承压已现']
+      }
+    ];
+
+    const QUARTERS = ['26Q4', '27Q1', '27Q2', '27Q3', '27Q4', '28H1', '28H2', '29+'];
+    const SUPPLY_WAVE_FABS = [
+      { id: 'YMTC-FAB3', group: 'CN_MEM', company: '长江存储', name: '武汉三期 Fab 3 (Xtacking 3D NAND)', stage: 6, qStart: 0, qPeak: 2, qEnd: 4, cap: '规划满产 10万片/月', tag: '26H2提前试产 · 国产设备>50%', detail: '运营主体长存三期武汉集成电路（注册资本207.2亿）。2026H2已提前进入首批投片与试产爬坡，Omdia预计4Q27长存总投片达66.6万片/季。' },
+      { id: 'CXMT-SH', group: 'CN_MEM', company: '长鑫存储', name: '上海临港 12寸 DRAM & HBM 封装', stage: 5, qStart: 0, qPeak: 2, qEnd: 4, cap: 'HBM封装投171亿', tag: '26H2进机 · 27年放量', detail: '临港12英寸DRAM新厂2026H2启动设备搬入，配套总投逾171亿元HBM先进封装基地，目标2027年放量。' },
+      { id: 'SKH-M15X', group: 'INTL_MEM', company: 'SK海力士', name: '清州 M15X (1b/1c DRAM · HBM 专用)', stage: 8, qStart: 0, qPeak: 0, qEnd: 2, cap: '数万片/月 HBM 底座', tag: '已规模量产 · 二洁净室提前2月', detail: '第二洁净室搬机提前2个月，已全面量产1b/1c DRAM晶圆专供NVIDIA HBM4/4E。' },
+      { id: 'SKH-Y1', group: 'INTL_MEM', company: 'SK海力士', name: '龙仁集群一期 Fab Y1 (1c DRAM / HBM)', stage: 3, qStart: 1, qPeak: 3, qEnd: 5, cap: '累计投逾31万亿韩元', tag: '27-02首洁净室开出', detail: '首座洁净室提前至2027年2月开出，12月已密集下达本土设备前置订单。' },
+      { id: 'SAM-P4P2', group: 'INTL_MEM', company: '三星电子', name: '平泽 P4 Phase 2 (1c DRAM / HBM)', stage: 4, qStart: 1, qPeak: 2, qEnd: 4, cap: '1c DRAM 核心扩产', tag: '获临时使用批 · 27Q1验收', detail: '11-11获平泽市临时使用批准，12月密集下达本土设备单加速搬机，27Q1核验设备验收与首片。' },
+      { id: 'SAM-P5', group: 'INTL_MEM', company: '三星电子', name: '平泽 P5 一期 P5-1 (三层复合大厂)', stage: 3, qStart: 2, qPeak: 4, qEnd: 6, cap: '三层洁净室超级大厂', tag: 'UBS确认27-06提前进机', detail: '复工大幅提速，UBS 12-10确认P5-1首批设备搬入由27-07提前至27-06，主攻1c DRAM与HBM4E。' },
+      { id: 'SAM-X2', group: 'INTL_MEM', company: '三星电子', name: '西安二厂 X2 (286层 V9 产线转换)', stage: 6, qStart: 0, qPeak: 2, qEnd: 4, cap: '1→5万片/月 (转换)', tag: '存量升级 · 27-11达5万片', detail: '存量线向286层V9转换（非新建物理厂），已导入PM1763 eSSD量产。' },
+      { id: 'MU-VA', group: 'INTL_MEM', company: '美光', name: '弗吉尼亚 Manassas (1α LPDDR5X/DDR4)', stage: 7, qStart: 0, qPeak: 1, qEnd: 3, cap: '苹果85亿美元长约', tag: '苹果锁单 · 追加>10亿扩产', detail: '12-16获苹果85亿美元本土制造长约锁定1α LPDDR5X，追加超10亿美元扩建洁净室。' },
+      { id: 'MU-ID1', group: 'INTL_MEM', company: '美光', name: '爱达荷 ID1 (先进 DRAM)', stage: 5, qStart: 0, qPeak: 2, qEnd: 5, cap: '美国本土新 DRAM 旗舰', tag: '12-17确认进机 · 27中首片', detail: 'FY27Q1电话会确认完成首台设备进场，2027年中期首批晶圆产出。' },
+      { id: 'MU-TL', group: 'INTL_MEM', company: '美光', name: '台湾铜锣厂 (收购力积电厂房)', stage: 5, qStart: 0, qPeak: 2, qEnd: 4, cap: 'HBM 配套晶圆喂料', tag: '装机改造 · 27中放量', detail: 'FY27Q1确认密集改造装机，2027年中期贡献显著DRAM晶圆产出以支撑HBM堆栈。' },
+      { id: 'MU-ID2', group: 'INTL_MEM', company: '美光', name: '爱达荷 ID2 (先进 DRAM)', stage: 3, qStart: 5, qPeak: 6, qEnd: 7, cap: '毗邻ID1共享基建', tag: 'FY27Q1定音28底洁净室', detail: '12-17财报电话会消除口头/书面分歧，明确洁净室2028年底就绪。' },
+      { id: 'MU-JP', group: 'INTL_MEM', company: '美光', name: '日本广岛新厂 (1γ/HBM4E)', stage: 3, qStart: 5, qPeak: 6, qEnd: 7, cap: '获日本政府大额补贴', tag: '2028H2新洁净室上线', detail: '主攻先进节点过渡与下代HBM4E，FY27Q1确认2028年下半年上线投运。' },
+      { id: 'MU-SGN', group: 'INTL_MEM', company: '美光', name: '新加坡双层 NAND 晶圆厂', stage: 3, qStart: 5, qPeak: 6, qEnd: 7, cap: '新加坡首座双层厂', tag: '26-01动工 · 28H2首片', detail: 'NAND卓越中心扩建，2028H2首批晶圆产出，与同园区HBM封装厂严格分列。' },
+      { id: 'KIO-K2', group: 'INTL_MEM', company: '铠侠 / 闪迪', name: '日本北上 K2 厂 (CBA 3D NAND 合资)', stage: 8, qStart: 0, qPeak: 0, qEnd: 2, cap: '合资高阶 BiCS 产能', tag: '官方确认已规模量产', detail: '铠侠与闪迪法定合资共建，已投入量产采用CBA架构的高阶AI 3D NAND。' },
+      { id: 'SKH-FAKE', group: 'INTL_MEM', company: 'SK海力士', name: '俄亥俄 DRAM / 纽约 450亿 NAND 厂', stage: 0, qStart: -1, qPeak: -1, qEnd: -1, cap: '❌ 已证伪/搁置', tag: '6-K否认 + 路透证实搁置', detail: '12-01 6-K否认俄亥俄年底动工；12-04路透证实搁置450亿美元纽约Solidigm NAND计划。' },
+      { id: 'NAN-5A', group: 'TW_MEM', company: '南亚科技', name: '林口泰山 Fab 5A (10nm EUV DRAM)', stage: 4, qStart: 1, qPeak: 3, qEnd: 5, cap: '27年CapEx 3,028亿TWD', tag: '27Q1进机 · 27H2投片', detail: '12-18核准创纪录3,028亿新台币（约94亿美元）CapEx，导入1b/1c/1d EUV DRAM。' },
+      { id: 'WIN-MB', group: 'TW_MEM', company: '华邦电子', name: '高雄路竹 Module B (16nm EUV)', stage: 2, qStart: 6, qPeak: 7, qEnd: 7, cap: '无尘室规划5-6万片/月', tag: '731.6亿TWD · 29底试产', detail: '预计2026年底/2027年初动土，目标2029年底试产、2030年放量16nm EUV。' },
+      { id: 'SAM-TX', group: 'FOUNDRY', company: '三星电子', name: '美国德州泰勒基地 (2nm & Base Die)', stage: 3, qStart: 4, qPeak: 6, qEnd: 7, cap: '累计规划1,330亿美元', tag: '12-17追加960亿美元', detail: '新增3座2nm GAA逻辑与专用HBM Base Die/先进封装厂房。' },
+      { id: 'TSM-AZ2', group: 'FOUNDRY', company: '台积电', name: '亚利桑那 Fab 21 二期 (N3)', stage: 5, qStart: 0, qPeak: 2, qEnd: 4, cap: '美国本土 N3 旗舰', tag: '12-03确认二期N3进机', detail: '一期N4已量产追平台湾良率，二期N3进机，三四期N2动工，五期12-04奠基。' },
+      { id: 'TSM-TX', group: 'FOUNDRY', company: '台积电', name: '德州 Brazos County 2nm 一期', stage: 1, qStart: 6, qPeak: 7, qEnd: 7, cap: '一期 226 亿美元', tag: '12-17官宣购地预下单', detail: '获德州2.615亿美元直接拨款，已启动购地与长周期厂务设备预下单。' },
+      { id: 'TSM-AP8', group: 'OSAT_PKG', company: '台积电', name: '台南南科 AP8 (CoWoS-L 主力)', stage: 6, qStart: 0, qPeak: 1, qEnd: 3, cap: '冲刺 12-20万片/月', tag: '26-27 CoWoS-L主力引擎', detail: '适配Rubin/Blackwell及云厂ASIC大尺寸中介层封装核心爬坡主力。' },
+      { id: 'TSM-AP7', group: 'OSAT_PKG', company: '台积电', name: '嘉义 AP7 (CoWoS / SoIC / WMCM)', stage: 5, qStart: 0, qPeak: 2, qEnd: 4, cap: '多期动态增援 CoWoS', tag: '调拨产线支援 CoWoS', detail: '原定SoIC/WMCM为主，因AI需求爆棚动态增援CoWoS并推进下一代封装。' },
+      { id: 'MU-SGP', group: 'OSAT_PKG', company: '美光', name: '新加坡 HBM 先进封装厂 (Woodlands)', stage: 5, qStart: 0, qPeak: 1, qEnd: 3, cap: '投资 70 亿美元', tag: '11-19进机 · 27初首产', detail: 'JTC确认首台设备进场，2027年初首批产出，2027年内持续放量。' },
+      { id: 'PTI-P11', group: 'OSAT_PKG', company: '力成 (PTI)', name: '新竹 P11 厂 (FOPLP 面板级封装)', stage: 5, qStart: 0, qPeak: 2, qEnd: 4, cap: '3,000 panels/月 (原单位)', tag: '装机调校 · 27中放量', detail: '510×515mm方形玻璃基板FOPLP，绑定AMD/博通，严禁折算12寸晶圆或HBM颗数。' },
+      { id: 'SKH-IN', group: 'OSAT_PKG', company: 'SK海力士', name: '印第安纳州 HBM 先进封装厂', stage: 2, qStart: 6, qPeak: 7, qEnd: 7, cap: '北美 HBM 封测据点', tag: '6-K维持28-10洁净室', detail: 'Form 6-K法定确认2028-10洁净室交付、2029H2量产。' },
+      { id: 'MU-NYP', group: 'OSAT_PKG', company: '美光', name: '纽约州奥奈达 Marcy 先进封装厂', stage: 1, qStart: 6, qPeak: 7, qEnd: 7, cap: '投资 250 亿美元', tag: '12-17官宣规划', detail: '独立于克莱市MegaFab的美国本土大型先进封装基地。' },
+      { id: 'NAN-PT', group: 'OSAT_PKG', company: '南亚科技', name: '屏东科学园区 3D TSV 封测新厂', stage: 2, qStart: 4, qPeak: 6, qEnd: 7, cap: '承租 18.6 公顷用地', tag: '纳入3,028亿CapEx', detail: '已获国科会核准用地，主攻3D TSV与晶圆堆叠封测。' },
+      { id: 'PAY-XQ', group: 'OSAT_PKG', company: '深科技 (沛顿)', name: '深圳沛顿新桥 (存储封测 & 2.5D)', stage: 2, qStart: 4, qPeak: 6, qEnd: 7, cap: '18.5亿 · 2.5D 1万片/月', tag: '11月底招标完成 · 28-12建成', detail: '新厂房12.2亿+研发线6.3亿，独立于力成单独追踪，待进场土建。' },
+      { id: 'SPIL-HL', group: 'OSAT_PKG', company: '矽品精密 (SPIL)', name: '台中后里七星 & 华亚 (Turnkey CoWoS)', stage: 2, qStart: 2, qPeak: 4, qEnd: 6, cap: '后里12.5万㎡ + 华亚197亿', tag: '获NVIDIA注资建二供', detail: '承接台积电CoWoS外溢，建设含前段中介层的Turnkey CoWoS第二来源。' },
+      { id: 'JCET-JY', group: 'OSAT_PKG', company: '长电科技', name: '江阴四大先进封装项目 (Chiplet/存储)', stage: 2, qStart: 2, qPeak: 4, qEnd: 6, cap: '定增65亿 · 总投95.7亿', tag: '12月定增申报', detail: '含高密度存储封测12亿、Chiplet扩能10亿等；12-24 B2屋顶小火情无伤亡不影响扩产。' }
+    ];
+
+    const TECH_COLS = ['1c / 1γ DRAM', 'HBM4 / 4E', 'Base Die 底座', 'W2W 混合键合', '300+层 NAND', 'HBF / 近存', 'CoWoS-L / FOPLP'];
+    const TECH_MATRIX = [
+      { player: 'SK海力士', cells: [
+        { st: 'PROD', label: '量产爬坡', date: '12-27', detail: '清州 M15X 已量产 1b/1c DRAM；龙仁 Y1 提前至 2027-02 开洁净室主攻 1c。' },
+        { st: 'LEAD', label: 'HBM4E 量产', date: '12-27', detail: '官宣完成第 7 代 HBM4E 研发并提前启动 8Hi 32GB 量产；12Hi HBM4 已入 Rubin 首供。' },
+        { st: 'QUAL', label: '台积 N12/N3P', date: '11-24', detail: '深度绑定台积电逻辑底座；招聘 R262558 明确优待 TSMC 3nm 经验布局 C-HBM4E。' },
+        { st: 'QUAL', label: '研发/双供评估', date: '12-01', detail: '持续推进 16Hi+ 混合键合导入，同步维持韩美半导体 TC Bonder 主供。' },
+        { st: 'PROD', label: '375层 V10 建线', date: '12-26', detail: '停投 128 层 V6 新晶圆，M15 启动 375 层 V10 产线；ISSCC 2027 30.1 将披露全文。' },
+        { st: 'QUAL', label: 'AIN-P / OCP HBF', date: '12-14', detail: '年末核验 AIN-P 高 IOPS 工程样片，并在 OCP 参与 HBF 路线图推进。' },
+        { st: 'NONE', label: '—', date: '', detail: '以 HBM 堆叠与印州封装为主，大中介层 2.5D 协同台积电 CoWoS。' }
+      ]},
+      { player: '三星电子', cells: [
+        { st: 'PROD', label: 'P4/P5 大扩产', date: '12-22', detail: '拟投超 20 万亿韩元扩 1c DRAM，P3/P4/P5 目标月产 16 万片；P5-1 搬机提前至 27-06。' },
+        { st: 'PROD', label: '份额追至 35%', date: '12-14', detail: 'HBM4 良率追赶加速，整体 HBM 份额追至 35%（缩小与海力士差距至 9pct）。' },
+        { st: 'QUAL', label: '自研 SF4/2nm', date: '12-28', detail: 'Counterpoint 称三星凭一体化受惠定制 Base Die；任命朴振彪专攻 cHBM；德州泰勒追加 960 亿美元建 2nm Base Die。' },
+        { st: 'QUAL', label: '16Hi 验证中', date: '12-10', detail: '自研无凸点混合键合与铜-铜键合技术同步推进以备战 16Hi HBM4E。' },
+        { st: 'LEAD', label: '500+层研发突破', date: '12-02', detail: '全球首发 500+ 层 3D NAND 研发突破；西安 X2 量产 286 层 V9 并扩 5 倍至 5 万片/月。' },
+        { st: 'QUAL', label: 'CXL MD310', date: '12-18', detail: 'MD310 (256GB DDR5 / CXL 3.2 / PCIe 6.0) 规划 27 初送样、2H27 有条件量产。' },
+        { st: 'QUAL', label: '2.3D Cube-E PLP', date: '12-23', detail: '天安 C5 产线获博通验证 95×105mm 面板级封装，支持 12 颗 HBM；三星电机玻璃基板过博通初评。' }
+      ]},
+      { player: '美光 (Micron)', cells: [
+        { st: 'LEAD', label: '1γ 占比 >2/3', date: '12-17', detail: 'FY27Q1 确认 1γ DRAM 已占 Bit 产出超三分之二；1δ 节点规划 2027 年底爬坡。' },
+        { st: 'PROD', label: '27年全部售罄', date: '12-17', detail: '2027 全年 HBM 供给售罄；定制 HBM4E Base Die 含客户逻辑联合认证中。' },
+        { st: 'QUAL', label: '首尔建硅设计队', date: '12-03', detail: '首次在首尔设 HBM 核心裸片与高速互连设计岗，配合台积电推进下代底座。' },
+        { st: 'PLAN', label: '下代储备', date: '12-01', detail: '评估高堆叠混合键合以应对 16Hi+ 散热与间距极限。' },
+        { st: 'PROD', label: '新加坡双层扩产', date: '12-17', detail: '新加坡双层 NAND 厂 2026-01 动工、2028H2 首片；基本退出移动 NAND 聚焦数据中心 eSSD。' },
+        { st: 'QUAL', label: 'Abaco 池化', date: '12-18', detail: 'Abaco CXL 池化方案实测 89% KV 复用对照；车规 1γ LPDDR6 送样破 2 TB/s。' },
+        { st: 'PROD', label: '新加坡/纽约封装', date: '12-17', detail: '新加坡 HBM 封装 11-19 进机；12-17 官宣纽约州奥奈达 250 亿美元先进封装基地。' }
+      ]},
+      { player: '长江存储', cells: [
+        { st: 'PLAN', label: 'DRAM 协同探索', date: '12-22', detail: '市场披露三期产线在巩固 NAND 主业外同步探索 DRAM/先进存储协同，尚待官方实绩确认。' },
+        { st: 'NONE', label: '—', date: '', detail: '核心聚焦 Xtacking 3D NAND；晶圆键合专利受韩厂关注并面临出口管制博弈。' },
+        { st: 'NONE', label: '—', date: '', detail: '非逻辑代工主体。' },
+        { st: 'LEAD', label: 'Xtacking W2W', date: '12-08', detail: '自研 Xtacking 晶圆级混合键合行业领先，中方拟将其纳入出口管制强化技术护城河。' },
+        { st: 'PROD', label: 'Fab 3 提前试产', date: '12-22', detail: '武汉三期 Fab 3 国产设备超 50%，2026H2 提前进入初步试产；3Q26 位元增速 +49.8% 全球第一。' },
+        { st: 'NONE', label: '—', date: '', detail: '暂无公开 HBF 商业样片披露。' },
+        { st: 'NONE', label: '—', date: '', detail: '由下游国产封测生态承接。' }
+      ]},
+      { player: '长鑫存储', cells: [
+        { st: 'PROD', label: '30万片/月通用', date: '12-22', detail: '通用 DRAM 月产能达 30 万片（全球营收份额升至 9%），增资至 678.84 亿元加速上海临港进机。' },
+        { st: 'QUAL', label: 'HBM3E 良率爬坡', date: '12-03', detail: 'HBM3E 良率处 20%–30% 爬坡阶段，上海临港 171 亿 HBM 封装基地同步落地。' },
+        { st: 'PLAN', label: '国产逻辑协同', date: '12-03', detail: '依托本土代工与封测链条协同推进定制 HBM 底座。' },
+        { st: 'PLAN', label: '国产设备攻坚', date: '12-28', detail: '受 S.6088 键合机管制催化，加速导入本土键合设备验证。' },
+        { st: 'NONE', label: '—', date: '', detail: '专注 DRAM 赛道。' },
+        { st: 'NONE', label: '—', date: '', detail: '优先攻坚通用 DDR5/LPDDR5X 与 HBM3E。' },
+        { st: 'QUAL', label: '上海 HBM 封测', date: '12-22', detail: '临港专用 HBM 先进封装厂与长电/沛顿等本土 OSAT 协同扩能。' }
+      ]},
+      { player: '台积电', cells: [
+        { st: 'NONE', label: '—', date: '', detail: '纯逻辑晶圆代工与先进封装龙头。' },
+        { st: 'LEAD', label: 'CoWoS 核心底座', date: '12-28', detail: '垄断绝大多数 AI GPU/ASIC 与 HBM4 2.5D 异构集成。' },
+        { st: 'LEAD', label: 'N12 → N3P (0.75V)', date: '12-03', detail: '标准 HBM4 用 N12 (0.8V)，C-HBM4E 跃迁至 N3P (0.75V)；N2P 16Gb/s PHY 流片推进。' },
+        { st: 'LEAD', label: 'SoIC-X 量产', date: '12-03', detail: 'SoIC-X 无凸点 3D 堆叠领跑行业，嘉义 AP7 扩充产能。' },
+        { st: 'NONE', label: '—', date: '', detail: '非 NAND 制造主体。' },
+        { st: 'NONE', label: '—', date: '', detail: '为客户 HBF/计算存储主控提供先进逻辑代工。' },
+        { st: 'LEAD', label: 'CoWoS 20万 + CoPoS', date: '12-28', detail: 'AP8/AP7 冲刺 12-20 万片/月，加速 310mm CoPoS 面板级封装设备选型锁定 2028H2 量产。' }
+      ]},
+      { player: '台系/国产 OSAT', cells: [
+        { st: 'NONE', label: '—', date: '', detail: '后道封测主体。' },
+        { st: 'QUAL', label: '2.5D/3DS 外溢', date: '12-20', detail: '2027 年承接台积电 CoWoS 外溢需求达 46.6 万片，日月光 FOCoS 冲 4.5 万片/月。' },
+        { st: 'NONE', label: '—', date: '', detail: '承接前段中介层与后段集成（矽品获 NVIDIA 注资建 Turnkey 二供）。' },
+        { st: 'QUAL', label: '沛顿/长电研发', date: '12-22', detail: '深科技沛顿 6.3 亿建 2.5D/3DS 研发线；长电 95.7 亿投江阴 Chiplet 与高密度存储。' },
+        { st: 'NONE', label: '—', date: '', detail: '承接 NAND 堆叠封测（沛顿/长电/力成）。' },
+        { st: 'NONE', label: '—', date: '', detail: '—' },
+        { st: 'PROD', label: '力成 P11 FOPLP', date: '12-28', detail: '力成新竹 P11 3,000 panels/月装机调校（绑定 AMD/博通，27中放量）；矽品租后里 12.5 万㎡扩产。' }
+      ]}
+    ];
+
+    const THESES = [
+      { id: 'T1', title: '假设 #1｜2027 年 HBM4/4E 延续硬紧缺，多年期底价 LTA 锁死原厂高毛利中枢', confidence: 88, delta: '+4% ↑', status: 'STRONG',
+        summary: '原厂 HBM 2027 产能已基本锁死，叠加 4:1 高晶圆消耗比，行业由强周期波动转向“长约底价毛利”新范式。',
+        pros: ['12-17 美光 FY27Q1：CY2027 HBM 产能 100% 售罄且量价锁定，1γ 占比超 2/3。', '12-03 闪迪 UBS：8 家数据中心 LTA 底价营收 939 亿美元、底价毛利率 ~80%。', '12-27 SK海力士：提前量产 8Hi HBM4E，Rubin 单卡 8 颗 HBM4 刚性放量。'],
+        cons: ['12-27 Omdia 结构提示：英伟达 2027 HBM 份额降至 43%，ASIC 分流改变单一客户叙事（但多极买方反增原厂议价权）。', '三星平泽 P5-1 搬机提前至 27-06、海力士龙仁 Y1 提前至 27-02，2028 年供给增速须提前盯防。'] },
+      { id: 'T2', title: '假设 #2｜长存 Fab 3 提前放量打破 2027H2 全球 NAND 平衡，消费级与企业级极致撕裂', confidence: 84, delta: '+11% ↑', status: 'ALERT_HIGH',
+        summary: '高阶企业级 eSSD 仍享 AI 长约红利，但消费级与晶圆合约价已现拐点，长存三期提前试产将放大 2027H2 供给冲击。',
+        pros: ['12-22 核实：长存武汉三期（Fab 3）2026H2 提前试产，国产设备破 50%，Omdia 预计 4Q27 总投片 66.6 万片/季反超海力士。', '12-04 Bernstein：11 月非数据中心 NAND 晶圆合约价已环比转跌 4%–8%。', '12-04 Omdia：海力士含 Solidigm NAND 均价低于行业 8.8%，低端承压已外显。'],
+        cons: ['12-26 SK海力士主动停投 128 层 V6 老节点，美光退出移动 NAND，大厂“弃低保高”或部分缓冲跌幅。'] },
+      { id: 'T3', title: '假设 #3｜C-HBM4E 倒逼存储与先进逻辑代工深度绑定（Base Die 跃迁至 N3P/2nm）', confidence: 82, delta: '±2% 分歧', status: 'DISPUTED',
+        summary: '逻辑底座从 DRAM 工艺转向 3nm/2nm 逻辑工艺已成定局，但“台积电通吃”还是“三星凭一体化分食二供”出现新变量。',
+        pros: ['12-03 台积电 OIP：C-HBM4E 逻辑底座跃迁至 N3P (0.75V)，能效较 N12 翻倍。', '12-17 三星德州泰勒追加 960 亿美元，明确兴建 2nm GAA 与专用 HBM Base Die 产线。'],
+        cons: ['12-28 Counterpoint 边际分歧：台积电 3nm/CoWoS 双满载，部分云厂定制 Base Die 评估转单三星，打破台积电 100% 垄断假设。'] },
+      { id: 'T4', title: '假设 #4｜CoWoS 产能外溢不可逆，2027–2028 台系/国产 OSAT 2.5D 与面板级封装实质放量', confidence: 91, delta: '+7% ↑', status: 'STRONG',
+        summary: '台积电自身极限扩产仍赶不上 12–24 颗 HBM 超大光罩需求，委外 OSAT 与 FOPLP/CoPoS 面板级封装从概念步入设备下单与装机兑现期。',
+        pros: ['12-28 台积电：加速 310mm CoPoS 设备选型，锁定 2028H2 量产；Counterpoint 确认持续扩大 CoWoS 委外。', '12-20 J.P. Morgan：2027 年 OSAT 2.5D 需求激增至 46.6 万片，矽品获 NVIDIA 注资建 Turnkey 二供并租后里 12.5 万㎡用地。', '12-28 核实：力成新竹 P11 首批 3,000 panels/月 FOPLP 装机调校，锁定 AMD/博通 2027 中放量。'],
+        cons: ['面板级封装良率与上游设备交期仍是 2026–2027 爬坡主要变量。'] },
+      { id: 'T5', title: '假设 #5｜美欧对华管制由前道光刻向键合机/BSPD 延伸，国产新厂本土设备突破 50%+ 临界点', confidence: 94, delta: '+9% ↑', status: 'STRONG',
+        summary: '管制边界持续外溢至 HBM 关键封测设备，但反过来在长存/长鑫新厂彻底打通国产设备 50%+ 放量闭环。',
+        pros: ['12-28 重磅落地：美 S.6088 法案元旦自动生效，正式将键合机纳入盟友管制并禁发通用许可。', '12-22 BIS 91 FR 82664 将背面供电 BSPD (3D007/3E005) 纳入管制。', '12-22 核实：长存武汉 Fab 3 国产设备占比实破 50% 并成功跑通提前试产。'],
+        cons: ['荷兰/欧盟对美域外管制抵制加剧，中方解禁 ASML 德国镀膜商 Sindlhauser 显示中欧局部留有博弈缓冲。'] },
+      { id: 'T6', title: '假设 #6｜AI 推理端 KV Cache 墙催生 CXL 3.2 池化、MRDIMM 与 HBF 二级存储新增量', confidence: 71, delta: '+3% ↑', status: 'BUILDING',
+        summary: 'HBM 价格高企倒逼系统架构创新，但距离真正大规模替代 HBM 仍有距离，当前定位为“推理扩容补充层”。',
+        pros: ['12-26 AMD 携手 Panmnesia 探索机架级 CXL 3.2 内存池化方案。', '12-11 澜起科技 MRDIMM 白皮书确认 MRCD02 破 12,800 MT/s 并打通 CXL 3.2 池化。'],
+        cons: ['铠侠 SCADA PoC 仅用现有 XD8 SSD、闪迪 HBF 仍待 CY2027 产品样片，短期严禁夸大对 HBM 替代比例。'] }
+    ];
+
+    const RUMORS = [
+      { id: 'RM-01', status: 'DISPUTED', title: '晋华新一轮 500 亿元融资架构（福建 1/3 + 深圳方 1/3 + 排除安徽资本机构 1/3）', progress: '工商与国资平台持续巡检中 · 尚无公开股权变更实锤', targetThesis: 'T5' },
+      { id: 'RM-02', status: 'FALSIFIED', title: '“成都高真产线被比亚迪收购”口语传闻', progress: '已证伪：比亚迪接盘为原成都紫光双流基地；高真依托的原格芯厂房由华虹接手', targetThesis: null },
+      { id: 'RM-03', status: 'VERIFIED', title: 'NVIDIA 暂停 256 卡 RTX PRO 5500 专用机柜并等待中美政策指引', progress: '已获路透社公开证实（取消 256 卡机柜并暂停四款对华芯片）', targetThesis: 'T5' }
+    ];
+
+    const ONE_PAGERS = {
+      'SK海力士': {
+        ticker: '000660.KS · 国际存储龙头', score: '周期顺风 92/100 · HBM4E 领跑',
+        deltas: [
+          '【12-27 领跑】官宣完成第 7 代 HBM4E 研发，8Hi 32GB 提前启动量产，拉开半代身位差。',
+          '【12-26 换挡】停投 128 层 V6 老 NAND 晶圆，清州 M15 启动 375 层 V10 产线建置。',
+          '【12-04 收缩】路透证实搁置超 450 亿美元纽约 Solidigm NAND 厂，资本开支极致聚焦韩本土 HBM/DRAM。'
+        ],
+        fabs: ['SKH-M15X', 'SKH-Y1', 'SKH-IN', 'SKH-FAKE'],
+        guardrails: [
+          '严禁将已证伪的俄亥俄 DRAM 厂及已搁置的纽约 Solidigm NAND 厂计入承诺产能。',
+          'Omdia 显示含 Solidigm NAND 均价低于行业 8.8%，须将 HBM 超高毛利与消费 NAND 承压拆开建模。'
+        ],
+        theses: ['T1 (+强受益)', 'T2 (!NAND分部承压)', 'T3 (+台积绑定)']
+      },
+      '长江存储': {
+        ticker: 'YMTC · 国产 3D NAND 龙头', score: '产能加速 · 2027H2 格局变量核心',
+        deltas: [
+          '【12-22 纠偏升级】武汉三期即 Fab 3（注册资本 207.2 亿），国产设备破 50%，2026H2 已提前进入初步试产。',
+          '【12-08 投片预期】Omdia 预计长存单季 NAND 投片由 1Q26 的 34.5 万片冲至 4Q27 的 66.6 万片，反超海力士。',
+          '【12-14 治理与护城河】前 CEO 杨士宁退出董事会完成平稳交接；中方拟对 Xtacking 键合技术实施出口管制。'
+        ],
+        fabs: ['YMTC-FAB3'],
+        guardrails: [
+          '位元第 3 vs 营收第 5（13%）：长存 3Q26 物理位元出货同比 +49.8% 居全球第三，但消费级占比偏高导致营收排第五，切忌混用。',
+          'Fab 3 设计满产 10 万片/月不等于当前已达产有效良率产出，须季度核验实际投片。'
+        ],
+        theses: ['T2 (+核心变量)', 'T5 (+国产设备>50%标杆)']
+      },
+      '美光 (Micron)': {
+        ticker: 'MU · 美国本土存储 IDM', score: 'FY27Q1 创纪录 · 2027 HBM 售罄',
+        deltas: [
+          '【12-17 FY27Q1】单季营收创纪录达 636.1 亿美元，2027 全年 HBM 供给 100% 售罄；1γ 占比超 2/3。',
+          '【12-17 产能定音】爱达荷 ID1 首台进机（27 中首片）、台湾铜锣 27 中放量、ID2 28 底/广岛 28H2；同日官宣纽约 250 亿美元封装厂。',
+          '【12-16 大单】获苹果 85 亿美元本土长约，弗吉尼亚 Manassas 厂量产 1α LPDDR5X 并追加 >10 亿扩洁净室。'
+        ],
+        fabs: ['MU-VA', 'MU-ID1', 'MU-TL', 'MU-SGP', 'MU-ID2', 'MU-JP', 'MU-SGN', 'MU-NYP'],
+        guardrails: [
+          '新加坡 HBM 封装厂（11-19 进机，27 初首产）与同园区双层 NAND 厂（28H2 首片）严禁混写。',
+          '已基本退出手机移动 NAND 市场，聚焦数据中心 eSSD，但仍保留移动 LPDDR DRAM 布局。'
+        ],
+        theses: ['T1 (+强受益)', 'T4 (+美光自建封装)', 'T6 (+Abaco/LPDDR6)']
+      },
+      '三星电子': {
+        ticker: '005930.KS · 存储 + 逻辑代工一体', score: 'HBM 追赶 + Base Die/PLP 反扑',
+        deltas: [
+          '【12-28 迎转机】Counterpoint 指台积电满载外溢，三星凭一体化受惠定制 HBM Base Die 评估订单；玻璃基板过博通初评。',
+          '【12-17 巨额扩投】美国德州泰勒基地追加 960 亿美元至 1,330 亿美元，建 3 座 2nm 与专用 HBM Base Die 厂。',
+          '【12-10 提速】UBS 确认平泽 P5-1 搬机提前至 2027-06；服务器 DRAM 库存 <2 周，Q4 合约价 +20%。'
+        ],
+        fabs: ['SAM-P4P2', 'SAM-P5', 'SAM-X2', 'SAM-TX'],
+        guardrails: [
+          '西安 X2 扩 V9 至 5 万片/月系存量线工艺转换，非新建物理晶圆厂净增总片数。',
+          '德州泰勒 1,330 亿美元系长期累计投资承诺上限，严禁等同于当期已支出 CapEx。'
+        ],
+        theses: ['T1 (+价格弹性最大)', 'T3 (+Base Die 逆袭变量)', 'T4 (+Cube-E PLP)']
+      },
+      '台积电': {
+        ticker: '2330.TW · 先进逻辑与 CoWoS 绝对中枢', score: '产能极度紧缺 · 锁定 2028H2 CoPoS',
+        deltas: [
+          '【12-28 面板级定案】加速 310mm CoPoS 面板级封装设备选型，锁定 2028H2 量产。',
+          '【12-17 北美新据点】官宣 226 亿美元投建德州 Brazos County 2nm 一期，亚利桑那二期 N3 已启动进机。',
+          '【12-03 路线图】全球 19 座厂同步在建；C-HBM4E 底座跃迁至 N3P (0.75V)，CoWoS 拟冲 20 万片/月并评估涨价。'
+        ],
+        fabs: ['TSM-AP8', 'TSM-AP7', 'TSM-AZ2', 'TSM-TX'],
+        guardrails: [
+          '亚利桑那 2,650 亿美元系五期累计长期投资规划，勿与单年 CapEx（董事会核准 409 亿美元）混淆。',
+          '1.4nm A14 初版不导入背面供电 SPR，切勿提前写死。'
+        ],
+        theses: ['T3 (+核心锚点)', 'T4 (+委外与 CoPoS 双引擎)']
+      }
+    };
+
+    let activeWorkspace = 'PULSE';
+    let selectedNewsId = 'N1';
+    let supplySubTab = 'GANTT';
+    let supplyGroupFilter = 'ALL';
+    let selectedFabId = 'YMTC-FAB3';
+    let factoryMode = 'ONEPAGER';
+    let selectedCompany = 'SK海力士';
+    let weeklyFormat = 'WECHAT';
+
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeBtn').textContent = dark ? '☀ 日间' : '☾ 夜间';
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', dark ? '#0E1116' : '#F6F5F0');
+    }
+
+    function openModal(html) {
+      document.getElementById('modalBox').innerHTML = html;
+      document.getElementById('modalMask').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modalMask').classList.remove('open');
+    }
+
+    function openRulesModal() {
+      openModal(`
+        <div class="row-between" style="border-bottom:1px solid var(--border);padding-bottom:10px;">
+          <div>
+            <div class="kicker mono">BACKEND ENGINE &amp; GUARDRAILS · 原 05 动态基线收纳处</div>
+            <h2 style="margin:4px 0 0;font-size:16px;">Stage 2.5 活水状态跃迁引擎</h2>
+          </div>
+          <button onclick="closeModal()">关闭 ✕</button>
+        </div>
+        <div style="padding:12px 14px;border-radius:10px;background:var(--sidebar);border:1px solid var(--border);font-size:13px;">
+          <div style="font-weight:700;margin-bottom:6px;">每天 08:00 / 20:00 巡检完自动执行 4 项回写，彻底消灭死水板块：</div>
+          <ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;color:var(--ink-2);">
+            <li><strong>产线跃迁触发器：</strong>新情报命中 30 座厂的进机/投片/延期节点时，自动写入 <code class="mono">NEW DELTA</code> 变更徽章。</li>
+            <li><strong>核心假设碰撞器：</strong>自动给新情报打标对 6 大核心假设是 <span style="color:var(--success);font-weight:700;">+ 强实证</span>、<span style="color:var(--error);font-weight:700;">! 反证警报</span> 还是 <span style="color:var(--warning);font-weight:700;">? 分歧</span>。</li>
+            <li><strong>赛道周期温度计：</strong>对 HBM / 通用 DRAM / 企业级 eSSD / 消费级 NAND / 先进封装 提取多空分值，自动刷新温度计。</li>
+            <li><strong>严格口径校验锁：</strong>拦截不同分母/单位指标混入同一曲线（修复历史 QM-DRAM-REV 脏点问题）。</li>
+          </ul>
+        </div>
+        <div class="grid-2" style="font-size:12.5px;">
+          <div style="padding:10px;border-radius:8px;background:var(--sidebar);"><strong>BL-CN-FAB-CORP-GOV-022</strong><div class="muted">在华外资与国产厂工商/高管变更常驻巡检</div></div>
+          <div style="padding:10px;border-radius:8px;background:var(--sidebar);"><strong>BL-CN-TW-FAB-016</strong><div class="muted">长存 Fab 3 爬坡良率 &amp; 华邦高雄 Module B 动土</div></div>
+          <div style="padding:10px;border-radius:8px;background:var(--sidebar);"><strong>BL-MICRON-WSTS-007</strong><div class="muted">美光 ID1/ID2/广岛/铜锣单厂进度校准</div></div>
+          <div style="padding:10px;border-radius:8px;background:var(--sidebar);"><strong>BL-JEDEC-OCP-001</strong><div class="muted">JEDEC HBM4/LPDDR6 与 OCP HBF 定稿核验</div></div>
+        </div>
+      `);
+    }
+
+    function switchWorkspace(ws, subOpt) {
+      activeWorkspace = ws;
+      if (ws === 'FACTORY' && subOpt === 'WEEKLY') factoryMode = 'WEEKLY';
+      render();
+    }
+
+    function jumpToImpact(type, targetId) {
+      if (type === 'THESIS') {
+        activeWorkspace = 'THESIS';
+        render();
+        setTimeout(() => {
+          const el = document.getElementById('thesis-' + targetId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 60);
+      } else if (type === 'FAB') {
+        activeWorkspace = 'SUPPLY';
+        supplySubTab = 'GANTT';
+        supplyGroupFilter = 'ALL';
+        selectedFabId = targetId;
+        render();
+      } else if (type === 'MATRIX') {
+        activeWorkspace = 'SUPPLY';
+        supplySubTab = 'MATRIX';
+        render();
+      } else if (type === 'CYCLE') {
+        activeWorkspace = 'SUPPLY';
+        supplySubTab = 'COMPASS';
+        render();
+      }
+    }
+
+    function toneColor(tone) {
+      if (tone === 'error') return 'var(--error)';
+      if (tone === 'success') return 'var(--success)';
+      if (tone === 'warning') return 'var(--warning)';
+      return 'var(--primary)';
+    }
+
+    function badgeCls(tone) {
+      if (tone === 'error') return 'badge--error';
+      if (tone === 'success') return 'badge--success';
+      if (tone === 'warning') return 'badge--warning';
+      return 'badge--primary';
+    }
+
+    function renderPulse() {
+      const cur = LIVE_NEWS.find(n => n.id === selectedNewsId) || LIVE_NEWS[0];
+      return `
+        <section class="card section-pad stack">
+          <div class="row-between">
+            <span class="kicker mono">WHAT CHANGED TODAY · 30 秒边际冲击雷达（点击直达系统联动）</span>
+            <span class="muted" style="font-size:12px;">告别冰冷计数，只看今天真正改变模型与逻辑的 3 件事</span>
+          </div>
+          <div class="grid-3">
+            <button class="delta-card" onclick="selectedNewsId='N1';render()">
+              <div class="row-between" style="width:100%;font-size:12px;"><strong style="color:var(--error);">⚖️ 政策红灯 · 碰撞假设 #5</strong><span class="mono muted">12-28</span></div>
+              <div style="font-weight:700;font-size:13.5px;">美 S.6088 元旦自动生效：键合机纳盟友管制</div>
+              <div class="muted" style="font-size:12px;">自动给【国产设备突破】+9% 实证权重</div>
+            </button>
+            <button class="delta-card" onclick="selectedNewsId='N4';render()">
+              <div class="row-between" style="width:100%;font-size:12px;"><strong style="color:var(--success);">🚀 代际跃迁 · 刷新技术矩阵</strong><span class="mono muted">12-27</span></div>
+              <div style="font-weight:700;font-size:13.5px;">SK海力士 8Hi HBM4E 提前量产 + 停 V6 建 V10</div>
+              <div class="muted" style="font-size:12px;">联动清州 M15X（08 量产）与技术卡位矩阵</div>
+            </button>
+            <button class="delta-card" onclick="selectedNewsId='N2';render()">
+              <div class="row-between" style="width:100%;font-size:12px;"><strong style="color:var(--warning);">🧩 格局偏移 · 刷新供给/假设</strong><span class="mono muted">12-28</span></div>
+              <div style="font-weight:700;font-size:13.5px;">台积电 CoPoS 锁定 28H2 + 三星受惠 Base Die</div>
+              <div class="muted" style="font-size:12px;">同时触发假设 #3 分歧提示与 #4 强实证</div>
+            </button>
+          </div>
+        </section>
+
+        <section class="split-grid">
+          <div class="card" style="overflow:hidden;">
+            <div style="padding:11px 14px;background:var(--sidebar);border-bottom:1px solid var(--border);font-size:12.5px;font-weight:700;" class="row-between">
+              <span>高价值边际流（S/A 实时样本）</span>
+              <span class="mono muted" style="font-weight:500;">点击即联动</span>
+            </div>
+            <div>
+              ${LIVE_NEWS.map(n => `
+                <button class="news-item ${n.id===cur.id ? 'selected' : ''}" onclick="selectedNewsId='${n.id}';render()">
+                  <div class="row-between" style="font-size:12px;">
+                    <div class="row-wrap">
+                      <span class="badge ${n.grade==='S' ? 'badge--error' : 'badge--primary'} mono">${n.grade}级</span>
+                      <span class="muted">${n.dim}</span>
+                    </div>
+                    <span class="mono muted">${n.date}</span>
+                  </div>
+                  <div class="news-title">${n.title}</div>
+                  <div class="row-wrap">
+                    ${n.impacts.map(imp => `<span class="badge ${badgeCls(imp.tone)}">${imp.badge}</span>`).join('')}
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card section-pad stack">
+            <div class="row-between" style="border-bottom:1px solid var(--border);padding-bottom:10px;font-size:12.5px;">
+              <div class="row-wrap">
+                <span class="badge ${cur.grade==='S' ? 'badge--error' : 'badge--primary'} mono">${cur.grade}级置信度</span>
+                <span class="muted">${cur.dim} · ${cur.source}</span>
+              </div>
+              <span class="mono muted">发布: ${cur.date} 北京时间</span>
+            </div>
+            <h2 style="margin:0;font-size:18px;line-height:1.4;">${cur.title}</h2>
+            <div class="insight-box">
+              <div class="kicker mono" style="margin-bottom:4px;">CHIEF INSIGHT · 首席投研判词</div>
+              <div style="font-size:14px;">${cur.insight}</div>
+            </div>
+            <div class="impact-panel">
+              <div class="row-between">
+                <span class="kicker mono">⚡ SYSTEM STATE IMPACT · 本条情报自动触发的系统联动</span>
+                <span class="muted" style="font-size:12px;">点击任意行一键穿透</span>
+              </div>
+              ${cur.impacts.map(imp => `
+                <button class="impact-btn" onclick="jumpToImpact('${imp.type}', '${imp.targetId}')">
+                  <div class="row-wrap" style="flex:1;min-width:0;">
+                    <span class="badge ${badgeCls(imp.tone)}">${imp.badge}</span>
+                    <span style="font-size:13px;">${imp.text}</span>
+                  </div>
+                  <span class="mono" style="color:var(--primary);font-weight:700;flex-shrink:0;">穿透 →</span>
+                </button>
+              `).join('')}
+            </div>
+            <div>
+              <div class="mono muted" style="font-size:12px;font-weight:700;margin-bottom:8px;">VERIFIED FACTS · 已证实一手事实</div>
+              <div class="stack" style="gap:8px;">
+                ${cur.facts.map((f, i) => `
+                  <div style="display:flex;gap:10px;font-size:13.8px;">
+                    <span class="mono muted" style="font-weight:700;">0${i+1}</span>
+                    <span>${f}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSupply() {
+      return `
+        <section class="card section-pad stack">
+          <div class="row-between" style="border-bottom:1px solid var(--border);padding-bottom:12px;">
+            <div>
+              <div class="kicker mono">WORKSPACE 02 · CYCLE COMPASS + 30-FAB SUPPLY WAVE + TECH MATRIX</div>
+              <h2 style="margin:4px 0 0;font-size:17px;">把 146 条碎片升维为「周期拐点 + 供给撞车时间轴 + 技术卡位图」</h2>
+            </div>
+            <div class="row-wrap">
+              <button class="pill-btn ${supplySubTab==='GANTT' ? 'active' : ''}" onclick="supplySubTab='GANTT';render()">🌊 30厂供给波次甘特图</button>
+              <button class="pill-btn ${supplySubTab==='COMPASS' ? 'active' : ''}" onclick="supplySubTab='COMPASS';render()">🌡️ 5赛道周期温度计</button>
+              <button class="pill-btn ${supplySubTab==='MATRIX' ? 'active' : ''}" onclick="supplySubTab='MATRIX';render()">♟️ 技术代际卡位矩阵</button>
+            </div>
+          </div>
+          ${supplySubTab === 'GANTT' ? renderGanttSubView() : ''}
+          ${supplySubTab === 'COMPASS' ? renderCompassSubView() : ''}
+          ${supplySubTab === 'MATRIX' ? renderMatrixSubView() : ''}
+        </section>
+      `;
+    }
+
+    function renderGanttSubView() {
+      const filtered = SUPPLY_WAVE_FABS.filter(f => supplyGroupFilter === 'ALL' || f.group === supplyGroupFilter);
+      const sel = SUPPLY_WAVE_FABS.find(f => f.id === selectedFabId) || filtered[0] || SUPPLY_WAVE_FABS[0];
+      const activeCounts = QUARTERS.map((_, qi) => filtered.filter(f => f.stage > 0 && qi >= f.qPeak && qi <= f.qEnd).length);
+      const maxBar = Math.max(1, ...activeCounts);
+      const groups = [
+        { k: 'ALL', label: `全部 (${SUPPLY_WAVE_FABS.length})` },
+        { k: 'CN_MEM', label: '国产存储 (2)' },
+        { k: 'INTL_MEM', label: '国际存储 IDM (13)' },
+        { k: 'TW_MEM', label: '台系存储 (2)' },
+        { k: 'FOUNDRY', label: '逻辑/Base Die (3)' },
+        { k: 'OSAT_PKG', label: 'HBM 与先进封测 (10)' }
+      ];
+      const stages8 = ['01 规划', '02 批复', '03 土建', '04 洁净室', '05 进机', '06 首片', '07 验证', '08 量产'];
+
+      return `
+        <div class="stack">
+          <div class="row-between">
+            <div class="row-wrap">
+              ${groups.map(g => `<button class="pill-btn ${supplyGroupFilter===g.k ? 'active' : ''}" onclick="supplyGroupFilter='${g.k}';render()">${g.label}</button>`).join('')}
+            </div>
+            <div class="row-wrap muted" style="font-size:12px;">
+              <span><i style="display:inline-block;width:12px;height:10px;border-radius:2px;background:var(--chart-2);opacity:0.45;margin-right:4px;"></i>进机准备</span>
+              <span><i style="display:inline-block;width:12px;height:10px;border-radius:2px;background:var(--warning);margin-right:4px;"></i>首片/放量启动</span>
+              <span><i style="display:inline-block;width:12px;height:10px;border-radius:2px;background:var(--primary);margin-right:4px;"></i>产能爬坡释放</span>
+            </div>
+          </div>
+
+          <div style="padding:14px;border-radius:10px;background:var(--sidebar);border:1px solid var(--border);">
+            <div class="row-between" style="font-size:12.5px;">
+              <strong>📊 2026–2029 季度供给释放撞车热力柱（识别全行业供给洪峰与潜在价格拐点）</strong>
+              <span class="mono" style="color:var(--warning);font-weight:700;">⚠️ 2027Q2–Q3 与 2028H2 为两大集中释放波峰</span>
+            </div>
+            <div class="density-grid">
+              ${QUARTERS.map((q, qi) => {
+                const cnt = activeCounts[qi];
+                const pct = Math.max(12, Math.round((cnt / maxBar) * 100));
+                const isPeak = cnt >= Math.max(4, maxBar - 2);
+                return `
+                  <div class="density-col">
+                    <span class="mono" style="font-size:12px;font-weight:700;color:${isPeak ? 'var(--error)' : 'var(--ink-3)'};">${cnt}座</span>
+                    <div class="density-bar" style="height:${pct}%;background:${isPeak ? 'var(--error)' : 'var(--chart-1)'};opacity:${isPeak ? '0.92' : '0.68'};"></div>
+                    <span class="mono" style="font-size:12px;font-weight:${isPeak ? '700' : '500'};color:${isPeak ? 'var(--ink)' : 'var(--ink-3)'};">${q}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div style="padding:14px;border-radius:10px;border:1px solid var(--primary);background:var(--bg);" class="stack">
+            <div class="row-between">
+              <div class="row-wrap">
+                <span class="badge badge--primary">${sel.company}</span>
+                <strong style="font-size:14.5px;">${sel.name}</strong>
+                <span class="badge mono">${sel.cap}</span>
+              </div>
+              <span class="mono" style="font-size:12px;color:var(--success);font-weight:700;">${sel.tag}</span>
+            </div>
+            <div class="stages-8">
+              ${stages8.map((st, idx) => {
+                const n = idx + 1;
+                let cls = '';
+                if (sel.stage === 0 && n === 1) cls = 'falsified';
+                else if (sel.stage > 0 && n < sel.stage) cls = 'reached';
+                else if (sel.stage > 0 && n === sel.stage) cls = 'current';
+                return `<div class="stage-cell ${cls}">${st}</div>`;
+              }).join('')}
+            </div>
+            <div style="font-size:13px;color:var(--ink-2);border-left:3px solid var(--primary);padding-left:10px;">${sel.detail}</div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="text-align:left;width:290px;">主体 / 单厂产线（点击行展开上方 8 阶段详单）</th>
+                  <th style="text-align:left;width:72px;">阶段</th>
+                  ${QUARTERS.map(q => `<th class="mono" style="text-align:center;">${q}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.map(f => `
+                  <tr class="gantt-row ${f.id===sel.id ? 'selected' : ''}" onclick="selectedFabId='${f.id}';render()">
+                    <td>
+                      <div class="row-wrap" style="gap:6px;">
+                        <span class="badge" style="padding:1px 6px;font-size:11.5px;">${f.company}</span>
+                        <strong>${f.name}</strong>
+                      </div>
+                      <div class="muted" style="font-size:11.5px;margin-top:3px;">${f.cap} · ${f.tag}</div>
+                    </td>
+                    <td class="mono">
+                      ${f.stage === 0
+                        ? '<span class="badge badge--error">证伪</span>'
+                        : `<span class="badge ${f.stage>=6 ? 'badge--success' : 'badge--primary'}">S0${f.stage}</span>`}
+                    </td>
+                    ${QUARTERS.map((_, qi) => {
+                      if (f.stage === 0) {
+                        return qi === 0 ? `<td colspan="8" style="text-align:center;color:var(--error);font-weight:700;background:rgba(200,30,30,0.06);">❌ 6-K 否认 / 路透证实搁置，不计入供给波次</td>` : '';
+                      }
+                      let bar = '';
+                      if (qi === f.qPeak) bar = `<div class="g-bar g-peak mono">首片/放量</div>`;
+                      else if (qi > f.qPeak && qi <= f.qEnd) bar = `<div class="g-bar g-ramp"></div>`;
+                      else if (qi >= f.qStart && qi < f.qPeak) bar = `<div class="g-bar g-prep"></div>`;
+                      return `<td>${bar}</td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCompassSubView() {
+      return `
+        <div class="stack">
+          <div style="padding:12px 14px;border-radius:10px;background:var(--sidebar);border:1px solid var(--border);font-size:13px;" class="row-between">
+            <span><strong>核心结论：</strong>当前算存周期呈现罕见的<strong>“极致冰火分化”</strong>——HBM / CoWoS / 企业级 eSSD 处极热卖方市场，而消费级 NAND 已率先转弱并面临 2027H2 长存 Fab 3 供给考验。</span>
+            <span class="mono" style="color:var(--primary);font-size:12px;">自动提取自近 30 日多空信号</span>
+          </div>
+          <div class="grid-2">
+            ${CYCLE_TRACKS.map(t => `
+              <div style="padding:16px;border-radius:11px;border:1px solid var(--border);background:var(--bg);" class="stack">
+                <div class="row-between">
+                  <div>
+                    <div class="row-wrap">
+                      <strong style="font-size:15px;">${t.name}</strong>
+                      <span class="badge ${badgeCls(t.tone)} mono">${t.trend}</span>
+                    </div>
+                    <div style="font-size:12.5px;font-weight:700;color:${toneColor(t.tone)};margin-top:3px;">${t.phase}</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div class="mono" style="font-size:24px;font-weight:800;line-height:1;color:${toneColor(t.tone)};">${t.score}</div>
+                    <div class="mono muted" style="font-size:11.5px;">/ 100 景气度</div>
+                  </div>
+                </div>
+                <div class="meter-track"><div class="meter-fill" style="width:${t.score}%;background:${toneColor(t.tone)};"></div></div>
+                <div style="font-size:13px;font-weight:600;">${t.headline}</div>
+                <div style="border-top:1px solid var(--border);padding-top:10px;font-size:12.5px;" class="stack">
+                  <div>
+                    <div style="color:var(--success);font-weight:700;margin-bottom:4px;">▲ 多头/紧缺实证</div>
+                    ${t.bulls.map(b => `<div class="muted">• ${b}</div>`).join('')}
+                  </div>
+                  <div>
+                    <div style="color:var(--error);font-weight:700;margin-bottom:4px;">▼ 空头/边际风险</div>
+                    ${t.bears.map(b => `<div class="muted">• ${b}</div>`).join('')}
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMatrixSubView() {
+      return `
+        <div class="stack">
+          <div class="row-between" style="font-size:12.5px;">
+            <span class="muted">点击任意格子弹出最新一手事实溯源（🔥 标注当前产业链 3 大物理瓶颈环节）</span>
+            <div class="row-wrap">
+              <span class="badge badge--success">● 领跑/首量产</span>
+              <span class="badge badge--primary">◐ 量产/爬坡</span>
+              <span class="badge badge--warning">○ 验证/进机</span>
+              <span class="badge">◌ 规划储备</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="text-align:left;width:130px;">核心玩家</th>
+                  ${TECH_COLS.map((c, idx) => {
+                    const isHot = [1, 2, 6].includes(idx);
+                    return `<th style="text-align:center;color:${isHot ? 'var(--error)' : 'var(--ink-3)'};">${isHot ? '🔥 ' : ''}${c}</th>`;
+                  }).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${TECH_MATRIX.map((row, rIdx) => `
+                  <tr>
+                    <td style="font-weight:700;background:var(--sidebar);">${row.player}</td>
+                    ${row.cells.map((cell, cIdx) => `
+                      <td style="padding:5px;">
+                        <button class="m-btn m-${cell.st}" onclick="showMatrixDetail(${rIdx}, ${cIdx})">
+                          <div>${cell.label}</div>
+                          ${cell.date ? `<div class="mono" style="font-size:11px;opacity:0.72;margin-top:2px;">${cell.date}</div>` : ''}
+                        </button>
+                      </td>
+                    `).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function showMatrixDetail(rIdx, cIdx) {
+      const row = TECH_MATRIX[rIdx];
+      const cell = row.cells[cIdx];
+      const col = TECH_COLS[cIdx];
+      openModal(`
+        <div class="row-between" style="border-bottom:1px solid var(--border);padding-bottom:10px;">
+          <div>
+            <div class="kicker mono">TECH &amp; BOTTLENECK MATRIX · 格子核验溯源</div>
+            <h3 style="margin:4px 0 0;font-size:16px;">${row.player} × ${col}</h3>
+          </div>
+          <button onclick="closeModal()">关闭 ✕</button>
+        </div>
+        <div class="row-wrap">
+          <span class="badge">当前身位：${cell.label}</span>
+          ${cell.date ? `<span class="mono muted" style="font-size:12px;">最近刷新：2026-${cell.date}</span>` : ''}
+        </div>
+        <p style="margin:0;font-size:14px;line-height:1.65;">${cell.detail}</p>
+      `);
+    }
+
+    function renderThesis() {
+      return `
+        <section class="card section-pad stack">
+          <div class="row-between" style="border-bottom:1px solid var(--border);padding-bottom:12px;">
+            <div>
+              <div class="kicker mono">WORKSPACE 03 · ACTIVE THESIS LEDGER &amp; RUMOR RADAR</div>
+              <h2 style="margin:4px 0 0;font-size:17px;">核心投研假设账本：让每天抓到的新闻自动撞击您的 6 条核心判断</h2>
+            </div>
+            <button class="btn-primary" onclick="openNewThesisModal()">+ 新增核心假设 / 录入线下传闻</button>
+          </div>
+          <div class="grid-2">
+            ${THESES.map(t => {
+              const barColor = t.status === 'DISPUTED' ? 'var(--warning)' : t.status === 'ALERT_HIGH' ? 'var(--error)' : 'var(--success)';
+              return `
+                <article id="thesis-${t.id}" style="padding:16px;border-radius:11px;border:1px solid var(--border);background:var(--bg);" class="stack">
+                  <div class="row-between" style="align-items:flex-start;">
+                    <strong style="font-size:14.5px;flex:1;line-height:1.4;">${t.title}</strong>
+                    <div style="text-align:right;flex-shrink:0;">
+                      <div class="mono" style="font-size:20px;font-weight:800;line-height:1;color:${barColor};">${t.confidence}%</div>
+                      <div class="mono muted" style="font-size:11.5px;margin-top:2px;">${t.delta}</div>
+                    </div>
+                  </div>
+                  <div class="meter-track"><div class="meter-fill" style="width:${t.confidence}%;background:${barColor};"></div></div>
+                  <div class="muted" style="font-size:12.5px;">${t.summary}</div>
+                  <div style="border-top:1px solid var(--border);padding-top:10px;font-size:12.5px;" class="stack">
+                    <div>
+                      <div style="color:var(--success);font-weight:700;margin-bottom:5px;">+ 强化证据 (${t.pros.length})</div>
+                      ${t.pros.map(p => `<div style="border-left:2px solid var(--success);padding-left:8px;margin-bottom:5px;">${p}</div>`).join('')}
+                    </div>
+                    <div>
+                      <div style="color:var(--warning);font-weight:700;margin-bottom:5px;">! 反证警报 / 边际分歧 (${t.cons.length})</div>
+                      ${t.cons.map(c => `<div class="muted" style="border-left:2px solid var(--warning);padding-left:8px;margin-bottom:5px;">${c}</div>`).join('')}
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+
+          <div style="padding:14px;border-radius:10px;background:var(--sidebar);border:1px solid var(--border);" class="stack">
+            <div class="row-between">
+              <strong style="font-size:13px;">📡 线下传闻靶向求证（100% 保留私密信源本机隔离 · 证实后可一键晋升为上方假设证据）</strong>
+              <span class="mono muted" style="font-size:12px;">实时联动每日 Track-E 巡检</span>
+            </div>
+            <div class="grid-3">
+              ${RUMORS.map(r => `
+                <div style="padding:12px;border-radius:9px;background:var(--card);border:1px solid var(--border);font-size:12.5px;" class="stack">
+                  <div class="row-between">
+                    <strong style="color:${r.status==='VERIFIED' ? 'var(--success)' : r.status==='FALSIFIED' ? 'var(--error)' : 'var(--warning)'};">${r.status==='VERIFIED' ? '✅ 已证实' : r.status==='FALSIFIED' ? '❌ 已证伪' : '⏳ 持续求证中'}</strong>
+                    ${r.targetThesis ? `<span class="mono muted">关联 ${r.targetThesis}</span>` : ''}
+                  </div>
+                  <strong>${r.title}</strong>
+                  <div class="muted">${r.progress}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function openNewThesisModal() {
+      openModal(`
+        <div class="row-between" style="border-bottom:1px solid var(--border);padding-bottom:10px;">
+          <h3 style="margin:0;font-size:16px;">新增核心假设 / 线下口语传闻统一入口</h3>
+          <button onclick="closeModal()">关闭 ✕</button>
+        </div>
+        <p style="margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.65;">
+          正式落地后，您可在此直接输入新的核心投研判断（例如“2027Q3 通用 DRAM 合约价触顶回落”）或粘贴线下口语传闻。每日 08:00 / 20:00 的 Stage 2.5 会自动用全球新抓情报去碰撞您的假设，实时标记“支持 / 反证 / 分歧”。
+        </p>
+        <div style="padding:10px 12px;border-radius:8px;background:var(--sidebar);font-size:12.5px;" class="mono">
+          🔒 隐私红线不变：线下信源人物/场合备忘 100% 锁死浏览器 localStorage，永不上云。
+        </div>
+      `);
+    }
+
+    function getWeeklyText(fmt) {
+      if (fmt === 'WECHAT') {
+        return `【算存一体周度核心边际｜2026.12.22–12.28】
+
+1️⃣ 政策红灯｜美 S.6088 芯片管制法案 2027 元旦自动生效：先进键合机首次纳盟友管制并禁发通用许可，封锁由前道光刻延伸至 HBM 后端，国产设备紧迫度拉满。
+2️⃣ HBM4E & 架构｜SK海力士官宣提前量产 8Hi 32GB HBM4E，同时停投 128 层 V6、建 375 层 V10；Omdia 测算 2027 年 NV HBM 份额降至 43%，ASIC 加速分流。
+3️⃣ 先进封装｜台积电加速 310mm CoPoS 面板级封装设备选型，锁定 2028H2 量产；Counterpoint 指 CoWoS 委外扩大、三星受惠定制 Base Die。
+4️⃣ 产能与周期分水岭｜长存武汉 Fab 3（国产设备>50%）已提前试产，消费级 NAND 晶圆合约价承压；美光 2027 HBM 售罄、爱达荷 ID1 首台进机。
+
+📌 下周核心盯盘：华邦高雄 Module B 动土落地 / S.6088 元旦生效后键合机厂商公告。`;
+      }
+      if (fmt === 'ORAL') {
+        return `【晨会 2 分钟口播稿｜2026-12-28】
+
+各位早，过去一周算存一体赛道出现 3 个关键边际变化，整体呈现“HBM/CoWoS 极致紧缺、消费级 NAND 率先承压、封锁转向后端键合机”的格局：
+
+第一，政策端出现重大落地。美国 S.6088 法案将于元旦自动生效，把键合机纳入盟友管制并禁用通用许可。这直接强化了我们“国产新厂本土设备加速突破”的核心假设——事实上，长存武汉三期 Fab 3 国产设备占比已突破 50%，并提前在 2026 年下半年进入初步试产。
+
+第二，技术代际和竞争格局出现新分化。SK海力士昨天官宣 8 层 HBM4E 提前量产，同时停投 128 层 V6、在 M15 建 375 层 V10，把产能极致向高毛利倾斜；但另一边，Counterpoint 指出台积电产能满载外溢，三星凭借一体化优势开始切入定制 Base Die 评估，且玻璃基板通过了博通初评，三星的反扑节奏值得密切跟踪。
+
+第三，周期拐点信号方面，我们把全球 30 座核心产线排进 2026–2029 供给波次图后发现：2027 年二三季度将集中撞车美光 ID1、铜锣厂、三星 P5-1 搬机、南亚 5A 和长存 Fab 3 爬坡，消费级 NAND 与通用 DRAM 届时将面临第一波实质供给弹性考验。以上，谢谢大家。`;
+      }
+      return `# 算存一体 · 周度核心边际研报（2026-12-22 ~ 2026-12-28）
+
+## 一、本周核心周期温度计
+- **HBM4 / HBM4E（92/100 · 极热）**：美光 2027 全年售罄；SK海力士提前量产 8Hi 32GB HBM4E；Omdia 预计 2027 年 ASIC 分流使 NV 份额降至 43%，多极买方格局反而巩固原厂底价 LTA 议价权。
+- **CoWoS / 面板级封装（88/100 · 瓶颈外溢）**：台积电加速 310mm CoPoS 设备选型（锁定 2028H2 量产），持续扩大 CoWoS 委外；三星电机玻璃基板过博通初评。
+- **消费级 NAND（34/100 · 分水岭转弱）**：长存 Fab 3 提前进入初步试产（Omdia 预测 4Q27 投片达 66.6 万片/季），叠加 11 月非数据中心合约价转跌 4%–8%，与企业级 eSSD（闪迪 LTA 80% 底价毛利）极致撕裂。
+
+## 二、核心投研假设边际偏移
+| 假设编号 | 核心判断 | 本周置信度 | 边际变化 | 关键触发事件 |
+| :--- | :--- | :---: | :---: | :--- |
+| 假设 #5 | 美欧管制向键合机延伸、国产设备破 50% | **94%** | \`+9% ↑\` | S.6088 元旦自动生效 + 长存 Fab 3 试产 |
+| 假设 #4 | CoWoS 外溢 + 面板级封装实质放量 | **91%** | \`+7% ↑\` | 台积电 CoPoS 选型 + CoWoS 委外扩大 |
+| 假设 #2 | 长存放量打破 27H2 消费级 NAND 平衡 | **84%** | \`+11% ↑\` | Fab 3 进度由 03 土建跃迁至 06 首批投片 |
+| 假设 #3 | C-HBM4E Base Die 深度绑定先进逻辑 | **82%** | \`±2% 分歧\` | 三星受惠 Base Die 评估打破台积电独供 |
+
+## 三、30 厂供给波次预警
+- **2027Q2–Q3 第一波供给集中撞车**：美光 ID1、美光铜锣、三星 P5-1 搬机、南亚 5A 投片、力成 P11 放量、长存 Fab 3 爬坡。
+- **2028H2 第二波供给波峰**：美光广岛、美光新加坡双层 NAND、美光 ID2、台积电 CoPoS 量产。`;
+    }
+
+    function renderFactory() {
+      const companies = Object.keys(ONE_PAGERS);
+      const co = ONE_PAGERS[selectedCompany] || ONE_PAGERS['SK海力士'];
+      const coFabs = SUPPLY_WAVE_FABS.filter(f => co.fabs.includes(f.id));
+
+      return `
+        <section class="card section-pad stack">
+          <div class="row-between" style="border-bottom:1px solid var(--border);padding-bottom:12px;">
+            <div>
+              <div class="kicker mono">WORKSPACE 04 · ONE-PAGER DOSSIER &amp; BRIEF FACTORY</div>
+              <h2 style="margin:4px 0 0;font-size:17px;">只进不出没效率：30 秒拉出「会前 1 页纸速览」或「一键可发周报」</h2>
+            </div>
+            <div class="row-wrap">
+              <button class="pill-btn ${factoryMode==='ONEPAGER' ? 'active' : ''}" onclick="factoryMode='ONEPAGER';render()">🏢 单公司 One-Pager</button>
+              <button class="pill-btn ${factoryMode==='WEEKLY' ? 'active' : ''}" onclick="factoryMode='WEEKLY';render()">📝 一键周报工厂</button>
+            </div>
+          </div>
+
+          ${factoryMode === 'ONEPAGER' ? `
+            <div class="stack">
+              <div class="row-wrap">
+                ${companies.map(c => `<button class="pill-btn ${selectedCompany===c ? 'active' : ''}" onclick="selectedCompany='${c}';render()">${c}</button>`).join('')}
+              </div>
+              <div style="padding:16px;border-radius:11px;border:1px solid var(--border);background:var(--bg);" class="stack">
+                <div class="row-between" style="border-bottom:1px solid var(--border);padding-bottom:10px;">
+                  <div>
+                    <div class="mono muted" style="font-size:12px;">${co.ticker}</div>
+                    <h3 style="margin:3px 0 0;font-size:18px;">${selectedCompany} · 投行级会前 1 页纸速览</h3>
+                  </div>
+                  <span class="badge badge--primary">${co.score}</span>
+                </div>
+                <div class="grid-2">
+                  <div class="stack" style="gap:10px;">
+                    <div class="kicker mono">01 · 近 30 日最大 3 条边际变化</div>
+                    ${co.deltas.map(d => `<div style="padding:10px 12px;border-radius:8px;background:var(--card);border:1px solid var(--border);font-size:13px;">${d}</div>`).join('')}
+                    <div class="kicker mono" style="color:var(--error);margin-top:4px;">02 · 口径防呆红线（开会/写研报必避雷区）</div>
+                    ${co.guardrails.map(g => `<div style="padding:10px 12px;border-radius:8px;background:rgba(200,30,30,0.07);border:1px solid var(--error);font-size:13px;">⚠️ ${g}</div>`).join('')}
+                  </div>
+                  <div class="stack" style="gap:10px;">
+                    <div class="kicker mono">03 · 旗下全部核心在建/爬坡产线 (${coFabs.length} 座)</div>
+                    ${coFabs.map(f => `
+                      <div style="padding:10px 12px;border-radius:8px;background:var(--card);border:1px solid var(--border);font-size:13px;" class="row-between">
+                        <div style="min-width:0;flex:1;">
+                          <strong>${f.name}</strong>
+                          <div class="muted" style="font-size:12px;margin-top:2px;">${f.cap} · ${f.tag}</div>
+                        </div>
+                        <span class="badge mono ${f.stage===0 ? 'badge--error' : f.stage>=6 ? 'badge--success' : 'badge--primary'}">${f.stage===0 ? '已证伪' : 'Stage 0'+f.stage}</span>
+                      </div>
+                    `).join('')}
+                    <div class="kicker mono" style="margin-top:4px;">04 · 关联核心假设立场</div>
+                    <div class="row-wrap">${co.theses.map(th => `<span class="badge">${th}</span>`).join('')}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ` : `
+            <div class="stack">
+              <div class="row-between">
+                <div class="row-wrap">
+                  <button class="pill-btn ${weeklyFormat==='WECHAT' ? 'active' : ''}" onclick="weeklyFormat='WECHAT';render()">💬 微信群 30 秒极简版</button>
+                  <button class="pill-btn ${weeklyFormat==='ORAL' ? 'active' : ''}" onclick="weeklyFormat='ORAL';render()">🎙️ 晨会 2 分钟口播稿</button>
+                  <button class="pill-btn ${weeklyFormat==='MARKDOWN' ? 'active' : ''}" onclick="weeklyFormat='MARKDOWN';render()">📄 深度投研 Markdown 周报</button>
+                </div>
+                <button class="btn-success" id="copyBtn" onclick="copyBrief()">📋 一键复制成品</button>
+              </div>
+              <pre class="pre-box">${getWeeklyText(weeklyFormat).replace(/</g, '&lt;')}</pre>
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function copyBrief() {
+      const txt = getWeeklyText(weeklyFormat);
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      const btn = document.getElementById('copyBtn');
+      if (btn) {
+        btn.textContent = '✓ 已复制，可直接粘贴发送';
+        setTimeout(() => { btn.textContent = '📋 一键复制成品'; }, 1800);
+      }
+    }
+
+    function render() {
+      document.querySelectorAll('.ws-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-ws') === activeWorkspace);
+      });
+      const stage = document.getElementById('mainStage');
+      if (activeWorkspace === 'PULSE') stage.innerHTML = renderPulse();
+      else if (activeWorkspace === 'SUPPLY') stage.innerHTML = renderSupply();
+      else if (activeWorkspace === 'THESIS') stage.innerHTML = renderThesis();
+      else if (activeWorkspace === 'FACTORY') stage.innerHTML = renderFactory();
+    }
+
+    render();
+  </script>
+</body>
+</html>
