@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-27",
+    "current_date": "2026-12-28",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-27 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-28 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,59 +17,59 @@
       "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-27 20:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-28 00:19 (UTC+8)",
+      "run_time_utc8": "2026-12-28 08:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-28 10:13 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
-      "direct_items_fetched": 121,
+      "direct_items_fetched": 118,
       "tracks_succeeded": "6/6",
       "track_details": [
         {
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 34.0,
-          "chars": 2759,
-          "error": ""
-        },
-        {
-          "track": "Track-B BaseDie/先进封测/前沿器件/标准",
-          "status": "OK",
-          "model": "gemini-4-neon",
-          "elapsed_sec": 37.3,
-          "chars": 2353,
+          "elapsed_sec": 41.4,
+          "chars": 3384,
           "error": ""
         },
         {
           "track": "Track-C AI算力存力传导/设备交机/招标",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 42.9,
-          "chars": 3495,
+          "elapsed_sec": 35.7,
+          "chars": 3357,
+          "error": ""
+        },
+        {
+          "track": "Track-B BaseDie/先进封测/前沿器件/标准",
+          "status": "OK",
+          "model": "gemini-4-neon",
+          "elapsed_sec": 36.7,
+          "chars": 3211,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 44.3,
-          "chars": 2898,
+          "elapsed_sec": 43.0,
+          "chars": 2950,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 58.3,
-          "chars": 4101,
+          "elapsed_sec": 74.0,
+          "chars": 2942,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 39.9,
-          "chars": 2562,
+          "elapsed_sec": 43.9,
+          "chars": 2769,
           "error": ""
         }
       ],
@@ -80,30 +80,37 @@
       "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 1,
+      "added_clusters_count": 3,
       "dedup_skipped_count": 0,
-      "note": "V5多语种全景巡检完成：新增事实卡 1 条（去重拦截 0 条），更新传闻 0 条",
+      "note": "V5多语种全景巡检完成：新增事实卡 3 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 1,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-27 20:00 (UTC+8)",
+      "generated_for": "2026-12-28 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261227-AM-001",
-          "grade": "S",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "SK海力士官宣完成第七代HBM4E研发，8层32GB提前启动量产",
-          "point": "SK海力士在三星与美光刚推进HBM4E送样之际率先以8层32GB启动早期量产，并沿用12nm逻辑底座与Advanced MR-MUF工艺抢占客户认证窗口，表明在HBM4E标准品初期阶段，良率可控与交付速度仍优先于3nm逻辑底座及混合键合切换。"
+          "item_id": "INTEL-20261228-AM-001",
+          "grade": "A",
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "Counterpoint：台积电扩大CoWoS委外，三星受惠Base Die",
+          "point": "Counterpoint 3Q26 晶圆代工与封测数据印证了 AI 先进封装外溢与底座代工分流两大结构性趋势：台积电虽独揽约 75% 晶圆代工份额，但 CoWoS 产能瓶颈已实质推高 Amkor/矽品等 OSAT 营收同比飙升 30%，同时 HBM Base Die 逻辑底座正成为三星代工核心增量，而英特尔带 TSV 供电的 EMIB-T 正切入 2027 年 HBM4 封测评估窗口。"
         },
         {
-          "item_id": "INTEL-20261227-PM-001",
+          "item_id": "INTEL-20261228-AM-003",
           "grade": "A",
-          "dimension_label": "算力与终端需求传导",
-          "headline": "Omdia预测英伟达2027年HBM需求份额降至43%，ASIC加速分流",
-          "point": "AI算力HBM需求正从英伟达单一主导加速向AMD与云厂定制ASIC扩散，这不仅削弱单一GPU巨头对HBM原厂的议价垄断，更倒逼三星与SK海力士将竞争重心提前切换至8层/12层HBM4E及定制化逻辑底座赛道。"
+          "dimension_label": "标准演进与贸易价格合规",
+          "headline": "特朗普不签亦不否决，美S.6088芯片管制法案2027年元旦自动生效",
+          "point": "美国《2026年出口管制现代化法案》（S.6088）正式越过白宫否决悬念并以法定形式落地，6,500 GB/s 内存带宽红线、远程云端访问管制与 MATCH 法案下的浸润式 DUV/TSV/混合键合设备 150 天盟国同步倒计时全面启动，直接重塑 2027 年全球 HBM 后道设备交付与跨境云算力需求格局。"
+        },
+        {
+          "item_id": "INTEL-20261228-AM-002",
+          "grade": "B",
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "台积电加速推进CoPoS面板级封装设备选型，锁定2028H2量产",
+          "point": "继三星携手博通验证 2.3D Cube-E 面板级封装后，台积电龙潭测试线正加速推进方形面板级封装 CoPoS 的关键设备选型与供应谈判，意味着突破圆形晶圆面积上限的面板级先进封装（PLP）将在 2028 年成为承接超大尺寸 AI XPU 与多栈 HBM 集成的下一代必争枢轴。"
         }
       ]
     },
@@ -117,6 +124,258 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261228-AM-003",
+      "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",
+      "storyline_title": "美立法机构收紧涉华 AI 算力与存储芯片出口合规限制",
+      "captured_date": "2026-12-28",
+      "captured_at_utc8": "2026-12-28 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-28 06:57",
+        "local_str": "2026-12-27 22:57 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-28 06:57 北京时间（当地时间 2026-12-27 22:57 UTC）"
+      },
+      "batch": "08:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-28 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "特朗普不签亦不否决，美S.6088芯片管制法案2027年元旦自动生效",
+      "chief_insight": "美国《2026年出口管制现代化法案》（S.6088）正式越过白宫否决悬念并以法定形式落地，6,500 GB/s 内存带宽红线、远程云端访问管制与 MATCH 法案下的浸润式 DUV/TSV/混合键合设备 150 天盟国同步倒计时全面启动，直接重塑 2027 年全球 HBM 后道设备交付与跨境云算力需求格局。",
+      "verified_facts": [
+        "美国总统特朗普于当地时间 2026 年 12 月 27 日正式宣布拒绝签署国会两院此前通过的《2026年出口管制现代化法案》（Export Controls Modernization Act of 2026，S.6088），但亦不行使否决权，允许该法案在未经总统签署的情况下于 2027 年 1 月 1 日自动成为法律（原文锚点：“Trump says he will not sign bill that puts tight limits on AI chip exports”；原文时间：2026-12-27 22:57 GMT）。",
+        "该法案整合 AI Overwatch Act、RASA、Chip Security Act 与 MATCH Act，明确对满足特定算力或总 DRAM 带宽阈值（含 ≥6,500 GB/s）的先进 AI 芯片及远程云端访问实施法定出口许可管制，并要求出口芯片具备位置验证防转运机制（原文锚点：“Export Controls Modernization Act of 2026... 6,500 GB/s... location verification”；原文时间：2026-12-27 EST）。",
+        "法案所含 MATCH Act 强制要求美国商务部在 90 天内列明浸润式 DUV、先进硅通孔（TSV）与混合键合（Hybrid Bonding）等瓶颈设备清单，美盟国（荷、日、韩等）须在 150 天内同步对华设备及维保管控，否则美方将施加域外管辖（原文锚点：“MATCH Act... 90 days... 150 days”；原文时间：2026-12-27 EST）。"
+      ],
+      "planned_guidance": [
+        "法案生效后 90 天（预计 2027 年 4 月初）美国商务部将公布具体瓶颈设备技术参数清单，150 天（预计 2027 年 5 月底至 6 月初）为荷、日、韩盟国同步对华管控及维保限制的关键评估窗口。",
+        "ASML 及欧美日韩半导体设备商后续预计将围绕商务部细则制定与维保豁免条款展开密集游说，但法案法定框架已不可逆。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "2026-12-24 至 12-25 基线显示，美两院通过 S.6088 后特朗普曾释放否决信号，随后白宫签署立场出现反转，市场对法案最终是否生效存在高度不确定性。",
+        "what_changed": "2026-12-28 08:00 批次确认特朗普公开表态不签亦不否决，法案确定于 2027-01-01 自动生效成法，立法博弈阶段终结并转入行政执行倒计时。",
+        "guardrail_redline": "【铁律红线】法案 2027-01-01 自动生效不等于浸润式 DUV、TSV 及混合键合设备的盟国同步禁运当日立即切断，须严格追踪商务部 90 天清单与 150 天盟国协调结果，且不得将法定条款与 USTR §301 关税排除程序混为一谈。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261228-01",
+        "core_question": "美国商务部 90 天内列明的 TSV 与混合键合（HBM 核心工艺）瓶颈设备具体性能门槛，以及荷兰、日本、韩国政府在 150 天窗口内的官方合规回应与存量机台维保冲击范围。",
+        "checklist": [
+          "核验 2027 年 1 月 1 日 S.6088 正式入编美国公法（Public Law）后的最终条文，逐条比对 6,500 GB/s DRAM 带宽与位置验证豁免条款",
+          "跟踪商务部 BIS 在 2027 Q1 发布的 90 天瓶颈设备清单（重点核查浸润式 DUV、TSV、TC/混合键合机参数）",
+          "追踪 ASML、TEL、Besi、韩美半导体及韩国/荷兰官方对 150 天域外管辖条款的正式回应"
+        ],
+        "next_review_window": "2027-01-02 至 2027-04-05"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-28",
+          "event": "特朗普不签亦不否决，美S.6088芯片管制法案2027年元旦自动生效"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEqHMagQ89ekoSFC1CVdSjg8x2FZg65fGOlVITGNefx6N6dq7kwZoqRDmB-wy2jND8DrGUvc5Fy61XDl3dUP-m1lEW3kg8S_n0qQOG6VPYUZTsH2zjmv76fSxQtXQyU4BHU58c57X7uIPHvkg08bril2B31f9pAbDR9-oG7nsCpVOU8C7MSqoflkgeFI3kl4mCXeLI=",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "美国白宫",
+          "美国国会",
+          "美国商务部 BIS"
+        ],
+        "related_parties": [
+          "ASML",
+          "NVIDIA",
+          "SK海力士",
+          "三星电子",
+          "台积电"
+        ],
+        "disclosure_date": "2026-12-28",
+        "occurrence_time": "2026-12-27",
+        "source": "AP News",
+        "source_attribute": "具名报道（PBS News 与 BBC 同步证实）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEqHMagQ89ekoSFC1CVdSjg8x2FZg65fGOlVITGNefx6N6dq7kwZoqRDmB-wy2jND8DrGUvc5Fy61XDl3dUP-m1lEW3kg8S_n0qQOG6VPYUZTsH2zjmv76fSxQtXQyU4BHU58c57X7uIPHvkg08bril2B31f9pAbDR9-oG7nsCpVOU8C7MSqoflkgeFI3kl4mCXeLI=",
+        "quote_spec": "总 DRAM 带宽红线 ≥6,500 GB/s；MATCH Act 90 天列瓶颈设备清单、150 天盟国同步管控；2027-01-01 自动生效",
+        "future_milestones": "2027-01-01 自动成为法律；2027-04-01 商务部发布 90 天瓶颈设备清单；2027-06-01 盟国 150 天同步期限",
+        "confidence_level": "高",
+        "confidence_basis": "AP News、PBS News 与 BBC 多家权威媒体交叉证实总统公开声明"
+      }
+    },
+    {
+      "item_id": "INTEL-20261228-AM-002",
+      "storyline_cluster_id": "STORY-2026-TSMC-COPOS-PLP",
+      "storyline_title": "台积电 CoPoS 面板级封装供应链组建与 2028 年量产推进",
+      "captured_date": "2026-12-28",
+      "captured_at_utc8": "2026-12-28 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-27",
+        "local_str": "2026-12-27 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-27 北京时间（当地时间 2026-12-27 KST）"
+      },
+      "batch": "08:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-28 08:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "台积电加速推进CoPoS面板级封装设备选型，锁定2028H2量产",
+      "chief_insight": "继三星携手博通验证 2.3D Cube-E 面板级封装后，台积电龙潭测试线正加速推进方形面板级封装 CoPoS 的关键设备选型与供应谈判，意味着突破圆形晶圆面积上限的面板级先进封装（PLP）将在 2028 年成为承接超大尺寸 AI XPU 与多栈 HBM 集成的下一代必争枢轴。",
+      "verified_facts": [
+        "据韩国媒体 ETNews 披露，台积电正加速构建下一代面板级封装工艺 CoPoS（Chip-on-Panel-on-Substrate）供应链，拟以方形面板替代现有 CoWoS 的圆形晶圆载体（原文锚点：“TSMC reportedly tests CoPoS packaging suppliers, with production expected around 2028”；原文时间：2026-12-27 KST）。",
+        "台积电龙潭测试线正与多家国际及中国台湾地区材料、组件及设备供应商并行开展工艺验证，当前工作重点聚焦关键制造设备选型，并已与部分核心设备商启动供应谈判。"
+      ],
+      "planned_guidance": [
+        "研究机构预估台积电 CoPoS 目标面板基板尺寸为 310×310mm，计划于 2027 年启动设备资本投资与试产，目标在 2028 年下半年实现量产。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前台积电先进封装扩产基线聚焦于 2028 年 CoWoS 月产 22 万片及 SoIC 3D 堆叠演进，面板级封装（FOPLP/CoPoS）长期处于早期研发评估状态。",
+        "what_changed": "最新供应链披露台积电龙潭测试线已推进至多厂并行工艺验证与关键设备选型谈判阶段，时间表进一步锚定 2027 年试产、2028H2 量产。",
+        "guardrail_redline": "【铁律红线】310×310mm 尺寸与 2028H2 量产均为研调预估及韩媒供应链口径，尚未获台积电官方财报或法说会确认，严禁计入已承诺装机产能，且严禁将方形面板数量直接折算为 12 英寸 CoWoS 晶圆产能。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261228-02",
+        "core_question": "台积电 CoPoS 龙潭测试线入围的核心设备商（曝光/键合/电镀/检测）与基板材料路线（有机 vs 玻璃基板），以及 2027 年 1 月台积电法说会是否正式披露 CoPoS 资本支出规划。",
+        "checklist": [
+          "核查 2027 年 1 月台积电 Q4 2026 法说会管理层对 CoPoS / FOPLP 研发进度与 2027 年 CapEx 占比的官方口径",
+          "追踪台湾及日韩设备厂对台积电 310×310mm 面板级封装验证机台的出货公告",
+          "对比台积电 CoPoS 与三星 2.3D Cube-E PLP、力成 P11 面板级封装的尺寸规格与客户验证进度"
+        ],
+        "next_review_window": "2027-01-15 至 2027-01-31"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-28",
+          "event": "台积电加速推进CoPoS面板级封装设备选型，锁定2028H2量产"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGJ8dZ5l9l039T5HWhrowTEWXMaUFB5Nlf5ZCyzDV71C0kuXAVHb97F5u67IwH3crjUGLO6aCDyqnamNdM6P-IIrcwurD59IfsZea6-E3FCrdlpfIs7neswjcKvWQrzh1TFRqMGdDdxiSguzC2io6ARM60UUPijt3Wq",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "台积电"
+        ],
+        "related_parties": [
+          "三星电子",
+          "力成科技",
+          "NVIDIA",
+          "博通"
+        ],
+        "disclosure_date": "2026-12-27",
+        "occurrence_time": "2026-12-27",
+        "source": "ETNews",
+        "source_attribute": "具名报道（经 BigGo Finance 与商传媒转述）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGJ8dZ5l9l039T5HWhrowTEWXMaUFB5Nlf5ZCyzDV71C0kuXAVHb97F5u67IwH3crjUGLO6aCDyqnamNdM6P-IIrcwurD59IfsZea6-E3FCrdlpfIs7neswjcKvWQrzh1TFRqMGdDdxiSguzC2io6ARM60UUPijt3Wq",
+        "quote_spec": "CoPoS 面板级封装；研调预估基板尺寸 310×310mm；龙潭测试线设备选型谈判",
+        "future_milestones": "2027 年设备投资与试产；2028H2 预计量产",
+        "confidence_level": "中",
+        "confidence_basis": "韩国权威产业媒体 ETNews 供应链报道，但尚未获台积电官方证实"
+      }
+    },
+    {
+      "item_id": "INTEL-20261228-AM-001",
+      "storyline_cluster_id": "STORY-2026-COWOS-ECOSYSTEM",
+      "storyline_title": "台积电 CoWoS 演进上限与 OSAT 2.5D 外溢扩产",
+      "captured_date": "2026-12-28",
+      "captured_at_utc8": "2026-12-28 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-28",
+        "local_str": "2026-12-28 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-28 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-28 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "Counterpoint：台积电扩大CoWoS委外，三星受惠Base Die",
+      "chief_insight": "Counterpoint 3Q26 晶圆代工与封测数据印证了 AI 先进封装外溢与底座代工分流两大结构性趋势：台积电虽独揽约 75% 晶圆代工份额，但 CoWoS 产能瓶颈已实质推高 Amkor/矽品等 OSAT 营收同比飙升 30%，同时 HBM Base Die 逻辑底座正成为三星代工核心增量，而英特尔带 TSV 供电的 EMIB-T 正切入 2027 年 HBM4 封测评估窗口。",
+      "verified_facts": [
+        "Counterpoint Research 发布的 3Q26 Foundry 2.0 报告显示，受限于 CoWoS 先进封装产能瓶颈，台积电持续扩大与 Amkor、矽品精密（SPIL）等 OSAT 厂商的委外合作，推动 3Q26 全球 OSAT 市场营收同比增长 30% 至 147 亿美元；同期台积电占据全球晶圆代工市场约 75% 份额（原文锚点：“TSMC Holds 75% of Foundry... global OSAT revenue grew 30% YoY to $14.7B”；原文时间：2026-12-26）。",
+        "报告披露三星晶圆代工 3Q26 营收达 40 亿美元，核心增长驱动力之一来自 HBM 逻辑底座芯片（Base Die）及 2nm/4nm/5nm 先进节点需求。",
+        "报告显示英特尔外部代工（Intel Foundry external）3Q26 营收同比大增近 13 倍至 4.11 亿美元；其通过引入硅通孔（TSV）强化面向 HBM4 等应用供电能力的 EMIB-T 先进封装技术已获大型 AI 芯片设计商评估。"
+      ],
+      "planned_guidance": [
+        "Counterpoint 预计英特尔 EMIB-T 先进封装技术将于 2027 年进入量产阶段。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "既有基线显示台积电 2028 年 CoWoS 目标 22 万片/月、矽品扩充中科后里封装用地，但缺乏 3Q26 季度级全行业 OSAT 营收、三星 HBM Base Die 代工贡献及英特尔 EMIB-T 评估进度的横向定量拆解。",
+        "what_changed": "3Q26 Foundry 2.0 季度研调数据首次量化 OSAT 营收增 30% 至 147 亿美元、三星代工 40 亿美元营收获 HBM Base Die 驱动，并明确英特尔 EMIB-T 已进入大型 AI 芯片设计商评估阶段。",
+        "guardrail_redline": "【铁律红线】英特尔 EMIB-T 获大型 AI 芯片设计商评估不等于已锁定具体量产订单或可归属于 Google Quillfish 等特定 SKU；OSAT 营收增长为美元口径，严禁直接推算 CoWoS 委外等效晶圆片数。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-28",
+          "event": "Counterpoint：台积电扩大CoWoS委外，三星受惠Base Die"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "RSS_METADATA_CATALOG",
+        "file_size_kb": 22,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.jedec.org/feeds/rss.xml",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为 XML/RSS 标准元数据目录。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-28",
+        "occurrence_time": "2026-12",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261227-PM-001",
       "storyline_cluster_id": "STORY-2026-DEMAND-HBM-ASIC-SHIFT",
