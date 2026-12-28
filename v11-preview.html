@@ -29,7 +29,21 @@ a{color:var(--blue);text-decoration:none}
 html.dark .bar{background:#000;border-bottom:1px solid var(--rule)}
 .brand{font-weight:800;letter-spacing:.06em;font-size:12.5px;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .brand i{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
-.nav{display:flex;gap:2px;overflow-x:auto}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+@media(max-width:760px){
+  .bar{flex-wrap:wrap;height:auto;padding:0 12px;row-gap:0}
+  .brand .full{display:none}
+  .brand{height:40px}
+  .nav{order:3;width:100%;border-top:1px solid rgba(247,246,242,.15)}
+  .nav button{flex:1;padding:9px 6px}
+  .wrap{padding:20px 14px 60px}
+  .h2{flex-wrap:wrap}
+  .h2 span{width:100%}
+  .strip{overflow-x:auto}
+  .strip svg{min-width:680px}
+  .th-right{align-items:flex-start !important}
+}
 .nav button{background:transparent;border:0;color:rgba(247,246,242,.62);font-size:13px;font-weight:700;padding:12px 12px;white-space:nowrap;border-bottom:2px solid transparent}
 .nav button:hover{color:#fff}
 .nav button.on{color:#fff;border-bottom-color:var(--red)}
@@ -170,7 +184,7 @@ table.cl td{border-bottom:1px solid var(--rule);padding:7px 6px;vertical-align:t
 </head>
 <body>
 <div class="bar">
-  <div class="brand"><i></i>SEMI-INTEL · 认知引擎 <span class="mono" style="opacity:.5;font-weight:500;">V11 原型</span></div>
+  <div class="brand"><i></i>SEMI-INTEL<span class="full"> · 认知引擎</span> <span class="mono full" style="opacity:.5;font-weight:500;">V11 原型</span></div>
   <nav class="nav" id="nav">
     <button data-v="home" class="on" onclick="go('home')">今日认知</button>
     <button data-v="vars" onclick="go('vars')">变量 <span class="mono" id="navVars"></span></button>
@@ -605,7 +619,7 @@ function chartDots(v,W,H,mini){
     v.cats.forEach((c,ci)=>{
       const arr=byCat[c]||[];
       arr.forEach((p,pi)=>{
-        const off=(si-(ns-1)/2)*(mini?8:26)+(pi-(arr.length-1)/2)*(mini?5:16);
+        const off=(si-(ns-1)/2)*(mini?8:30)+(pi-(arr.length-1)/2)*(mini?5:24);
         const px=cx(ci)+off;
         if(p.lo!=null){s+=`<rect x="${px-(mini?2.5:5)}" y="${y(p.hi)}" width="${mini?5:10}" height="${y(p.lo)-y(p.hi)}" fill="${col}" opacity=".65"/>`; line.push([px,y((p.lo+p.hi)/2)]);}
         else{s+=`<circle cx="${px}" cy="${y(p.v)}" r="${mini?3:5.5}" fill="${col}"/>`; line.push([px,y(p.v)]);
@@ -747,7 +761,7 @@ function renderTheses(){
     <article class="thesis" id="th-${t.id}">
       <div class="th-head">
         <div><div class="mono note">${t.id}</div><h3>${esc(t.name)}</h3><div class="th-stmt">${esc(t.stmt)}</div></div>
-        <div style="text-align:right;"><span class="lvl ${r.level}" style="font-size:13px;padding:4px 12px;">${r.label}</span>
+        <div class="th-right" style="display:flex;flex-direction:column;align-items:flex-end;"><span class="lvl ${r.level}" style="font-size:13px;padding:4px 12px;">${r.label}</span>
           <div class="mono note" style="margin-top:6px;">✓${r.n.ok} ⚠${r.n.warn} ⏳${r.n.pending} ✗${r.n.fail}</div></div>
       </div>
       <table class="cond">${t.conds.map((c,i)=>{const x=r.rs[i]; const txt=esc(c.text).replace('{thr}',c.thr!=null?`<input class="thr mono" type="number" value="${x.thr}" onchange="setThr('${c.id}',this.value)" onclick="event.stopPropagation()">`:''); return `
