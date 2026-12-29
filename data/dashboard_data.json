@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-28",
+    "current_date": "2026-12-29",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-28 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-29 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,59 +17,59 @@
       "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-28 20:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-29 04:08 (UTC+8)",
+      "run_time_utc8": "2026-12-29 08:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-29 12:15 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
-      "direct_items_fetched": 118,
+      "direct_items_fetched": 114,
       "tracks_succeeded": "6/6",
       "track_details": [
         {
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 33.4,
-          "chars": 3562,
-          "error": ""
-        },
-        {
-          "track": "Track-B BaseDie/先进封测/前沿器件/标准",
-          "status": "OK",
-          "model": "gemini-4-neon",
-          "elapsed_sec": 43.1,
-          "chars": 3398,
+          "elapsed_sec": 37.8,
+          "chars": 4304,
           "error": ""
         },
         {
           "track": "Track-C AI算力存力传导/设备交机/招标",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 46.8,
-          "chars": 3593,
+          "elapsed_sec": 42.7,
+          "chars": 510,
           "error": ""
         },
         {
-          "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
+          "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 43.7,
-          "chars": 2604,
+          "elapsed_sec": 50.1,
+          "chars": 4196,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 52.0,
-          "chars": 3904,
+          "elapsed_sec": 42.6,
+          "chars": 4028,
+          "error": ""
+        },
+        {
+          "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
+          "status": "OK",
+          "model": "gemini-4-neon",
+          "elapsed_sec": 41.5,
+          "chars": 2647,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 56.8,
-          "chars": 3195,
+          "elapsed_sec": 41.9,
+          "chars": 3669,
           "error": ""
         }
       ],
@@ -84,40 +84,40 @@
       "dedup_skipped_count": 0,
       "note": "V5多语种全景巡检完成：新增事实卡 5 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
-      "sec_edgar_filings_hit": 1,
+      "sec_edgar_filings_hit": 0,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-28 20:00 (UTC+8)",
+      "generated_for": "2026-12-29 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261228-PM-005",
+          "item_id": "INTEL-20261229-AM-001",
           "grade": "S",
-          "dimension_label": "标准演进与贸易价格合规",
-          "headline": "美国国防部将长鑫存储（CXMT）移出1260H中国军事企业清单",
-          "point": "美国防部遵循禾赛案司法裁决将长鑫移出1260H名单，短期显著缓解其切入国际消费电子与非联邦商用供应链的声誉与合规顾虑并引发海外存储股承压，但BIS设备出口管制与NDAA 5949联邦采购禁令均未松动。"
+          "dimension_label": "核心设备与材料交付验证",
+          "headline": "立昂微向嘉兴12英寸硅片主体增资7亿元，注册资本增至8亿元",
+          "point": "立昂微董事会批准7亿元定向增资嘉兴12英寸外延及轻掺衬底片主体，侧面印证国内逻辑及存储12英寸晶圆扩产对本土上游轻掺硅片的持续配套需求。"
         },
         {
-          "item_id": "INTEL-20261228-AM-001",
+          "item_id": "INTEL-20261229-AM-003",
+          "grade": "S",
+          "dimension_label": "关键人事与组织治理",
+          "headline": "德明利4亿元入股新型存储商宏祺芯完成工商变更，获1席董事提名权",
+          "point": "国产存储模组头部企业德明利联合实控人及高管重仓入股宏祺芯（原新存科技）并锁定董事席位，标志着本土下游主控/模组厂正加速向数据中心高速新型存储介质上游延伸。"
+        },
+        {
+          "item_id": "INTEL-20261229-AM-002",
           "grade": "A",
           "dimension_label": "逻辑底座与先进封测",
-          "headline": "Counterpoint：台积电扩大CoWoS委外，三星受惠Base Die",
-          "point": "Counterpoint 3Q26 晶圆代工与封测数据印证了 AI 先进封装外溢与底座代工分流两大结构性趋势：台积电虽独揽约 75% 晶圆代工份额，但 CoWoS 产能瓶颈已实质推高 Amkor/矽品等 OSAT 营收同比飙升 30%，同时 HBM Base Die 逻辑底座正成为三星代工核心增量，而英特尔带 TSV 供电的 EMIB-T 正切入 2027 年 HBM4 封测评估窗口。"
+          "headline": "华天控股盘古半导体竞地南京，投20亿元建玻璃载板FOPLP产线",
+          "point": "华天系盘古半导体20亿元玻璃载板FOPLP项目拿地落地，与台积电310×310mm CoPoS及力成/三星PLP路线形成大尺寸510×515mm面板级封装差异化卡位。"
         },
         {
-          "item_id": "INTEL-20261228-AM-003",
-          "grade": "A",
-          "dimension_label": "标准演进与贸易价格合规",
-          "headline": "特朗普不签亦不否决，美S.6088芯片管制法案2027年元旦自动生效",
-          "point": "美国《2026年出口管制现代化法案》（S.6088）正式越过白宫否决悬念并以法定形式落地，6,500 GB/s 内存带宽红线、远程云端访问管制与 MATCH 法案下的浸润式 DUV/TSV/混合键合设备 150 天盟国同步倒计时全面启动，直接重塑 2027 年全球 HBM 后道设备交付与跨境云算力需求格局。"
-        },
-        {
-          "item_id": "INTEL-20261228-PM-003",
+          "item_id": "INTEL-20261229-AM-004",
           "grade": "A",
           "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "TrendForce：2027年三大原厂DRAM资本支出拟增40%至67%，国产服务器份额上看50%",
-          "point": "三大原厂2027年DRAM资本支出大幅加码（三星领跑+67%），叠加国产DRAM在华服务器市场份额剑指40%-50%，从供给扩容与国产替代双重维度解释了TrendForce此前对2027年供需走向小幅过剩的预警逻辑。"
+          "headline": "TrendForce：台湾PC三巨头库存同比激增140%，DRAM交期持平14周",
+          "point": "PC终端成品库存同比暴增140%正直接压制消费级存储拉货与现货动能，印证2027年初消费电子通用存储与AI算力高阶存储的景气度割裂进一步扩大。"
         }
       ]
     },
@@ -131,6 +131,420 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261229-AM-005",
+      "storyline_cluster_id": "STORY-2026-TECH-3D-DRAM-SHBM",
+      "storyline_title": "3D DRAM直堆算力芯片架构竞速（sHBM/zHBM/vHBM）",
+      "captured_date": "2026-12-29",
+      "captured_at_utc8": "2026-12-29 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-29 07:42",
+        "local_str": "2026-12-28 23:42 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-29 07:42 北京时间（当地时间 2026-12-28 23:42 UTC）"
+      },
+      "batch": "08:00",
+      "dimension": "TECH",
+      "dimension_label": "前沿存储器件与系统架构",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-29 08:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "SK海力士敲定直堆GPU的3D DRAM技术sHBM，拟2027年推原型",
+      "chief_insight": "三大存储原厂正从平面并列的中介层HBM迈向3D垂直直堆GPU的sHBM/zHBM/vHBM新赛道，单模块I/O密度拟跃升约34倍，或重塑存储原厂与台积电在3D混合键合封装上的分工边界。",
+      "verified_facts": [
+        "据韩国《韩国经济日报》（Hankyung）与多家中外媒体披露，SK海力士将下一代面向AI计算芯片垂直直堆的3D DRAM方案定名为sHBM，目标把垂直堆叠的3D DRAM直接键合于GPU等算力芯片（Compute Die）上方，并已在韩国清州封装厂安装相关验证设备（原文锚点：‘SK Hynix eyes 2027 prototype for DRAM stacked on AI chips’；原文时间：2026-12-28 23:42 GMT / 2026-12-29 02:58 GMT）。",
+        "美国初创公司DensityAI正与SK海力士及三星电子合作推进该直堆架构，单个模块设计约70,000个引脚（约为HBM4 2,048引脚的34倍），技术方案指向集成超10颗sHBM裸片以实现逾700,000个引脚经TSV与混合键合直连算力芯片。",
+        "据同一报道口径，三星电子与美光科技对应的3D直堆算力芯片存储路线分别命名为zHBM与vHBM，三大存储原厂均已切入后HBM时代垂直互连预研。"
+      ],
+      "planned_guidance": [
+        "报道称SK海力士计划于2027年推出sHBM原型样机，具体量产时间表、客户导入节点及是否由台积电协同完成最终3D堆叠封装仍待原厂与代工厂后续明确。",
+        "战略推演：若内存从2.5D硅中介层并列转向直接3D键合至算力裸片上方，高热通量散热与良率责任切分将成为决定该路线能否商业化的核心瓶颈。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前市场主要围绕HBM4/HBM4E及Custom HBM的2.5D CoWoS/底座逻辑定制演进，垂直直堆GPU的3D DRAM多停留在概念或学术探讨阶段。",
+        "what_changed": "2026-12-29 08:00 批次新增捕获SK海力士正式定名sHBM、清州封装厂进驻验证设备、2027年推原型目标，以及DensityAI联合SK海力士/三星探索单模块70,000引脚直堆架构的具体参数线索。",
+        "guardrail_redline": "【铁律红线】sHBM/zHBM/vHBM及70,000引脚目前仅属媒体披露的研发架构与合作目标，清州验证设备不等于量产线，严禁推算量产年份、商业供货量或替代现有HBM4/4E需求比例。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261229-01",
+        "core_question": "SK海力士sHBM清州验证线采用哪家混合键合设备，以及直堆GPU方案中存储原厂与台积电SoIC的封装分工如何切分？",
+        "checklist": [
+          "核查SK海力士官方新闻稿或2027年顶会（ISSCC/VLSI）是否披露sHBM热阻、功耗及良率实测数据",
+          "核查DensityAI与SK海力士/三星合作的具体分工边界及授权归属",
+          "交叉验证台积电在3D直堆DRAM-on-Logic架构中扮演SoIC代工还是联合定义角色"
+        ],
+        "next_review_window": "2027-02至2027-03（ISSCC 2027及原厂Q1财报窗口）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-29",
+          "event": "SK海力士敲定直堆GPU的3D DRAM技术sHBM，拟2027年推原型"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE92SDM0anpseTBwTmxDZ2w2ZVlXbU5fUVY2eWxQSThsdUVQZWtmZ09EUEpEV3c4UU9NbEZ3cW1NNVdQWHZPa2lEVUdtZ2h4eXc?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / HBM",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "SK海力士",
+          "三星电子",
+          "美光",
+          "DensityAI"
+        ],
+        "related_parties": [
+          "台积电",
+          "NVIDIA"
+        ],
+        "disclosure_date": "2026-12-29",
+        "occurrence_time": "2026-12-28",
+        "source": "鉅亨網",
+        "source_attribute": "具名报道（引述韩国经济日报Hankyung与DigiTimes）",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE92SDM0anpseTBwTmxDZ2w2ZVlXbU5fUVY2eWxQSThsdUVQZWtmZ09EUEpEV3c4UU9NbEZ3cW1NNVdQWHZPa2lEVUdtZ2h4eXc?oc=5",
+        "quote_spec": "sHBM单模块约70,000引脚（约HBM4 2,048引脚的34倍），规划集成逾10颗裸片达>700,000引脚；拟2027年推原型",
+        "future_milestones": "2027年SK海力士sHBM原型样机披露",
+        "confidence_level": "中",
+        "confidence_basis": "中、日、台、英多语种半导体专业媒体同步交叉印证韩媒Hankyung披露内容，但尚未获SK海力士官方新闻稿确认。"
+      }
+    },
+    {
+      "item_id": "INTEL-20261229-AM-004",
+      "storyline_cluster_id": "STORY-2026-SUPPLY-2027-CYCLE",
+      "storyline_title": "2027年DRAM/NAND供需拐点多空分歧与原厂盈利结构分化",
+      "captured_date": "2026-12-29",
+      "captured_at_utc8": "2026-12-29 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-28",
+        "local_str": "2026-12-28 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-28 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-29 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "TrendForce：台湾PC三巨头库存同比激增140%，DRAM交期持平14周",
+      "chief_insight": "PC终端成品库存同比暴增140%正直接压制消费级存储拉货与现货动能，印证2027年初消费电子通用存储与AI算力高阶存储的景气度割裂进一步扩大。",
+      "verified_facts": [
+        "TrendForce于2026-12-28发布行业追踪指出，台湾三大PC品牌厂（华硕、宏碁、微星）合计库存同比大增约140%，成品库存积压已直接抑制上游存储及零组件拉货节奏。",
+        "据TrendForce同日发布的《Weekly Radar 016》，本周DRAM交期（Lead Time）维持在14周水平，2027年第一季度（1Q27）早期合约定价信号开始浮现。",
+        "TrendForce《Daily Express Dec.28, 2026 Spot Market Today》显示，12月28日DRAM现货市场动能停滞、买盘偏弱，供应商报价趋于被动，其中DDR4 8G (1Gx8) 3200均价持平于38.100美元，DDR4 512x8-2400/2666跌至18.100美元，DDR3 512x8-1600/1866持平于13.849美元。"
+      ],
+      "planned_guidance": [
+        "TrendForce研判，尽管NAND现货价格已出现回落，但降价传导至终端PC整机价格仍需时间，短期内难以快速消化渠道成品高库存。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "12月23日至25日TrendForce先后披露DDR5 2Gx8月内现货累跌16%、1Q27合约谈判因对华远程算力管制僵持，市场对2027年供需是否过剩存在剧烈分歧。",
+        "what_changed": "本批次补充了下游PC品牌端的量化库存实据（华硕/宏碁/微星合计库存同比+140%）以及12月28日最新DRAM现货颗粒均价停滞与14周交期指标，强化消费端去库压力证据链。",
+        "guardrail_redline": "【铁律红线】消费级PC成品高库存及DDR3/DDR4现货价格停滞不可外推为AI服务器HBM或企业级eSSD供需逆转；且14周DRAM交期属行业监测均值，不代表特定原厂HBM排产交期。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261229-02",
+        "core_question": "1Q27消费级DRAM/NAND合约价最终落定幅度，是否会因PC品牌厂140%高库存而打破原厂挺价底线？",
+        "checklist": [
+          "追踪2027年1月上旬TrendForce正式公布的1Q27 DRAM/NAND合约价涨幅指引修订",
+          "交叉比对华硕、宏碁、微星2026Q4财报存货周转天数与减值计提"
+        ],
+        "next_review_window": "2027-01-05至2027-01-15（1Q27合约定盘窗口）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-29",
+          "event": "TrendForce：台湾PC三巨头库存同比激增140%，DRAM交期持平14周"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFVHLuMiO6xLKTwXdvh0ueaXw9Tz6NgtEgTGnOKzbRQC1k0FUrAqtuv3w4DrtjSFMoTVAAAaqvqblCdQBpPEOB4c5bTH5NJKuPV1MKOAdr3ZwAv58ws_ul5WR7Q",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND",
+        "info_form": "行情报价",
+        "info_type": "价格行情",
+        "core_entities": [
+          "TrendForce",
+          "华硕",
+          "宏碁",
+          "微星"
+        ],
+        "related_parties": [
+          "三星电子",
+          "SK海力士",
+          "美光"
+        ],
+        "disclosure_date": "2026-12-28",
+        "occurrence_time": "2026-12-28",
+        "source": "TrendForce",
+        "source_attribute": "权威研调",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFVHLuMiO6xLKTwXdvh0ueaXw9Tz6NgtEgTGnOKzbRQC1k0FUrAqtuv3w4DrtjSFMoTVAAAaqvqblCdQBpPEOB4c5bTH5NJKuPV1MKOAdr3ZwAv58ws_ul5WR7Q",
+        "quote_spec": "台湾PC三巨头库存同比+140%；DRAM交期14周；DDR4 8Gb 3200现货38.100美元（持平）",
+        "future_milestones": "2027年1月1Q27存储合约价定盘",
+        "confidence_level": "高",
+        "confidence_basis": "TrendForce一手周度雷达与每日现货监测原文披露。"
+      }
+    },
+    {
+      "item_id": "INTEL-20261229-AM-003",
+      "storyline_cluster_id": "STORY-2026-HR-DEMINGLI-HONGQIXIN",
+      "storyline_title": "国产模组厂向上游新型存储器与选通器件股权穿透",
+      "captured_date": "2026-12-29",
+      "captured_at_utc8": "2026-12-29 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-28",
+        "local_str": "2026-12-28 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-28 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-29 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": true,
+      "title": "德明利4亿元入股新型存储商宏祺芯完成工商变更，获1席董事提名权",
+      "chief_insight": "国产存储模组头部企业德明利联合实控人及高管重仓入股宏祺芯（原新存科技）并锁定董事席位，标志着本土下游主控/模组厂正加速向数据中心高速新型存储介质上游延伸。",
+      "verified_facts": [
+        "德明利（001309.SZ）公告披露，深圳市宏祺芯科技有限责任公司（曾用名‘新存科技（武汉）有限责任公司’，法定代表人刘峻）已完成本轮融资工商变更登记，注册资本增至5,273.5548万元。",
+        "本次交易中，德明利出资399,999,985.15元（其中372.03万元计入注册资本），持股7.054674%；德明利现任总经理杜铁军出资约1亿元（持股1.763668%），核心员工投资平台深圳市铭宏芯企业管理合伙企业出资约1.013亿元（持股1.786595%）；加计董事长李虎原持股2.021827%，关联方合计持股约12.63%。",
+        "公司治理条款明确，德明利在持续持有本次股权不少于50%期间，有权向宏祺芯提名1名董事。",
+        "公告披露，宏祺芯主营面向计算、数据中心及企业级高速存储的新型存储器及配套选通器件，产品已通过部分云服务商客户验证，目前处于产能建设期。"
+      ],
+      "planned_guidance": [
+        "战略推演：德明利及核心管理层合计超6亿元真金白银入股并取得董事席位，意在为未来数据中心级高速非易失存储模组/SSD形态储备自主介质供应，但宏祺芯目前尚在产能建设阶段，短期内无法贡献规模化晶圆/颗粒出货。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "国产新型存储器（含相变/阻变等高速存储介质）主要停留在一级市场融资与研发验证，极少获A股存储模组龙头实质性股权穿透与董事会治理介入。",
+        "what_changed": "2026-12-28 德明利完成对宏祺芯约4亿元出资的工商变更登记并锁定董事提名权，同时披露标的产品已通过部分云服务商验证且进入产能建设期。",
+        "guardrail_redline": "【铁律红线】股权工商变更与‘通过部分云服务商验证’不等于商业量产或形成大批量营收订单；在无原厂公开技术参数前，严禁自行推定宏祺芯具体器件工艺节点、良率或对DRAM/NAND的替代比例。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261229-03",
+        "core_question": "宏祺芯（原新存科技）在建产线的月产能规划、具体新型存储介质路线及云客户量产供货时间表是什么？",
+        "checklist": [
+          "核查宏祺芯武汉/深圳研发与制造基地环评及设备招标记录",
+          "跟踪德明利2026年报及2027年投资者调研纪要中对宏祺芯业务协同与研发进度的补充说明"
+        ],
+        "next_review_window": "2027-03至2027-04（A股年报披露季）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-29",
+          "event": "德明利4亿元入股新型存储商宏祺芯完成工商变更，获1席董事提名权"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGb_2_LkY9LCNmEVnHPAOV37PtUk0puEJ7a33owd7Ik-Q-kZWvJ9WwRyR4roqjMmfidrhk7-HrNq4kPrwGtyE9PRQeGYIn1pSETXzs_WRorN56CDzLneq0=",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 新型存储",
+        "info_form": "事件进展",
+        "info_type": "人事治理",
+        "core_entities": [
+          "德明利",
+          "宏祺芯",
+          "新存科技"
+        ],
+        "related_parties": [
+          "李虎",
+          "杜铁军",
+          "刘峻"
+        ],
+        "disclosure_date": "2026-12-28",
+        "occurrence_time": "2026-12-28",
+        "source": "财联社",
+        "source_attribute": "一手官方（上市公司公告）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGb_2_LkY9LCNmEVnHPAOV37PtUk0puEJ7a33owd7Ik-Q-kZWvJ9WwRyR4roqjMmfidrhk7-HrNq4kPrwGtyE9PRQeGYIn1pSETXzs_WRorN56CDzLneq0=",
+        "quote_spec": "出资约4亿元持股7.054674%（关联方合计约12.63%），注册资本增至5,273.5548万元，获1名董事提名权",
+        "future_milestones": "宏祺芯产线建设完工与云服务商批量导入",
+        "confidence_level": "高",
+        "confidence_basis": "深交所上市公司法定信息披露且工商变更登记已完成。"
+      }
+    },
+    {
+      "item_id": "INTEL-20261229-AM-002",
+      "storyline_cluster_id": "STORY-2026-BASEDIE-CN-FOPLP",
+      "storyline_title": "国产高密度玻璃载板FOPLP面板级封装产业化提速",
+      "captured_date": "2026-12-29",
+      "captured_at_utc8": "2026-12-29 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-28",
+        "local_str": "2026-12-28 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-28 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-29 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "华天控股盘古半导体竞地南京，投20亿元建玻璃载板FOPLP产线",
+      "chief_insight": "华天系盘古半导体20亿元玻璃载板FOPLP项目拿地落地，与台积电310×310mm CoPoS及力成/三星PLP路线形成大尺寸510×515mm面板级封装差异化卡位。",
+      "verified_facts": [
+        "2026-12-28，华天科技控股的江苏盘古半导体科技股份有限公司成功竞得南京江北新区148.75亩工业用地，规划总建筑面积约16万平方米。",
+        "该项目计划投资20亿元建设高端板级先进封装产业化基地，聚焦玻璃载板技术路线，涵盖510×515mm大尺寸全自动板级扇出封装（FOPLP）载板制造工艺。"
+      ],
+      "planned_guidance": [
+        "项目目标围绕玻璃载板推进高密度FOPLP规模化制造，目前处于完成土地竞拍、等待开工建设的早期状态，尚未公布洁净室交付、设备进场及具体AI/大芯片客户认证时间表。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "全球面板级封装重心聚焦于台积电310×310mm CoPoS（目标2028H2量产）、三星2.3D Cube-E及力成新竹P11（初期3,000 panels/月），国内玻璃载板FOPLP多处产线规划期。",
+        "what_changed": "盘古半导体正式完成南京江北新区148.75亩地块竞得，20亿元510×515mm玻璃载板FOPLP项目进入实质用地落地阶段。",
+        "guardrail_redline": "【铁律红线】竞得工业用地与20亿元投资规划属于项目前期里程碑，严禁等同于已形成面板月产能或已具备承接高阶HBM/AI GPU 2.5D面板级封测良率。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-29",
+          "event": "华天控股盘古半导体竞地南京，投20亿元建玻璃载板FOPLP产线"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJvull3roxtlzixB1SYrjl1MdMR_s0AolIbEcsXLbqffPYDLx4V4wvBeHvUD2mXcvDoUO27Oo1b9rcazV0pkHap-OXpNHA95nB4b8iFU8ix0RaC_FydPfan7L6fQmgwudTDnFWJVd5RxY=",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "盘古半导体",
+          "华天科技"
+        ],
+        "related_parties": [
+          "南京江北新区"
+        ],
+        "disclosure_date": "2026-12-28",
+        "occurrence_time": "2026-12-28",
+        "source": "IT时代网",
+        "source_attribute": "具名报道",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEJvull3roxtlzixB1SYrjl1MdMR_s0AolIbEcsXLbqffPYDLx4V4wvBeHvUD2mXcvDoUO27Oo1b9rcazV0pkHap-OXpNHA95nB4b8iFU8ix0RaC_FydPfan7L6fQmgwudTDnFWJVd5RxY=",
+        "quote_spec": "总投资20亿元，用地148.75亩（总建面约16万㎡），510×515mm玻璃载板FOPLP路线",
+        "future_milestones": "项目开工建设与首台板级封装设备进场",
+        "confidence_level": "高",
+        "confidence_basis": "地块竞得面积与投资主体股权归属明确可核查。"
+      }
+    },
+    {
+      "item_id": "INTEL-20261229-AM-001",
+      "storyline_cluster_id": "STORY-2026-EQUIP-CN-12INCH-WAFER",
+      "storyline_title": "国产12英寸轻掺衬底与外延硅片扩产资本注入",
+      "captured_date": "2026-12-29",
+      "captured_at_utc8": "2026-12-29 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-29",
+        "local_str": "2026-12-29 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-29 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-29 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "立昂微向嘉兴12英寸硅片主体增资7亿元，注册资本增至8亿元",
+      "chief_insight": "立昂微董事会批准7亿元定向增资嘉兴12英寸外延及轻掺衬底片主体，侧面印证国内逻辑及存储12英寸晶圆扩产对本土上游轻掺硅片的持续配套需求。",
+      "verified_facts": [
+        "2026-12-29，立昂微（605358.SH）第五届董事会第二十三次会议审议通过，由控股子公司金瑞泓微电子（嘉兴）有限公司以自有/自筹资金7亿元向其全资子公司金瑞泓昂芯微电子（嘉兴）有限公司（法定代表人凤坤）增资。",
+        "增资完成后，金瑞泓昂芯微电子（嘉兴）有限公司注册资本由1亿元增至8亿元，持股比例维持100%，资金定向用于嘉兴两大12英寸硅外延片及轻掺衬底片项目建设。"
+      ],
+      "planned_guidance": [
+        "增资旨在保障嘉兴12英寸轻掺衬底及外延片项目建设资金需求，项目具体投产节奏、设备交付进度与良率爬坡仍需结合后续定期报告核查。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "国内长存、长鑫及逻辑晶圆厂扩产带动12英寸轻掺硅片国产化需求，金瑞泓昂芯嘉兴主体原注册资本为1亿元。",
+        "what_changed": "立昂微董事会正式核准向该12英寸硅片实施主体增资7亿元，注册资本大幅扩充至8亿元。",
+        "guardrail_redline": "【铁律红线】严格遵循在华半导体主体工商增资防错红线：子公司注册资本增资不等于当年实际CapEx设备支出已落地，亦不得等同于当期新增12英寸硅片有效月产出。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-29",
+          "event": "立昂微向嘉兴12英寸硅片主体增资7亿元，注册资本增至8亿元"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "RSS_METADATA_CATALOG",
+        "file_size_kb": 22,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.jedec.org/feeds/rss.xml",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为 XML/RSS 标准元数据目录。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-29",
+        "occurrence_time": "2026-12",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261228-PM-005",
       "storyline_cluster_id": "STORY-2026-POLICY-CXMT-1260H",
