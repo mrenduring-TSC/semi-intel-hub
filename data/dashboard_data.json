@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-29",
+    "current_date": "2026-12-30",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-29 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-30 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,8 +17,8 @@
       "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-29 20:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-30 01:22 (UTC+8)",
+      "run_time_utc8": "2026-12-30 08:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-30 10:46 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
       "direct_items_fetched": 117,
@@ -28,48 +28,48 @@
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 36.9,
-          "chars": 2998,
-          "error": ""
-        },
-        {
-          "track": "Track-B BaseDie/先进封测/前沿器件/标准",
-          "status": "OK",
-          "model": "gemini-4-neon",
-          "elapsed_sec": 40.2,
-          "chars": 3830,
+          "elapsed_sec": 42.5,
+          "chars": 2650,
           "error": ""
         },
         {
           "track": "Track-C AI算力存力传导/设备交机/招标",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 49.0,
-          "chars": 3431,
+          "elapsed_sec": 40.5,
+          "chars": 3611,
+          "error": ""
+        },
+        {
+          "track": "Track-B BaseDie/先进封测/前沿器件/标准",
+          "status": "OK",
+          "model": "gemini-4-neon",
+          "elapsed_sec": 52.4,
+          "chars": 4074,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 47.7,
-          "chars": 4832,
+          "elapsed_sec": 42.5,
+          "chars": 4834,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 46.7,
-          "chars": 2874,
+          "elapsed_sec": 42.2,
+          "chars": 2049,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 71.0,
-          "chars": 4641,
+          "elapsed_sec": 41.4,
+          "chars": 3880,
           "error": ""
         }
       ],
@@ -80,44 +80,23 @@
       "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 3,
+      "added_clusters_count": 1,
       "dedup_skipped_count": 0,
-      "note": "V5多语种全景巡检完成：新增事实卡 3 条（去重拦截 0 条），更新传闻 0 条",
+      "note": "V5多语种全景巡检完成：新增事实卡 1 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 0,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-29 20:00 (UTC+8)",
+      "generated_for": "2026-12-30 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261229-AM-001",
-          "grade": "S",
+          "item_id": "INTEL-20261230-AM-001",
+          "grade": "B",
           "dimension_label": "核心设备与材料交付验证",
-          "headline": "立昂微向嘉兴12英寸硅片主体增资7亿元，注册资本增至8亿元",
-          "point": "立昂微董事会批准7亿元定向增资嘉兴12英寸外延及轻掺衬底片主体，侧面印证国内逻辑及存储12英寸晶圆扩产对本土上游轻掺硅片的持续配套需求。"
-        },
-        {
-          "item_id": "INTEL-20261229-AM-003",
-          "grade": "S",
-          "dimension_label": "关键人事与组织治理",
-          "headline": "德明利4亿元入股新型存储商宏祺芯完成工商变更，获1席董事提名权",
-          "point": "国产存储模组头部企业德明利联合实控人及高管重仓入股宏祺芯（原新存科技）并锁定董事席位，标志着本土下游主控/模组厂正加速向数据中心高速新型存储介质上游延伸。"
-        },
-        {
-          "item_id": "INTEL-20261229-AM-002",
-          "grade": "A",
-          "dimension_label": "逻辑底座与先进封测",
-          "headline": "华天控股盘古半导体竞地南京，投20亿元建玻璃载板FOPLP产线",
-          "point": "华天系盘古半导体20亿元玻璃载板FOPLP项目拿地落地，与台积电310×310mm CoPoS及力成/三星PLP路线形成大尺寸510×515mm面板级封装差异化卡位。"
-        },
-        {
-          "item_id": "INTEL-20261229-AM-004",
-          "grade": "A",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "TrendForce：台湾PC三巨头库存同比激增140%，DRAM交期持平14周",
-          "point": "PC终端成品库存同比暴增140%正直接压制消费级存储拉货与现货动能，印证2027年初消费电子通用存储与AI算力高阶存储的景气度割裂进一步扩大。"
+          "headline": "三星向韩厂D.I.采购210亿韩元西安NAND测试设备，美许可到期前锁单",
+          "point": "三星赶在美方年度出口许可12月31日到期前向韩国本土测试设备商下达西安厂订单，反映其正通过非美系后道设备锁定西安基地既有测试产能与维保连续性。"
         }
       ]
     },
@@ -131,6 +110,87 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261230-AM-001",
+      "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",
+      "storyline_title": "美立法机构收紧涉华 AI 算力与存储芯片出口合规限制",
+      "captured_date": "2026-12-30",
+      "captured_at_utc8": "2026-12-30 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-30",
+        "local_str": "2026-12-30 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-30 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-30 08:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "三星向韩厂D.I.采购210亿韩元西安NAND测试设备，美许可到期前锁单",
+      "chief_insight": "三星赶在美方年度出口许可12月31日到期前向韩国本土测试设备商下达西安厂订单，反映其正通过非美系后道设备锁定西安基地既有测试产能与维保连续性。",
+      "verified_facts": [
+        "据DigiTimes于2026-12-28披露，在美国对三星西安厂及SK海力士在华晶圆厂的年度设备出口许可将于2026-12-31到期前夕，三星电子向韩国半导体测试设备商D.I. Corporation采购了一批用于中国西安NAND闪存工厂的测试设备，合同"
+      ],
+      "planned_guidance": [
+        "后续将按动态基线窗口持续跟踪实质交付与官方公告。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "既有动态基线库已核实口径",
+        "what_changed": "2026-12-30 08:00 批次最新巡检增量与状态确认",
+        "guardrail_redline": "【铁律红线】严格区分已证实实绩与规划指引，严禁跨口径外推。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261230-01",
+        "core_question": "需进一步核查 三星向韩厂D.I.采购210亿韩元西安NAND测试设备，美许可到期前锁单 的后续一手实测或监管披露细节",
+        "checklist": [
+          "核查官方一手公告原文与数字分母",
+          "比对上下游设备或代工交叉证据"
+        ],
+        "next_review_window": "2026-12-30 起常态激活窗口"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-30",
+          "event": "三星向韩厂D.I.采购210亿韩元西安NAND测试设备，美许可到期前锁单"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "RSS_METADATA_CATALOG",
+        "file_size_kb": 22,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.jedec.org/feeds/rss.xml",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为 XML/RSS 标准元数据目录。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-30",
+        "occurrence_time": "2026-12",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261229-PM-003",
       "storyline_cluster_id": "STORY-2026-SUPPLY-2027-CYCLE",
