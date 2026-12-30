@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-30",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-30 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-30 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,8 +17,8 @@
       "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-30 08:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-30 10:46 (UTC+8)",
+      "run_time_utc8": "2026-12-30 20:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-31 01:06 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
       "direct_items_fetched": 117,
@@ -28,48 +28,48 @@
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 42.5,
-          "chars": 2650,
-          "error": ""
-        },
-        {
-          "track": "Track-C AI算力存力传导/设备交机/招标",
-          "status": "OK",
-          "model": "gemini-4-neon",
-          "elapsed_sec": 40.5,
-          "chars": 3611,
+          "elapsed_sec": 42.8,
+          "chars": 3092,
           "error": ""
         },
         {
           "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 52.4,
-          "chars": 4074,
+          "elapsed_sec": 42.4,
+          "chars": 3990,
+          "error": ""
+        },
+        {
+          "track": "Track-C AI算力存力传导/设备交机/招标",
+          "status": "OK",
+          "model": "gemini-4-neon",
+          "elapsed_sec": 45.9,
+          "chars": 3845,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 42.5,
-          "chars": 4834,
+          "elapsed_sec": 44.2,
+          "chars": 3986,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 42.2,
-          "chars": 2049,
+          "elapsed_sec": 50.7,
+          "chars": 2719,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 41.4,
-          "chars": 3880,
+          "elapsed_sec": 32.8,
+          "chars": 4631,
           "error": ""
         }
       ],
@@ -80,23 +80,44 @@
       "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 1,
+      "added_clusters_count": 5,
       "dedup_skipped_count": 0,
-      "note": "V5多语种全景巡检完成：新增事实卡 1 条（去重拦截 0 条），更新传闻 0 条",
+      "note": "V5多语种全景巡检完成：新增事实卡 5 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 0,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-30 08:00 (UTC+8)",
+      "generated_for": "2026-12-30 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261230-AM-001",
-          "grade": "B",
+          "item_id": "INTEL-20261230-PM-003",
+          "grade": "S",
+          "dimension_label": "算力与终端需求传导",
+          "headline": "华为官宣昇腾950规模服务大模型客户，乾崑披露千卡超节点；豆包辟谣传闻",
+          "point": "华为最高层确认昇腾950已跨过样片验证进入规模服务阶段，千卡超节点同步在智驾云落地，标志搭载自研HiBL 1.0/HiZQ 2.0定制HBM的国产算力正进入实质放量期，但头部大厂核心推理场景的替代节奏仍存明显结构分化。"
+        },
+        {
+          "item_id": "INTEL-20261230-PM-005",
+          "grade": "S",
           "dimension_label": "核心设备与材料交付验证",
-          "headline": "三星向韩厂D.I.采购210亿韩元西安NAND测试设备，美许可到期前锁单",
-          "point": "三星赶在美方年度出口许可12月31日到期前向韩国本土测试设备商下达西安厂订单，反映其正通过非美系后道设备锁定西安基地既有测试产能与维保连续性。"
+          "headline": "SK海力士向ASML采购65.3亿欧元DUV光刻机，2028年底前分批交付",
+          "point": "SK海力士以占总资产5.3%的法定巨额长单锁定ASML两年期DUV产能，交叉印证其清州M15X与龙仁Y1的DRAM/HBM物理扩产并未因市场对2027年周期分歧而减速，同时显著强化ASML成熟及浸润式DUV中长期订单能见度。"
+        },
+        {
+          "item_id": "INTEL-20261230-PM-002",
+          "grade": "A",
+          "dimension_label": "算力与终端需求传导",
+          "headline": "博通下代AI XPU规格披露：单封装集成12颗HBM、3,000W功耗与6,000mm²硅片",
+          "point": "博通定制XPU单封装拉升至12颗HBM、6,000mm²堆叠硅片与3,000W极端热设计，实质突破传统300mm圆片CoWoS面积与风液冷散热红线，直接催化大尺寸方形面板级封装（CoPoS/PLP）及微流道液冷导入。"
+        },
+        {
+          "item_id": "INTEL-20261230-PM-004",
+          "grade": "A",
+          "dimension_label": "算力与终端需求传导",
+          "headline": "路透：谷歌2027年TPU产量拟追平英伟达至约900万颗，Meta锁单主力产能",
+          "point": "谷歌TPU对外商业化获Meta超大规模租赁背书，2027年900万颗级体量将实质性放大非英伟达阵营对三星与SK海力士HBM及台积电CoWoS的刚性拉货，加速HBM需求池从单极向GPU+ASIC双极重构。"
         }
       ]
     },
@@ -110,6 +131,436 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261230-PM-005",
+      "storyline_cluster_id": "STORY-2026-SKHYNIX-ASML-DUV",
+      "storyline_title": "SK海力士巨额锁单ASML DUV光刻机与存储扩产节奏",
+      "captured_date": "2026-12-30",
+      "captured_at_utc8": "2026-12-30 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-30 16:10",
+        "local_str": "2026-12-30 17:10 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-30 16:10 北京时间（当地时间 2026-12-30 17:10 KST）"
+      },
+      "batch": "20:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-30 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": true,
+      "title": "SK海力士向ASML采购65.3亿欧元DUV光刻机，2028年底前分批交付",
+      "chief_insight": "SK海力士以占总资产5.3%的法定巨额长单锁定ASML两年期DUV产能，交叉印证其清州M15X与龙仁Y1的DRAM/HBM物理扩产并未因市场对2027年周期分歧而减速，同时显著强化ASML成熟及浸润式DUV中长期订单能见度。",
+      "verified_facts": [
+        "SK海力士于2026年12月30日提交SEC Form 6-K监管文件披露，董事会决议向ASML Netherlands B.V.采购深紫外（DUV）光刻机及相关配套安装改造服务，合同总金额为65.3亿欧元（按12月29日汇率折合约9.3135万亿韩元、约69.4亿至70亿美元），占其2025年末总资产的5.3%（原文锚点：‘SK Hynix to Buy About $7 Billion of Equipment From ASML’；原文时间：2026-12-30）。",
+        "公告明确该批设备将分批交付并分期付款，预计最终完成日期为2028年12月31日，专项用于支持存储半导体芯片生产。"
+      ],
+      "planned_guidance": [
+        "韩媒电子新闻（ETNews）测算，计入本次9.3万亿韩元DUV采购后，SK海力士2026年全年对光刻设备的押注规模累计已达21万亿韩元，市场推演主要对应其DRAM先进制程与HBM产线产能扩充。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "既有基线显示SK海力士12月已密集下达本土设备单，清州M15X加速爬坡、龙仁Fab Y1首座洁净室提前至2027年2月开出，但缺乏面向2027-2028年的跨年度超大型前道光刻机法定大单实锤。",
+        "what_changed": "2026-12-30 20:00批次捕获SK海力士SEC Form 6-K一手原件，正式锁单65.3亿欧元（约9.31万亿韩元）ASML DUV光刻机，交付跨度直达2028年底。",
+        "guardrail_redline": "【铁律红线】该笔65.3亿欧元订单为两年期分批交付合同金额，严禁一次性计入2026或2027年单年CapEx实绩；公告未拆分具体DUV机型（如浸润式ArFi与干法比例）及分配至韩国本土厂或在华厂区的具体份额，严禁擅自推算无锡厂配额。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261230-01",
+        "core_question": "该65.3亿欧元DUV光刻机订单在清州M15X、龙仁Y1及利川厂之间的装机分配节奏，以及浸润式ArFi机型占比与美对华设备出口合规边界。",
+        "checklist": [
+          "核查SK海力士2026年Q4财报电话会是否拆解2027年总CapEx中光刻设备占比及M15X/Y1机台分配",
+          "核查ASML 2026年Q4财报Bookings口径是否计入本笔65.3亿欧元长单及DUV毛利率指引"
+        ],
+        "next_review_window": "2027-01-20 至 2027-01-31（ASML与SK海力士4Q26财报期）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-30",
+          "event": "SK海力士向ASML采购65.3亿欧元DUV光刻机，2028年底前分批交付"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEUCpAGLjjIfFYRiV7ztQaFWW954uvPZvBE1yXLUmhx2Y4g8MTT-xHJazfU-uR5QWMCi7IXE_QLn-RPfUSfVtZZom7j5ZK3DPE0w5cWNi_aef5UYK8ikmfULrwDIwWuVxXkxcfzOVn6gNe_VRkVbYV3ADYsVW0Q_xFj_8LOvA8PoVACM656Tw==",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "客户订单",
+        "core_entities": [
+          "SK海力士",
+          "ASML"
+        ],
+        "related_parties": [
+          "ASML Netherlands B.V."
+        ],
+        "disclosure_date": "2026-12-30",
+        "occurrence_time": "2026-12-30",
+        "source": "SEC Form 6-K",
+        "source_attribute": "一手官方",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEUCpAGLjjIfFYRiV7ztQaFWW954uvPZvBE1yXLUmhx2Y4g8MTT-xHJazfU-uR5QWMCi7IXE_QLn-RPfUSfVtZZom7j5ZK3DPE0w5cWNi_aef5UYK8ikmfULrwDIwWuVxXkxcfzOVn6gNe_VRkVbYV3ADYsVW0Q_xFj_8LOvA8PoVACM656Tw==",
+        "quote_spec": "DUV光刻机及配套服务，合同额65.3亿欧元（约9.3135万亿韩元），交付截止2028-12-31",
+        "future_milestones": "2027年1月ASML与SK海力士4Q26财报电话会核实年度交付节奏",
+        "confidence_level": "高",
+        "confidence_basis": "SK海力士董事会决议及SEC Form 6-K一手法定监管公告"
+      }
+    },
+    {
+      "item_id": "INTEL-20261230-PM-004",
+      "storyline_cluster_id": "STORY-2026-DEMAND-HBM-ASIC-SHIFT",
+      "storyline_title": "全球 HBM 需求结构分化与定制 ASIC 分流英伟达份额",
+      "captured_date": "2026-12-30",
+      "captured_at_utc8": "2026-12-30 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-30",
+        "local_str": "2026-12-30 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-30 北京时间（当地时间 2026-12-30 EST）"
+      },
+      "batch": "20:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-30 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "路透：谷歌2027年TPU产量拟追平英伟达至约900万颗，Meta锁单主力产能",
+      "chief_insight": "谷歌TPU对外商业化获Meta超大规模租赁背书，2027年900万颗级体量将实质性放大非英伟达阵营对三星与SK海力士HBM及台积电CoWoS的刚性拉货，加速HBM需求池从单极向GPU+ASIC双极重构。",
+      "verified_facts": [
+        "路透社2026年12月30日报道披露，Meta近期已达成协议，将租赁由谷歌与黑石（Blackstone）支持的合资企业Crux AI所持有的2027年绝大部分谷歌TPU算力产能（原文锚点：‘Meta has struck a deal to rent the vast majority of 2027 Google TPU capacity held by Crux AI’；原文时间：2026-12-30）。",
+        "存力传导基线对照：按谷歌已披露官方规格，TPU 8i单颗搭载288GB HBM、带宽8,601 GB/s，TPU 8i Max总带宽翻倍；但本次路透及韩媒报道未披露2027年900万颗预期中各型号（8i/8tx/8i Max）占比、具体HBM代际/堆叠层数、三星与SK海力士供应份额、CoWoS具体形态及配套eSSD配比。"
+      ],
+      "planned_guidance": [
+        "据路透社援引投行及产业链预期，随着谷歌将自研TPU对外销售至自有数据中心以外，其2027年在台积电等代工厂的AI芯片总产量预计将与英伟达大致持平，投行测算2027年谷歌AI芯片产量约900万颗（涵盖低延迟推理芯片TPU 8i、机密计算TPU 8tx及大容量TPU 8i Max）。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "Omdia于12月27日预测2027年英伟达HBM需求份额将降至43%并由ASIC分流，BL-COMPUTE-CONF-020基线仅确认谷歌TPU 8i（288GB/8,601GB/s）及8i Max官宣参数，缺乏外部大客户锁定2027年TPU主力产能的量化印证。",
+        "what_changed": "2026-12-30 20:00批次新增路透社重磅披露：Meta锁定Crux AI所持2027年绝大部分谷歌TPU产能，且投行预测谷歌2027年AI芯片产量达约900万颗、有望追平英伟达。",
+        "guardrail_redline": "【铁律红线】900万颗系投行与媒体预测产量，严禁计入台积电或原厂已锁定刚性出货实绩；遵循BL-COMPUTE-CONF-020红线，严禁将512GB HBM5或EMIB-T当作谷歌Quillfish已确认规格，亦不得用900万颗直接乘以288GB推算谷歌单一年度HBM采购总容量。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261230-02",
+        "core_question": "谷歌2027年TPU 8i/8tx/8i Max各版本出货配比、对应HBM3E/HBM4供应份额（三星vs SK海力士vs美光）及Crux AI租赁集群的eSSD存力配置。",
+        "checklist": [
+          "核查谷歌及Meta 2026年Q4财报电话会关于外部TPU算力租赁与CapEx归属口径",
+          "交叉验证台积电2027年CoWoS给博通/谷歌的晶圆分配量是否支撑900万颗级芯片产出"
+        ],
+        "next_review_window": "2027-01-25 至 2027-02-10（北美云厂4Q26财报季）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-30",
+          "event": "路透：谷歌2027年TPU产量拟追平英伟达至约900万颗，Meta锁单主力产能"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEw_ZJA8ukSXqbasUpLOwgb1KNdjzIpZdSwyb98Xa3BJaqAtiYh-FQUcaU81bCibw31PKNCBl0OPZXqnvVaGKVElIFtr8-lzx5INXxSPlCPM4G6mY9SHiaaGW31GgY0AaIDfIz5_7O7UDfUmUykjakzak6UUCL_P7y1tTodnblT2c9Il4oKPVsIA4GpIV5H589fQjIL3Exq9WIV684csEEC5wJmc2o=",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "事件进展",
+        "info_type": "客户订单",
+        "core_entities": [
+          "Google",
+          "Meta",
+          "Crux AI"
+        ],
+        "related_parties": [
+          "NVIDIA",
+          "台积电",
+          "Blackstone",
+          "三星电子",
+          "SK海力士"
+        ],
+        "disclosure_date": "2026-12-30",
+        "occurrence_time": "2026-12-30",
+        "source": "Reuters",
+        "source_attribute": "具名报道（Seeking Alpha、朝鲜日报转引 Reuters）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEw_ZJA8ukSXqbasUpLOwgb1KNdjzIpZdSwyb98Xa3BJaqAtiYh-FQUcaU81bCibw31PKNCBl0OPZXqnvVaGKVElIFtr8-lzx5INXxSPlCPM4G6mY9SHiaaGW31GgY0AaIDfIz5_7O7UDfUmUykjakzak6UUCL_P7y1tTodnblT2c9Il4oKPVsIA4GpIV5H589fQjIL3Exq9WIV684csEEC5wJmc2o=",
+        "quote_spec": "2027年Google TPU预计产量约900万颗；TPU 8i基线288GB/8,601GB/s；Meta租赁Crux AI 2027年绝大部分TPU产能",
+        "future_milestones": "2027年1月底至2月初Alphabet与Meta财报电话会验证TPU外售与资本开支",
+        "confidence_level": "高",
+        "confidence_basis": "路透社具名报道，获朝鲜日报等多方财经信源同步跟进"
+      }
+    },
+    {
+      "item_id": "INTEL-20261230-PM-003",
+      "storyline_cluster_id": "STORY-2026-DEMAND-ASCEND950-SCALE",
+      "storyline_title": "华为昇腾950系列规模商用落地与互联网大厂适配博弈",
+      "captured_date": "2026-12-30",
+      "captured_at_utc8": "2026-12-30 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-30",
+        "local_str": "2026-12-30 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-30 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-30 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": true,
+      "title": "华为官宣昇腾950规模服务大模型客户，乾崑披露千卡超节点；豆包辟谣传闻",
+      "chief_insight": "华为最高层确认昇腾950已跨过样片验证进入规模服务阶段，千卡超节点同步在智驾云落地，标志搭载自研HiBL 1.0/HiZQ 2.0定制HBM的国产算力正进入实质放量期，但头部大厂核心推理场景的替代节奏仍存明显结构分化。",
+      "verified_facts": [
+        "2026年12月30日上午，华为轮值董事长徐直军在新年致辞中正式确认，昇腾950系列产品已开始规模服务互联网企业和模型公司，为大模型训练与推理应用提供算力支撑。",
+        "同日，华为乾崑智驾公开披露其智驾云端总算力规模已达60 EFLOPS，核心算力单元昇腾950超节点支持单节点1,024卡高速互联，单节点提供1 EFLOPS（FP8）或2 EFLOPS（FP4）峰值算力，多节点可组成10万卡集群支撑10万亿参数模型训练。",
+        "针对《晚点LatePost》此前称‘字节近期拿到的昇腾950芯片主要用于Seedance推理’的报道，豆包公关负责人刘星于12月30日正式辟谣称该说法不实，明确表示Seedance推理主要由老旧型号芯片及其他低端卡完成。",
+        "存力传导核验：依据华为《昇腾950 NPU架构白皮书》基线，950PR搭载8个HiBL 1.0合封模块（整芯片128/112GB、1.6/1.4 TB/s），950DT搭载4个HiZQ 2.0合封模块（整芯片144/96GB、4 TB/s）；本次新年致辞与乾崑披露未公布具体950PR/950DT部署比例、定制HBM量产良率与晶圆供应商、先进封装形态及配套eSSD配比。"
+      ],
+      "planned_guidance": [
+        "华为乾崑智驾规划以多组昇腾950超节点扩展至10万卡集群，面向10万亿参数级模型训练；按BL-HUAWEI-CLOUD-960-003基线，昇腾960DT与960PR分别瞄准2027年Q1与Q3就绪。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "BL-HUAWEI-HBM-002与BL-HUAWEI-CLOUD-960-003基线确认了昇腾950PR/DT纸面内存架构参数，但缺乏华为官方对950系列进入互联网与模型公司规模商用的正式确认。",
+        "what_changed": "2026-12-30 20:00批次获徐直军新年致辞一手确认昇腾950启动规模服务、乾崑披露1,024卡超节点算力实绩，同时豆包官方明确证伪字节将950用于Seedance推理的媒体传闻。",
+        "guardrail_redline": "【铁律红线】严禁将白皮书整芯片容量/带宽做简单除法作为HiBL 1.0/HiZQ 2.0单颗物理实测值；严禁将ISSCC 2027 Paper 22.6的4096-DQ直接归属HiBL 1.0或HiZQ 2.0；华为云海外站AICS仍限中国境内，不得据此推断海外云节点已开放950购买。"
+      },
+      "discrepancy_matrix": [
+        {
+          "topic": "字节跳动获取昇腾950芯片的实际业务用途",
+          "source_a": "晚点LatePost报道：称字节近期拿到的昇腾950主要用于Seedance推理",
+          "source_b": "豆包公关负责人刘星（2026-12-30公开回应）：称上述说法不实，Seedance推理主要由老旧型号芯片及其他低端卡完成"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261230-03",
+        "core_question": "昇腾950当前规模交付中950PR与950DT的真实出货结构、HiBL 1.0/HiZQ 2.0封装产能瓶颈及ISSCC 2027 Paper 22.6技术归属。",
+        "checklist": [
+          "2027年2月ISSCC 2027全文揭晓时核查Paper 22.6的4096-DQ端点口径及是否关联华为定制HBM",
+          "追踪2027Q1互联网大厂对昇腾950及昇腾960DT的实际采购与集群上线披露"
+        ],
+        "next_review_window": "2027-02-14 至 2027-03-01（ISSCC 2027正式论文发布期）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-30",
+          "event": "华为官宣昇腾950规模服务大模型客户，乾崑披露千卡超节点；豆包辟谣传闻"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEOf2aVY6GMC95m0m9_ywZzUvPhHjLpal88R5NPi9wwlTMErBBONkHjBh-gCF6VkGHvus3HU3bmB4oi9TOS0BprhphGeK6b5BnHPtVkSruMpiV9dYTZdijIf3bu9Yx3gacbN-zSSAOooGKqr7qfjGHqbR9lRth77naritucRgaHtucz4cTs-Vk=",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "华为",
+          "昇腾950",
+          "华为乾崑智驾"
+        ],
+        "related_parties": [
+          "字节跳动",
+          "豆包"
+        ],
+        "disclosure_date": "2026-12-30",
+        "occurrence_time": "2026-12-30",
+        "source": "观察者网",
+        "source_attribute": "一手官方（徐直军新年致辞、华为乾崑公开披露及豆包公关回应，观察者网、搜狐科技综合报道）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEOf2aVY6GMC95m0m9_ywZzUvPhHjLpal88R5NPi9wwlTMErBBONkHjBh-gCF6VkGHvus3HU3bmB4oi9TOS0BprhphGeK6b5BnHPtVkSruMpiV9dYTZdijIf3bu9Yx3gacbN-zSSAOooGKqr7qfjGHqbR9lRth77naritucRgaHtucz4cTs-Vk=",
+        "quote_spec": "昇腾950超节点单节点1,024卡（1 EFLOPS FP8 / 2 EFLOPS FP4）；950PR基线8×HiBL 1.0，950DT基线4×HiZQ 2.0",
+        "future_milestones": "2027年2月ISSCC 2027论文核验；2027Q1昇腾960DT可用性复核",
+        "confidence_level": "高",
+        "confidence_basis": "华为轮值董事长官方新年致辞与豆包官方具名回应双重一手印证"
+      }
+    },
+    {
+      "item_id": "INTEL-20261230-PM-002",
+      "storyline_cluster_id": "STORY-2026-DEMAND-AVGO-12HBM",
+      "storyline_title": "博通下一代12栈HBM定制AI XPU功耗与封装极限演进",
+      "captured_date": "2026-12-30",
+      "captured_at_utc8": "2026-12-30 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-30",
+        "local_str": "2026-12-30 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-30 北京时间（当地时间 2026-12-30 EST）"
+      },
+      "batch": "20:00",
+      "dimension": "DEMAND",
+      "dimension_label": "算力与终端需求传导",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-30 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "博通下代AI XPU规格披露：单封装集成12颗HBM、3,000W功耗与6,000mm²硅片",
+      "chief_insight": "博通定制XPU单封装拉升至12颗HBM、6,000mm²堆叠硅片与3,000W极端热设计，实质突破传统300mm圆片CoWoS面积与风液冷散热红线，直接催化大尺寸方形面板级封装（CoPoS/PLP）及微流道液冷导入。",
+      "verified_facts": [
+        "Tom's Hardware于2026年12月30日报道披露，博通（Broadcom）即将推出的新一代定制AI XPU封装功耗高达3,000W，单封装集成6,000 mm²堆叠硅片面积以及12颗HBM堆栈（原文锚点：‘Broadcom upcoming next-gen custom AI XPU package reaches 3,000W TDP with 6,000 mm² stacked silicon and 12 HBM stacks’；原文时间：2026-12-30）。",
+        "为应对6,000 mm²超高热密度封装的极端热点散热挑战，该方案引入了Frore Systems的多级LiquidJet液冷冷板技术。",
+        "存力传导核验：本次披露仅确认单封装搭载12颗HBM堆栈，尚未公开该款XPU所采用的具体HBM代际（HBM4或HBM4E）、单栈堆叠层数（12Hi或16Hi）、总容量GB与总带宽TB/s、HBM原厂供应份额、最终量产封装路线（台积电CoWoS-L/CoPoS或三星PLP）及配套eSSD配比。"
+      ],
+      "planned_guidance": [
+        "结合前期12月24日产业报道，博通同步在三星天安C5厂验证100×100mm面板级封装（2.3D Cube-E PLP，含12颗HBM+2颗3D逻辑芯粒+2颗I/O），且三星电机玻璃基板经台积电封测通过博通成品初评，预计下一代超大型12栈XPU将成为玻璃基板与PLP率先落地的核心载体。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "前期仅知博通在三星验证12颗HBM的2.3D Cube-E PLP面板级封装，且CoWoS单封装集成上限正迈向12颗HBM，但缺乏博通下代XPU具体的总功耗（W）、堆叠硅片总面积（mm²）及热管理方案实证。",
+        "what_changed": "2026-12-30 20:00批次新增Tom's Hardware详细封装规格：明确该款12栈HBM XPU封装功耗达3,000W、堆叠硅片达6,000 mm²并引入Frore多级LiquidJet冷板。",
+        "guardrail_redline": "【铁律红线】严禁在无官方确认前将该3,000W XPU直接等同于谷歌TPU或Meta MTIA等特定单一云厂项目，亦不得默认其已确定采用三星PLP量产（台积电CoWoS-L仍是当前12栈大封装主流路线）。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261230-04",
+        "core_question": "博通3,000W/12栈HBM XPU的对应终端云厂客户、HBM4/4E具体容量规格以及量产封装归属（台积电CoWoS-L vs 三星PLP）。",
+        "checklist": [
+          "核查博通后续技术论坛或财报是否披露该3,000W 12-HBM XPU的量产时间窗及HBM4/4E规格",
+          "交叉追踪Frore LiquidJet冷板在数据中心液冷机柜的量产导入验证进度"
+        ],
+        "next_review_window": "2027-03-01 至 2027-03-31（博通下季财报及GTC/OCP春季峰会窗口）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-30",
+          "event": "博通下代AI XPU规格披露：单封装集成12颗HBM、3,000W功耗与6,000mm²硅片"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGB7CqV7qH6_e2rSFWMFUrTotABWTy6RaN2Ra8RgDrcEbMZA-4yRw_CpjhZ_0sgKT8DcMv77J8jDY0sTWhnIML-6T91PxGbYkNNLvxZfKCuZVWEC-21HEBd_l-kUDoW83NCIaFgT56SFI4qgFpP9YGCvxWW0ud3SGno1twbHHzZo-xNfPMPqKgJON0E8Plqwa2guatyNbeyOBTyI61y35AH1npG0XPcwYcjHtNZwmgYNNAj3TEFNfT-kuyTFiT1Iw857XZSfZq4c4-gtPO4-F4uTZ37iTSuB12wmQnWF5ChstkzeBqm978hfN41hOZ8qoqNW4_gra0Py1fNtpZzmboAmW_YCb5QBSehHGIzIcWNFllqpQHO-bC7_AGguaFdUUcsIXjHRHkGjr0=",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "AI算力",
+        "info_form": "事件进展",
+        "info_type": "技术产品",
+        "core_entities": [
+          "Broadcom"
+        ],
+        "related_parties": [
+          "Frore Systems",
+          "台积电",
+          "三星电子"
+        ],
+        "disclosure_date": "2026-12-30",
+        "occurrence_time": "2026-12-30",
+        "source": "Tom's Hardware",
+        "source_attribute": "具名报道",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGB7CqV7qH6_e2rSFWMFUrTotABWTy6RaN2Ra8RgDrcEbMZA-4yRw_CpjhZ_0sgKT8DcMv77J8jDY0sTWhnIML-6T91PxGbYkNNLvxZfKCuZVWEC-21HEBd_l-kUDoW83NCIaFgT56SFI4qgFpP9YGCvxWW0ud3SGno1twbHHzZo-xNfPMPqKgJON0E8Plqwa2guatyNbeyOBTyI61y35AH1npG0XPcwYcjHtNZwmgYNNAj3TEFNfT-kuyTFiT1Iw857XZSfZq4c4-gtPO4-F4uTZ37iTSuB12wmQnWF5ChstkzeBqm978hfN41hOZ8qoqNW4_gra0Py1fNtpZzmboAmW_YCb5QBSehHGIzIcWNFllqpQHO-bC7_AGguaFdUUcsIXjHRHkGjr0=",
+        "quote_spec": "单封装3,000W TDP、6,000 mm²堆叠硅片、12颗HBM堆栈、Frore多级LiquidJet液冷板",
+        "future_milestones": "2027年H1追踪该12栈XPU客户流片及封装代工归属",
+        "confidence_level": "高",
+        "confidence_basis": "权威硬件媒体Tom's Hardware具名披露具体封装热设计及硅片面积参数"
+      }
+    },
+    {
+      "item_id": "INTEL-20261230-PM-001",
+      "storyline_cluster_id": "STORY-2026-TECH-3D-DRAM-SHBM",
+      "storyline_title": "3D DRAM直堆算力芯片架构竞速（sHBM/zHBM/vHBM）",
+      "captured_date": "2026-12-30",
+      "captured_at_utc8": "2026-12-30 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-30",
+        "local_str": "2026-12-30 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2026-12-30 北京时间（当地时间 2026-12-30 EST）"
+      },
+      "batch": "20:00",
+      "dimension": "TECH",
+      "dimension_label": "前沿存储器件与系统架构",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-30 20:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "芯动科技展示已出货混合键合DRAM-on-Logic芯片，宣称总带宽32 TB/s",
+      "chief_insight": "就在三大存储原厂竞逐2027年以后落地的sHBM/zHBM/vHBM之际，国产IP与芯片设计商芯动科技率先展示混合键合DRAM直堆逻辑芯片出货实样，凸显绕开传统HBM中介层与硅通孔瓶颈的W2W近存路线正加速商业化破冰。",
+      "verified_facts": [
+        "Tom's Hardware于2026年12月30日报道，芯动科技（Innosilicon）公开展示了一"
+      ],
+      "planned_guidance": [
+        "后续将按动态基线窗口持续跟踪实质交付与官方公告。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "既有动态基线库已核实口径",
+        "what_changed": "2026-12-30 20:00 批次最新巡检增量与状态确认",
+        "guardrail_redline": "【铁律红线】严格区分已证实实绩与规划指引，严禁跨口径外推。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261230-01",
+        "core_question": "需进一步核查 芯动科技展示已出货混合键合DRAM-on-Logic芯片，宣称总带宽32 TB/s 的后续一手实测或监管披露细节",
+        "checklist": [
+          "核查官方一手公告原文与数字分母",
+          "比对上下游设备或代工交叉证据"
+        ],
+        "next_review_window": "2026-12-30 起常态激活窗口"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-30",
+          "event": "芯动科技展示已出货混合键合DRAM-on-Logic芯片，宣称总带宽32 TB/s"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "RSS_METADATA_CATALOG",
+        "file_size_kb": 22,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.jedec.org/feeds/rss.xml",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为 XML/RSS 标准元数据目录。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2026-12-30",
+        "occurrence_time": "2026-12",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261230-AM-001",
       "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",

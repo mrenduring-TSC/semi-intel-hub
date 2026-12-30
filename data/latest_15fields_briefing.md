@@ -1,4 +1,104 @@
-<!-- 采集窗口：2026-12-30 08:00 (北京时间) | 活跃基线：15项 | 累计条目数：160 -->
+<!-- 采集窗口：2026-12-30 20:00 (北京时间) | 活跃基线：15项 | 累计条目数：165 -->
+
+## 标题：SK海力士向ASML采购65.3亿欧元DUV光刻机，2028年底前分批交付
+- 发布时间：2026-12-30 16:10 北京时间（当地时间 2026-12-30 17:10 KST）
+- 抓取入库日：2026-12-30
+- 小类：设备与材料
+- 信息形态：事件进展
+- 信息类型：客户订单
+- 核心主体：SK海力士, ASML
+- 关联方：ASML Netherlands B.V.
+- 披露日期：2026-12-30
+- 发生时间：2026-12-30
+- 来源：SEC Form 6-K
+- 信源属性：一手官方
+- 链接：https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEUCpAGLjjIfFYRiV7ztQaFWW954uvPZvBE1yXLUmhx2Y4g8MTT-xHJazfU-uR5QWMCi7IXE_QLn-RPfUSfVtZZom7j5ZK3DPE0w5cWNi_aef5UYK8ikmfULrwDIwWuVxXkxcfzOVn6gNe_VRkVbYV3ADYsVW0Q_xFj_8LOvA8PoVACM656Tw==
+- 报价规格：DUV光刻机及配套服务，合同额65.3亿欧元（约9.3135万亿韩元），交付截止2028-12-31
+- 未来节点：2027年1月ASML与SK海力士4Q26财报电话会核实年度交付节奏
+- 置信度：高
+- 置信依据：SK海力士董事会决议及SEC Form 6-K一手法定监管公告
+
+【💡首席洞察】SK海力士以占总资产5.3%的法定巨额长单锁定ASML两年期DUV产能，交叉印证其清州M15X与龙仁Y1的DRAM/HBM物理扩产并未因市场对2027年周期分歧而减速，同时显著强化ASML成熟及浸润式DUV中长期订单能见度。 【✅已证实事实】SK海力士于2026年12月30日提交SEC Form 6-K监管文件披露，董事会决议向ASML Netherlands B.V.采购深紫外（DUV）光刻机及相关配套安装改造服务，合同总金额为65.3亿欧元（按12月29日汇率折合约9.3135万亿韩元、约69.4亿至70亿美元），占其2025年末总资产的5.3%（原文锚点：‘SK Hynix to Buy About $7 Billion of Equipment From ASML’；原文时间：2026-12-30）。 公告明确该批设备将分批交付并分期付款，预计最终完成日期为2028年12月31日，专项用于支持存储半导体芯片生产。 【🔵规划与指引】韩媒电子新闻（ETNews）测算，计入本次9.3万亿韩元DUV采购后，SK海力士2026年全年对光刻设备的押注规模累计已达21万亿韩元，市场推演主要对应其DRAM先进制程与HBM产线产能扩充。 【🛡️防错红线】【铁律红线】该笔65.3亿欧元订单为两年期分批交付合同金额，严禁一次性计入2026或2027年单年CapEx实绩；公告未拆分具体DUV机型（如浸润式ArFi与干法比例）及分配至韩国本土厂或在华厂区的具体份额，严禁擅自推算无锡厂配额。
+
+## 标题：路透：谷歌2027年TPU产量拟追平英伟达至约900万颗，Meta锁单主力产能
+- 发布时间：2026-12-30 北京时间（当地时间 2026-12-30 EST）
+- 抓取入库日：2026-12-30
+- 小类：AI算力
+- 信息形态：事件进展
+- 信息类型：客户订单
+- 核心主体：Google, Meta, Crux AI
+- 关联方：NVIDIA, 台积电, Blackstone, 三星电子, SK海力士
+- 披露日期：2026-12-30
+- 发生时间：2026-12-30
+- 来源：Reuters
+- 信源属性：具名报道（Seeking Alpha、朝鲜日报转引 Reuters）
+- 链接：https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEw_ZJA8ukSXqbasUpLOwgb1KNdjzIpZdSwyb98Xa3BJaqAtiYh-FQUcaU81bCibw31PKNCBl0OPZXqnvVaGKVElIFtr8-lzx5INXxSPlCPM4G6mY9SHiaaGW31GgY0AaIDfIz5_7O7UDfUmUykjakzak6UUCL_P7y1tTodnblT2c9Il4oKPVsIA4GpIV5H589fQjIL3Exq9WIV684csEEC5wJmc2o=
+- 报价规格：2027年Google TPU预计产量约900万颗；TPU 8i基线288GB/8,601GB/s；Meta租赁Crux AI 2027年绝大部分TPU产能
+- 未来节点：2027年1月底至2月初Alphabet与Meta财报电话会验证TPU外售与资本开支
+- 置信度：高
+- 置信依据：路透社具名报道，获朝鲜日报等多方财经信源同步跟进
+
+【💡首席洞察】谷歌TPU对外商业化获Meta超大规模租赁背书，2027年900万颗级体量将实质性放大非英伟达阵营对三星与SK海力士HBM及台积电CoWoS的刚性拉货，加速HBM需求池从单极向GPU+ASIC双极重构。 【✅已证实事实】路透社2026年12月30日报道披露，Meta近期已达成协议，将租赁由谷歌与黑石（Blackstone）支持的合资企业Crux AI所持有的2027年绝大部分谷歌TPU算力产能（原文锚点：‘Meta has struck a deal to rent the vast majority of 2027 Google TPU capacity held by Crux AI’；原文时间：2026-12-30）。 存力传导基线对照：按谷歌已披露官方规格，TPU 8i单颗搭载288GB HBM、带宽8,601 GB/s，TPU 8i Max总带宽翻倍；但本次路透及韩媒报道未披露2027年900万颗预期中各型号（8i/8tx/8i Max）占比、具体HBM代际/堆叠层数、三星与SK海力士供应份额、CoWoS具体形态及配套eSSD配比。 【🔵规划与指引】据路透社援引投行及产业链预期，随着谷歌将自研TPU对外销售至自有数据中心以外，其2027年在台积电等代工厂的AI芯片总产量预计将与英伟达大致持平，投行测算2027年谷歌AI芯片产量约900万颗（涵盖低延迟推理芯片TPU 8i、机密计算TPU 8tx及大容量TPU 8i Max）。 【🛡️防错红线】【铁律红线】900万颗系投行与媒体预测产量，严禁计入台积电或原厂已锁定刚性出货实绩；遵循BL-COMPUTE-CONF-020红线，严禁将512GB HBM5或EMIB-T当作谷歌Quillfish已确认规格，亦不得用900万颗直接乘以288GB推算谷歌单一年度HBM采购总容量。
+
+## 标题：华为官宣昇腾950规模服务大模型客户，乾崑披露千卡超节点；豆包辟谣传闻
+- 发布时间：2026-12-30 北京时间
+- 抓取入库日：2026-12-30
+- 小类：AI算力
+- 信息形态：事件进展
+- 信息类型：技术产品
+- 核心主体：华为, 昇腾950, 华为乾崑智驾
+- 关联方：字节跳动, 豆包
+- 披露日期：2026-12-30
+- 发生时间：2026-12-30
+- 来源：观察者网
+- 信源属性：一手官方（徐直军新年致辞、华为乾崑公开披露及豆包公关回应，观察者网、搜狐科技综合报道）
+- 链接：https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEOf2aVY6GMC95m0m9_ywZzUvPhHjLpal88R5NPi9wwlTMErBBONkHjBh-gCF6VkGHvus3HU3bmB4oi9TOS0BprhphGeK6b5BnHPtVkSruMpiV9dYTZdijIf3bu9Yx3gacbN-zSSAOooGKqr7qfjGHqbR9lRth77naritucRgaHtucz4cTs-Vk=
+- 报价规格：昇腾950超节点单节点1,024卡（1 EFLOPS FP8 / 2 EFLOPS FP4）；950PR基线8×HiBL 1.0，950DT基线4×HiZQ 2.0
+- 未来节点：2027年2月ISSCC 2027论文核验；2027Q1昇腾960DT可用性复核
+- 置信度：高
+- 置信依据：华为轮值董事长官方新年致辞与豆包官方具名回应双重一手印证
+
+【💡首席洞察】华为最高层确认昇腾950已跨过样片验证进入规模服务阶段，千卡超节点同步在智驾云落地，标志搭载自研HiBL 1.0/HiZQ 2.0定制HBM的国产算力正进入实质放量期，但头部大厂核心推理场景的替代节奏仍存明显结构分化。 【✅已证实事实】2026年12月30日上午，华为轮值董事长徐直军在新年致辞中正式确认，昇腾950系列产品已开始规模服务互联网企业和模型公司，为大模型训练与推理应用提供算力支撑。 同日，华为乾崑智驾公开披露其智驾云端总算力规模已达60 EFLOPS，核心算力单元昇腾950超节点支持单节点1,024卡高速互联，单节点提供1 EFLOPS（FP8）或2 EFLOPS（FP4）峰值算力，多节点可组成10万卡集群支撑10万亿参数模型训练。 针对《晚点LatePost》此前称‘字节近期拿到的昇腾950芯片主要用于Seedance推理’的报道，豆包公关负责人刘星于12月30日正式辟谣称该说法不实，明确表示Seedance推理主要由老旧型号芯片及其他低端卡完成。 存力传导核验：依据华为《昇腾950 NPU架构白皮书》基线，950PR搭载8个HiBL 1.0合封模块（整芯片128/112GB、1.6/1.4 TB/s），950DT搭载4个HiZQ 2.0合封模块（整芯片144/96GB、4 TB/s）；本次新年致辞与乾崑披露未公布具体950PR/950DT部署比例、定制HBM量产良率与晶圆供应商、先进封装形态及配套eSSD配比。 【🔵规划与指引】华为乾崑智驾规划以多组昇腾950超节点扩展至10万卡集群，面向10万亿参数级模型训练；按BL-HUAWEI-CLOUD-960-003基线，昇腾960DT与960PR分别瞄准2027年Q1与Q3就绪。 【🛡️防错红线】【铁律红线】严禁将白皮书整芯片容量/带宽做简单除法作为HiBL 1.0/HiZQ 2.0单颗物理实测值；严禁将ISSCC 2027 Paper 22.6的4096-DQ直接归属HiBL 1.0或HiZQ 2.0；华为云海外站AICS仍限中国境内，不得据此推断海外云节点已开放950购买。
+
+## 标题：博通下代AI XPU规格披露：单封装集成12颗HBM、3,000W功耗与6,000mm²硅片
+- 发布时间：2026-12-30 北京时间（当地时间 2026-12-30 EST）
+- 抓取入库日：2026-12-30
+- 小类：AI算力
+- 信息形态：事件进展
+- 信息类型：技术产品
+- 核心主体：Broadcom
+- 关联方：Frore Systems, 台积电, 三星电子
+- 披露日期：2026-12-30
+- 发生时间：2026-12-30
+- 来源：Tom's Hardware
+- 信源属性：具名报道
+- 链接：https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGB7CqV7qH6_e2rSFWMFUrTotABWTy6RaN2Ra8RgDrcEbMZA-4yRw_CpjhZ_0sgKT8DcMv77J8jDY0sTWhnIML-6T91PxGbYkNNLvxZfKCuZVWEC-21HEBd_l-kUDoW83NCIaFgT56SFI4qgFpP9YGCvxWW0ud3SGno1twbHHzZo-xNfPMPqKgJON0E8Plqwa2guatyNbeyOBTyI61y35AH1npG0XPcwYcjHtNZwmgYNNAj3TEFNfT-kuyTFiT1Iw857XZSfZq4c4-gtPO4-F4uTZ37iTSuB12wmQnWF5ChstkzeBqm978hfN41hOZ8qoqNW4_gra0Py1fNtpZzmboAmW_YCb5QBSehHGIzIcWNFllqpQHO-bC7_AGguaFdUUcsIXjHRHkGjr0=
+- 报价规格：单封装3,000W TDP、6,000 mm²堆叠硅片、12颗HBM堆栈、Frore多级LiquidJet液冷板
+- 未来节点：2027年H1追踪该12栈XPU客户流片及封装代工归属
+- 置信度：高
+- 置信依据：权威硬件媒体Tom's Hardware具名披露具体封装热设计及硅片面积参数
+
+【💡首席洞察】博通定制XPU单封装拉升至12颗HBM、6,000mm²堆叠硅片与3,000W极端热设计，实质突破传统300mm圆片CoWoS面积与风液冷散热红线，直接催化大尺寸方形面板级封装（CoPoS/PLP）及微流道液冷导入。 【✅已证实事实】Tom's Hardware于2026年12月30日报道披露，博通（Broadcom）即将推出的新一代定制AI XPU封装功耗高达3,000W，单封装集成6,000 mm²堆叠硅片面积以及12颗HBM堆栈（原文锚点：‘Broadcom upcoming next-gen custom AI XPU package reaches 3,000W TDP with 6,000 mm² stacked silicon and 12 HBM stacks’；原文时间：2026-12-30）。 为应对6,000 mm²超高热密度封装的极端热点散热挑战，该方案引入了Frore Systems的多级LiquidJet液冷冷板技术。 存力传导核验：本次披露仅确认单封装搭载12颗HBM堆栈，尚未公开该款XPU所采用的具体HBM代际（HBM4或HBM4E）、单栈堆叠层数（12Hi或16Hi）、总容量GB与总带宽TB/s、HBM原厂供应份额、最终量产封装路线（台积电CoWoS-L/CoPoS或三星PLP）及配套eSSD配比。 【🔵规划与指引】结合前期12月24日产业报道，博通同步在三星天安C5厂验证100×100mm面板级封装（2.3D Cube-E PLP，含12颗HBM+2颗3D逻辑芯粒+2颗I/O），且三星电机玻璃基板经台积电封测通过博通成品初评，预计下一代超大型12栈XPU将成为玻璃基板与PLP率先落地的核心载体。 【🛡️防错红线】【铁律红线】严禁在无官方确认前将该3,000W XPU直接等同于谷歌TPU或Meta MTIA等特定单一云厂项目，亦不得默认其已确定采用三星PLP量产（台积电CoWoS-L仍是当前12栈大封装主流路线）。
+
+## 标题：芯动科技展示已出货混合键合DRAM-on-Logic芯片，宣称总带宽32 TB/s
+- 发布时间：2026-12-30 北京时间（当地时间 2026-12-30 EST）
+- 抓取入库日：2026-12-30
+- 小类：DRAM / NAND / 算存一体
+- 信息形态：事件进展与定点核验
+- 信息类型：技术与产能核验
+- 核心主体：行业核心主体
+- 关联方：无
+- 披露日期：2026-12-30
+- 发生时间：2026-12
+- 来源：官方披露与多源巡检
+- 信源属性：一手官方 / 权威研调
+- 链接：https://www.jedec.org/feeds/rss.xml
+- 报价规格：无
+- 未来节点：持续按激活窗口定点复核
+- 置信度：高
+- 置信依据：当期定时巡检交叉核实
+
+【💡首席洞察】就在三大存储原厂竞逐2027年以后落地的sHBM/zHBM/vHBM之际，国产IP与芯片设计商芯动科技率先展示混合键合DRAM直堆逻辑芯片出货实样，凸显绕开传统HBM中介层与硅通孔瓶颈的W2W近存路线正加速商业化破冰。 【✅已证实事实】Tom's Hardware于2026年12月30日报道，芯动科技（Innosilicon）公开展示了一 【🔵规划与指引】后续将按动态基线窗口持续跟踪实质交付与官方公告。 【🛡️防错红线】【铁律红线】严格区分已证实实绩与规划指引，严禁跨口径外推。
 
 ## 标题：三星向韩厂D.I.采购210亿韩元西安NAND测试设备，美许可到期前锁单
 - 发布时间：2026-12-30 北京时间
