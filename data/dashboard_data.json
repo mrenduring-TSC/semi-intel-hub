@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2026-12-31",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-31 08:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-31 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,8 +17,8 @@
       "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-31 08:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-31 10:50 (UTC+8)",
+      "run_time_utc8": "2026-12-31 20:00 (UTC+8)",
+      "actual_run_time_utc8": "2027-01-01 01:18 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
       "direct_items_fetched": 117,
@@ -28,48 +28,48 @@
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 34.3,
-          "chars": 2148,
+          "elapsed_sec": 43.7,
+          "chars": 2839,
           "error": ""
         },
         {
           "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 35.5,
-          "chars": 4573,
+          "elapsed_sec": 29.2,
+          "chars": 1582,
           "error": ""
         },
         {
           "track": "Track-C AI算力存力传导/设备交机/招标",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 51.3,
-          "chars": 3502,
+          "elapsed_sec": 37.8,
+          "chars": 3864,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 42.3,
-          "chars": 4147,
+          "elapsed_sec": 44.0,
+          "chars": 4379,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 43.3,
-          "chars": 3629,
+          "elapsed_sec": 47.0,
+          "chars": 3547,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 39.9,
-          "chars": 3912,
+          "elapsed_sec": 30.6,
+          "chars": 2927,
           "error": ""
         }
       ],
@@ -80,44 +80,30 @@
       "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 0,
+      "added_clusters_count": 2,
       "dedup_skipped_count": 0,
-      "note": "V5多语种全景巡检完成：新增事实卡 0 条（去重拦截 0 条），更新传闻 0 条",
+      "note": "V5多语种全景巡检完成：新增事实卡 2 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 0,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-31 08:00 (UTC+8)",
-      "is_today_new": false,
+      "generated_for": "2026-12-31 20:00 (UTC+8)",
+      "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261230-PM-003",
+          "item_id": "INTEL-20261231-PM-001",
           "grade": "S",
-          "dimension_label": "算力与终端需求传导",
-          "headline": "华为官宣昇腾950规模服务大模型客户，乾崑披露千卡超节点；豆包辟谣传闻",
-          "point": "华为最高层确认昇腾950已跨过样片验证进入规模服务阶段，千卡超节点同步在智驾云落地，标志搭载自研HiBL 1.0/HiZQ 2.0定制HBM的国产算力正进入实质放量期，但头部大厂核心推理场景的替代节奏仍存明显结构分化。"
+          "dimension_label": "逻辑底座与先进封测",
+          "headline": "长电科技子公司长电先进B2厂获批于2027年1月1日起逐步有序复产",
+          "point": "江阴长电先进B2厂在火情发生仅一周后即获应急管理部门批准元旦起逐步复产，基本消除市场对其晶圆级先进封装产线长期停摆的尾部担忧。"
         },
         {
-          "item_id": "INTEL-20261230-PM-005",
-          "grade": "S",
-          "dimension_label": "核心设备与材料交付验证",
-          "headline": "SK海力士向ASML采购65.3亿欧元DUV光刻机，2028年底前分批交付",
-          "point": "SK海力士以占总资产5.3%的法定巨额长单锁定ASML两年期DUV产能，交叉印证其清州M15X与龙仁Y1的DRAM/HBM物理扩产并未因市场对2027年周期分歧而减速，同时显著强化ASML成熟及浸润式DUV中长期订单能见度。"
-        },
-        {
-          "item_id": "INTEL-20261230-PM-002",
+          "item_id": "INTEL-20261231-PM-002",
           "grade": "A",
-          "dimension_label": "算力与终端需求传导",
-          "headline": "博通下代AI XPU规格披露：单封装集成12颗HBM、3,000W功耗与6,000mm²硅片",
-          "point": "博通定制XPU单封装拉升至12颗HBM、6,000mm²堆叠硅片与3,000W极端热设计，实质突破传统300mm圆片CoWoS面积与风液冷散热红线，直接催化大尺寸方形面板级封装（CoPoS/PLP）及微流道液冷导入。"
-        },
-        {
-          "item_id": "INTEL-20261230-PM-004",
-          "grade": "A",
-          "dimension_label": "算力与终端需求传导",
-          "headline": "路透：谷歌2027年TPU产量拟追平英伟达至约900万颗，Meta锁单主力产能",
-          "point": "谷歌TPU对外商业化获Meta超大规模租赁背书，2027年900万颗级体量将实质性放大非英伟达阵营对三星与SK海力士HBM及台积电CoWoS的刚性拉货，加速HBM需求池从单极向GPU+ASIC双极重构。"
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "12月PC DRAM停涨、NAND普跌，传三星对苹果移动DRAM提价30%",
+          "point": "2026年12月合约结算正式印证存储进入结构性撕裂期：NAND全线降价去库与PC/Server DRAM滞涨倒挂并行，而HBM挤占晶圆引发的移动DRAM供给缺口正支撑韩厂向手机大厂强势提价。"
         }
       ]
     },
@@ -131,6 +117,179 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20261231-PM-002",
+      "storyline_cluster_id": "STORY-2026-SUPPLY-2027-CYCLE",
+      "storyline_title": "2027年DRAM/NAND供需拐点多空分歧与原厂盈利结构分化",
+      "captured_date": "2026-12-31",
+      "captured_at_utc8": "2026-12-31 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-31 17:42",
+        "local_str": "2026-12-31 17:42 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-31 17:42 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-31 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "12月PC DRAM停涨、NAND普跌，传三星对苹果移动DRAM提价30%",
+      "chief_insight": "2026年12月合约结算正式印证存储进入结构性撕裂期：NAND全线降价去库与PC/Server DRAM滞涨倒挂并行，而HBM挤占晶圆引发的移动DRAM供给缺口正支撑韩厂向手机大厂强势提价。",
+      "verified_facts": [
+        "TrendForce 2026年12月合约价调查显示，12月PC DRAM合约价终止连续8个月涨势转为基本持平；现货价持续下跌并普遍倒挂低于合约价，DDR5颗粒合约价已率先转跌（原文锚点：“DRAM Contract Price Dec. 2026”；原文时间：2026-12-31 09:42 GMT）。",
+        "TrendForce同期披露，受美国BIS限制影响，中国云厂商与OEM采购趋于保守并抛售库存，导致Server DIMM现货价快速下滑；NAND Flash晶圆12月合约价呈全产品线加速普跌，原厂为清库存及冲刺业绩提供大幅价格让步（原文锚点：“NAND Flash Wafer Contract Price Dec. 2026”；原文时间：2026-12-31）。",
+        "日媒BigGo援引市场追踪称，12月通用NAND合约价单月急跌14%，PC用DRAM录得8个月以来首次停止上涨（原文锚点：“汎用NAND、12月に14%急落…PC向けDRAMも8カ月ぶり上昇停止”；原文时间：2026-12-31 10:05 GMT）。",
+        "《首尔经济日报》援引群智咨询（Sigmaintell）披露，受产能持续向高毛利HBM与服务器DDR5倾斜影响，三星电子已向苹果提出Mobile DRAM涨价约30%并获接受，SK海力士亦在推进类似幅度合约谈判（原文时间：2026-12-30至12-31）。"
+      ],
+      "planned_guidance": [
+        "TrendForce将1Q27 PC DRAM合约价预期下调至持平至微涨，并提示因PC OEM库存攀升及扩大采用拆机/重植球DDR4替代DDR5，存在进一步下行风险。",
+        "群智咨询预测1Q27移动端存储将呈剧烈剪刀差：4GB LPDDR4X合约价预计季增21%、12GB LPDDR5X预计季增13%、成熟DDR4 2GB/16GB季增8%/6%，而256GB UFS 3.1与16GB eMMC 5.1预计季减8%与16%。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "12月29日TrendForce下调1Q27预测，预计NAND合约价转跌3%-8%、常规DRAM涨幅收窄至3%-8%。",
+        "what_changed": "12月31日公布12月实际合约结算落地，确认PC DRAM停涨、DDR5颗粒转跌与NAND晶圆加速普跌；同时爆出移动端DRAM逆势大涨（传三星对苹果提价30%）的品类撕裂信号。",
+        "guardrail_redline": "【铁律红线】严禁将移动端LPDDR局部提价30%外推为全行业DRAM周期再度普涨，亦不可将通用NAND晶圆单月跌幅等同于企业级eSSD合约价走势。"
+      },
+      "discrepancy_matrix": [
+        {
+          "dimension": "1Q27 DRAM 价格方向",
+          "source_a": "TrendForce（PC DRAM 下调至持平至微涨、DDR5 颗粒合约转跌、现货倒挂）",
+          "source_b": "群智咨询/首尔经济日报（移动端 LPDDR4X/5X 预计季增 13%-21%，传三星对苹果提价 30%）",
+          "interpretation": "本质系产品结构与晶圆配额分化所致：PC/中国服务器受库存高企与出口管制压制，而原厂将成熟与移动DRAM晶圆切向HBM导致LPDDR阶段性紧缺。"
+        }
+      ],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20261231-01",
+        "core_question": "三星向苹果Mobile DRAM提价30%是否覆盖全季订单并获SK海力士、美光跟进，以及PC/Server DRAM现货倒挂会在何时向移动端传导？",
+        "checklist": [
+          "核查1Q27苹果与三星、SK海力士、美光LPDDR5X合约价最终敲定幅度",
+          "跟踪1Q27 PC OEM拆机重植球DDR4渗透率对原厂DDR5合约价的压制幅度",
+          "核对企业级eSSD与通用NAND晶圆1Q27合约价分化程度"
+        ],
+        "next_review_window": "2027-01-15 至 2027-01-31（1月合约价及三大原厂4Q26业绩会）"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-31",
+          "event": "12月PC DRAM停涨、NAND普跌，传三星对苹果移动DRAM提价30%"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9LcWRVaUlvMXd2OTFmY1g0eFlXcHl2Y19KYUdWRDNvSTduQmFYSlZGMVlpSDN6U2RNZTUxcjlYaGJHelpralpIWFM3aGZMLVRiT2Y4U0l6LS1XaG1oMWU1Zk82NGxmUQ?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND",
+        "info_form": "行情报价",
+        "info_type": "价格行情",
+        "core_entities": [
+          "三星电子",
+          "SK海力士",
+          "苹果"
+        ],
+        "related_parties": [
+          "TrendForce",
+          "群智咨询",
+          "美光"
+        ],
+        "disclosure_date": "2026-12-31",
+        "occurrence_time": "2026-12-31",
+        "source": "TrendForce",
+        "source_attribute": "权威研调（结合首尔经济日报援引群智咨询及BigGo财经交叉核验）",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9LcWRVaUlvMXd2OTFmY1g0eFlXcHl2Y19KYUdWRDNvSTduQmFYSlZGMVlpSDN6U2RNZTUxcjlYaGJHelpralpIWFM3aGZMLVRiT2Y4U0l6LS1XaG1oMWU1Zk82NGxmUQ?oc=5",
+        "quote_spec": "12月PC DRAM持平、通用NAND跌14%；1Q27E 4GB LPDDR4X +21%、12GB LPDDR5X +13%、256GB UFS 3.1 -8%、16GB eMMC 5.1 -16%；传三星对苹果Mobile DRAM提价约30%",
+        "future_milestones": "2027年1月下旬三大原厂财报及1Q27合约价最终落槌",
+        "confidence_level": "高",
+        "confidence_basis": "TrendForce月度合约价权威调查与多方韩日财经信源相互印证"
+      }
+    },
+    {
+      "item_id": "INTEL-20261231-PM-001",
+      "storyline_cluster_id": "STORY-2026-JCET-FAB-INCIDENT",
+      "storyline_title": "长电科技江阴先进封装基地B2厂房火情与复产核查",
+      "captured_date": "2026-12-31",
+      "captured_at_utc8": "2026-12-31 20:00",
+      "published_time": {
+        "utc8_str": "2026-12-31",
+        "local_str": "2026-12-31 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-31 北京时间"
+      },
+      "batch": "20:00",
+      "dimension": "BASEDIE",
+      "dimension_label": "逻辑底座与先进封测",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2026-12-31 20:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "长电科技子公司长电先进B2厂获批于2027年1月1日起逐步有序复产",
+      "chief_insight": "江阴长电先进B2厂在火情发生仅一周后即获应急管理部门批准元旦起逐步复产，基本消除市场对其晶圆级先进封装产线长期停摆的尾部担忧。",
+      "verified_facts": [
+        "长电科技于2026年12月31日发布公告称，全资子公司江阴长电先进封装有限公司（长电先进）已收到江阴市应急管理局复函，获批于2027年1月1日起逐步恢复B2厂生产经营活动。",
+        "此前该厂房屋顶于2026年12月24日突发火情，未造成人员伤亡且未直接波及主要生产区域，仅部分洁净室受到影响。",
+        "长电科技表示，专项工作小组正统筹推进产能调度、设备复检与客户订单交付安排。"
+      ],
+      "planned_guidance": [
+        "公司计划自2027年1月1日起分阶段有序恢复B2厂稼动率，受影响洁净室区域的具体满产恢复周期及财务定损仍待后续季报披露。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "12月26日入库确认江阴长电先进B2厂房屋顶突发火情、无人员伤亡，停产评估与复产时间未定。",
+        "what_changed": "12月31日获江阴市应急管理局正式复函批准，锁定2027年1月1日启动逐步复产，停工窗口被严格控制在约1周以内。",
+        "guardrail_redline": "【铁律红线】获批逐步复产不等于1月1日即时恢复100%满产稼动率，受损局部洁净室的复验与保险理赔对1Q27毛利的微扰仍需以定期报告为准。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2026-12-31",
+          "event": "长电科技子公司长电先进B2厂获批于2027年1月1日起逐步有序复产"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB5NzBoTnBPZm9MS2NaX0EtZWliT0NaaGlTaWl0ZHlFZ2hfb2t4UndULWc0b1BYbFVjaHZiV0JzQURQYnkzT1FLX2xCdmVtZUtjWGdDZUFUSkRWS0d0aUM2ckZfUQ?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "逻辑与封测",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "长电科技",
+          "长电先进"
+        ],
+        "related_parties": [
+          "江阴市应急管理局"
+        ],
+        "disclosure_date": "2026-12-31",
+        "occurrence_time": "2026-12-31",
+        "source": "证券时报",
+        "source_attribute": "一手官方（援引长电科技上交所法定公告，东方财富及证券之星同步刊发）",
+        "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFB5NzBoTnBPZm9MS2NaX0EtZWliT0NaaGlTaWl0ZHlFZ2hfb2t4UndULWc0b1BYbFVjaHZiV0JzQURQYnkzT1FLX2xCdmVtZUtjWGdDZUFUSkRWS0d0aUM2ckZfUQ?oc=5",
+        "quote_spec": "B2厂获批于2027-01-01起逐步恢复生产经营活动",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261230-PM-005",
       "storyline_cluster_id": "STORY-2026-SKHYNIX-ASML-DUV",
