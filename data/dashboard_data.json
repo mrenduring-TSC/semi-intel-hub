@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-30",
+    "current_date": "2026-12-31",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-30 20:00 (UTC+8)",
+    "last_updated_utc8": "2026-12-31 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,8 +17,8 @@
       "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-30 20:00 (UTC+8)",
-      "actual_run_time_utc8": "2026-12-31 01:06 (UTC+8)",
+      "run_time_utc8": "2026-12-31 08:00 (UTC+8)",
+      "actual_run_time_utc8": "2026-12-31 10:50 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
       "direct_items_fetched": 117,
@@ -28,48 +28,48 @@
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 42.8,
-          "chars": 3092,
+          "elapsed_sec": 34.3,
+          "chars": 2148,
           "error": ""
         },
         {
           "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 42.4,
-          "chars": 3990,
+          "elapsed_sec": 35.5,
+          "chars": 4573,
           "error": ""
         },
         {
           "track": "Track-C AI算力存力传导/设备交机/招标",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 45.9,
-          "chars": 3845,
+          "elapsed_sec": 51.3,
+          "chars": 3502,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 44.2,
-          "chars": 3986,
+          "elapsed_sec": 42.3,
+          "chars": 4147,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 50.7,
-          "chars": 2719,
+          "elapsed_sec": 43.3,
+          "chars": 3629,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 32.8,
-          "chars": 4631,
+          "elapsed_sec": 39.9,
+          "chars": 3912,
           "error": ""
         }
       ],
@@ -80,16 +80,16 @@
       "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 5,
+      "added_clusters_count": 0,
       "dedup_skipped_count": 0,
-      "note": "V5多语种全景巡检完成：新增事实卡 5 条（去重拦截 0 条），更新传闻 0 条",
+      "note": "V5多语种全景巡检完成：新增事实卡 0 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 0,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-30 20:00 (UTC+8)",
-      "is_today_new": true,
+      "generated_for": "2026-12-31 08:00 (UTC+8)",
+      "is_today_new": false,
       "takeaways": [
         {
           "item_id": "INTEL-20261230-PM-003",
