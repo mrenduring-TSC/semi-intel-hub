@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2026-12-31",
+    "current_date": "2027-01-01",
     "current_batch": "08:00",
-    "last_updated_utc8": "2026-12-31 20:00 (UTC+8)",
+    "last_updated_utc8": "2027-01-01 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,8 +17,8 @@
       "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2026-12-31 20:00 (UTC+8)",
-      "actual_run_time_utc8": "2027-01-01 01:18 (UTC+8)",
+      "run_time_utc8": "2027-01-01 08:00 (UTC+8)",
+      "actual_run_time_utc8": "2027-01-01 10:52 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
       "direct_items_fetched": 117,
@@ -28,48 +28,48 @@
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 43.7,
-          "chars": 2839,
+          "elapsed_sec": 39.8,
+          "chars": 2888,
           "error": ""
         },
         {
           "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 29.2,
-          "chars": 1582,
+          "elapsed_sec": 36.6,
+          "chars": 4551,
           "error": ""
         },
         {
           "track": "Track-C AI算力存力传导/设备交机/招标",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 37.8,
-          "chars": 3864,
-          "error": ""
-        },
-        {
-          "track": "Track-D1 激活基线定点复核与政策合规",
-          "status": "OK",
-          "model": "gemini-4-neon",
-          "elapsed_sec": 44.0,
-          "chars": 4379,
+          "elapsed_sec": 44.7,
+          "chars": 2980,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 47.0,
-          "chars": 3547,
+          "elapsed_sec": 33.1,
+          "chars": 2413,
+          "error": ""
+        },
+        {
+          "track": "Track-D1 激活基线定点复核与政策合规",
+          "status": "OK",
+          "model": "gemini-4-neon",
+          "elapsed_sec": 56.3,
+          "chars": 3466,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 30.6,
-          "chars": 2927,
+          "elapsed_sec": 40.5,
+          "chars": 3799,
           "error": ""
         }
       ],
@@ -80,30 +80,37 @@
       "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 2,
+      "added_clusters_count": 3,
       "dedup_skipped_count": 0,
-      "note": "V5多语种全景巡检完成：新增事实卡 2 条（去重拦截 0 条），更新传闻 0 条",
+      "note": "V5多语种全景巡检完成：新增事实卡 3 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 0,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2026-12-31 20:00 (UTC+8)",
+      "generated_for": "2027-01-01 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20261231-PM-001",
+          "item_id": "INTEL-20270101-AM-002",
           "grade": "S",
-          "dimension_label": "逻辑底座与先进封测",
-          "headline": "长电科技子公司长电先进B2厂获批于2027年1月1日起逐步有序复产",
-          "point": "江阴长电先进B2厂在火情发生仅一周后即获应急管理部门批准元旦起逐步复产，基本消除市场对其晶圆级先进封装产线长期停摆的尾部担忧。"
+          "dimension_label": "关键人事与组织治理",
+          "headline": "长江存储科创板IPO因财报过有效期程序性中止，拟募资330亿元",
+          "point": "长存控股科创板IPO中止属跨年财报过期的标准程序性动作，核心看点在于其需在3个月内更新2026全年高景气业绩以提速过会，进而保障208亿元量产线技术升级募投资金落地。"
         },
         {
-          "item_id": "INTEL-20261231-PM-002",
-          "grade": "A",
+          "item_id": "INTEL-20270101-AM-003",
+          "grade": "S",
           "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "12月PC DRAM停涨、NAND普跌，传三星对苹果移动DRAM提价30%",
-          "point": "2026年12月合约结算正式印证存储进入结构性撕裂期：NAND全线降价去库与PC/Server DRAM滞涨倒挂并行，而HBM挤占晶圆引发的移动DRAM供给缺口正支撑韩厂向手机大厂强势提价。"
+          "headline": "韩国12月半导体出口同比增258%至744.5亿美元，全年达5,342亿美元",
+          "point": "韩国12月单月半导体出口首破700亿美元关口、全年突破5,342亿美元，印证2026年HBM与高价存储驱动的史诗级金额兑现，但2027Q1需严防高价透支后的量价背离。"
+        },
+        {
+          "item_id": "INTEL-20270101-AM-001",
+          "grade": "A",
+          "dimension_label": "标准演进与贸易价格合规",
+          "headline": "SNIA与JEDEC在JC-42.6新设LPDDR-PMEM任务组",
+          "point": "SNIA与JEDEC正式在JC-42.6分委会下落地LPDDR-PMEM任务组并引入MRAM联盟，标志着低功耗字节寻址非易失内存从早期概念探索迈入跨组织标准起草轨道。"
         }
       ]
     },
@@ -117,6 +124,232 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20270101-AM-003",
+      "storyline_cluster_id": "STORY-2027-SUPPLY-KR-EXPORT",
+      "storyline_title": "韩国半导体单月及全年出口创纪录与存储高景气兑现",
+      "captured_date": "2027-01-01",
+      "captured_at_utc8": "2027-01-01 08:00",
+      "published_time": {
+        "utc8_str": "2027-01-01",
+        "local_str": "2027-01-01 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2027-01-01 北京时间（当地时间 2027-01-01 KST）"
+      },
+      "batch": "08:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2027-01-01 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "韩国12月半导体出口同比增258%至744.5亿美元，全年达5,342亿美元",
+      "chief_insight": "韩国12月单月半导体出口首破700亿美元关口、全年突破5,342亿美元，印证2026年HBM与高价存储驱动的史诗级金额兑现，但2027Q1需严防高价透支后的量价背离。",
+      "verified_facts": [
+        "韩国产业通商资源部（MOTIR）与韩国关税厅公布2026年12月贸易数据：韩国12月总出口额达1,413亿美元（同比增长103.3%），创单月历史新高；其中半导体出口额同比暴增258%至744.5亿美元，首次单月突破700亿美元大关，占韩国当月总出口额过半（原文锚点：“S. Korea's monthly exports hit US$141.3 bln in Dec. on record chip sales”；原文时间：2027-01-01 KST）。",
+        "2026年全年韩国总出口额达1.1931万亿美元（同比增长68.2%），历史首次突破1万亿美元；全年半导体出口额达5,342亿美元（同比增长208%，占总出口额44.8%），同期计算机（含企业级eSSD）出口额同比增长358%至629亿美元。"
+      ],
+      "planned_guidance": [
+        "鉴于12月PC DRAM合约价停涨、NAND晶圆合约价加速走跌且现货持续低于合约价，2027年一季度韩国存储出口金额增速预计将显著收窄，需追踪高单价HBM4/HBM4E出货能否对冲常规品类价格回调。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "BL-POLICY-PRICE-021 此前仅跟踪至韩国11月出口数据及WSTS秋季全年存储规模预期，尚未披露12月收官与2026全年贸易实绩。",
+        "what_changed": "2027-01-01 MOTIR正式披露12月及2026全年出口实绩，单月半导体出口首破700亿美元（744.5亿美元，+258% YoY），全年达5,342亿美元（+208% YoY），eSSD所属计算机品类全年增358%至629亿美元。",
+        "guardrail_redline": "【铁律红线】韩国海关与MOTIR出口数据为美元金额口径，深受2026年DRAM/HBM大幅涨价及高阶产品结构占比拉升影响，严禁将其直接等同于或换算为物理位元（bit）出货量增速。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2027-01-01",
+          "event": "韩国12月半导体出口同比增258%至744.5亿美元，全年达5,342亿美元"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFc0ZznTdBpPdgn3-9Ki-GlTvyvhkEdxHTovvqYCho9DZwrZQxdBVG6hclS6t_ucOC4IKkAWAFb6De8Yx12Enu4gNFtuTZD9nd7S5bCZN9ujE9gdCIVm0WuiOe5N1nD0UD-Yg_Y",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / HBM / NAND",
+        "info_form": "财报经营",
+        "info_type": "价格行情",
+        "core_entities": [
+          "韩国产业通商资源部",
+          "三星电子",
+          "SK海力士"
+        ],
+        "related_parties": [
+          "韩国关税厅"
+        ],
+        "disclosure_date": "2027-01-01",
+        "occurrence_time": "2026-12",
+        "source": "韩国产业通商资源部",
+        "source_attribute": "一手官方（经韩联社与韩国先驱报同步刊发）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFc0ZznTdBpPdgn3-9Ki-GlTvyvhkEdxHTovvqYCho9DZwrZQxdBVG6hclS6t_ucOC4IKkAWAFb6De8Yx12Enu4gNFtuTZD9nd7S5bCZN9ujE9gdCIVm0WuiOe5N1nD0UD-Yg_Y",
+        "quote_spec": "12月半导体出口744.5亿美元（+258% YoY）；2026全年半导体出口5,342亿美元（+208% YoY），计算机含eSSD出口629亿美元（+358% YoY）",
+        "future_milestones": "2027年1月中旬韩国关税厅1-10日及1-20日半导体出口高频快报",
+        "confidence_level": "高",
+        "confidence_basis": "韩国政府主管部门官方统计数据，多家具名主流韩媒交叉核验一致"
+      }
+    },
+    {
+      "item_id": "INTEL-20270101-AM-002",
+      "storyline_cluster_id": "STORY-2027-HR-YMTC-IPO",
+      "storyline_title": "长江存储科创板IPO审核进程与330亿元募资扩产节奏",
+      "captured_date": "2027-01-01",
+      "captured_at_utc8": "2027-01-01 08:00",
+      "published_time": {
+        "utc8_str": "2026-12-31 21:57",
+        "local_str": "2026-12-31 21:57 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2026-12-31 21:57 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2027-01-01 08:00 巡检更新",
+      "confidence_grade": "S",
+      "need_deep_research": false,
+      "title": "长江存储科创板IPO因财报过有效期程序性中止，拟募资330亿元",
+      "chief_insight": "长存控股科创板IPO中止属跨年财报过期的标准程序性动作，核心看点在于其需在3个月内更新2026全年高景气业绩以提速过会，进而保障208亿元量产线技术升级募投资金落地。",
+      "verified_facts": [
+        "上交所官网2026年12月31日信息显示，长江存储控股（长存控股）科创板IPO审核状态由“已问询”变更为“中止（财报更新）”。",
+        "本次中止原因为IPO申请文件中记载的经审计财务资料截止日为2026年3月31日，有效期于2026年12月31日届满，发行人需在3个月内补充提交更新后的财务资料以恢复审核。",
+        "根据已披露招股书申报方案，长江存储本次科创板IPO拟募集资金总额为330亿元人民币，其中208亿元计划投向量产线技术升级项目。"
+      ],
+      "planned_guidance": [
+        "预计长存控股将于2027年一季度末前完成2026年度审计并更新招股书财务数据；2026年全年NAND高景气及长存三期（Fab 3）初步试产对营收与毛利率的拉动将在更新版招股书中首次完整显现。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "BL-CN-TW-FAB-016 持续跟踪长江存储三期（Fab 3）2026H2进入首批投片与初步试产阶段，此前科创板IPO处于已问询状态。",
+        "what_changed": "2026年12月31日上交所正式将长存控股IPO状态调整为“中止（财报更新）”，并明确3个月内补报财报窗口及330亿元拟募资（含208亿元产线技术升级）结构。",
+        "guardrail_redline": "【铁律红线】科创板“中止（财报更新）”属于法定有效期届满后的常规程序性暂停，严禁误读为IPO终止、撤单或审核受阻；208亿元产线升级拟募资金额亦不得计入当前已落地实际CapEx或现有有效产能。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2027-01-01",
+          "event": "长江存储科创板IPO因财报过有效期程序性中止，拟募资330亿元"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1CNFV3Vm5tak0xakJ5MGpFTkNCSUYtc09oWlZEX0dhSmRZRmo4anZPUkZjLWhJakFZWEdBV2gxOXpOUjJnT1drQjdOUUpBVUZ3MElTVlR6OTk4YzBMS0hLRQ?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "NAND",
+        "info_form": "事件进展",
+        "info_type": "人事治理",
+        "core_entities": [
+          "长江存储",
+          "长存控股"
+        ],
+        "related_parties": [
+          "上海证券交易所"
+        ],
+        "disclosure_date": "2026-12-31",
+        "occurrence_time": "2026-12-31",
+        "source": "上交所",
+        "source_attribute": "一手官方（经澎湃新闻、21财经同步披露）",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1CNFV3Vm5tak0xakJ5MGpFTkNCSUYtc09oWlZEX0dhSmRZRmo4anZPUkZjLWhJakFZWEdBV2gxOXpOUjJnT1drQjdOUUpBVUZ3MElTVlR6OTk4YzBMS0hLRQ?oc=5",
+        "quote_spec": "IPO审核状态变更为中止（财报更新）；拟募资330亿元，其中208亿元用于量产线技术升级",
+        "future_milestones": "2027年3月31日前补充提交最新经审计财务资料并申请恢复审核",
+        "confidence_level": "高",
+        "confidence_basis": "交易所官方审核系统披露记录，多源权威财经媒体一致核实"
+      }
+    },
+    {
+      "item_id": "INTEL-20270101-AM-001",
+      "storyline_cluster_id": "STORY-2027-POLICY-LPDDR-PMEM",
+      "storyline_title": "JEDEC与SNIA联合推进LPDDR-PMEM低功耗持久内存标准化",
+      "captured_date": "2027-01-01",
+      "captured_at_utc8": "2027-01-01 08:00",
+      "published_time": {
+        "utc8_str": "2027-01-01",
+        "local_str": "2026-12-31 UTC",
+        "source_timezone": "UTC",
+        "is_beijing_native": false,
+        "subtitle_display": "2027-01-01 北京时间（当地时间 2026-12-31 UTC）"
+      },
+      "batch": "08:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2027-01-01 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "SNIA与JEDEC在JC-42.6新设LPDDR-PMEM任务组",
+      "chief_insight": "SNIA与JEDEC正式在JC-42.6分委会下落地LPDDR-PMEM任务组并引入MRAM联盟，标志着低功耗字节寻址非易失内存从早期概念探索迈入跨组织标准起草轨道。",
+      "verified_facts": [
+        "SNIA与JEDEC宣布扩展既有合作联盟协议，在JEDEC JC-42.6分委会下设立新任务组（Task Group），专门推进低功耗DDR持久内存（LPDDR-PMEM，涵盖MRAM等字节寻址非易失性内存）技术标准制定（原文锚点：“SNIA and JEDEC Expand Alliance to Support LPDDR Persistent Memory”；原文时间：2026-12-31 UTC）。",
+        "根据协议分工，SNIA下属MRAM联盟（MRAM Alliance）将负责向该任务组提供市场需求洞察与产业界生态对接，协助JEDEC完成接口与规范协同。"
+      ],
+      "planned_guidance": [
+        "后续将按动态基线窗口持续跟踪实质交付与官方公告。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "既有动态基线库已核实口径",
+        "what_changed": "2027-01-01 08:00 批次最新巡检增量与状态确认",
+        "guardrail_redline": "【铁律红线】严格区分已证实实绩与规划指引，严禁跨口径外推。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2027-01-01",
+          "event": "SNIA与JEDEC在JC-42.6新设LPDDR-PMEM任务组"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "RSS_METADATA_CATALOG",
+        "file_size_kb": 22,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.jedec.org/feeds/rss.xml",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为 XML/RSS 标准元数据目录。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2027-01-01",
+        "occurrence_time": "2027-01",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20261231-PM-002",
       "storyline_cluster_id": "STORY-2026-SUPPLY-2027-CYCLE",
