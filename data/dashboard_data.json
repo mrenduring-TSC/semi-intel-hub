@@ -6,7 +6,7 @@
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
     "current_date": "2027-01-01",
     "current_batch": "08:00",
-    "last_updated_utc8": "2027-01-01 08:00 (UTC+8)",
+    "last_updated_utc8": "2027-01-01 20:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,8 +17,8 @@
       "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2027-01-01 08:00 (UTC+8)",
-      "actual_run_time_utc8": "2027-01-01 10:52 (UTC+8)",
+      "run_time_utc8": "2027-01-01 20:00 (UTC+8)",
+      "actual_run_time_utc8": "2027-01-02 01:33 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
       "direct_items_fetched": 117,
@@ -28,48 +28,48 @@
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 39.8,
-          "chars": 2888,
+          "elapsed_sec": 42.5,
+          "chars": 3777,
           "error": ""
         },
         {
           "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 36.6,
-          "chars": 4551,
+          "elapsed_sec": 34.9,
+          "chars": 4069,
           "error": ""
         },
         {
           "track": "Track-C AI算力存力传导/设备交机/招标",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 44.7,
-          "chars": 2980,
-          "error": ""
-        },
-        {
-          "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
-          "status": "OK",
-          "model": "gemini-4-neon",
-          "elapsed_sec": 33.1,
-          "chars": 2413,
+          "elapsed_sec": 44.1,
+          "chars": 601,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 56.3,
-          "chars": 3466,
+          "elapsed_sec": 42.9,
+          "chars": 2964,
+          "error": ""
+        },
+        {
+          "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
+          "status": "OK",
+          "model": "gemini-4-neon",
+          "elapsed_sec": 46.1,
+          "chars": 3304,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 40.5,
-          "chars": 3799,
+          "elapsed_sec": 41.3,
+          "chars": 3260,
           "error": ""
         }
       ],
@@ -80,15 +80,15 @@
       "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 3,
+      "added_clusters_count": 2,
       "dedup_skipped_count": 0,
-      "note": "V5多语种全景巡检完成：新增事实卡 3 条（去重拦截 0 条），更新传闻 0 条",
+      "note": "V5多语种全景巡检完成：新增事实卡 2 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 0,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2027-01-01 08:00 (UTC+8)",
+      "generated_for": "2027-01-01 20:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
@@ -111,6 +111,13 @@
           "dimension_label": "标准演进与贸易价格合规",
           "headline": "SNIA与JEDEC在JC-42.6新设LPDDR-PMEM任务组",
           "point": "SNIA与JEDEC正式在JC-42.6分委会下落地LPDDR-PMEM任务组并引入MRAM联盟，标志着低功耗字节寻址非易失内存从早期概念探索迈入跨组织标准起草轨道。"
+        },
+        {
+          "item_id": "INTEL-20270101-PM-002",
+          "grade": "A",
+          "dimension_label": "存储原厂供给与商业基本面",
+          "headline": "SK海力士龙仁晶圆厂正式启动供水，日供水上限26.5万吨",
+          "point": "龙仁集群元旦正式通水标志核心公用设施就绪，为Fab Y1首座洁净室提前至2027年2月开出扫清关键厂务瓶颈，强化SK海力士本土HBM与先进DRAM扩产兑现确定性。"
         }
       ]
     },
@@ -124,6 +131,170 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20270101-PM-002",
+      "storyline_cluster_id": "STORY-2027-SUPPLY-SKH-YONGIN",
+      "storyline_title": "SK海力士龙仁集群一期建设与产能落地进度",
+      "captured_date": "2027-01-01",
+      "captured_at_utc8": "2027-01-01 20:00",
+      "published_time": {
+        "utc8_str": "2027-01-01 13:28",
+        "local_str": "2027-01-01 14:28 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2027-01-01 13:28 北京时间（当地时间 2027-01-01 14:28 KST）"
+      },
+      "batch": "20:00",
+      "dimension": "SUPPLY",
+      "dimension_label": "存储原厂供给与商业基本面",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2027-01-01 20:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "SK海力士龙仁晶圆厂正式启动供水，日供水上限26.5万吨",
+      "chief_insight": "龙仁集群元旦正式通水标志核心公用设施就绪，为Fab Y1首座洁净室提前至2027年2月开出扫清关键厂务瓶颈，强化SK海力士本土HBM与先进DRAM扩产兑现确定性。",
+      "verified_facts": [
+        "据《韩国经济新闻》2027年1月1日报道，SK海力士韩国龙仁半导体集群晶圆厂正式启动工业用水供应，日最大供水能力达26.5万吨（原文锚点：‘SK하이닉스 용인 팹에 용수 공급 시작…하루 최대 26만5000톤’；原文时间：2027-01-01 14:28 KST）。"
+      ],
+      "planned_guidance": [
+        "根据既有基线规划，SK海力士龙仁集群一期Fab Y1首座洁净室目标提前至2027年2月开出；公用供水贯通后预计将衔接洁净室验收与首批设备进场流程。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "BL-SKHYNIX-GLOBAL-FAB-009基线记录SK海力士龙仁集群一期Fab Y1首座洁净室目标提前至2027年2月开出，但尚无元旦后核心厂务公用工程通水实绩。",
+        "what_changed": "2027-01-01 20:00批次确认龙仁晶圆厂已于2027年1月1日正式启动工业供水，最大日供水规模26.5万吨，成为洁净室启用前的实质基础设施节点。",
+        "guardrail_redline": "【铁律红线】工业供水启动属于厂务基础设施就绪节点，严禁将其等同于洁净室完工、首台设备进场、首批投片或有效晶圆产能开出，亦不得直接推算龙仁厂2027年HBM实际位元增量。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20270101-01",
+        "core_question": "龙仁Fab Y1通水后，2027年2月首座洁净室开出及前期65.3亿欧元ASML DUV设备进场排期是否按期落地？",
+        "checklist": [
+          "核查SK海力士官方公告或韩媒正文确认26.5万吨/日供水的分阶段实际启用量与一期Fab Y1对应份额",
+          "追踪2027年2月龙仁Fab Y1首座洁净室启用及首台设备进场官方披露"
+        ],
+        "next_review_window": "2027-01-25 至 2027-02-28"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2027-01-01",
+          "event": "SK海力士龙仁晶圆厂正式启动供水，日供水上限26.5万吨"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9RVk5aVGpwdmxKamJWZ3R6cUtPUUtVdjQ1aEpsVjRuVEktR0NVVjNxVnVfbHFXUVhlczBkdUFjdHhkTlVmOXB5QUFqWUxIdmd5MDE2RlZBTUYwQQ?oc=5",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / HBM",
+        "info_form": "事件进展",
+        "info_type": "产能扩产",
+        "core_entities": [
+          "SK海力士"
+        ],
+        "related_parties": [
+          "龙仁半导体集群"
+        ],
+        "disclosure_date": "2027-01-01",
+        "occurrence_time": "2027-01-01",
+        "source": "韩国经济新闻",
+        "source_attribute": "具名报道",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9RVk5aVGpwdmxKamJWZ3R6cUtPUUtVdjQ1aEpsVjRuVEktR0NVVjNxVnVfbHFXUVhlczBkdUFjdHhkTlVmOXB5QUFqWUxIdmd5MDE2RlZBTUYwQQ?oc=5",
+        "quote_spec": "龙仁晶圆厂日最大工业供水26.5万吨",
+        "future_milestones": "2027年2月龙仁Fab Y1首座洁净室开出与设备搬入",
+        "confidence_level": "高",
+        "confidence_basis": "韩国主流权威财经媒体韩国经济新闻明确披露定量厂务节点，且与此前2027年2月洁净室开出基线高度吻合"
+      }
+    },
+    {
+      "item_id": "INTEL-20270101-PM-001",
+      "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",
+      "storyline_title": "美立法机构收紧涉华 AI 算力与存储芯片出口合规限制",
+      "captured_date": "2027-01-01",
+      "captured_at_utc8": "2027-01-01 20:00",
+      "published_time": {
+        "utc8_str": "2027-01-01 14:18",
+        "local_str": "2027-01-01 15:18 KST",
+        "source_timezone": "KST",
+        "is_beijing_native": false,
+        "subtitle_display": "2027-01-01 14:18 北京时间（当地时间 2027-01-01 15:18 KST）"
+      },
+      "batch": "20:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2027-01-01 20:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "三星与SK海力士在华厂美设备进口审批跨年未决",
+      "chief_insight": "三星西安与SK海力士无锡/大连厂原美设备一年期许可到期后审批正式跨年悬置，短期在华产线维保与设备补库进入合规真空观察期，S.6088既有厂例外条款落地节奏成关键变量。",
+      "verified_facts": [
+        "据韩国《每日日报》2027年1月1日报道，美国政府对三星电子与SK海力士向中国晶圆厂运入半导体设备的审批决定已跨年延宕，截至2026年底未能落定（原文锚点：‘삼성·SK하이닉스 中 공장 장비 반입 美 승인 해 넘겨’；原文时间：2027-01-01 15:18 KST）。",
+        "结合既有基线核实，三星西安NAND厂与SK海力士无锡DRAM/大连NAND厂所持美设备一年期出口许可原定于2026年12月31日到期，而美国S.6088芯片管制法案已于2027年1月1日自动生效。"
+      ],
+      "planned_guidance": [
+        "市场关注美国商务部工业与安全局（BIS）是否将在2027年1月依据S.6088中关于韩厂在华既有厂的例外细则，通过逐案许可或过渡安排恢复日常运维设备审批。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "2026-12-28至12-29已入库基线显示韩企在华晶圆厂一年期美设备许可将于2026年12月31日到期，且S.6088法案为韩厂在华既有厂留有例外条款、BIS规则限期为2027年3至5月。",
+        "what_changed": "2027-01-01 20:00批次确认原许可到期节点已过，美方对韩企在华晶圆厂设备进口的新一轮审批正式跨年未决，进入事实空窗期。",
+        "guardrail_redline": "【铁律红线】审批跨年未决不等于美方已正式拒签或三星西安/SK海力士无锡大连产线已停产减产，严禁在无原厂公告或BIS官方裁定前外推在华存储产能中断比例。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20270101-02",
+        "core_question": "原一年期许可到期且审批跨年后，三星西安与SK海力士无锡/大连厂的日常零备件及维保设备进口是否获得临时豁免或逐案许可？",
+        "checklist": [
+          "检索美国联邦公报（Federal Register）与BIS官网是否发布针对韩厂在华既有厂的临时过渡许可",
+          "核对三星电子、SK海力士及韩国产业部（MOTIE）对跨年审批进展的正式回应",
+          "交叉追踪S.6088生效后对在华设备运维与国产替代成本的实际传导（含TrendForce提及的中国晶圆厂工具维护风险）"
+        ],
+        "next_review_window": "2027-01-02 至 2027-01-15"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2027-01-01",
+          "event": "三星与SK海力士在华厂美设备进口审批跨年未决"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "RSS_METADATA_CATALOG",
+        "file_size_kb": 22,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.jedec.org/feeds/rss.xml",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为 XML/RSS 标准元数据目录。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2027-01-01",
+        "occurrence_time": "2027-01",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20270101-AM-003",
       "storyline_cluster_id": "STORY-2027-SUPPLY-KR-EXPORT",
