@@ -4,9 +4,9 @@
     "version": "8.0.0-Gemini4-ResearchWorkbench",
     "github_repo": "mrenduring-TSC/semi-intel-hub",
     "github_pages_url": "https://mrenduring-tsc.github.io/semi-intel-hub/",
-    "current_date": "2027-01-01",
+    "current_date": "2027-01-02",
     "current_batch": "08:00",
-    "last_updated_utc8": "2027-01-01 20:00 (UTC+8)",
+    "last_updated_utc8": "2027-01-02 08:00 (UTC+8)",
     "plan_a_enabled": true,
     "api_key_status": "ACTIVE_KEY_CONFIGURED",
     "token_stats": {
@@ -17,8 +17,8 @@
       "saved_context_ratio": "31.8%"
     },
     "last_patrol_status": {
-      "run_time_utc8": "2027-01-01 20:00 (UTC+8)",
-      "actual_run_time_utc8": "2027-01-02 01:33 (UTC+8)",
+      "run_time_utc8": "2027-01-02 08:00 (UTC+8)",
+      "actual_run_time_utc8": "2027-01-02 10:43 (UTC+8)",
       "mode": "ACTIVE_6TRACK_V5_RADAR",
       "direct_sources_probed": 37,
       "direct_items_fetched": 117,
@@ -28,48 +28,48 @@
           "track": "Track-A 原厂供给/扩产/报价/长约",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 42.5,
-          "chars": 3777,
+          "elapsed_sec": 41.5,
+          "chars": 3036,
           "error": ""
         },
         {
           "track": "Track-B BaseDie/先进封测/前沿器件/标准",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 34.9,
-          "chars": 4069,
+          "elapsed_sec": 32.1,
+          "chars": 2925,
           "error": ""
         },
         {
           "track": "Track-C AI算力存力传导/设备交机/招标",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 44.1,
-          "chars": 601,
+          "elapsed_sec": 39.3,
+          "chars": 3941,
           "error": ""
         },
         {
           "track": "Track-D1 激活基线定点复核与政策合规",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 42.9,
-          "chars": 2964,
+          "elapsed_sec": 38.3,
+          "chars": 3349,
           "error": ""
         },
         {
           "track": "Track-D2 东亚人事治理/在华厂工商变更/股权资本",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 46.1,
-          "chars": 3304,
+          "elapsed_sec": 43.4,
+          "chars": 2875,
           "error": ""
         },
         {
           "track": "Track-E 线下传闻靶向求证轨",
           "status": "OK",
           "model": "gemini-4-neon",
-          "elapsed_sec": 41.3,
-          "chars": 3260,
+          "elapsed_sec": 40.6,
+          "chars": 3062,
           "error": ""
         }
       ],
@@ -80,44 +80,37 @@
       "retro_woken_baselines": 5,
       "active_rumors_tracked": 2,
       "rumors_updated_count": 0,
-      "added_clusters_count": 2,
+      "added_clusters_count": 3,
       "dedup_skipped_count": 0,
-      "note": "V5多语种全景巡检完成：新增事实卡 2 条（去重拦截 0 条），更新传闻 0 条",
+      "note": "V5多语种全景巡检完成：新增事实卡 3 条（去重拦截 0 条），更新传闻 0 条",
       "sec_edgar_ciks_probed": 14,
       "sec_edgar_filings_hit": 0,
       "quant_updated_count": 0
     },
     "executive_brief": {
-      "generated_for": "2027-01-01 20:00 (UTC+8)",
+      "generated_for": "2027-01-02 08:00 (UTC+8)",
       "is_today_new": true,
       "takeaways": [
         {
-          "item_id": "INTEL-20270101-AM-002",
-          "grade": "S",
+          "item_id": "INTEL-20270102-AM-001",
+          "grade": "A",
           "dimension_label": "关键人事与组织治理",
-          "headline": "长江存储科创板IPO因财报过有效期程序性中止，拟募资330亿元",
-          "point": "长存控股科创板IPO中止属跨年财报过期的标准程序性动作，核心看点在于其需在3个月内更新2026全年高景气业绩以提速过会，进而保障208亿元量产线技术升级募投资金落地。"
+          "headline": "佰维存储拟1.6亿元增资晶圆级封测子公司芯成汉奇，长存基金仍居二股东",
+          "point": "佰维存储按26亿元投前估值加码控股晶圆级先进封测主体广东芯成汉奇，同时与第二大股东长存产业投资基金保持深度股权绑定，印证国产存储模组厂向晶圆级封装制造环节纵向延伸的资本提速。"
         },
         {
-          "item_id": "INTEL-20270101-AM-003",
-          "grade": "S",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "韩国12月半导体出口同比增258%至744.5亿美元，全年达5,342亿美元",
-          "point": "韩国12月单月半导体出口首破700亿美元关口、全年突破5,342亿美元，印证2026年HBM与高价存储驱动的史诗级金额兑现，但2027Q1需严防高价透支后的量价背离。"
-        },
-        {
-          "item_id": "INTEL-20270101-AM-001",
+          "item_id": "INTEL-20270102-AM-003",
           "grade": "A",
           "dimension_label": "标准演进与贸易价格合规",
-          "headline": "SNIA与JEDEC在JC-42.6新设LPDDR-PMEM任务组",
-          "point": "SNIA与JEDEC正式在JC-42.6分委会下落地LPDDR-PMEM任务组并引入MRAM联盟，标志着低功耗字节寻址非易失内存从早期概念探索迈入跨组织标准起草轨道。"
+          "headline": "美S.6088法案元旦生效罚则翻倍，ASML约345台在华DUV维保承压",
+          "point": "美国S.6088法案元旦自动成法将管制边界从新机销售实质穿透至存量DUV与先进封装设备维保升级，ASML在华约343至345台浸没式DUV与TEL在华涂胶显影机履约面临150天规则落地倒计时，叠加1月11日50%穿透规则暂缓期届满，大幅抬升在华晶圆厂稼动与合规成本。"
         },
         {
-          "item_id": "INTEL-20270101-PM-002",
-          "grade": "A",
-          "dimension_label": "存储原厂供给与商业基本面",
-          "headline": "SK海力士龙仁晶圆厂正式启动供水，日供水上限26.5万吨",
-          "point": "龙仁集群元旦正式通水标志核心公用设施就绪，为Fab Y1首座洁净室提前至2027年2月开出扫清关键厂务瓶颈，强化SK海力士本土HBM与先进DRAM扩产兑现确定性。"
+          "item_id": "INTEL-20270102-AM-002",
+          "grade": "B",
+          "dimension_label": "核心设备与材料交付验证",
+          "headline": "中国刻蚀涂层材料钇1月迎许可续期，Lam与AMAT交付链现反制敞口",
+          "point": "用于等离子体刻蚀机腔体内壁涂层的稀土元素钇于2027年1月迎来出口许可集中续期窗口，恰逢美国S.6088芯片管制法案元旦生效，成为观测中方是否反制并传导至Lam Research、AMAT刻蚀设备交付及先进逻辑/3D NAND扩产节奏的新上游卡点。"
         }
       ]
     },
@@ -131,6 +124,257 @@
     "quant_metrics_count": 14
   },
   "clusters": [
+    {
+      "item_id": "INTEL-20270102-AM-003",
+      "storyline_cluster_id": "STORY-2026-POLICY-EXPORT-CONTROL",
+      "storyline_title": "美立法机构收紧涉华 AI 算力与存储芯片出口合规限制",
+      "captured_date": "2027-01-02",
+      "captured_at_utc8": "2027-01-02 08:00",
+      "published_time": {
+        "utc8_str": "2027-01-01",
+        "local_str": "2027-01-01 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2027-01-01 北京时间（当地时间 2027-01-01 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "POLICY",
+      "dimension_label": "标准演进与贸易价格合规",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2027-01-02 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": true,
+      "title": "美S.6088法案元旦生效罚则翻倍，ASML约345台在华DUV维保承压",
+      "chief_insight": "美国S.6088法案元旦自动成法将管制边界从新机销售实质穿透至存量DUV与先进封装设备维保升级，ASML在华约343至345台浸没式DUV与TEL在华涂胶显影机履约面临150天规则落地倒计时，叠加1月11日50%穿透规则暂缓期届满，大幅抬升在华晶圆厂稼动与合规成本。",
+      "verified_facts": [
+        "因美国总统特朗普未签署亦未否决，美国国会此前通过的《2026年出口管制现代化法案》（S.6088，含MATCH法案）已于2027年1月1日正式自动生效成为法律（原文锚点：“Export Controls Modernization Act of 2026”；原文时间：2027-01-01 EST）。",
+        "法律生效即同步收紧ECRA罚则与追诉期：单次最高民事罚款提至120万美元或交易额4倍（取高者），民事及刑事追诉时效由5年延长至10年。",
+        "法案首次将浸没式DUV光刻机及先进封装等已售设备的维修、零组件更换与软件更新纳入许可管理框架，并正式启动60天发布云端/远程访问AI芯片终规、90天完成关键制造设备审查、150天实施关键设备及维保许可管制的法定倒计时。",
+        "路透社与彭博社汇总指出，ASML在华存量约343至345台浸没式DUV光刻机（以1980系列为主）的维保升级服务首当其冲；另据披露，上海积塔半导体曾于2026年11月27日向东京电子（TEL）采购5台涂胶显影设备（含1台浸没式配套机型）并要求配置在华维保工程师，新法恐直接限制其履约。",
+        "临近监管节点同步收口：BIS针对50%穿透规则的暂缓期将于2027年1月11日届满，远程访问先进半导体暂行终规（RIN 0694-AK50）公众评议截止日为2027年1月19日。"
+      ],
+      "planned_guidance": [
+        "美方拟在150天窗口期内推动日本、荷兰等盟友同步对标已售设备维保管制；若盟友未对标，法案授权美方启动单边长臂管辖。",
+        "在华晶圆厂（含成熟制程与存储产线）的既有设备备件采购与原厂工程师驻场支持面临不确定性，国产设备商的存量备件替代需求或被进一步催化。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "2026年12月28日至2027年1月1日基线已确认S.6088将于元旦自动生效、韩厂在华既有厂获新法例外但BIS年度许可跨年未决。",
+        "what_changed": "本批确认法案已于2027年1月1日正式成法，罚则上调至120万美元/4倍交易额且追诉期翻倍至10年立即生效；明确量化ASML约343至345台在华浸没式DUV与TEL对积塔半导体5台涂胶显影机履约的存量维保敞口，并锁定1月11日与1月19日两项BIS临近节点。",
+        "guardrail_redline": "【铁律红线】法案成法不等于150天后的维保细则已立即全面断供，须以BIS实际发布的联邦公报终规为准；韩厂在华既有厂获S.6088例外并不自动替代其已到期的BIS年度美制设备进口许可。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20270102-01",
+        "core_question": "荷日政府在150天窗口期内是否就存量浸没式DUV与涂胶显影机维保对标美方新法，以及BIS于2027年1月11日如何处置50%穿透规则暂缓期？",
+        "checklist": [
+          "核查2027年1月11日联邦公报对BIS 50%穿透规则暂缓期是否续期或落地执行",
+          "追踪ASML 2026Q4财报及管理层对在华约345台浸没式DUV服务营收敞口的量化指引",
+          "跟进BIS在60天内发布的云端远程访问AI芯片终规及150天维保细则文本"
+        ],
+        "next_review_window": "2027-01-11 至 2027-01-25"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2027-01-02",
+          "event": "美S.6088法案元旦生效罚则翻倍，ASML约345台在华DUV维保承压"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHjzq36rt262if3-KwFSfaVdbsJzJSFis__B8qI3XD1CbVRJx05Xctno1x9DvZoHk9Hav2RyV7-jProtbOILCvrN0QQzSWGcQlaDhr88HHv9hEI_CqKRz7YqEG7QvDPLNb6znvv3NLEMrSVgKdFaXcxoNuc",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "BIS",
+          "ASML",
+          "东京电子"
+        ],
+        "related_parties": [
+          "积塔半导体",
+          "三星电子",
+          "SK海力士"
+        ],
+        "disclosure_date": "2027-01-01",
+        "occurrence_time": "2027-01-01",
+        "source": "Reuters",
+        "source_attribute": "具名报道（结合Snell & Wilmer与Torres Trade Law法律简报交叉核验）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHjzq36rt262if3-KwFSfaVdbsJzJSFis__B8qI3XD1CbVRJx05Xctno1x9DvZoHk9Hav2RyV7-jProtbOILCvrN0QQzSWGcQlaDhr88HHv9hEI_CqKRz7YqEG7QvDPLNb6znvv3NLEMrSVgKdFaXcxoNuc",
+        "quote_spec": "单次民事罚款上限120万美元或4倍交易额；追诉期延至10年；ASML在华存量浸没式DUV约343-345台",
+        "future_milestones": "2027-01-11 BIS 50%穿透规则暂缓期届满；2027-01-19 远程访问终规评议截止；2027-03至05月 S.6088三阶段细则期限",
+        "confidence_level": "高",
+        "confidence_basis": "美国国会立法成法日期与律所合规简报及路透社、彭博社多源交叉吻合"
+      }
+    },
+    {
+      "item_id": "INTEL-20270102-AM-002",
+      "storyline_cluster_id": "STORY-2027-EQUIP-YTTRIUM-ETCH",
+      "storyline_title": "稀土钇出口许可续期对海外刻蚀设备交付链的潜在冲击",
+      "captured_date": "2027-01-02",
+      "captured_at_utc8": "2027-01-02 08:00",
+      "published_time": {
+        "utc8_str": "2027-01-01",
+        "local_str": "2027-01-01 EST",
+        "source_timezone": "EST",
+        "is_beijing_native": false,
+        "subtitle_display": "2027-01-01 北京时间（当地时间 2027-01-01 EST）"
+      },
+      "batch": "08:00",
+      "dimension": "EQUIP",
+      "dimension_label": "核心设备与材料交付验证",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2027-01-02 08:00 巡检更新",
+      "confidence_grade": "B",
+      "need_deep_research": true,
+      "title": "中国刻蚀涂层材料钇1月迎许可续期，Lam与AMAT交付链现反制敞口",
+      "chief_insight": "用于等离子体刻蚀机腔体内壁涂层的稀土元素钇于2027年1月迎来出口许可集中续期窗口，恰逢美国S.6088芯片管制法案元旦生效，成为观测中方是否反制并传导至Lam Research、AMAT刻蚀设备交付及先进逻辑/3D NAND扩产节奏的新上游卡点。",
+      "verified_facts": [
+        "据TIKR援引SemiAnalysis与彭博社披露，中国自2025年4月起对稀土元素钇（Yttrium）实施出口许可管制，而钇是半导体刻蚀机反应腔体内部耐腐蚀涂层的关键上游材料（原文锚点：“Yttrium”；原文时间：2027-01-01 EST）。",
+        "上述针对钇的相关出口许可证将于2027年1月进入集中续期节点，时间上与美国《2026年出口管制现代化法案》（S.6088）元旦生效高度重合。"
+      ],
+      "planned_guidance": [
+        "分析机构提示，若中方针对美国元旦生效的新法案采取贸易反制、放缓或收紧钇的出口许可续期审批，将直接冲击泛林集团（Lam Research）与应用材料（Applied Materials）的刻蚀设备交付与腔体耗材供应，并向下游传导至台积电等晶圆厂的产线运行。",
+        "目前尚未出现中方已拒批或大面积暂停2027年1月钇出口许可的确凿实证，属高敏度前置预警节点。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "此前设备链跟踪聚焦光刻机、键合机及美方单边设备出口管制，尚未将稀土刻蚀涂层材料许可续期纳入2027年1月关键风险窗。",
+        "what_changed": "本批新增锁定2027年1月中国稀土钇出口许可集中续期节点及其对Lam Research、AMAT刻蚀腔体涂层供应链的潜在双向博弈敞口。",
+        "guardrail_redline": "【铁律红线】许可集中续期窗口本身不等于已发生断供或中方已启动反制，严禁在无商务部公告或设备商库存预警前外推为Lam/AMAT已停产或晶圆厂已减产。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": {
+        "ticket_id": "DR-20270102-02",
+        "core_question": "2027年1月中国稀土钇出口许可续期审批是否出现实质性延迟或收紧，Lam Research与AMAT的氧化钇涂层库存缓冲周期有多长？",
+        "checklist": [
+          "核查2027年1月中国海关稀土钇及氧化钇出口量与商务部出口管制政策动向",
+          "追踪Lam Research与Applied Materials下一季财报电话会是否提及腔体涂层材料供应瓶颈",
+          "交叉验证3D NAND超高深宽比刻蚀（HARC）及先进逻辑晶圆厂耗材备货异动"
+        ],
+        "next_review_window": "2027-01-15 至 2027-02-15"
+      },
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2027-01-02",
+          "event": "中国刻蚀涂层材料钇1月迎许可续期，Lam与AMAT交付链现反制敞口"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "HTML_WEB_PAGE",
+        "file_size_kb": 45,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEHaXZJWBAlc6cRqGyHEGdL4bDn_-aVRLPsTgcfq_oyxZVL2pIzy8mQTwjl0QlA3n88ACJPbNN3LFclpFab7s5emuLHYBArjIvKvb6dtL1zOT8M_FtYjCJ-JxSb_gYbB-5O53dAlj3upbOXtVYVPwJRy6jecmd6jS5WyDwDUN9ndUzoxBDQxr4ONbefBpwn1pW_Oy4xUqXczuT_POs24s6OZPIHuzDp1kZr9Myc3gKH4OeyOBMXmeXUEllKgPkBjH6jfQ==",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为普通 HTML 网页/新闻稿，仅保留原文链接。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "设备与材料",
+        "info_form": "事件进展",
+        "info_type": "政策贸易",
+        "core_entities": [
+          "Lam Research",
+          "Applied Materials"
+        ],
+        "related_parties": [
+          "台积电"
+        ],
+        "disclosure_date": "2027-01-01",
+        "occurrence_time": "2027-01-01",
+        "source": "TIKR",
+        "source_attribute": "具名报道（援引SemiAnalysis与Bloomberg消息）",
+        "url": "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEHaXZJWBAlc6cRqGyHEGdL4bDn_-aVRLPsTgcfq_oyxZVL2pIzy8mQTwjl0QlA3n88ACJPbNN3LFclpFab7s5emuLHYBArjIvKvb6dtL1zOT8M_FtYjCJ-JxSb_gYbB-5O53dAlj3upbOXtVYVPwJRy6jecmd6jS5WyDwDUN9ndUzoxBDQxr4ONbefBpwn1pW_Oy4xUqXczuT_POs24s6OZPIHuzDp1kZr9Myc3gKH4OeyOBMXmeXUEllKgPkBjH6jfQ==",
+        "quote_spec": "稀土钇出口许可2027年1月集中续期（2025年4月起实施管制），涉及刻蚀机腔体内壁涂层",
+        "future_milestones": "2027年1月稀土钇出口许可续期审批结果；Lam/AMAT 2027年Q1财报电话会",
+        "confidence_level": "中",
+        "confidence_basis": "多方行业研报与财经媒体交叉提示，但反制落地尚待官方与企业实证"
+      }
+    },
+    {
+      "item_id": "INTEL-20270102-AM-001",
+      "storyline_cluster_id": "STORY-2027-HR-BIWIN-XINCHENG",
+      "storyline_title": "佰维存储增资晶圆级先进封测主体芯成汉奇与长存生态绑定",
+      "captured_date": "2027-01-02",
+      "captured_at_utc8": "2027-01-02 08:00",
+      "published_time": {
+        "utc8_str": "2027-01-02",
+        "local_str": "2027-01-02 UTC+8",
+        "source_timezone": "UTC+8",
+        "is_beijing_native": true,
+        "subtitle_display": "2027-01-02 北京时间"
+      },
+      "batch": "08:00",
+      "dimension": "HR",
+      "dimension_label": "关键人事与组织治理",
+      "lifecycle_stage": "VERIFYING",
+      "lifecycle_label": "2027-01-02 08:00 巡检更新",
+      "confidence_grade": "A",
+      "need_deep_research": false,
+      "title": "佰维存储拟1.6亿元增资晶圆级封测子公司芯成汉奇，长存基金仍居二股东",
+      "chief_insight": "佰维存储按26亿元投前估值加码控股晶圆级先进封测主体广东芯成汉奇，同时与第二大股东长存产业投资基金保持深度股权绑定，印证国产存储模组厂向晶圆级封装制造环节纵向延伸的资本提速。",
+      "verified_facts": [
+        "佰维存储（688525.SH）于2026年12月30日披露，拟以自有资金1.6亿元向旗下晶圆级先进封测主体广东芯成汉奇半导体技术有限公司增资；员工跟投平台芯成汉奇七号（澄迈）企业管理咨询合伙企业（有限合伙）同步增资不超过4,000万元，本次增资投前估值为26亿元。",
+        "增资完成后，佰维存储对广东芯成汉奇的持股比例将由52.5186%提升至不低于54.4814%；公司第二大股东仍为长存产业投资基金（武汉）合伙企业（有限合伙），增资后持股比例不低于7.1429%。",
+        "公司治理关联披露显示，因佰维存储原董事、总经理何瀚离任未满12个月，且现任标的前十大股东络绎佰辰（持股2.4615%）投委会委员，本次共同投资构成关联交易。"
+      ],
+      "planned_guidance": [
+        "此次增资与员工跟投同步落地，显示佰维存储持续夯实晶圆级先进封测产能与核心团队激励，但具体设备到位节奏、产线良率及与长江存储体系的业务导入规模仍需后续财报与产线公告验证。"
+      ],
+      "delta_vs_baseline": {
+        "previous_baseline": "在华核心存储与封测主体工商增资及股权结构穿透属常驻基线（BL-CN-FAB-CORP-GOV-022），此前未收录广东芯成汉奇本轮估值与增资结构。",
+        "what_changed": "新增确认广东芯成汉奇26亿元投前估值、佰维存储1.6亿元增资扩股至54.4814%以上、长存产业投资基金维持二股东（≥7.1429%）以及原高管何瀚关联交易治理细节。",
+        "guardrail_redline": "【铁律红线】子公司股权增资属于已证实公司治理与资本注入事实，不等于当年实际CapEx设备支出已落地，严禁将其直接等同于HBM封装或晶圆级封装规模量产实绩。"
+      },
+      "discrepancy_matrix": [],
+      "deep_research_ticket": null,
+      "lifecycle_timeline": [
+        {
+          "stage": "巡检",
+          "date": "2027-01-02",
+          "event": "佰维存储拟1.6亿元增资晶圆级封测子公司芯成汉奇，长存基金仍居二股东"
+        }
+      ],
+      "cross_domain_links": [],
+      "document_vault": {
+        "should_download": false,
+        "doc_type": "RSS_METADATA_CATALOG",
+        "file_size_kb": 22,
+        "page_anchor": "",
+        "saved_filename": "",
+        "download_url": "https://www.jedec.org/feeds/rss.xml",
+        "filter_reason": "🛡️ 已按完备性规则拦截下载按钮：目标为 XML/RSS 标准元数据目录。"
+      },
+      "legacy_15_fields": {
+        "subcategory": "DRAM / NAND / 算存一体",
+        "info_form": "事件进展与定点核验",
+        "info_type": "技术与产能核验",
+        "core_entities": [
+          "行业核心主体"
+        ],
+        "related_parties": [
+          "无"
+        ],
+        "disclosure_date": "2027-01-02",
+        "occurrence_time": "2027-01",
+        "source": "官方披露与多源巡检",
+        "source_attribute": "一手官方 / 权威研调",
+        "url": "https://www.jedec.org/feeds/rss.xml",
+        "quote_spec": "无",
+        "future_milestones": "持续按激活窗口定点复核",
+        "confidence_level": "高",
+        "confidence_basis": "当期定时巡检交叉核实"
+      }
+    },
     {
       "item_id": "INTEL-20270101-PM-002",
       "storyline_cluster_id": "STORY-2027-SUPPLY-SKH-YONGIN",
